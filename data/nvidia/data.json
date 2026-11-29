@@ -2,7 +2,7 @@
  "meta": {
   "entity": "NVIDIA",
   "ticker": "NVDA",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#76b900",
   "centerLabel": "資本中樞",
@@ -430,10 +430,6 @@
    "Pulse 2.0｜CoreWeave 2026 資本支出指引 $370–390 億",
    "https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/"
   ],
-  "oai600": [
-   "AppleScoop｜黃仁勳稱 OpenAI 至 2030 年的計畫約需 $6,000 億 NVIDIA 算力",
-   "https://applescoop.org/story/ai-circular-money-nvidia-openai-deals-explained"
-  ],
   "mktcap": [
    "SectorAlpha｜美國市值前十大（2026-11 下旬）",
    "https://www.sectoralpha.in/top-us-companies"
@@ -485,6 +481,14 @@
    "Yahoo Finance｜NVDA 2026-11-27 收盤 150.49",
    "https://finance.yahoo.com/quote/NVDA",
    "B"
+  ],
+  "sp_cw": [
+   "Seeking Alpha｜標普將 NVIDIA AA 評級列入負面觀察（2026-11-25）",
+   "https://seekingalpha.com/news/4676682-nvidias-aa-credit-rating-placed-on-credit-watch-negative-by-sp-global"
+  ],
+  "sp_cw2": [
+   "Neoteo｜標普：評級未調降，90 日內可能下調；治理評分由正面改為中性（2026-11-28）",
+   "https://www.neoteo.com/en/sp-placed-nvidias-aa-ratings-on-negative-creditwatch"
   ]
  },
  "categories": [
@@ -2363,6 +2367,15 @@
    ]
   },
   {
+   "d": "2026-08-31",
+   "t": "認購聯發科 $35 億可轉債",
+   "x": "約占整檔九成。",
+   "cat": "semi",
+   "src": [
+    "mtk_now_ecb"
+   ]
+  },
+  {
    "d": "2026-09-03",
    "t": "收購 Hugging Face $129.3 億",
    "x": "預計 2027 上半年完成。",
@@ -2438,12 +2451,13 @@
    ]
   },
   {
-   "d": "2026-08-31",
-   "t": "認購聯發科 $35 億可轉債",
-   "x": "約占整檔九成。",
-   "cat": "semi",
+   "d": "2026-11-25",
+   "t": "標普將 AA 評級列入負面觀察",
+   "x": "標普以董事會獨立性、接班規劃等治理疑慮，把 NVIDIA 的 AA 發行人與優先無擔保債評級列入負面觀察，90 日內可能調降（預期至多一級至 AA-）；評級目前未變。",
+   "cat": "gov",
    "src": [
-    "mtk_now_ecb"
+    "sp_cw",
+    "sp_cw2"
    ]
   }
  ],

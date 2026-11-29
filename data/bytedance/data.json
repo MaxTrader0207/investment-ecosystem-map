@@ -2,7 +2,7 @@
  "meta": {
   "entity": "ByteDance 字節跳動",
   "ticker": "未上市",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#fe2c55",
   "centerLabel": "資本中樞",
@@ -182,6 +182,10 @@
    "新浪科技（引述第一財經）｜字節跳動考慮把 2026 年資本支出提高到最高 $700 億，約為去年兩倍以上；另獲 $296 億銀團貸款",
    "https://finance.sina.com.cn/tech/roll/2026-09-03/doc-iniqpvfu1067003.shtml",
    "B"
+  ],
+  "bdc_inv": [
+   "Investing.com（引 Bloomberg）｜美國晶片新規使亞洲資料中心融資停擺，Bridge $66 億貸款延後（2026-11-26）",
+   "https://ca.investing.com/news/stock-market-news/us-ai-chip-curbs-stall-billions-in-asia-data-center-deals-bloomberg-reports-4982779"
   ]
  },
  "categories": [
@@ -1200,6 +1204,15 @@
    "cat": "fin",
    "src": [
     "edge_bb"
+   ]
+  },
+  {
+   "d": "2026-11-25",
+   "t": "Bridge Data Centres $66 億貸款遭貸方延後",
+   "x": "Bloomberg 報導美國 11/16 晶片新規後，部分貸方對 Bain 旗下 Bridge Data Centres 擴大後的 $66 億貸款加做盡職調查而延後；其馬來西亞機房客戶含字節跳動。",
+   "cat": "gov",
+   "src": [
+    "bdc_inv"
    ]
   }
  ],

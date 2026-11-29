@@ -2,7 +2,7 @@
  "meta": {
   "entity": "SpaceX",
   "ticker": "SPCX",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#22d3ee",
   "centerLabel": "資本中樞",
@@ -258,6 +258,14 @@
   "bond_cpn": [
    "Asianet Newsable｜SpaceX 五批優先無擔保票據，票面利率 5.35%–6.65%",
    "https://newsable.asianetnews.com/markets/spcx-falls-overnight-spacex-prices-25b-bond-sale-to-refinance-x-xai-debt-analyst-says-wait-for-better-entry-articleshow-klsbaf6"
+  ],
+  "mg_bbg": [
+   "Yahoo Finance（引 Bloomberg）｜SpaceX 與 Tesla 合併談判推進，最快 12 月宣布（2026-11-13）",
+   "https://finance.yahoo.com/markets/stocks/articles/spacex-tesla-merger-talks-advance-152100432.html"
+  ],
+  "mg_ft": [
+   "Yahoo Finance（引 FT）｜兩家公司指派五名董事組成特別委員會（2026-11-25）",
+   "https://finance.yahoo.com/technology/article/tesla-and-spacex-assemble-deal-teams-for-a-merger-that-could-give-musk-majority-control-144555932.html"
   ]
  },
  "categories": [
@@ -1255,21 +1263,21 @@
    ]
   },
   {
-   "d": "2026-04-07",
-   "t": "Intel 加入 Terafab",
-   "x": "晶圓代工夥伴。",
-   "cat": "supply",
-   "src": [
-    "tnw_intel"
-   ]
-  },
-  {
    "d": "2026-04",
    "t": "取得 Cursor 收購選擇權",
    "x": "$600 億或 $100 億合作費。",
    "cat": "mna",
    "src": [
     "bin_cursor"
+   ]
+  },
+  {
+   "d": "2026-04-07",
+   "t": "Intel 加入 Terafab",
+   "x": "晶圓代工夥伴。",
+   "cat": "supply",
+   "src": [
+    "tnw_intel"
    ]
   },
   {
@@ -1319,6 +1327,15 @@
    ]
   },
   {
+   "d": "2026-08",
+   "t": "Q2 13F 揭露股東",
+   "x": "Alphabet $942 億、Valor $860 億。",
+   "cat": "fin",
+   "src": [
+    "kc_13f"
+   ]
+  },
+  {
    "d": "2026-08-04",
    "t": "首次財報：獨家採用 NVIDIA",
    "x": "2GW→10GW。",
@@ -1337,15 +1354,6 @@
    ]
   },
   {
-   "d": "2026-08",
-   "t": "Q2 13F 揭露股東",
-   "x": "Alphabet $942 億、Valor $860 億。",
-   "cat": "fin",
-   "src": [
-    "kc_13f"
-   ]
-  },
-  {
    "d": "2026-10-20",
    "t": "Q3 財報",
    "x": "營收 $146 億、淨利 $44 億、capex $196 億。",
@@ -1353,6 +1361,16 @@
    "src": [
     "alpha_q3",
     "axios_q3"
+   ]
+  },
+  {
+   "d": "2026-11-12",
+   "t": "合併談判推進，最快 12 月宣布（報導）",
+   "x": "Bloomberg 報導 SpaceX 與 Tesla 的合併談判可能最快 12 月宣布，也可能拖到 2027 年；FT 稱雙方各設特別委員會，共五名董事。尚無協議與換股比例。",
+   "cat": "gov",
+   "src": [
+    "mg_bbg",
+    "mg_ft"
    ]
   }
  ],

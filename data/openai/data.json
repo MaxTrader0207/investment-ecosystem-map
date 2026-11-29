@@ -2,7 +2,7 @@
  "meta": {
   "entity": "OpenAI",
   "ticker": "未上市",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#10a37f",
   "centerLabel": "資金匯流點",
@@ -254,6 +254,18 @@
   "nbc_rcf": [
    "NBC／CNBC｜OpenAI $40 億循環信用額度，利率為 SOFR＋1%",
    "https://www.nbclosangeles.com/news/business/money-report/openai-gets-4-billion-revolving-credit-line-giving-it-more-than-10-billion-in-liquidity/3526785/"
+  ],
+  "cs_9to5": [
+   "9to5Mac｜OpenAI 反訴 Apple：指控竊取商業機密並威脅供應商（2026-11-27）",
+   "https://9to5mac.com/2026/11/27/openai-countersues-apple-alleging-trade-secret-theft-and-supplier-threats/"
+  ],
+  "cs_247": [
+   "24/7 Wall St.｜OpenAI 於 11/27 在 Apple v. Liu 案提出反訴（2026-11-28）",
+   "https://247wallst.com/investing/2026/11/28/openai-countersues-apple-accusing-it-of-coercing-and-threatening-suppliers/"
+  ],
+  "oa_q3": [
+   "Quartz｜OpenAI Q3 營收 $100 億、營業虧損 $109 億（2026-11-11）",
+   "https://qz.com/openai-revenue-operating-loss-10-billion-third-quarter-111126"
   ]
  },
  "categories": [
@@ -1381,6 +1393,16 @@
    "src": [
     "lds_board"
    ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "OpenAI 反訴 Apple",
+   "x": "OpenAI 與 io Products 在聖荷西聯邦法院、Apple 7 月提起的營業秘密案中提出反訴，指控 Apple 竊取其硬體機密並施壓共同供應商；未見求償金額，Apple 否認。",
+   "cat": "gov",
+   "src": [
+    "cs_9to5",
+    "cs_247"
+   ]
   }
  ],
  "verify": [
@@ -1521,9 +1543,10 @@
   "cash": 73.0,
   "cashSrc": [
    "cash_q1",
-   "cash_nov"
+   "cash_nov",
+   "oa_q3"
   ],
-  "cashNote": "3/31 現金與有價證券逾 $730 億（2025 年底約 $400 億），為媒體引述的未經審計數字。Q2、Q3 的現金餘額未見報導（11/10 投資人更新只流出營收與虧損）；之後已知的變動是新一輪首批約 $110 億於 11/6 入帳",
+  "cashNote": "3/31 現金與有價證券逾 $730 億（2025 年底約 $400 億），為媒體引述的未經審計數字。Q2、Q3 的現金餘額至 11/29 仍未見報導（11/10 投資人更新只流出營收與虧損；Q2、Q3 營業虧損分別約 $101 億、$109 億）；之後已知的流入是新一輪首批約 $110 億於 11/6 入帳。目前餘額應與 3/31 有明顯差距，使用時請留意基準日",
   "cashDate": "2026-03-31",
   "revRun": 40.0,
   "revRunLabel": "2026 Q3 × 4"

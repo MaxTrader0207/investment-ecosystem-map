@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Apple",
   "ticker": "AAPL",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#a3a3a3",
   "centerLabel": "資本中樞",
@@ -157,6 +157,22 @@
    "Yahoo Finance｜AAPL 2026-11-27 收盤 358.54",
    "https://finance.yahoo.com/quote/AAPL",
    "B"
+  ],
+  "cs_9to5": [
+   "9to5Mac｜OpenAI 反訴 Apple：指控竊取商業機密並威脅供應商（2026-11-27）",
+   "https://9to5mac.com/2026/11/27/openai-countersues-apple-alleging-trade-secret-theft-and-supplier-threats/"
+  ],
+  "cs_247": [
+   "24/7 Wall St.｜OpenAI 於 11/27 在 Apple v. Liu 案提出反訴（2026-11-28）",
+   "https://247wallst.com/investing/2026/11/28/openai-countersues-apple-accusing-it-of-coercing-and-threatening-suppliers/"
+  ],
+  "cl_fne": [
+   "Cooperativa｜智利 FNE 向 TDLC 控告 Apple，請求罰款 $8,000 萬（2026-11-26）",
+   "https://www.cooperativa.cl/noticias/economia/competitividad/libre-competencia/fiscalia-economica-acuso-a-apple-por-abuso-de-posicion-monopolica/2026-11-26/204622.html"
+  ],
+  "cl_ver": [
+   "Veredictum｜FNE 請求罰款 92,378 UTA（逾 $8,000 萬）與開放措施（2026-11-26）",
+   "https://veredictum.cl/fne-acusa-a-apple-por-abuso-de-posicion-dominante/"
   ]
  },
  "categories": [
@@ -1036,6 +1052,26 @@
    "src": [
     "ap_q4",
     "ap_mw"
+   ]
+  },
+  {
+   "d": "2026-11-26",
+   "t": "智利 FNE 請求對 Apple 罰款約 $8,000 萬",
+   "x": "智利國家經濟檢察署向反壟斷法院（TDLC）控告 Apple 濫用 iOS 支配地位，請求罰款 92,378 UTA（逾 $8,000 萬）並開放 App 發行與支付；法院尚未裁決。",
+   "cat": "gov",
+   "src": [
+    "cl_fne",
+    "cl_ver"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "OpenAI 反訴 Apple",
+   "x": "OpenAI 與 io Products 在聖荷西聯邦法院、Apple 7 月提起的營業秘密案中提出反訴，指控 Apple 竊取其硬體機密並施壓共同供應商；未見求償金額，Apple 否認。",
+   "cat": "gov",
+   "src": [
+    "cs_9to5",
+    "cs_247"
    ]
   }
  ],

@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Anthropic",
   "ticker": "ANT",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#d97757",
   "centerLabel": "資本中樞",
@@ -341,6 +341,10 @@
   "gw_tpu26": [
    "Yahoo Finance／Quartz｜Broadcom 今年為 Anthropic 提供 1GW 的 Google TPU 算力",
    "https://finance.yahoo.com/sectors/technology/articles/anthropic-google-broadcom-tpu-deal-113234906.html"
+  ],
+  "jera_nk": [
+   "Nikkei Asia｜JERA 與 Anthropic、Meta 等洽談在電廠旁建資料中心（2026-11-27）",
+   "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-jera-aims-to-build-anthropic-meta-data-centers-near-power-plants"
   ]
  },
  "categories": [
@@ -1614,21 +1618,21 @@
    ]
   },
   {
-   "d": "2026-04-03",
-   "t": "收購 Coefficient Bio",
-   "x": "約 $4 億股票（報導）。",
-   "cat": "mna",
-   "src": [
-    "sa_coeff"
-   ]
-  },
-  {
    "d": "2026-04",
    "t": "Google／Broadcom 約 3.5GW TPU",
    "x": "自 2027 年起。",
    "cat": "semi",
    "src": [
     "th_tpu"
+   ]
+  },
+  {
+   "d": "2026-04-03",
+   "t": "收購 Coefficient Bio",
+   "x": "約 $4 億股票（報導）。",
+   "cat": "mna",
+   "src": [
+    "sa_coeff"
    ]
   },
   {
@@ -1757,6 +1761,15 @@
    "cat": "other",
    "src": [
     "fw_day1"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "JERA 稱正與 Anthropic、Meta 洽談電廠旁資料中心",
+   "x": "JERA 負責人向日經表示正與 Anthropic、Meta 等美國科技公司洽談在東京周邊電廠旁設資料中心；僅為洽談，未簽約、未公布金額。",
+   "cat": "gov",
+   "src": [
+    "jera_nk"
    ]
   }
  ],

@@ -2,7 +2,7 @@
  "meta": {
   "entity": "TSMC 台積電",
   "ticker": "2330／TSM",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#e11d48",
   "centerLabel": "資本中樞",
@@ -219,6 +219,18 @@
    "Yahoo Finance｜2330.TW 2026-11-27 收盤 2180.0",
    "https://finance.yahoo.com/quote/2330.TW",
    "B"
+  ],
+  "tx_kcen": [
+   "KCEN｜TSMC 就 Brazos County $226 億晶圓廠提出 JETI 申請（2026-11-24）",
+   "https://www.kcentv.com/article/news/local/brazos-county-tsmc-application-226billion-chip-plant/500-cbdb7ef5-7803-42c1-8908-4ba44738c77e"
+  ],
+  "tx_cd": [
+   "Chip Dispatch｜申請由 TSMC Arizona 提出，2031 年量產，學區稅減免約 $3.54 億（2026-11-26）",
+   "https://chipdispatch.com/articles/tsmc-files-22-6-billion-texas-fab-plan-six-years-behind-its-own-2nm-start"
+  ],
+  "az5": [
+   "World Today Journal｜川普 12/4 出席 TSMC Arizona 第五期動土，白宮與台積電證實（2026-11-28）",
+   "https://world-today-journal.com/trump-to-speak-at-tsmc-arizona-phase-5-groundbreaking-as-265-billion-expansion-advances/"
   ]
  },
  "categories": [
@@ -1212,6 +1224,25 @@
    "cat": "lab",
    "src": [
     "ft_anth"
+   ]
+  },
+  {
+   "d": "2026-11-23",
+   "t": "TSMC Arizona 申請德州 $226 億新廠減稅",
+   "x": "TSMC Arizona 向德州主計長辦公室提出 JETI 申請，擬在 Brazos County 建一座 2 奈米以下晶圓廠，投資約 $226 億、2031 年量產；是否興建取決於減稅，尚在評估。",
+   "cat": "supply",
+   "src": [
+    "tx_kcen",
+    "tx_cd"
+   ]
+  },
+  {
+   "d": "2026-12-04",
+   "t": "Arizona 第五期預定動土",
+   "x": "白宮與台積電證實川普將於 12/4 出席 Arizona 第五期擴建（南園區）動土；第五期金額未公布，在美承諾投資累計 $2,650 億。",
+   "cat": "supply",
+   "src": [
+    "az5"
    ]
   }
  ],

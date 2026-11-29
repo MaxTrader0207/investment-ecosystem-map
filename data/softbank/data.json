@@ -2,7 +2,7 @@
  "meta": {
   "entity": "SoftBank Group 軟銀集團",
   "ticker": "9984.T",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#e6b800",
   "centerLabel": "資本中樞",
@@ -222,6 +222,10 @@
   "yh_ml": [
    "Yahoo Finance｜OpenAI 持股擔保貸款的定價約為 SOFR 加 425 個基點",
    "https://finance.yahoo.com/sectors/technology/articles/softbank-seeks-10-billion-loan-133558375.html"
+  ],
+  "sb_cds": [
+   "Startup Fortune（引 Bloomberg）｜SoftBank 五年期 CDS 升至 516 bp，2022 年以來最高（2026-11-26）",
+   "https://startupfortune.com/insuring-softbanks-debt-costs-the-most-since-2022-as-openai-doubts-grow/"
   ]
  },
  "categories": [
@@ -1357,6 +1361,15 @@
     "il_q2",
     "tn_q2",
     "sbg_q2fr"
+   ]
+  },
+  {
+   "d": "2026-11-26",
+   "t": "五年期 CDS 升至 516 bp",
+   "x": "SoftBank 五年期信用違約交換升至 516 bp，為 2022 年以來最高；前一日股價單日下跌約 15%。屬市場數據，非公司公告。",
+   "cat": "gov",
+   "src": [
+    "sb_cds"
    ]
   }
  ],

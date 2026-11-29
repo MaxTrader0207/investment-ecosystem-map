@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Palantir",
   "ticker": "PLTR",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#a3a3a3",
   "centerLabel": "資本中樞",
@@ -154,6 +154,14 @@
   "geo_cn": [
    "Palantir｜FY2025 10-K：不與中國共產黨往來、不在中國架設平台",
    "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf?mod=article_inline"
+  ],
+  "pl_bbg": [
+   "Bloomberg｜波蘭簽署約 $3 億 Palantir 合約（2026-11-27）",
+   "https://www.bloomberg.com/news/articles/2026-11-27/poland-signs-300-million-palantir-deal-to-use-ai-for-defense"
+  ],
+  "pl_nfp": [
+   "Notes from Poland｜波蘭國防部簽 $3 億（12 億茲羅提）Maven 合約（2026-11-27）",
+   "https://notesfrompoland.com/2026/11/27/poland-signs-300m-deal-with-palantir-for-ai-powered-battlefield-software-platform/"
   ]
  },
  "categories": [
@@ -1075,6 +1083,16 @@
    "cat": "gov",
    "src": [
     "fool_1116"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "波蘭國防部簽 Maven Smart System 五年約（約 $3 億）",
+   "x": "波蘭國防部 11/27 在華沙簽約採購 Maven Smart System，五年約 $3 億（約 12 億茲羅提）；伺服器、金鑰與資料留在波蘭。",
+   "cat": "govc",
+   "src": [
+    "pl_bbg",
+    "pl_nfp"
    ]
   }
  ],

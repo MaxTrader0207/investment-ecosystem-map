@@ -31,7 +31,7 @@ assert '<h1' not in body and '<script' not in body
 assert js.count('const D=/*DATA*/;') == 1
 js = js.replace('const D=/*DATA*/;', '''const AI=(DATA.extras&&DATA.extras.aiRev)||{};
 const D={asOf:DATA.asOf,F:DATA.flows,DU:DATA.due||[],GU:DATA.guar||[],H:DATA.holders||{},BN:(DATA.extras&&DATA.extras.bottlenecks)||[],
- E:Object.fromEntries(DATA.ents.map(e=>[e.key,{n:e.entity,rev:e.fin&&e.fin.rev,cash:e.fin&&e.fin.cash,g:e.fin&&e.fin.growth&&e.fin.growth.ttm,cn:e.scen&&e.scen.cn,capex:e.scen&&e.scen.capex,debt:e.debt||null,ai:AI[e.key]&&AI[e.key].v}]))};''')
+ E:Object.fromEntries(DATA.ents.map(e=>[e.key,{n:e.entity,rev:e.fin&&e.fin.rev,cash:e.fin&&e.fin.cash,cd:e.fin&&e.fin.cashDate,g:e.fin&&e.fin.growth&&e.fin.growth.ttm,cn:e.scen&&e.scen.cn,capex:e.scen&&e.scen.capex,debt:e.debt||null,ai:AI[e.key]&&AI[e.key].v}]))};''')
 assert js.count('$=s=>document.querySelector(s)') == 1
 js = js.replace('$=s=>document.querySelector(s)', '$=s=>root.querySelector(s)')
 js = js.replace('document.querySelectorAll(', 'root.querySelectorAll(')

@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Tesla",
   "ticker": "TSLA",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#e82127",
   "centerLabel": "資本中樞",
@@ -149,6 +149,18 @@
    "Yahoo Finance｜TSLA 2026-11-27 收盤 400.0",
    "https://finance.yahoo.com/quote/TSLA",
    "B"
+  ],
+  "mg_bbg": [
+   "Yahoo Finance（引 Bloomberg）｜SpaceX 與 Tesla 合併談判推進，最快 12 月宣布（2026-11-13）",
+   "https://finance.yahoo.com/markets/stocks/articles/spacex-tesla-merger-talks-advance-152100432.html"
+  ],
+  "mg_ft": [
+   "Yahoo Finance（引 FT）｜兩家公司指派五名董事組成特別委員會（2026-11-25）",
+   "https://finance.yahoo.com/technology/article/tesla-and-spacex-assemble-deal-teams-for-a-merger-that-could-give-musk-majority-control-144555932.html"
+  ],
+  "emag_tr": [
+   "Teslarati｜Tesla 向德國卡特爾局申報收購 EMAG 資產，案號 B5-132/26（2026-11-27）",
+   "https://www.teslarati.com/tesla-bolster-optimus-company-acquisition-emag-germany/"
   ]
  },
  "categories": [
@@ -711,6 +723,15 @@
    ]
   },
   {
+   "d": "2025-11-03",
+   "t": "傳 Samsung SDI 約 $21 億儲能電池供應",
+   "x": "Samsung SDI 稱尚未定案。",
+   "cat": "supply",
+   "src": [
+    "ts_sdi"
+   ]
+  },
+  {
    "d": "2026-01-16",
    "t": "協議投資 xAI $20 億",
    "x": "1/28 於股東信揭露。",
@@ -793,6 +814,16 @@
    ]
   },
   {
+   "d": "2026-10",
+   "t": "SpaceX 與 Tesla 成立委員會評估合併",
+   "x": "Musk 稱並非定局。",
+   "cat": "gov",
+   "src": [
+    "ts_merge",
+    "ts_merge2"
+   ]
+  },
+  {
    "d": "2026-10-21",
    "t": "Q3 財報：營收持平、FCF 轉正 $15.3 億",
    "x": "資本支出上限降至 $200 億。",
@@ -804,22 +835,22 @@
    "sig": "cut"
   },
   {
-   "d": "2026-10",
-   "t": "SpaceX 與 Tesla 成立委員會評估合併",
-   "x": "Musk 稱並非定局。",
+   "d": "2026-11-12",
+   "t": "合併談判推進，最快 12 月宣布（報導）",
+   "x": "Bloomberg 報導 SpaceX 與 Tesla 的合併談判可能最快 12 月宣布，也可能拖到 2027 年；FT 稱雙方各設特別委員會，共五名董事。尚無協議與換股比例。",
    "cat": "gov",
    "src": [
-    "ts_merge",
-    "ts_merge2"
+    "mg_bbg",
+    "mg_ft"
    ]
   },
   {
-   "d": "2025-11-03",
-   "t": "傳 Samsung SDI 約 $21 億儲能電池供應",
-   "x": "Samsung SDI 稱尚未定案。",
+   "d": "2026-11-23",
+   "t": "向德國卡特爾局申報收購 EMAG 資產",
+   "x": "德國聯邦卡特爾局待審清單列出「Tesla / EMAG-Gruppe（資產收購）」，案號 B5-132/26；金額與資產範圍未揭露，Tesla 未回應。",
    "cat": "supply",
    "src": [
-    "ts_sdi"
+    "emag_tr"
    ]
   }
  ],

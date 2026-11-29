@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Meta",
   "ticker": "META",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#0866ff",
   "centerLabel": "資本中樞",
@@ -262,6 +262,10 @@
   "fw_debt": [
    "FourWeekMBA｜Meta 10-Q：票據餘額 $840 億，2030 年後到期 $737.5 億（2026/9/30）",
    "https://fourweekmba.com/ai-metas-interest-costs-jump-330-as-credit-risk-hits-new-high/"
+  ],
+  "jera_nk": [
+   "Nikkei Asia｜JERA 與 Anthropic、Meta 等洽談在電廠旁建資料中心（2026-11-27）",
+   "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-jera-aims-to-build-anthropic-meta-data-centers-near-power-plants"
   ]
  },
  "categories": [
@@ -1513,6 +1517,15 @@
    "src": [
     "q3",
     "ap_q3"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "JERA 稱正與 Anthropic、Meta 洽談電廠旁資料中心",
+   "x": "JERA 負責人向日經表示正與 Anthropic、Meta 等美國科技公司洽談在東京周邊電廠旁設資料中心；僅為洽談，未簽約、未公布金額。",
+   "cat": "gov",
+   "src": [
+    "jera_nk"
    ]
   }
  ],

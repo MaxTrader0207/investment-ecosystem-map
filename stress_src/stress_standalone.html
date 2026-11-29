@@ -240,9 +240,14 @@ function cascade(){const ev=$('#ev').value,h=+$('#sev').value,X=$('#who').value;
 function summary(sched,G){const pr=payers.map(k=>({k,t:need(k,PEAK)})).filter(x=>x.t>0).sort((a,b)=>b.t-a.t),all=pr.reduce((a,x)=>a+x.t,0),hiY=YS.filter(y=>yTot(y)>=yTot(PEAK)*.8);
  const ext=G.filter(x=>x.w&&x.w.ext>0).sort((a,b)=>a.w.dry-b.w.dry),extT=ext.reduce((a,x)=>a+x.w.ext,0),dep=payees.map(k=>({k,r:rev(k,PEAK)?inn(k,PEAK)/rev(k,PEAK):null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r)[0];
  const cur=yTot(Y0),nx=yTot(Y0+1);
+ const GL={flat:'營收不成長',d50:'年增率逐年減半（上限 50%）',d100:'年增率逐年減半（上限 100%）',u15:'每年 +15%',u30:'每年 +30%'},gNow=$('#gs').value;
+ const sens=Object.keys(GL).map(m=>{GM=m;const xs=payers.map(k=>({k,w:runway(k)})).filter(x=>x.w&&x.w.ext>0);GM=null;return {m,t:xs.reduce((s,x)=>s+x.w.ext,0),n:xs.length,dry:xs.length?Math.min(...xs.map(x=>x.w.dry)):null}}),sT=sens.map(x=>x.t),sLo=Math.min(...sT),sHi=Math.max(...sT);
+ const old=payers.filter(k=>E[k]&&E[k].cash!=null&&E[k].cd&&(new Date(D.asOf)-new Date(E[k].cd))/864e5>180&&need(k,PEAK)>0);
  $('#concl').innerHTML=[`<b>高峰在 ${PEAK} 年</b>，已承諾的合約付款約 ${bn(yTot(PEAK))}；${hiY[0]}–${hiY[hiY.length-1]} 年連續 ${hiY.length} 年都在高峰的八成以上，壓力不是單一年度。`,
   `<b>來源高度集中</b>：${esc(nm(pr[0].k))} 與 ${esc(nm(pr[1].k))} 兩家就占高峰年的 ${pct((pr[0].t+pr[1].t)/all)}。`,
   ext.length?`<b>${ext.length} 家要靠外部資金</b>：${ext.map(x=>esc(nm(x.k))+'（'+x.w.dry+' 年現金用完，到 '+YE+' 年還缺 '+bn(x.w.ext)+'）').join('、')}，合計約 ${bn(extT)}。`:`<b>依目前假設，沒有公司需要外部資金</b>：每年不夠的錢，手上現金都補得上。假設調保守一點結果會不同。`,
+  sHi>0?`<b>換營收假設，外部資金需求落在 ${bn(sLo)}–${bn(sHi)}</b>（可付款比例與攤法不變）：${sens.map(x=>(x.m===gNow?'<b>':'')+GL[x.m]+' '+(x.t?bn(x.t)+'／'+x.n+' 家／最早 '+x.dry+' 年用完':'不需要')+(x.m===gNow?'（目前）</b>':'')).join('；')}。`:'',
+  old.length?`<b>現金資料偏舊</b>：${old.map(k=>esc(nm(k))+' 用的是 '+E[k].cd+' 的餘額').join('、')}，之後的虧損與募資都沒有反映，現金用完的年份只能當參考。`:'',
   dep?`<b>最依賴這些合約的收款方是 ${esc(nm(dep.k))}</b>：高峰年應收約為它當年推估營收的 ${pct(dep.r)}。`:'',
   `<b>數字可靠度</b>：高峰年金額只有 ${pct(sched)} 來自公司公布的逐年表，其餘是用總額除以年期，或假設目前金額延續。`].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
  $('#kpis').innerHTML=`<div class="kpi"><div class="l">付款高峰年</div><div class="v c3">${PEAK}</div><div class="x">合約付款合計 ${bn(yTot(PEAK))}</div></div>
