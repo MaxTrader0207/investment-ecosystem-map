@@ -3,6 +3,7 @@
 :host{display:block;color:var(--text);font-size:calc(15px*var(--fs,1));line-height:1.6;--r:var(--st-r,#f87171);--y:var(--st-y,#fbbf24);--g:var(--st-g,#4ade80)}
 .page{padding:0}
 .sub{color:var(--muted);font-size:calc(13.5px*var(--fs,1))}
+.bx{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px}.bx[hidden]{display:none}.bx button{padding:3px 10px;font-size:calc(13px*var(--fs,1))}
 .assume{margin:14px 0 0;padding:10px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .assume b{font-size:calc(14px*var(--fs,1))}
 .sec{margin:28px 0 10px;font-size:calc(17px*var(--fs,1));font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -53,6 +54,7 @@ ul.note{margin:6px 0 0;padding-left:1.3em;color:var(--muted);font-size:calc(13.5
 </style>
 <div class="page">
 <div class="sub" id="sub"></div>
+<div class="bx" id="bx" hidden><span class="hint">資料輸出</span><button type="button" data-x="Excel" title="全部表格，每張表一個工作表">Excel</button><button type="button" data-x="CSV" title="全部表格放在同一個檔案，適合匯入其他程式">CSV</button><button type="button" data-x="JSON" title="含假設、結論與全部表格">JSON</button><button type="button" data-x="Markdown" title="結論、資金缺口與事件分層，適合貼到筆記">Markdown</button><span class="hint">依目前的假設、年度與事件輸出</span></div>
 
 <div class="assume"><b>假設（改了以下全部重算）</b>
  <label>未來營收 <select id="gs"><option value="flat">維持目前營收（最保守）</option><option value="d50" selected>各家年增率逐年減半（上限 50%）</option><option value="d100">各家年增率逐年減半（上限 100%）</option><option value="u15">全部每年 +15%</option><option value="u30">全部每年 +30%</option></select></label>
@@ -276,6 +278,7 @@ $('#note').innerHTML=[
  ['十種事件','資金面四種、營運面兩種、政策面一種、利率與實體瓶頸三種。變壓器交期與燃氣渦輪積壓目前只當作背景數字，沒有獨立成事件。'],
  ['股東層與擔保層','股東層用投入金額乘上少付比例，只是比例示意，不是估值模型。擔保層列出對象是受影響公司的已建檔擔保，是否真的觸發要看合約條款。'],
  ['已知缺口','債務到期只有部分公司建檔，所以是下限；沒有年期或未揭露金額的合約不在內；沒有年營收資料的公司（多為未建檔的新興雲端業者）無法再往下傳；合約能否取消或重新議約沒有納入。'],
+ ['資料輸出','頂部的按鈕會依目前的假設、選定年度與事件輸出：Excel 每張表一個工作表；CSV 把全部表格放在同一個檔案；JSON 含完整欄位；Markdown 只含結論、資金缺口與事件分層。'],
  ['不是預測','這是機械式的比例推算，用來看方向、先後與相對大小。非投資建議。']].map(x=>`<li><b>${x[0]}</b>：${x[1]}</li>`).join('');
 function extra(){const ys=FUT.slice(0,5),ks=Object.keys(E).filter(k=>D.DU.some(d=>d.key===k&&d.kind==='債務到期'&&d.amt)||E[k].debt).sort((a,b)=>ys.reduce((s,y)=>s+debt(b,y),0)-ys.reduce((s,y)=>s+debt(a,y),0));
  $('#dbt').innerHTML=`<thead><tr><th>公司</th>${ys.map(y=>`<th class="r">${y}</th>`).join('')}<th class="r">5 年合計</th><th class="r">債務總額</th><th class="r">浮動利率部位</th><th>說明</th></tr></thead><tbody>`+ks.map(k=>{const b=E[k].debt||{},t=ys.reduce((s,y)=>s+debt(k,y),0);return `<tr><td class="nw"><b>${esc(nm(k))}</b></td>${ys.map(y=>`<td class="r">${debt(k,y)?bn(debt(k,y)):'<span class="c0">—</span>'}</td>`).join('')}<td class="r"><b>${t?bn(t):'—'}</b></td><td class="r">${b.total!=null?bn(b.total)+(b.asOf?'<div class="hint">'+b.asOf+'</div>':''):'<span class="c0">未建檔</span>'}</td><td class="r">${b.float!=null?(b.float?bn(b.float):'沒有'):'<span class="c0">未揭露</span>'}</td><td class="hint" style="min-width:260px">${esc(b.note||'只有到期時程，債務總額與浮動利率部位未建檔')}</td></tr>`}).join('')+`</tbody>`;
@@ -286,5 +289,26 @@ function extra(){const ys=FUT.slice(0,5),ks=Object.keys(E).filter(k=>D.DU.some(d
   return `<tr><td class="nw"><i class="dot b${b.light||0}"></i><b>${esc(b.n)}</b></td><td class="nw">${esc(b.v)}</td><td>${t[0]}</td><td class="hint">${t[1]}</td></tr>`}).join('')+`</tbody>`}
 $('#gall').innerHTML=`<thead><tr><th>擔保方</th><th>對象</th><th class="r">上限</th><th>目前狀態</th><th>到期</th></tr></thead><tbody>`+(D.GU.length?D.GU.map(g=>`<tr><td class="nw"><b>${esc(g.ent)}</b></td><td>${esc(g.name)}</td><td class="r">${g.amt!=null?bn(g.amt):'未揭露'}</td><td class="hint">${esc(g.status||'—')}</td><td class="nw">${g.end||'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="hint">目前沒有已建檔的擔保。</td></tr>')+`</tbody>`;
 all(false);extra();
+// —— 資料輸出：把目前畫面上的假設、結論與每一張表輸出。Excel 與存檔用主頁的 makeXLSX、saveAs；單獨開啟這個檔案時沒有這兩個函式，就不顯示按鈕 ——
+if(typeof saveAs==='function'&&typeof makeXLSX==='function'){$('#bx').hidden=false;
+ const tx=el=>el?el.innerText.replace(/\s*\n\s*/g,' ').trim():'', opt=id=>{const o=$('#'+id).selectedOptions[0];return o?o.text:''};
+ const tbl=id=>[...root.querySelectorAll('#'+id+' tr')].map(r=>[...r.children].map(tx));
+ function sheets(){const ev=$('#ev').value,S=[],add=(name,rows)=>{if(rows.length>1)S.push({name,head:rows[0],rows:rows.slice(1)})};
+  add('假設與結論',[['項目','內容'],['資料截至',D.asOf],['金額單位','美元；「億」指億美元'],['未來營收',opt('gs')],['營收中可用來付款的比例',opt('av')],['沒有逐年表的合約',opt('rp')],
+   ['燈號門檻',`付款方壓力 紅≥${TH.p[0]}% 黃≥${TH.p[1]}%；收款方依賴 紅≥${TH.r[0]}% 黃≥${TH.r[1]}%；事件影響 嚴重≥${TH.h[0]}% 明顯≥${TH.h[1]}%`],['選定年度',String(Y)],
+   ['事件',opt('ev')+((ev==='pay'||ev==='delay')?'｜'+opt('who'):'')+(SEV[ev]?'｜'+SEV[ev][0]+' '+opt('sev'):'')+(ev==='power'?'｜延後 '+opt('mo'):'')],
+   ...[...root.querySelectorAll('#concl li')].map((li,i)=>['結論 '+(i+1),tx(li)]),...[...root.querySelectorAll('#kpis .kpi')].map(k=>[tx(k.querySelector('.l')),tx(k.querySelector('.v'))+'（'+tx(k.querySelector('.x'))+'）']),
+   ['說明','機械式的比例推算，用來看方向、先後與相對大小，不是預測。非投資建議。']]);
+  add('各年付款',[['付款方（億美元）',...YS.map(String)],...RANK.filter(k=>YS.some(y=>out(k,y)>0)).map(k=>[nm(k),...YS.map(y=>Math.round(out(k,y)*10))]),['合約付款合計',...YS.map(y=>Math.round(yTot(y)*10))],['已建檔的債務到期（另計）',...YS.map(y=>Math.round(yDebt(y)*10))]]);
+  add('壓力地圖',tbl('heat'));add(Y+'年'+(TAB==='P'?'付款方':'收款方'),tbl('src'));add('資金缺口',tbl('gap'));
+  add('事件分層',[['層級','公司','金額','比例','說明'],...[...root.querySelectorAll('#casc .col')].flatMap(c=>{const h=tx(c.querySelector('h4'));return [...c.querySelectorAll('.node')].map(n=>[h,tx(n.querySelector('b')),tx(n.querySelector('.m span')),tx(n.querySelector('.m b')),tx(n.querySelector('.f'))])})]);
+  add('各層合計',tbl('sum'));add('股東層',tbl('eq'));add('擔保層',tbl('gu'));add('債務到期',tbl('dbt'));add('算力合約',tbl('pwt'));add('實體瓶頸',tbl('bnt'));add('未解除擔保',tbl('gall'));return S}
+ const q=v=>`"${String(v).replace(/"/g,'""')}"`, mdT=s=>`### ${s.name}\n\n| ${s.head.join(' | ')} |\n|${s.head.map(()=>'---').join('|')}|\n`+s.rows.map(r=>'| '+r.map(c=>String(c===''?'—':c).replace(/\|/g,'｜')).join(' | ')+' |').join('\n')+'\n';
+ $('#bx').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const f=b.dataset.x,S=sheets(),nmf=`付款高峰壓力測試_${Y}年_${D.asOf}`;
+  if(f==='Excel')return saveAs(nmf+'.xlsx',makeXLSX(S));
+  if(f==='CSV')return saveAs(nmf+'.csv',S.map(s=>[[`【${s.name}】`],s.head,...s.rows].map(r=>r.map(q).join(',')).join('\r\n')).join('\r\n\r\n'),'text/csv');
+  if(f==='JSON')return saveAs(nmf+'.json',JSON.stringify({title:'付款高峰壓力測試',asOf:D.asOf,year:Y,tables:Object.fromEntries(S.map(s=>[s.name,s.rows.map(r=>Object.fromEntries(s.head.map((h,i)=>[h,r[i]==null?'':r[i]])))]))},null,1),'application/json');
+  const pick=n=>S.filter(s=>n.includes(s.name)||(n.includes('年')&&/^\d{4}年/.test(s.name)));
+  return saveAs(nmf+'.md',`# 付款高峰壓力測試（${Y} 年；資料截至 ${D.asOf}）\n\n`+S[0].rows.map(r=>`- **${r[0]}**：${r[1]}`).join('\n')+'\n\n'+pick(['資金缺口','事件分層','各層合計','股東層','擔保層','年']).map(mdT).join('\n'),'text/markdown')};}
 })();
 </script>

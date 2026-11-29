@@ -271,7 +271,7 @@ body #toTop{transform:translateY(max(64px,var(--ty,70vh)))}
 <button data-v="v-flow">資金循環架構</button>
 <button data-v="v-table">投資明細表</button>
 <button data-v="v-tl">時間軸</button>
-<button data-v="v-stress">壓力測試</button>
+<button data-v="v-stress">曝險試算</button>
 <button data-v="v-fin">財務快照</button>
 </nav>
 <section class="view on" id="v-tree">
@@ -827,7 +827,7 @@ tl:[['CSV',()=>download(`${PFX}_時間軸_${STAMP}.csv`,toCSV([EV_HEAD,...evRows
 ['Markdown',()=>download(`${PFX}_時間軸_${STAMP}.md`,toMDTable(EV_HEAD,evRows()),'text/markdown')],
 ['JSON',()=>download(`${PFX}_時間軸_${STAMP}.json`,JSON.stringify(evRows().map(r=>Object.fromEntries(EV_HEAD.map((h,i)=>[h,r[i]]))),null,2),'application/json')],
 ['PNG 圖片',()=>elToPNG($('#tl'),`${PFX}_時間軸_${STAMP}`)],['列印／PDF',()=>printBlock($('#tl'))]],
-stress:[['CSV（受影響節點）',()=>download(`${PFX}_壓力測試_${STAMP}.csv`,toCSV([['節點','口徑','基準(US$十億)','情境(US$十億)'],...(window.stressRows||[])]),'text/csv')],['PNG 圖片',()=>elToPNG($('.stress'),`${PFX}_壓力測試_${STAMP}`)],['列印／PDF',()=>printBlock($('.stress'))]],
+stress:[['CSV（受影響節點）',()=>download(`${PFX}_曝險試算_${STAMP}.csv`,toCSV([['節點','口徑','基準(US$十億)','情境(US$十億)'],...(window.stressRows||[])]),'text/csv')],['PNG 圖片',()=>elToPNG($('.stress'),`${PFX}_曝險試算_${STAMP}`)],['列印／PDF',()=>printBlock($('.stress'))]],
 ic:[['Markdown',()=>download(`${PFX}_投委會摘要_${STAMP}.md`,'## 投資委員會摘要\n\n'+blockText($('#ic')),'text/markdown')],['PNG 圖片',()=>elToPNG($('#ic'),`${PFX}_投委會摘要_${STAMP}`)],['列印／PDF',()=>printBlock($('#ic'))]],
 verify:[['Markdown',()=>download(`${PFX}_資料校驗紀錄_${STAMP}.md`,'## 資料校驗紀錄\n\n'+[...document.querySelectorAll('#verify li')].map(li=>'- '+li.innerText).join('\n'),'text/markdown')],
 ['PNG 圖片',()=>elToPNG($('#verify'),`${PFX}_資料校驗紀錄_${STAMP}`)],['列印／PDF',()=>printBlock($('#verify'))]]

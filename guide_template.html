@@ -238,7 +238,7 @@ table{display:table}
  <div class="wr"><span class="wb grow"><i>4</i>近半年重大動態</span></div>
  <div class="wr"><span class="wb grow"><i>5</i>投資委員會摘要</span></div>
  <div class="wr"><span class="wb grow"><i>6</i>關鍵指標</span></div>
- <div class="wr"><span class="wb grow thin"><i>7</i>六個分頁：族譜圖｜資金循環｜明細表｜時間軸｜壓力測試｜財務快照</span></div>
+ <div class="wr"><span class="wb grow thin"><i>7</i>六個分頁：族譜圖｜資金循環｜明細表｜時間軸｜曝險試算｜財務快照</span></div>
  <div class="wr tall"><span class="wb grow"><i>8</i>節點卡片（點卡片）</span><span class="wb side"><i>9</i>節點明細與來源</span></div>
 </div>
 </figure>
@@ -268,7 +268,7 @@ table{display:table}
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="cyc"></i><b>資金循環架構</b><span>3–6 條循環的流向圖</span></summary><p>上方一排是循環清單，點一條，下方畫出流向圖，右側是說明、回流金額與依存度。實線是循環主路徑，虛線是擔保、反向承購這類內部捷徑。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="table"></i><b>投資明細表</b><span>全部節點的表格</span></summary><p>點欄位標題可排序。適合要一次比較金額、日期或可信度的時候用。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="his"></i><b>時間軸</b><span>依年份排列的事件</span></summary><p>把這家公司的投資、公告與重大事件依時間排開，方便看前後順序。</p></details>
-<details class="fc" style="--c:var(--dash)"><summary><i data-ic="scen"></i><b>壓力測試</b><span>假設特定對象出問題</span></summary><p>列出若某個對象出問題，這家公司受影響最大的節點。跨公司的傳導要回總網路圖的「付款高峰壓力測試」看。</p></details>
+<details class="fc" style="--c:var(--dash)"><summary><i data-ic="scen"></i><b>曝險試算</b><span>假設特定對象出問題</span></summary><p>拉動滑桿假設某個對象出問題，列出這家公司受影響最大的節點（舊名「壓力測試」）。跨公司的傳導要回總網路圖的「付款高峰壓力測試」看。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="val"></i><b>財務快照</b><span>這家公司自己的體質</span></summary><p>年營收（最近四季合計）、營收年增率、帳上現金、市值、資本支出占營收比、債務到期表、新債票息，以及地緣、匯率、通膨利率、接班四個面向的分數與計算依據。沒有資料的欄位會直接寫「未取得」。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="chk"></i><b>資料校驗紀錄與版本差異</b><span>頁面下方</span></summary><p>「資料校驗紀錄」列出已驗算、已修正、仍有分歧、未定案的項目；「與上一版相比」列出這次更新新增、移除、變動了哪些節點。</p></details>
 </div>
@@ -344,6 +344,7 @@ table{display:table}
 <h2 id="stress">付款高峰壓力測試怎麼操作</h2>
 <p class="hint">位置在總網路圖的<a href="Ecosystem_Network_Map.html#s-stress">「付款高峰壓力測試」</a>，取代了原本的「付款時程」「到期事項」「情境試算」。目前納入 <b id="stF">—</b> 筆有年期或年金額的合約。由上到下分七區，建議照順序看。</p>
 <div class="ops">
+<div><b>資料輸出</b><span>最上方一排按鈕，把目前的假設、結論與全部表格輸出成 Excel、CSV、JSON 或 Markdown。</span></div>
 <div><b>頂部的假設</b><span>三個選單決定全部數字：未來營收怎麼推估、營收中有多少能拿來付這些合約、沒有逐年表的合約怎麼分配到各年。改了以後整個區塊立刻重算。</span></div>
 <div><b>燈號門檻</b><span>按「燈號門檻」展開，可套用標準、嚴格、寬鬆三組，或自己填數字。「還原預設」會把假設與門檻一起還原。</span></div>
 <div><b>五點結論與四個數字</b><span>高峰年、來源集中度、誰要靠外部資金、最依賴收款的公司、數字有多可靠。這一段會跟著假設變動。</span></div>
@@ -375,7 +376,7 @@ table{display:table}
 
 <h2 id="dash">單家 Dashboard 怎麼操作</h2>
 <div class="ops">
-<div><b>切換分頁</b><span>點六個分頁標籤：族譜圖、資金循環、明細表、時間軸、壓力測試、財務快照。</span></div>
+<div><b>切換分頁</b><span>點六個分頁標籤：族譜圖、資金循環、明細表、時間軸、曝險試算、財務快照。</span></div>
 <div><b>看節點明細</b><span>在「投資族譜圖」點卡片，右側顯示金額說明、最新狀態、回流機制、條款、風險與來源。</span></div>
 <div><b>篩選</b><span>點類別色標可開關該類別；下拉選單可依交易型態、可信度、風險、部位篩選；搜尋框可找公司或代號。</span></div>
 <div><b>看循環</b><span>在「資金循環架構」上方一排選一條循環，下方是流向圖，右側是說明、回流金額與依存度。</span></div>
@@ -417,7 +418,7 @@ table{display:table}
 <li><b>總網路圖</b>：區塊第一行標「資料輸出」的那一排（「若它出事」、投資簡覽、風險總覽等），以及網路圖工具列的「樞紐排行 CSV」。</li>
 <li><b>單家 Dashboard</b>：每個區塊右上角有一個淡色的 ⬇，滑鼠移到該區塊會變明顯；設定列最右邊的「⬇ 輸出」可輸出整頁全部資料。</li>
 <li>投資簡覽輸出的檔案包含全部排名（不只前 5 大），PNG 則是畫面上看到的前 5 大。</li>
-<li>「付款高峰壓力測試」目前沒有輸出按鈕。需要留存時，把想看的假設與事件選好，再用瀏覽器列印成 PDF。</li>
+<li>付款高峰壓力測試：該區最上方的「資料輸出」，有 Excel、CSV、JSON、Markdown 四種。輸出的是目前選的假設、年度與事件；Excel 每張表一個工作表。這一區沒有 PNG，需要圖片請用螢幕截圖或列印成 PDF。</li>
 </ul>
 
 <h2 id="lights">燈號與風險分數</h2>
