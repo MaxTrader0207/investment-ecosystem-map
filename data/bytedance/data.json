@@ -186,6 +186,14 @@
   "bdc_inv": [
    "Investing.com（引 Bloomberg）｜美國晶片新規使亞洲資料中心融資停擺，Bridge $66 億貸款延後（2026-11-26）",
    "https://ca.investing.com/news/stock-market-news/us-ai-chip-curbs-stall-billions-in-asia-data-center-deals-bloomberg-reports-4982779"
+  ],
+  "debt_loan": [
+   "VKTR｜字節跳動取得 $296 億無擔保聯貸：三年期可延至五年，SOFR＋68 基點（2026-09-04）",
+   "https://www.vktr.com/ai-market/bytedance-secures-296-billion-unsecured-loan-for-ai-buildout/"
+  ],
+  "debt_loan2": [
+   "Crypto Briefing｜$296 億聯貸接續 2024 年的 $108 億額度（2026-09）",
+   "https://cryptobriefing.com/bytedance-29-billion-syndicated-loan-ai-expansion/"
   ]
  },
  "categories": [
@@ -1361,5 +1369,28 @@
   },
   "revRun": 240.0,
   "revRunLabel": "2026 上半年 × 2"
- }
+ },
+ "debt": {
+  "total": 29.6,
+  "asOf": "2026-09-03",
+  "float": 29.6,
+  "after": null,
+  "afterY": null,
+  "note": "未上市，沒有公開的債務總額。這裡只列已知最大的一筆：2026/9 簽訂的 $296 億境外無擔保聯貸，三年期、可延長兩次各一年，利率 SOFR＋68 基點（浮動）。實際動用金額未公開；2024 年另有 $108 億聯貸，是否已被這筆再融資不明，未計入",
+  "src": [
+   "debt_loan",
+   "debt_loan2"
+  ]
+ },
+ "dues": [
+  {
+   "y": 2029,
+   "amt": 29.6,
+   "kind": "債務到期",
+   "what": "$296 億聯貸三年期到期（可延至 2031 年；動用金額未公開）",
+   "src": [
+    "debt_loan"
+   ]
+  }
+ ]
 }

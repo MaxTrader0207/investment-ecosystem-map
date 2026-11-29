@@ -497,6 +497,10 @@
   "debt_10q": [
    "NVIDIA｜FY27 Q2 Form 10-Q 債務附註（2026-07-26）",
    "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm"
+  ],
+  "debt_q3pr": [
+   "NVIDIA｜FY27 Q3 財報新聞稿資產負債表（2026-10-25）",
+   "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
   ]
  },
  "categories": [
@@ -2708,13 +2712,14 @@
   "note": "以 2026-11-20 的市值 $30,300 億 × 股價變動推算（自動，不反映股數變動）"
  },
  "debt": {
-  "total": 33.5,
-  "asOf": "2026-07-26",
+  "total": 32.5,
+  "asOf": "2026-10-25",
   "float": 0,
   "after": 17.5,
   "afterY": 2031,
-  "note": "優先無擔保票據本金 $335 億，其中 $250 億為 2026/6 新發行；全部固定利率，商業本票額度 $250 億未動用。2026 年到期的 $10 億已不在未來年度內；Q3 的債務附註尚未取得",
+  "note": "10/25 長期債務帳面值 $323.7 億、短期債務為零，對應票據本金約 $325 億（2026 年到期的 $10 億已償還）；全部固定利率。各檔到期年度取自 7/26 的 10-Q 債務附註，其後未見新發行",
   "src": [
+   "debt_q3pr",
    "debt_10q"
   ]
  },
