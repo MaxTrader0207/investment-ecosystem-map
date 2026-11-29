@@ -200,6 +200,10 @@
   "cx_nscale": [
    "TechTarget｜Microsoft 因英國電力延遲終止 Nscale Loughton 合約；付款與交付里程碑掛鉤（2026-10）",
    "https://www.techtarget.com/it-infrastructure/news/366652477/Microsofts-Nscale-exit-exposes-103B-AI-contract-pipeline-risk"
+  ],
+  "cx_iren8k": [
+   "IREN｜8-K：Microsoft 在 IREN 未如期交付（經改正期後）時可終止",
+   "https://iren.gcs-web.com/static-files/87a13320-156c-4f88-8589-dee2d10faa81"
   ]
  },
  "categories": [
@@ -457,7 +461,8 @@
     "aiw_neo",
     "fw_neo",
     "gw_iren",
-    "cx_iren"
+    "cx_iren",
+    "cx_iren8k"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -481,7 +486,7 @@
    "gwNote": "",
    "cxInfo": {
     "k": "firm",
-    "note": "終止權與交付時程掛鉤（IREN 延遲交付時）；未見可任意取消的條款"
+    "note": "IREN 8-K：終止權為慣常條款，Microsoft 在 IREN 未達約定交付日（經改正期後）時可終止；未見任意取消權"
    }
   },
   {

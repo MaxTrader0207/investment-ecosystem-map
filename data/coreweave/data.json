@@ -184,6 +184,10 @@
   "cx_cw10k": [
    "Intrinio（CoreWeave 公司說明）｜絕大部分營收來自多年期照付不議（take-or-pay）合約",
    "https://data.intrinio.com/security/CRWV:UW"
+  ],
+  "cx_cwoai": [
+   "SEC｜CoreWeave–OpenAI 主服務協議（公開版）：§10(c) 任意終止條款「刻意刪除」，僅能因故終止",
+   "https://sec.gov/Archives/edgar/data/1769628/000119312525216497/d17274dex101.htm"
   ]
  },
  "categories": [
@@ -263,7 +267,8 @@
     "meta",
     "oai",
     "nv63",
-    "cx_cw10k"
+    "cx_cw10k",
+    "cx_cwoai"
    ],
    "amtType": "contract",
    "direction": "in",
@@ -284,7 +289,7 @@
    "pw": true,
    "cxInfo": {
     "k": "firm",
-    "note": "CoreWeave 稱絕大部分合約為多年期照付不議；服務水準嚴重不達標時客戶可終止。這筆合約的終止條款在公開版 MSA 中多數遮蔽"
+    "note": "公開版主服務協議 §10(c) 的任意終止條款標示為「刻意刪除」，只能因對方重大違約未改正或破產終止；不可抗力持續 30 天可終止受影響訂單。改正期與訂單內容遮蔽"
    }
   },
   {

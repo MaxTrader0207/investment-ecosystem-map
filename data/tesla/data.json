@@ -165,6 +165,10 @@
   "cx_sams": [
    "Investing.com｜Samsung 公告：合約主要條款保密至 2033 年底，提醒合約可能變更或終止（2025-07-31）",
    "https://ng.investing.com/news/company-news/samsung-secures-165-billion-chip-manufacturing-contract-with-tesla-93CH-2035565"
+  ],
+  "debt_q3": [
+   "sec-api.io｜Tesla 2026 Q3 財報分析：債務與融資額度（2026-10-25）",
+   "https://sec-api.io/insights/financial-analysis-of-tesla-tsla-q3-2026-earnings"
   ]
  },
  "categories": [
@@ -1026,5 +1030,16 @@
   "refDate": "2026-11-20",
   "refExact": true,
   "note": "以 2026-11-20 的市值 $13,700 億 × 股價變動推算（自動，不反映股數變動）"
+ },
+ "debt": {
+  "total": 9.3,
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "note": "債務本金約 $93 億（含融資租賃 $95 億），多為無追索權：中國營運資金額度 $60 億、汽車與儲能資產擔保票據 $34 億。另有 $300 億未動用額度（$200 億延遲提款定期貸款、$80 億五年期與 $20 億 364 天循環額度），以浮動利率計價。逐年到期表未取得；數字來自二手整理",
+  "src": [
+   "debt_q3"
+  ]
  }
 }

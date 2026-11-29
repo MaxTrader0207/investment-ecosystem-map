@@ -138,6 +138,10 @@
    "Investing.com｜SK hynix 下次財報預估 2027-01-28（Earnings Whispers 估 01-27；公司尚未公告）",
    "https://www.investing.com/equities/sk-hynix-inc-earnings",
    "C"
+  ],
+  "debt_q3": [
+   "SK hynix｜2026 Q3 業績：借款 15.8 兆韓元、淨現金 98.7 兆韓元（2026-10-28）",
+   "https://news.skhynix.com/en/q3-2026-business-results/"
   ]
  },
  "categories": [
@@ -963,5 +967,16 @@
   "refDate": "2026-11-26",
   "refExact": true,
   "note": "以 2026-11-26 的市值 $6,673 億 × 股價與匯率變動推算（自動，不反映股數變動）"
+ },
+ "debt": {
+  "total": 10.7,
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "note": "借款 15.8 兆韓元，較上季減少 2.8 兆；以約 1,480 韓元兌 1 美元粗略換算約 $107 億。現金 114.5 兆韓元，為淨現金 98.7 兆。到期表未取得",
+  "src": [
+   "debt_q3"
+  ]
  }
 }

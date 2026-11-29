@@ -274,6 +274,10 @@
   "cx_nbmeta": [
    "Stock Titan｜Nebius 6-K：Meta 僅在逾期交付時可終止訂單或該批次",
    "https://www.stocktitan.net/sec-filings/NBIS/6-k-nebius-group-n-v-current-report-foreign-issuer-5c8518f5acb1.html"
+  ],
+  "cx_cwmeta2": [
+   "SEC｜CoreWeave–Meta 主服務協議（公開版）：§11(b) 僅能因重大違約未改正或破產終止",
+   "https://sec.gov/Archives/edgar/data/1769628/000176962825000050/redactedmetamsa929finald.htm"
   ]
  },
  "categories": [
@@ -553,7 +557,8 @@
    "flow": "Meta 是 CoreWeave 最大客戶之一",
    "src": [
     "tnw_cw",
-    "cx_cwmeta"
+    "cx_cwmeta",
+    "cx_cwmeta2"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -572,7 +577,7 @@
    "pw": true,
    "cxInfo": {
     "k": "firm",
-    "note": "MSA 與訂單只能因故（對方違約）終止；照付不議"
+    "note": "公開版主服務協議 §11(b)：沒有任意終止權，只能因對方重大違約未改正或破產終止；CoreWeave 終止時 Meta 仍須付清剩餘費用。訂單內容未公開"
    }
   },
   {

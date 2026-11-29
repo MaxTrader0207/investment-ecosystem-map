@@ -166,6 +166,10 @@
   "cx_army": [
    "U.S. Army｜企業協議 $100 億為合約上限，不代表撥款義務或承諾（2025-07-31）",
    "https://www.army.mil/article/287506/"
+  ],
+  "debt_q3": [
+   "Finsee｜Palantir 2026 Q3：現金與美國公債 $105.6 億、零負債",
+   "https://finsee.ai/earnings/pltr/2026/q3/en/"
   ]
  },
  "categories": [
@@ -1262,5 +1266,16 @@
   "refDate": "2026-11-25",
   "refExact": true,
   "note": "以 2026-11-25 的市值 $3,942 億 × 股價變動推算（自動，不反映股數變動）"
+ },
+ "debt": {
+  "total": 0,
+  "asOf": "2026-09-30",
+  "float": 0,
+  "after": 0,
+  "afterY": 2031,
+  "note": "沒有有息負債；現金與美國公債約 $105.6 億",
+  "src": [
+   "debt_q3"
+  ]
  }
 }

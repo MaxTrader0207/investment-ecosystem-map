@@ -357,6 +357,10 @@
   "cx_ants1": [
    "Unite.AI｜Anthropic S-1/A：Google、Amazon 合約除對方重大違約未改正外不可取消（2026-11）",
    "https://www.unite.ai/anthropic-details-long-term-compute-commitments-in-amended-ipo-filing/"
+  ],
+  "debt_s1a": [
+   "sec-api.io｜Anthropic S-1/A 分析：可轉換票據與信用額度（2026-11-05）",
+   "https://sec-api.io/insights/anthropic-ant-s-1-and-s-1-a-ipo-filings-analysis-q3-2026-revenue-17-0bn-and-895bn-compute-commitments"
   ]
  },
  "categories": [
@@ -2011,6 +2015,17 @@
   "src": [
    "gap_sched",
    "gap_sched2"
+  ]
+ },
+ "debt": {
+  "total": 6.2,
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "note": "9/30 可轉換票據本金 $62 億（Amazon 持有；公允價值 $1,305 億），上市後是否已轉股未確認。$150 億優先擔保循環額度未動用，2031/9 到期。融資租賃未折現義務約 $19.5 億。數字來自二手整理",
+  "src": [
+   "debt_s1a"
   ]
  }
 }

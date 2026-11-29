@@ -235,6 +235,10 @@
   "esmc_udn": [
    "聯合新聞網｜台積電：ESMC 德勒斯登廠進度如期（2026-11-27）",
    "https://udn.com/news/story/7240/9906445"
+  ],
+  "debt_q3": [
+   "台積電｜2026 Q3 合併財務報告（2026-09-30）",
+   "https://investor.tsmc.com/sites/ir/financial-report/2026/TSMC%202026Q3%20Consolidated%20Financial%20Statements_C.pdf"
   ]
  },
  "categories": [
@@ -1426,5 +1430,27 @@
   "refDate": "2026-11-13",
   "refExact": true,
   "note": "以 2026-11-13 的市值 $20,680 億 × 股價與匯率變動推算（自動，不反映股數變動）"
- }
+ },
+ "debt": {
+  "total": 32.4,
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "note": "應付公司債新台幣 9,790 億元＋長期銀行借款 526 億元，合計約 1.03 兆元；以 31.8 元兌 1 美元換算約 $324 億。一年內到期 2,132 億元（約 $67 億）。逐年到期表與浮動利率部位未取得",
+  "src": [
+   "debt_q3"
+  ]
+ },
+ "dues": [
+  {
+   "y": 2027,
+   "amt": 6.7,
+   "kind": "債務到期",
+   "what": "2027 年一年內到期的公司債與長期借款（至 2027/9；新台幣換算）",
+   "src": [
+    "debt_q3"
+   ]
+  }
+ ]
 }

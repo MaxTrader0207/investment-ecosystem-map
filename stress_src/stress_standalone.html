@@ -324,7 +324,12 @@ if(typeof saveAs==='function'&&typeof makeXLSX==='function'){$('#bx').hidden=fal
   add('各年付款',[['付款方（億美元）',...YS.map(String)],...RANK.filter(k=>YS.some(y=>out(k,y)>0)).map(k=>[nm(k),...YS.map(y=>Math.round(out(k,y)*10))]),['合約付款合計',...YS.map(y=>Math.round(yTot(y)*10))],['已建檔的債務到期（另計）',...YS.map(y=>Math.round(yDebt(y)*10))]]);
   add('壓力地圖',tbl('heat'));add(Y+'年'+(TAB==='P'?'付款方':'收款方'),tbl('src'));add('資金缺口',tbl('gap'));
   add('事件分層',[['層級','公司','金額','比例','說明'],...[...root.querySelectorAll('#casc .col')].flatMap(c=>{const h=tx(c.querySelector('h4'));return [...c.querySelectorAll('.node')].map(n=>[h,tx(n.querySelector('b')),tx(n.querySelector('.m span')),tx(n.querySelector('.m b')),tx(n.querySelector('.f'))])})]);
-  add('各層合計',tbl('sum'));add('股東層',tbl('eq'));add('擔保層',tbl('gu'));add('債務到期',tbl('dbt'));add('算力合約',tbl('pwt'));add('取消條款',tbl('cxt'));add('實體瓶頸',tbl('bnt'));add('未解除擔保',tbl('gall'));return S}
+  add('各層合計',tbl('sum'));add('股東層',tbl('eq'));add('擔保層',tbl('gu'));add('債務到期',tbl('dbt'));add('算力合約',tbl('pwt'));add('取消條款',tbl('cxt'));add('實體瓶頸',tbl('bnt'));add('未解除擔保',tbl('gall'));
+  // 金額與百分比欄位轉成數字：整欄都是「$1,234億」「12%」或空值（—、未取得、沒有、不需要…）才轉，欄名加上單位
+  const MONEY=/^[+\-−]?\$[\d,]+(\.\d+)?億$/,PCT=/^[+\-−]?[\d,]+(\.\d+)?%$/,num=s=>+String(s).replace(/[$,億%]/g,'').replace('−','-');
+  S.forEach(s=>{if(s.name==='假設與結論')return;s.head.forEach((h,i)=>{const col=s.rows.map(r=>r[i]),str=col.filter(c=>typeof c==='string'),hit=re=>str.some(c=>re.test(c))&&str.every(c=>re.test(c)||!/\d/.test(c));
+   const k=hit(MONEY)?'億美元':hit(PCT)?'%':null;if(!k)return;s.head[i]=h+'（'+k+'）';s.rows.forEach(r=>{if(typeof r[i]==='string')r[i]=(k==='億美元'?MONEY:PCT).test(r[i])?num(r[i]):''})})});
+  return S}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`, mdT=s=>`### ${s.name}\n\n| ${s.head.join(' | ')} |\n|${s.head.map(()=>'---').join('|')}|\n`+s.rows.map(r=>'| '+r.map(c=>String(c===''?'—':c).replace(/\|/g,'｜')).join(' | ')+' |').join('\n')+'\n';
  $('#bx').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const f=b.dataset.x,S=sheets(),nmf=`付款高峰壓力測試_${Y}年_${D.asOf}`;
   if(f==='Excel')return saveAs(nmf+'.xlsx',makeXLSX(S));

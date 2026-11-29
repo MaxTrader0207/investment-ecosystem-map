@@ -131,6 +131,10 @@
    "Korea Herald｜Samsung 2025 Q4 設備投資 ₩20.4 兆，2025 全年 ₩52.7 兆",
    "https://www.koreaherald.com/article/10665176",
    "B"
+  ],
+  "debt_q2": [
+   "Samsung Electronics｜2026 Q2 合併財務報表（2026-06-30）",
+   "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter02_all.pdf"
   ]
  },
  "categories": [
@@ -866,5 +870,16 @@
   "refDate": "2026-11-26",
   "refExact": true,
   "note": "以 2026-11-26 的市值 $10,220 億 × 股價與匯率變動推算（自動，不反映股數變動）"
+ },
+ "debt": {
+  "total": 14.3,
+  "asOf": "2026-06-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "note": "短期借款 13.7 兆韓元＋長期借款 7.5 兆韓元＋公司債 77 億韓元，合計約 21.2 兆韓元；依公司報表的美元換算約 $143 億。未含一年內到期的長期借款；Q3 報表與到期表未取得",
+  "src": [
+   "debt_q2"
+  ]
  }
 }

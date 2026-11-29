@@ -270,6 +270,14 @@
   "cx_orcl": [
    "Implicator｜OpenAI–Oracle 合約約五年後可選擇續約或離開（引 Bloomberg）",
    "https://www.implicator.ai/oracles-careful-denial-betrays-more-than-its-openai-delays.md"
+  ],
+  "cx_msrpo": [
+   "Nasdaq（Motley Fool）｜Microsoft FY2026 年報：來自 OpenAI 的營收 $241 億，商業未履約訂單 $6,780 億",
+   "https://www.nasdaq.com/articles/microsofts-biggest-ai-customer-also-its-biggest-risk"
+  ],
+  "cx_orrisk": [
+   "The Register｜Oracle 年報風險因素：客戶不付款與不履約的風險（2026-07-01）",
+   "https://theregister.com/ai-and-ml/2026/07/01/oracle-outlines-all-the-ways-it-could-lose-the-farm-it-bet-on-ai/5265438"
   ]
  },
  "categories": [
@@ -367,7 +375,8 @@
     "oai_ms",
     "tc_ms10",
     "tnw_ms10",
-    "aiw_ms10"
+    "aiw_ms10",
+    "cx_msrpo"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -385,7 +394,7 @@
    "pw": true,
    "cxInfo": {
     "k": "unknown",
-    "note": "$2,500 億 Azure 採購承諾的年期與取消條款均未公開"
+    "note": "$2,500 億 Azure 採購承諾已計入 Microsoft 的商業未履約訂單，但年期與取消條款均未公開"
    }
   },
   {
@@ -607,7 +616,8 @@
     "or_oai",
     "or_oai2",
     "cfi_ipo",
-    "cx_orcl"
+    "cx_orcl",
+    "cx_orrisk"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -629,7 +639,7 @@
    "gw": 4.5,
    "cxInfo": {
     "k": "unknown",
-    "note": "合約全文未公開；報導稱約五年期滿時 OpenAI 可選擇續約或離開，期中能否取消不明"
+    "note": "合約全文未公開，已計入 Oracle 的未履約訂單；Oracle 年報把客戶不付款、不履約列為風險。報導稱約五年期滿時 OpenAI 可選擇續約或離開，期中能否取消不明"
    }
   },
   {

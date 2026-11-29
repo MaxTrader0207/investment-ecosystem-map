@@ -156,6 +156,9 @@ def validate(d):
         for k in mv.get("src", []):
             if k not in S: err.append(f"macro.{mk} 引用不存在的來源 {k}")
             used.add(k)
+    for k in ((d.get("debt") or {}).get("src") or []):   # 債務資料的來源
+        if k not in S: err.append(f"debt 引用不存在的來源 {k}")
+        used.add(k)
     unused = set(S) - used
     html_blob = json.dumps([d.get("notice"), d.get("verify"), d.get("method")], ensure_ascii=False)
     unused = [k for k in unused if S[k][1] not in html_blob]
