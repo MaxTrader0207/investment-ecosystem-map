@@ -71,6 +71,7 @@ ul.note{margin:6px 0 0;padding-left:1.3em;color:var(--muted);font-size:13.5px;li
  <label>未來營收 <select id="gs"><option value="flat">維持目前營收（最保守）</option><option value="d50" selected>各家年增率逐年減半（上限 50%）</option><option value="d100">各家年增率逐年減半（上限 100%）</option><option value="u15">全部每年 +15%</option><option value="u30">全部每年 +30%</option></select></label>
  <label>營收中可用來付這些合約的比例 <select id="av"><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.5" selected>50%</option><option value="0.7">70%</option><option value="1">100%</option></select></label>
  <label>沒有逐年表的合約 <select id="rp"><option value="flat">平均攤提</option><option value="ramp">前低後高</option></select></label>
+ <label title="合約載明不可取消期結束後可提前通知取消的付款">可取消的合約 <select id="cx"><option value="keep">照常付到期滿</option><option value="cut">通知期滿後不再付</option></select></label>
  <button id="thBtn" type="button">燈號門檻 ▾</button><button id="rst" type="button">還原預設</button>
  <div id="thP" hidden style="flex:1 1 100%;border-top:1px solid var(--line);padding-top:10px;display:none;flex-wrap:wrap;gap:8px 22px;align-items:center">
   <label>快速套用 <select id="thS"><option value="std">標準</option><option value="strict">嚴格（較容易亮紅燈）</option><option value="loose">寬鬆</option><option value="custom">自訂</option></select></label>
@@ -128,12 +129,16 @@ const E=D.E,F=D.F,$=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"
 const nm=k=>E[k]?E[k].n:k, bn=v=>v==null?'—':(v>=1?'$'+Math.round(v*10).toLocaleString()+'億':'$'+(v*10).toFixed(1)+'億');
 const pct=r=>r==null?'—':(r*100>=1000?Math.round(r*100).toLocaleString():(r*100).toFixed(r<.1?1:0))+'%';
 const Y0=+D.asOf.slice(0,4), YS=[]; for(let y=Y0-1;y<=Y0+7;y++)YS.push(y); const FUT=YS.filter(y=>y>Y0), YE=YS[YS.length-1];
-let Y, TAB='P', GM=null;
+let Y, TAB='P', GM=null, CXM=null;
 const TH0={std:{p:[50,15],r:[30,10],h:[20,5]},strict:{p:[30,10],r:[20,5],h:[10,3]},loose:{p:[100,30],r:[50,20],h:[30,10]}};let TH=JSON.parse(JSON.stringify(TH0.std));
 // —— 金額：一筆合約在某一年要付多少 ——
 // 有逐年表→照表；有總額與年期→平均攤提（或前低後高：權重 1,2,3…）；只有「目前每年金額」→假設維持不變
 const basisOf=f=>f.sched?'sched':f.s?'term':'run';
-function amt(f,y){if(f.sched)return f.sched[y]||0;if(!f.s)return y>=Y0-1?f.annual:0;if(y<f.s||y>f.e)return 0;
+// 可取消的合約：不可取消期結束月＋通知月數＝最後付款月；之後的年份歸零，當年按月數比例
+function cxEnd(f){const [yy,mm]=f.cx.from.split('-').map(Number),m=mm+(f.cx.notice||0);return [yy+Math.floor((m-1)/12),(m-1)%12+1]}
+function cxK(f,y){if(!f.cx||(CXM||$('#cx').value)!=='cut')return 1;const [ey,em]=cxEnd(f);return y<ey?1:y>ey?0:em/12}
+function amt(f,y){return amt0(f,y)*cxK(f,y)}
+function amt0(f,y){if(f.sched)return f.sched[y]||0;if(!f.s)return y>=Y0-1?f.annual:0;if(y<f.s||y>f.e)return 0;
  if($('#rp').value==='ramp'){const n=f.e-f.s+1;return f.total*(y-f.s+1)/(n*(n+1)/2)}return f.annual}
 const payers=[...new Set(F.map(f=>f.from))], payees=[...new Set(F.map(f=>f.to))];
 const out=(k,y)=>F.filter(f=>f.from===k).reduce((a,f)=>a+amt(f,y),0), inn=(k,y)=>F.filter(f=>f.to===k).reduce((a,f)=>a+amt(f,y),0);
@@ -240,6 +245,7 @@ function cascade(){const ev=$('#ev').value,h=+$('#sev').value,X=$('#who').value;
 function summary(sched,G){const pr=payers.map(k=>({k,t:need(k,PEAK)})).filter(x=>x.t>0).sort((a,b)=>b.t-a.t),all=pr.reduce((a,x)=>a+x.t,0),hiY=YS.filter(y=>yTot(y)>=yTot(PEAK)*.8);
  const ext=G.filter(x=>x.w&&x.w.ext>0).sort((a,b)=>a.w.dry-b.w.dry),extT=ext.reduce((a,x)=>a+x.w.ext,0),dep=payees.map(k=>({k,r:rev(k,PEAK)?inn(k,PEAK)/rev(k,PEAK):null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r)[0];
  const cur=yTot(Y0),nx=yTot(Y0+1);
+ const CX=F.filter(f=>f.cx),cxS=m=>{CXM=m;const r={pk:yTot(PEAK),ext:payers.map(k=>runway(k)).filter(w=>w&&w.ext>0).reduce((s,w)=>s+w.ext,0),part:CX.reduce((s,f)=>s+amt0(f,PEAK),0)};CXM=null;return r},cxA=CX.length?cxS('keep'):null,cxB=CX.length?cxS('cut'):null;
  const GL={flat:'營收不成長',d50:'年增率逐年減半（上限 50%）',d100:'年增率逐年減半（上限 100%）',u15:'每年 +15%',u30:'每年 +30%'},gNow=$('#gs').value;
  const sens=Object.keys(GL).map(m=>{GM=m;const xs=payers.map(k=>({k,w:runway(k)})).filter(x=>x.w&&x.w.ext>0);GM=null;return {m,t:xs.reduce((s,x)=>s+x.w.ext,0),n:xs.length,dry:xs.length?Math.min(...xs.map(x=>x.w.dry)):null}}),sT=sens.map(x=>x.t),sLo=Math.min(...sT),sHi=Math.max(...sT);
  const old=payers.filter(k=>E[k]&&E[k].cash!=null&&E[k].cd&&(new Date(D.asOf)-new Date(E[k].cd))/864e5>180&&need(k,PEAK)>0);
@@ -247,6 +253,7 @@ function summary(sched,G){const pr=payers.map(k=>({k,t:need(k,PEAK)})).filter(x=
   `<b>來源高度集中</b>：${esc(nm(pr[0].k))} 與 ${esc(nm(pr[1].k))} 兩家就占高峰年的 ${pct((pr[0].t+pr[1].t)/all)}。`,
   ext.length?`<b>${ext.length} 家要靠外部資金</b>：${ext.map(x=>esc(nm(x.k))+'（'+x.w.dry+' 年現金用完，到 '+YE+' 年還缺 '+bn(x.w.ext)+'）').join('、')}，合計約 ${bn(extT)}。`:`<b>依目前假設，沒有公司需要外部資金</b>：每年不夠的錢，手上現金都補得上。假設調保守一點結果會不同。`,
   sHi>0?`<b>換營收假設，外部資金需求落在 ${bn(sLo)}–${bn(sHi)}</b>（可付款比例與攤法不變）：${sens.map(x=>(x.m===gNow?'<b>':'')+GL[x.m]+' '+(x.t?bn(x.t)+'／'+x.n+' 家／最早 '+x.dry+' 年用完':'不需要')+(x.m===gNow?'（目前）</b>':'')).join('；')}。`:'',
+  CX.length?`<b>${CX.length} 筆合約可提前取消</b>：${CX.map(f=>{const e=cxEnd(f);return esc(nm(f.from))+' → '+esc(nm(f.to))+'（最快付到 '+e[0]+' 年 '+e[1]+' 月）'}).join('、')}；高峰年 ${PEAK} 有 ${bn(cxA.part)}（${pct(cxA.part/cxA.pk)}）屬於這類。全部取消的話，高峰年合計 ${bn(cxA.pk)} → ${bn(cxB.pk)}，到 ${YE} 年的外部資金需求${Math.abs(cxA.ext-cxB.ext)<0.05?' '+bn(cxA.ext)+' 不變（需要外部資金的公司不是這些合約的付款方）':' '+bn(cxA.ext)+' → '+bn(cxB.ext)}。上方「可取消的合約」可切換${$('#cx').value==='cut'?'，<b>目前已排除</b>':''}。`:'',
   old.length?`<b>現金資料偏舊</b>：${old.map(k=>esc(nm(k))+' 用的是 '+E[k].cd+' 的餘額').join('、')}，之後的虧損與募資都沒有反映，現金用完的年份只能當參考。`:'',
   dep?`<b>最依賴這些合約的收款方是 ${esc(nm(dep.k))}</b>：高峰年應收約為它當年推估營收的 ${pct(dep.r)}。`:'',
   `<b>數字可靠度</b>：高峰年金額只有 ${pct(sched)} 來自公司公布的逐年表，其餘是用總額除以年期，或假設目前金額延續。`].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
@@ -263,20 +270,21 @@ $('#sub').textContent=`資料截至 ${D.asOf}｜${F.length} 筆有年期或年�
 $('#who').innerHTML=payers.slice().sort((a,b)=>FUT.reduce((s,y)=>s+out(b,y),0)-FUT.reduce((s,y)=>s+out(a,y),0)).map(k=>`<option value="${esc(k)}">${esc(nm(k))}</option>`).join('');
 $('#ev').onchange=()=>{setSev();cascade()};['who','sev','mo'].forEach(id=>$('#'+id).onchange=cascade);setSev();$('#yr').onchange=()=>pick(+$('#yr').value);
 const KEY='stress_tpl_v3',TI={p3:['p',0],p2:['p',1],r3:['r',0],r2:['r',1],h3:['h',0],h2:['h',1]};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({gs:$('#gs').value,av:$('#av').value,rp:$('#rp').value,th:TH,ts:$('#thS').value}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({gs:$('#gs').value,av:$('#av').value,rp:$('#rp').value,cx:$('#cx').value,th:TH,ts:$('#thS').value}))}catch(e){}};
 const showTH=()=>Object.entries(TI).forEach(([id,[a,i]])=>$('#t_'+id).value=TH[a][i]);
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){['gs','av','rp'].forEach(id=>{if([...$('#'+id).options].some(x=>x.value===o[id]))$('#'+id).value=o[id]});if(o.th&&o.th.p&&o.th.r&&o.th.h)TH=o.th;if(o.ts)$('#thS').value=o.ts}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){['gs','av','rp','cx'].forEach(id=>{if([...$('#'+id).options].some(x=>x.value===o[id]))$('#'+id).value=o[id]});if(o.th&&o.th.p&&o.th.r&&o.th.h)TH=o.th;if(o.ts)$('#thS').value=o.ts}}catch(e){}
 showTH();
-['gs','av','rp'].forEach(id=>$('#'+id).onchange=()=>{save();all(true);extra()});
+['gs','av','rp','cx'].forEach(id=>$('#'+id).onchange=()=>{save();all(true);extra()});
 $('#thBtn').onclick=()=>{const p=$('#thP'),on=p.hidden;p.hidden=!on;p.style.display=on?'flex':'none';$('#thBtn').textContent=on?'燈號門檻 ▴':'燈號門檻 ▾'};
 $('#thS').onchange=()=>{const v=$('#thS').value;if(TH0[v]){TH=JSON.parse(JSON.stringify(TH0[v]));showTH();save();all(true)}};
 Object.entries(TI).forEach(([id,[a,i]])=>$('#t_'+id).onchange=()=>{const v=+$('#t_'+id).value;if(!(v>0)){showTH();return}TH[a][i]=v;if(TH[a][1]>=TH[a][0]){if(i===0)TH[a][1]=Math.max(1,v-1);else TH[a][0]=v+1;showTH()}$('#thS').value='custom';save();all(true)});
-$('#rst').onclick=()=>{$('#gs').value='d50';$('#av').value='0.5';$('#rp').value='flat';$('#thS').value='std';TH=JSON.parse(JSON.stringify(TH0.std));showTH();save();all(true)};
+$('#rst').onclick=()=>{$('#gs').value='d50';$('#av').value='0.5';$('#rp').value='flat';$('#cx').value='keep';$('#thS').value='std';TH=JSON.parse(JSON.stringify(TH0.std));showTH();save();all(true)};
 $('#tabP').onclick=()=>{TAB='P';sources()};$('#tabR').onclick=()=>{TAB='R';sources()};
 $('#note').innerHTML=[
  ['資料範圍',`取自 ${Object.keys(E).length} 家公司資料檔中，有揭露年期或每年金額的合約；每一年的可靠度在第 1 區下方有比例條。`],
  ['各年金額','付款方有公布逐年義務表的照表分配；只有總額與年期的，依上方選擇平均攤提或前低後高；只有「目前每年金額」的，假設往後維持不變。'],
  ['預設假設','未來營收用「各家年增率逐年減半，上限 50%」、營收的 50% 可用來付這些合約、沒有逐年表的合約平均攤提。選這組是取中間值：不假設營收停滯，也不讓高成長一路延續。設定會記在這台瀏覽器，按「還原預設」可回復。'],
+ ['可取消的合約','合約文件載明不可取消期結束後可提前通知取消的付款，會標上「可取消」。預設仍當成會付到期滿；切到「通知期滿後不再付」時，最後付款月＝不可取消期結束月＋通知月數，當年按月數比例計、之後歸零，收款方的應收也同步減少。這是「付款方選擇取消」的情境，不代表會發生。目前有標記的合約數量以結論為準。'],
  ['營收推估','五種可選。「逐年減半」是把各家最近四季年增率（設上限）每年砍半往後推，只是讓成長快的公司不被高估壓力的折衷，不是預測。沒有年增率資料的公司視為不成長。'],
  ['當年缺口','要付的錢（合約付款＋已建檔的債務到期）減掉「當年推估營收 × 可用比例」。可用比例代表營收裡有多少能拿來付這些合約，其餘要付人事與其他成本。'],
  ['現金用完的年份','從明年起把每年缺口累加，超過最新現金的那一年。沒有計入新募資、舉債與其他現金流，所以代表「不再對外找錢能撐到哪一年」。'],
@@ -294,7 +302,7 @@ function extra(){const ys=FUT.slice(0,5),ks=Object.keys(E).filter(k=>D.DU.some(d
  $('#dbt').innerHTML=`<thead><tr><th>公司</th>${ys.map(y=>`<th class="r">${y}</th>`).join('')}<th class="r">5 年合計</th><th class="r">債務總額</th><th class="r">浮動利率部位</th><th>說明</th></tr></thead><tbody>`+ks.map(k=>{const b=E[k].debt||{},t=ys.reduce((s,y)=>s+debt(k,y),0);return `<tr><td class="nw"><b>${esc(nm(k))}</b></td>${ys.map(y=>`<td class="r">${debt(k,y)?bn(debt(k,y)):'<span class="c0">—</span>'}</td>`).join('')}<td class="r"><b>${t?bn(t):'—'}</b></td><td class="r">${b.total!=null?bn(b.total)+(b.asOf?'<div class="hint">'+b.asOf+'</div>':''):'<span class="c0">未建檔</span>'}</td><td class="r">${b.float!=null?(b.float?bn(b.float):'沒有'):'<span class="c0">未揭露</span>'}</td><td class="hint" style="min-width:260px">${esc(b.note||'只有到期時程，債務總額與浮動利率部位未建檔')}</td></tr>`}).join('')+`</tbody>`;
  const no=Object.keys(E).filter(k=>!ks.includes(k));$('#dbtN').textContent=`「—」表示該年沒有已建檔的到期金額，不代表沒有債務到期。尚未建檔的 ${no.length} 家：${no.map(nm).join('、')}。其中 NVIDIA、Apple、AMD、Tesla、TSMC、Samsung、SK hynix 的有息負債遠低於手上現金，對這個事件影響小，所以排在後面。`;
  const pf=F.filter(f=>f.pw).sort((a,b)=>(b.total||0)-(a.total||0));
- $('#pwt').innerHTML=`<thead><tr><th>付款方</th><th>收款方</th><th class="r">合約總額</th><th>年期</th><th class="r">電力容量</th><th class="r">每 GW 每年付款</th><th>金額依據</th></tr></thead><tbody>`+pf.map(f=>`<tr><td class="nw"><b>${esc(nm(f.from))}</b></td><td class="nw">${esc(nm(f.to))}</td><td class="r">${f.total?bn(f.total):'<span class="c0">未揭露</span>'}</td><td class="nw">${f.s?f.s+'–'+f.e:'目前每年 '+bn(f.annual)}</td><td class="r">${f.gw?'<b>'+f.gw+' GW</b>'+(f.gwn?'<div class="hint">'+f.gwn+'</div>':''):'<span class="c0">未揭露</span>'}</td><td class="r">${f.gw&&!f.gwn&&f.total&&f.s?bn(f.total/(f.e-f.s+1)/f.gw):'—'}</td><td class="hint">${f.sched?'公司公布的逐年表':f.s?'總額 ÷ 年期':'目前每年金額，假設延續'}</td></tr>`).join('')+`</tbody>`;
+ $('#pwt').innerHTML=`<thead><tr><th>付款方</th><th>收款方</th><th class="r">合約總額</th><th>年期</th><th class="r">電力容量</th><th class="r">每 GW 每年付款</th><th>金額依據</th></tr></thead><tbody>`+pf.map(f=>`<tr><td class="nw"><b>${esc(nm(f.from))}</b></td><td class="nw">${esc(nm(f.to))}${f.cx?' <span class="hint" title="'+esc(f.cx.note||'')+'">可取消</span>':''}</td><td class="r">${f.total?bn(f.total):'<span class="c0">未揭露</span>'}</td><td class="nw">${f.s?f.s+'–'+f.e:'目前每年 '+bn(f.annual)}</td><td class="r">${f.gw?'<b>'+f.gw+' GW</b>'+(f.gwn?'<div class="hint">'+f.gwn+'</div>':''):'<span class="c0">未揭露</span>'}</td><td class="r">${f.gw&&!f.gwn&&f.total&&f.s?bn(f.total/(f.e-f.s+1)/f.gw):'—'}</td><td class="hint">${f.sched?'公司公布的逐年表':f.s?'總額 ÷ 年期':'目前每年金額，假設延續'}</td></tr>`).join('')+`</tbody>`;
  $('#bnt').innerHTML=`<thead><tr><th>瓶頸</th><th>現況</th><th>可量化的數字</th><th>試算怎麼用</th></tr></thead><tbody>`+D.BN.map(b=>{const q=b.q||{},t=b.n.includes('變壓器')?[`交期 ${q.now} 週，2021 年約 ${q.base} 週`,'交期變長是延後的原因之一，沒有直接換算成金額']:b.n.includes('併網')?[`排隊中位 ${q.now} 年，最久 ${q.worst} 年；${pct(q.riskShare)} 的新專案有延遲風險`,'「電力與併網延後」事件的預設比例 20% 取自這裡']:b.n.includes('渦輪')?[`訂單積壓 ${q.backlog}GW；ERCOT 排隊 ${q.queue}GW，實際接上 ${q.connected}GW（${pct(q.connected/q.queue)}）`,'說明自建電廠也要排隊，沒有直接換算成金額']:b.n.includes('CoWoS')?[`每月 ${q.low}–${q.high} 萬片；供需缺口 ${pct(q.gap)}（6 月時 ${pct(q.gapPrev)}）；可能漲價 ${pct(q.priceUp)}`,'「晶片出貨不足」事件的預設缺口 10% 取自這裡']:[`${q.soldOutYear} 年供應已售罄`,'和 CoWoS 合併成同一個缺口比例'];
   return `<tr><td class="nw"><i class="dot b${b.light||0}"></i><b>${esc(b.n)}</b></td><td class="nw">${esc(b.v)}</td><td>${t[0]}</td><td class="hint">${t[1]}</td></tr>`}).join('')+`</tbody>`}
 $('#gall').innerHTML=`<thead><tr><th>擔保方</th><th>對象</th><th class="r">上限</th><th>目前狀態</th><th>到期</th></tr></thead><tbody>`+(D.GU.length?D.GU.map(g=>`<tr><td class="nw"><b>${esc(g.ent)}</b></td><td>${esc(g.name)}</td><td class="r">${g.amt!=null?bn(g.amt):'未揭露'}</td><td class="hint">${esc(g.status||'—')}</td><td class="nw">${g.end||'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="hint">目前沒有已建檔的擔保。</td></tr>')+`</tbody>`;
@@ -304,7 +312,7 @@ if(typeof saveAs==='function'&&typeof makeXLSX==='function'){$('#bx').hidden=fal
  const tx=el=>el?el.innerText.replace(/\s*\n\s*/g,' ').trim():'', opt=id=>{const o=$('#'+id).selectedOptions[0];return o?o.text:''};
  const tbl=id=>[...root.querySelectorAll('#'+id+' tr')].map(r=>[...r.children].map(tx));
  function sheets(){const ev=$('#ev').value,S=[],add=(name,rows)=>{if(rows.length>1)S.push({name,head:rows[0],rows:rows.slice(1)})};
-  add('假設與結論',[['項目','內容'],['資料截至',D.asOf],['金額單位','美元；「億」指億美元'],['未來營收',opt('gs')],['營收中可用來付款的比例',opt('av')],['沒有逐年表的合約',opt('rp')],
+  add('假設與結論',[['項目','內容'],['資料截至',D.asOf],['金額單位','美元；「億」指億美元'],['未來營收',opt('gs')],['營收中可用來付款的比例',opt('av')],['沒有逐年表的合約',opt('rp')],['可取消的合約',opt('cx')],
    ['燈號門檻',`付款方壓力 紅≥${TH.p[0]}% 黃≥${TH.p[1]}%；收款方依賴 紅≥${TH.r[0]}% 黃≥${TH.r[1]}%；事件影響 嚴重≥${TH.h[0]}% 明顯≥${TH.h[1]}%`],['選定年度',String(Y)],
    ['事件',opt('ev')+((ev==='pay'||ev==='delay')?'｜'+opt('who'):'')+(SEV[ev]?'｜'+SEV[ev][0]+' '+opt('sev'):'')+(ev==='power'?'｜延後 '+opt('mo'):'')],
    ...[...root.querySelectorAll('#concl li')].map((li,i)=>['結論 '+(i+1),tx(li)]),...[...root.querySelectorAll('#kpis .kpi')].map(k=>[tx(k.querySelector('.l')),tx(k.querySelector('.v'))+'（'+tx(k.querySelector('.x'))+'）']),

@@ -94,7 +94,7 @@ for fp in FILES:
           "amtType":n.get("amtType","none"),"dir":n.get("direction","out"),"amt":n.get("amt"),"short":n.get("short",""),"date":n.get("date",""),
           "status":n.get("status",""),"grade":g,"rumor":bool(n.get("unconfirmed")) or g=="D","excl":bool(n.get("excludeFromSum") or n.get("per")),"risks":[r["k"] for r in n.get("risks",[])],
           "src":[[S[s][0],S[s][1]] for s in n["src"] if s in S][:3],
-          "val":n.get("val"),"valDate":n.get("valDate",""),"xnote":n.get("xnote",""),"per":n.get("per",""),"term":n.get("term"),"annual":n.get("annual"),"pw":n.get("pw"),"gw":n.get("gw"),"gwNote":n.get("gwNote","")})
+          "val":n.get("val"),"valDate":n.get("valDate",""),"xnote":n.get("xnote",""),"per":n.get("per",""),"term":n.get("term"),"annual":n.get("annual"),"pw":n.get("pw"),"gw":n.get("gw"),"cancel":n.get("cancel"),"gwNote":n.get("gwNote","")})
 entkeys={e["key"] for e in ents}
 from collections import defaultdict
 by=defaultdict(list)
@@ -293,6 +293,11 @@ for l in links:
     if k in _fl:
         _fl[k]["pw"]=True
         if l.get("gw"): _fl[k]["gw"]=l["gw"]; _fl[k]["gwn"]=l.get("gwNote","")
+# 可提前取消的合約（cancel：{from:"YYYY-MM" 不可取消期結束月, notice:通知月數, note}）：兩邊檔案任一邊有標記就算
+for l in links:
+    if not l.get("cancel"): continue
+    k=(l["cp"],l["ent"]) if l["dir"]=="in" else (l["ent"],l["cp"])
+    if k in _fl: _fl[k]["cx"]=l["cancel"]
 flows=sorted(_fl.values(),key=lambda f:-f["annual"])
 # 誰持有誰的股權（投入金額）：壓力測試的「股東層」用。規則與前端判斷股權投資的方式一致
 def _invok(l,types): return l["amt"] is not None and not l.get("per") and not l.get("excl") and not _DEAD.search(l["type"] or "") and not re.search("已撤銷|已終止|已取消|已出清",l.get("status") or "") and (l["amtType"]=="equity" or (l["amtType"] in types and _INV.search(l["type"] or "") and not _NOTINV.search(l["type"] or "")))
@@ -503,7 +508,7 @@ if os.path.exists(GT):
     # 指引頁裡會隨資料變動的數字：區塊數、壓力測試的資料筆數、地緣面向各種狀態的公司
     _gb=lambda e:str(next((d.get("b") or "" for d in (e.get("risk") or {}).get("dims",[]) if d.get("k")=="geo"),""))
     gd["nSecs"]=len(re.findall(r'<div class="sec" id="s-',open(TPL,encoding="utf-8").read()))
-    gd["stress"]={"flows":len(flows),"pw":sum(1 for f in flows if f.get("pw")),"gw":sum(1 for f in flows if f.get("gw")),"debt":len({d["key"] for d in due if d.get("kind")=="債務到期" and d.get("amt")})}
+    gd["stress"]={"flows":len(flows),"pw":sum(1 for f in flows if f.get("pw")),"gw":sum(1 for f in flows if f.get("gw")),"cx":sum(1 for f in flows if f.get("cx")),"debt":len({d["key"] for d in due if d.get("kind")=="債務到期" and d.get("amt")})}
     gd["geo"]={k:[e["entity"] for e in ents if _gb(e).startswith(p)] for k,p in (("na","不適用"),("tb","待補"),("ub","上限估計"))}
     open(os.path.join(os.path.dirname(os.path.abspath(OUT)),"guide.html"),"w",encoding="utf-8").write(open(GT,encoding="utf-8").read().replace("/*__GUIDE__*/null",json.dumps(gd,ensure_ascii=False).replace("</","<\\/")))
     data["guide"]="guide.html"; print("📖 已產生使用者指引 guide.html")
