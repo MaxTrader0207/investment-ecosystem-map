@@ -14,9 +14,45 @@ API = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 MAX_ITEMS = int(os.environ.get("MAX_ITEMS", "8"))
 
-def ask(entity, ticker, since, known):
+# —— 去重：同一件事常被不同媒體各報一次，或上週已收錄、已在待確認、已查證後排除，這裡在寫入 pending.json 前先濾掉 ——
+def _norm(s): return re.sub(r"[\s\W_]+", "", str(s or "").lower().replace("更新：", "").replace("更新:", ""))
+def _grams(s):
+    s = _norm(s); return {s[i:i + 2] for i in range(len(s) - 1)} or {s}
+def _nums(s): return set(re.findall(r"\d+(?:\.\d+)?", str(s or "").replace(",", "")))
+def _days(a, b):
+    try:
+        f = lambda d: time.mktime(time.strptime(str(d)[:10], "%Y-%m-%d"))
+        return abs(f(a) - f(b)) / 86400
+    except Exception: return 0 if str(a)[:7] == str(b)[:7] else 99
+def same_event(a, b):
+    """兩筆是不是同一件事：日期相近，且標題的兩字片段重疊夠高；對象相同或金額數字相同時，門檻放寬。"""
+    cpg = (_grams(a.get("counterparty")) if a.get("counterparty") else set()) | (_grams(b.get("counterparty")) if b.get("counterparty") else set())
+    ga, gb = (_grams(a.get("t")) - cpg) or _grams(a.get("t")), (_grams(b.get("t")) - cpg) or _grams(b.get("t"))   # 對象名稱本身不算相似，否則同一對象的兩件事會被當成同一件
+    j = len(ga & gb) / max(1, len(ga | gb))
+    dd = _days(a.get("d"), b.get("d"))
+    if dd > 10: return False            # 相隔超過十天一律當成新進展（例如「宣布收購」與幾個月後的「完成收購」），不濾
+    if j >= 0.6: return True
+    if dd > 4: return False
+    ca, cb = _norm(a.get("counterparty")), _norm(b.get("counterparty"))
+    same_cp = bool(ca) and (ca == cb or ca in cb or cb in ca)
+    na, nb = _nums(str(a.get("t")) + str(a.get("x"))) - {"2025", "2026", "2027"}, _nums(str(b.get("t")) + str(b.get("x"))) - {"2025", "2026", "2027"}
+    big = {n for n in na & nb if len(n.replace(".", "")) >= 2}
+    if j >= 0.3 and (same_cp or len(big) >= 2) or j >= 0.42: return True
+    # 標題寫法不同時，再比「短的那一邊有多少出現在另一邊的標題＋說明裡」
+    fa, fb = _grams(str(a.get("t")) + str(a.get("x") or "")), _grams(str(b.get("t")) + str(b.get("x") or ""))
+    return (len(ga & fb) / max(1, len(ga)) >= 0.55 or len(gb & fa) / max(1, len(gb)) >= 0.55) and (same_cp or len(big) >= 1)
+def dedupe(items, existing, seen_urls):
+    """existing：已收錄的事件、待確認、已排除（都是含 d、t 的 dict）。回傳（保留的, 被濾掉的筆數）。"""
+    keep, drop = [], 0
+    for i in items:
+        if i.get("url") in seen_urls or any(same_event(i, e) for e in existing) or any(same_event(i, k) for k in keep): drop += 1
+        else: keep.append(i)
+    return keep, drop
+
+def ask(entity, ticker, since, known, skip=()):
     prompt = f"""請用網路搜尋，找出「{entity}（{ticker}）」在 {since} 之後新公布的：投資、入股、收購、處分、合資、大型採購或算力合約、融資發債，以及財報、監管裁定等重大公告。
 已收錄的交易對象（若只是既有交易的進展，也要列出並在 t 開頭標「更新：」）：{', '.join(known[:60])}
+{("以下事項已經收錄、已在待確認，或查證後已排除，不要再列，除非有新的金額、日期或狀態：" + "；".join(skip[:40]) + chr(10)) if skip else ""}同一件事只列一筆，選最原始的來源（公司公告、申報文件優先於轉載）。
 只回傳 JSON 陣列，不要其他文字。每筆格式：{{"d":"YYYY-MM-DD","t":"一句標題","x":"一句說明（含金額）","url":"原始來源網址","counterparty":"對象名稱或空字串"}}。
 沒有就回傳 []。最多 {MAX_ITEMS} 筆，日期必須晚於 {since}，網址必須是你實際搜尋到的頁面。"""
     body = {"model": MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}],
@@ -48,7 +84,7 @@ def ask(entity, ticker, since, known):
     return [i for i in items if isinstance(i, dict) and str(i.get("d", "")) > since and str(i.get("url", "")).startswith("http")]
 
 def main(root="."):
-    summary = []; failed = []; stop = ""
+    summary = []; failed = []; stop = ""; dups = 0
     has_key = bool((os.environ.get("ANTHROPIC_API_KEY") or "").strip())
     if not has_key: print("ℹ️ 未設定 ANTHROPIC_API_KEY：略過新動態檢查，只重建各家 Dashboard（讓更新後的現值與市值反映到頁面）")
     for slug in sorted(os.listdir(os.path.join(root, "data"))):
@@ -57,11 +93,20 @@ def main(root="."):
         d = json.load(open(p, encoding="utf-8")); M = d["meta"]
         known = [n["name"] for n in d["nodes"]]
         seen = {e.get("t") for e in d.get("events", [])}
-        items = []
+        pend_p = os.path.join(root, "data", slug, "pending.json"); dis_p = os.path.join(root, "data", slug, "dismissed.json")
+        old = json.load(open(pend_p, encoding="utf-8")) if os.path.exists(pend_p) else []
+        dismissed = json.load(open(dis_p, encoding="utf-8")) if os.path.exists(dis_p) else []   # 查證後排除的項目：[{d,t,url,why}]
+        recent = [e for e in d.get("events", []) if _days(e.get("d"), M["asOf"]) <= 60]
+        existing = recent + old + dismissed
+        seen_urls = {v[1] for v in d.get("sources", {}).values() if len(v) > 1} | {o.get("url") for o in old} | {o.get("url") for o in dismissed}
+        skip = [f"{e.get('d')} {e.get('t')}" for e in sorted(existing, key=lambda e: str(e.get("d")), reverse=True)]
+        items = []; dup = 0
         if has_key and stop:
             failed.append((M["entity"], "未查詢（" + stop + "）"))
         elif has_key:
-            try: items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known) if i.get("t") not in seen]
+            try:
+                items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip) if i.get("t") not in seen]
+                items, dup = dedupe(items, existing, seen_urls); dups += dup
             except Exception as e:
                 print(f"⚠️ {slug}：查詢失敗 {e}（仍會重建頁面）"); failed.append((M["entity"], str(e)))
                 low = str(e).lower()
@@ -69,8 +114,6 @@ def main(root="."):
                 if "credit balance" in low or "billing" in low: stop = "API 帳戶餘額不足"
                 elif "401" in low or "authentication" in low or "invalid x-api-key" in low: stop = "API 金鑰無效或已過期"
                 if stop: print(f"⛔ {stop}：其餘公司這次不再查詢，只重建頁面")
-        pend_p = os.path.join(root, "data", slug, "pending.json")
-        old = json.load(open(pend_p, encoding="utf-8")) if os.path.exists(pend_p) else []
         urls = {o.get("url") for o in old}
         merged = old + [i for i in items if i.get("url") not in urls]
         if merged != old: json.dump(merged, open(pend_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -78,11 +121,11 @@ def main(root="."):
         subprocess.run([sys.executable, os.path.join(root, "build.py"), p, os.path.join(root, "template.html"), out], check=True)
         new = len(merged) - len(old)
         summary.append(f"| {M['entity']} | {new} | {len(merged)} |")
-        if has_key and not (failed and failed[-1][0] == M["entity"]): print(f"✅ {M['entity']}：新增待確認 {new} 筆（累計 {len(merged)}）")
+        if has_key and not (failed and failed[-1][0] == M["entity"]): print(f"✅ {M['entity']}：新增待確認 {new} 筆（累計 {len(merged)}）" + (f"，另濾掉重複 {dup} 筆" if dup else ""))
     s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s:
         with open(s, "a", encoding="utf-8") as f:
-            f.write("## 投資生態圈每週檢查\n\n| 實體 | 本週新增待確認 | 累計待確認 |\n|---|---|---|\n" + "\n".join(summary) + "\n")
+            f.write("## 投資生態圈每週檢查\n\n| 實體 | 本週新增待確認 | 累計待確認 |\n|---|---|---|\n" + "\n".join(summary) + "\n" + (f"\n已濾掉 {dups} 筆重複（同一件事的不同報導，或已收錄、已在待確認、已排除的項目）。\n" if dups else ""))
             if failed:
                 f.write(f"\n### ⚠️ 這次沒查到新動態的公司：{len(failed)} 家\n\n" + (f"**原因：{stop}。** 請到 Claude Console 處理後，再手動執行一次。\n\n" if stop else "") + "| 實體 | 原因 |\n|---|---|\n" + "\n".join(f"| {a} | {b.replace('|', '/')} |" for a, b in failed) + "\n")
     if failed:
