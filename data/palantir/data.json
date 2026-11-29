@@ -162,6 +162,10 @@
   "pl_nfp": [
    "Notes from Poland｜波蘭國防部簽 $3 億（12 億茲羅提）Maven 合約（2026-11-27）",
    "https://notesfrompoland.com/2026/11/27/poland-signs-300m-deal-with-palantir-for-ai-powered-battlefield-software-platform/"
+  ],
+  "cx_army": [
+   "U.S. Army｜企業協議 $100 億為合約上限，不代表撥款義務或承諾（2025-07-31）",
+   "https://www.army.mil/article/287506/"
   ]
  },
  "categories": [
@@ -207,7 +211,8 @@
    "flow": "政府按需採購 Palantir 軟體，營收直接流入",
    "src": [
     "army_ea",
-    "bz_ea"
+    "bz_ea",
+    "cx_army"
    ],
    "amtType": "contract",
    "direction": "in",
@@ -227,6 +232,12 @@
    "term": {
     "s": 2025,
     "e": 2035
+   },
+   "cancel": {
+    "from": "2026-12",
+    "notice": 0,
+    "label": "非承諾",
+    "note": "$100 億是十年期合約上限，不是撥款義務；每筆訂單才決定經費，陸軍表示未承諾花到上限（據報另有最低採購額，金額未確認）"
    }
   },
   {

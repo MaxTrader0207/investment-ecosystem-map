@@ -270,6 +270,10 @@
   "spec_247": [
    "24/7 Wall St.（引 Bloomberg）｜SpaceX 有意取得 Anterix、NextNav 的 900 MHz 頻譜，尚無報價（2026-11-28）",
    "https://247wallst.com/investing/2026/11/28/anterix-and-nextnav-stocks-soar-as-spacex-goes-spectrum-shopping/"
+  ],
+  "cx_gspx": [
+   "Reuters（The Star 轉載）｜SpaceX 與 Google 算力合約：2026/12/31 後任一方可 90 天通知終止（2026-06-06）",
+   "https://www.thestar.com.my/tech/tech-news/2026/06/06/spacex-signs-cloud-deal-with-google"
   ]
  },
  "categories": [
@@ -453,7 +457,8 @@
    "status": "合約中",
    "flow": "Google 同時是 SpaceX 最大的機構股東（見「主要股東」）。",
    "src": [
-    "tc_920"
+    "tc_920",
+    "cx_gspx"
    ],
    "amtType": "contract",
    "direction": "in",
@@ -462,7 +467,12 @@
     "s": 2026,
     "e": 2029
    },
-   "pw": true
+   "pw": true,
+   "cancel": {
+    "from": "2026-12",
+    "notice": 3,
+    "note": "SpaceX S-1：2026/12/31 之後任一方可 90 天通知終止；另 SpaceX 若未在 2026/9/30 前交付足量 GPU，寬限一個月後 Google 可終止或按比例減付"
+   }
   },
   {
    "id": "nvidia",

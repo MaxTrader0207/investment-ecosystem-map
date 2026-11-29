@@ -349,6 +349,14 @@
   "spx_neo": [
    "Neoteo｜Anthropic S-1/A 的 SpaceX 算力合約條款整理（2026-11-27）",
    "https://www.neoteo.com/en/anthropics-spacex-compute-agreements-sec-filed-terms"
+  ],
+  "cx_antms": [
+   "DealStreetAsia（Reuters）｜Anthropic 招股書：Microsoft 承諾除 Microsoft 違約未改正外不可取消；Broadcom 租約大多不可取消（2026-10）",
+   "https://www.dealstreetasia.com/?p=496620"
+  ],
+  "cx_ants1": [
+   "Unite.AI｜Anthropic S-1/A：Google、Amazon 合約除對方重大違約未改正外不可取消（2026-11）",
+   "https://www.unite.ai/anthropic-details-long-term-compute-commitments-in-amended-ipo-filing/"
   ]
  },
  "categories": [
@@ -415,7 +423,8 @@
     "fool_ipo",
     "st_own",
     "cb_rev",
-    "gw_tpu26"
+    "gw_tpu26",
+    "cx_ants1"
    ],
    "amtType": "commitment",
    "direction": "out",
@@ -430,7 +439,11 @@
    },
    "pw": true,
    "gw": 1.0,
-   "gwNote": "2026 年的供應量，和合約金額的對應關係未揭露"
+   "gwNote": "2026 年的供應量，和合約金額的對應關係未揭露",
+   "cxInfo": {
+    "k": "firm",
+    "note": "S-1/A：不論用量都要付，用量不足須補差額；除對方重大違約未改正外不可取消"
+   }
   },
   {
    "id": "amazon",
@@ -450,7 +463,8 @@
     "mwl_rainier",
     "cb_895",
     "st_own",
-    "cb_rev"
+    "cb_rev",
+    "cx_ants1"
    ],
    "amtType": "commitment",
    "direction": "out",
@@ -461,7 +475,11 @@
    },
    "pw": true,
    "gw": 5.0,
-   "gwNote": "上限"
+   "gwNote": "上限",
+   "cxInfo": {
+    "k": "firm",
+    "note": "S-1/A：不論用量都要付，用量不足須補差額；除對方重大違約未改正外不可取消"
+   }
   },
   {
    "id": "microsoft",
@@ -480,7 +498,8 @@
     "cb_895",
     "fw_place",
     "axios_msnv",
-    "gw_msft"
+    "gw_msft",
+    "cx_antms"
    ],
    "amtType": "commitment",
    "direction": "out",
@@ -491,7 +510,11 @@
    },
    "pw": true,
    "gw": 1.0,
-   "gwNote": "上限"
+   "gwNote": "上限",
+   "cxInfo": {
+    "k": "firm",
+    "note": "招股書：除 Microsoft 違約未改正外不可取消"
+   }
   },
   {
    "id": "broadcom",
@@ -509,7 +532,8 @@
     "fw_tpu",
     "star_avgo",
     "th_tpu",
-    "fw_place"
+    "fw_place",
+    "cx_antms"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -530,7 +554,11 @@
     "e": 2031
    },
    "pw": true,
-   "gw": 3.5
+   "gw": 3.5,
+   "cxInfo": {
+    "k": "firm",
+    "note": "五年設備租約，租期內除出租人違約外不可取消"
+   }
   },
   {
    "id": "spacex",
@@ -575,7 +603,8 @@
    "cancel": {
     "from": "2027-03",
     "notice": 3,
-    "note": "兩份合約的不可取消期分別到 2027 年 1 月與 3 月，之後任一方可 90 天書面通知取消（取較晚者）"
+    "note": "兩份合約的不可取消期分別到 2027 年 1 月與 3 月，之後任一方可 90 天書面通知取消（取較晚者）",
+    "label": "可取消"
    }
   },
   {

@@ -266,6 +266,10 @@
   "oa_q3": [
    "Quartz｜OpenAI Q3 營收 $100 億、營業虧損 $109 億（2026-11-11）",
    "https://qz.com/openai-revenue-operating-loss-10-billion-third-quarter-111126"
+  ],
+  "cx_orcl": [
+   "Implicator｜OpenAI–Oracle 合約約五年後可選擇續約或離開（引 Bloomberg）",
+   "https://www.implicator.ai/oracles-careful-denial-betrays-more-than-its-openai-delays.md"
   ]
  },
  "categories": [
@@ -378,7 +382,11 @@
    ],
    "verified": "2026-11-26",
    "annual": 24.1,
-   "pw": true
+   "pw": true,
+   "cxInfo": {
+    "k": "unknown",
+    "note": "$2,500 億 Azure 採購承諾的年期與取消條款均未公開"
+   }
   },
   {
    "id": "softbank",
@@ -577,7 +585,11 @@
    },
    "pw": true,
    "gw": 2.0,
-   "gwNote": "只對應合約的一部分"
+   "gwNote": "只對應合約的一部分",
+   "cxInfo": {
+    "k": "unknown",
+    "note": "取消條款未公開"
+   }
   },
   {
    "id": "oracle",
@@ -594,7 +606,8 @@
    "src": [
     "or_oai",
     "or_oai2",
-    "cfi_ipo"
+    "cfi_ipo",
+    "cx_orcl"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -613,7 +626,11 @@
     "e": 2031
    },
    "pw": true,
-   "gw": 4.5
+   "gw": 4.5,
+   "cxInfo": {
+    "k": "unknown",
+    "note": "合約全文未公開；報導稱約五年期滿時 OpenAI 可選擇續約或離開，期中能否取消不明"
+   }
   },
   {
    "id": "coreweave",

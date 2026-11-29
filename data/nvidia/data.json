@@ -1653,7 +1653,11 @@
    "verified": "2026-11-27",
    "amtType": "contract",
    "direction": "out",
-   "annual": 34.9
+   "annual": 34.9,
+   "cxInfo": {
+    "k": "unknown",
+    "note": "供應關係，無公開總額與取消條款"
+   }
   }
  ],
  "flows": [

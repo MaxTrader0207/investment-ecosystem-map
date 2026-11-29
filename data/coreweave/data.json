@@ -180,6 +180,10 @@
   "cw_rate": [
    "FourWeekMBA｜CoreWeave 非可轉債的平均有效利率約 9.9%（6/30）",
    "https://fourweekmba.com/ai-coreweave-paid-9-9-on-non-convertible-debt-vs-7-loan-guide/"
+  ],
+  "cx_cw10k": [
+   "Intrinio（CoreWeave 公司說明）｜絕大部分營收來自多年期照付不議（take-or-pay）合約",
+   "https://data.intrinio.com/security/CRWV:UW"
   ]
  },
  "categories": [
@@ -258,7 +262,8 @@
    "src": [
     "meta",
     "oai",
-    "nv63"
+    "nv63",
+    "cx_cw10k"
    ],
    "amtType": "contract",
    "direction": "in",
@@ -276,7 +281,11 @@
     }
    ],
    "verified": "2026-11-27",
-   "pw": true
+   "pw": true,
+   "cxInfo": {
+    "k": "firm",
+    "note": "CoreWeave 稱絕大部分合約為多年期照付不議；服務水準嚴重不達標時客戶可終止。這筆合約的終止條款在公開版 MSA 中多數遮蔽"
+   }
   },
   {
    "id": "meta",
@@ -357,7 +366,8 @@
    "flow": "NVIDIA 既是 GPU 供應商與股東，又保證買下未售出的容量",
    "src": [
     "nv63",
-    "nv63b"
+    "nv63b",
+    "cx_cw10k"
    ],
    "amtType": "contract",
    "direction": "in",
@@ -374,7 +384,11 @@
      ]
     }
    ],
-   "verified": "2026-11-27"
+   "verified": "2026-11-27",
+   "cxInfo": {
+    "k": "firm",
+    "note": "照付不議的備援承購訂單，到 2032/4；未見可任意取消的條款"
+   }
   },
   {
    "id": "nveq",

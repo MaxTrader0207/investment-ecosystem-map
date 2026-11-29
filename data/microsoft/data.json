@@ -188,6 +188,18 @@
   "gw_nscale": [
    "Investing.com｜Nscale 與 Microsoft：德州 240MW 園區、約 10.4 萬顆 GB300，另有 700MW 選擇權",
    "https://ng.investing.com/news/stock-market-news/nscale-secures-deal-for-200000-nvidia-gb300-gpus-with-microsoft-93CH-2146324"
+  ],
+  "cx_nbms": [
+   "Yahoo Finance（Verdict）｜Nebius–Microsoft：逾期交付且無替代產能時可終止該批服務；重大違約 60 天未改正可終止",
+   "https://finance.yahoo.com/news/nebius-secures-17-4bn-agreement-091431760.html"
+  ],
+  "cx_iren": [
+   "Ground News｜IREN–Microsoft 合約含與交付時程掛鉤的終止條款、20% 預付",
+   "https://ground.news/article/microsoft-signs-97-billion-ai-cloud-deal-with-australias-iren"
+  ],
+  "cx_nscale": [
+   "TechTarget｜Microsoft 因英國電力延遲終止 Nscale Loughton 合約；付款與交付里程碑掛鉤（2026-10）",
+   "https://www.techtarget.com/it-infrastructure/news/366652477/Microsofts-Nscale-exit-exposes-103B-AI-contract-pipeline-risk"
   ]
  },
  "categories": [
@@ -359,7 +371,8 @@
     "aiw_neo",
     "ti_neo",
     "lds_neo",
-    "gw_nscale"
+    "gw_nscale",
+    "cx_nscale"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -379,7 +392,11 @@
    },
    "pw": true,
    "gw": 0.24,
-   "gwNote": "只有德州園區首期，其餘三個據點未揭露"
+   "gwNote": "只有德州園區首期，其餘三個據點未揭露",
+   "cxInfo": {
+    "k": "firm",
+    "note": "照付不議但以交付為條件：供電或交付延遲時 Microsoft 可終止，2026/10 已因此終止英國 Loughton 案"
+   }
   },
   {
    "id": "nebius",
@@ -396,7 +413,8 @@
    "src": [
     "fw_neo",
     "lds_neo",
-    "gw_nebius"
+    "gw_nebius",
+    "cx_nbms"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -416,7 +434,11 @@
    },
    "pw": true,
    "gw": 0.3,
-   "gwNote": "Vineland 園區首期容量，合約未明定"
+   "gwNote": "Vineland 園區首期容量，合約未明定",
+   "cxInfo": {
+    "k": "firm",
+    "note": "僅在 Nebius 逾期交付且無替代產能時可終止該批服務，或對方重大違約 60 天未改正；不論是否使用都要付"
+   }
   },
   {
    "id": "iren",
@@ -434,7 +456,8 @@
     "wr_iren",
     "aiw_neo",
     "fw_neo",
-    "gw_iren"
+    "gw_iren",
+    "cx_iren"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -455,7 +478,11 @@
    },
    "pw": true,
    "gw": 0.2,
-   "gwNote": ""
+   "gwNote": "",
+   "cxInfo": {
+    "k": "firm",
+    "note": "終止權與交付時程掛鉤（IREN 延遲交付時）；未見可任意取消的條款"
+   }
   },
   {
    "id": "lambda",

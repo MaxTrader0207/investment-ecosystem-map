@@ -266,6 +266,14 @@
   "jera_nk": [
    "Nikkei Asia｜JERA 與 Anthropic、Meta 等洽談在電廠旁建資料中心（2026-11-27）",
    "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-jera-aims-to-build-anthropic-meta-data-centers-near-power-plants"
+  ],
+  "cx_cwmeta": [
+   "Panabee｜CoreWeave–Meta：MSA 與訂單僅能因故（for cause）終止",
+   "https://www.panabee.com/news/meta-commits-14-2-billion-to-coreweave-through-2031-for-cloud-capacity"
+  ],
+  "cx_nbmeta": [
+   "Stock Titan｜Nebius 6-K：Meta 僅在逾期交付時可終止訂單或該批次",
+   "https://www.stocktitan.net/sec-filings/NBIS/6-k-nebius-group-n-v-current-report-foreign-issuer-5c8518f5acb1.html"
   ]
  },
  "categories": [
@@ -544,7 +552,8 @@
    "status": "執行中",
    "flow": "Meta 是 CoreWeave 最大客戶之一",
    "src": [
-    "tnw_cw"
+    "tnw_cw",
+    "cx_cwmeta"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -560,7 +569,11 @@
     "s": 2026,
     "e": 2032
    },
-   "pw": true
+   "pw": true,
+   "cxInfo": {
+    "k": "firm",
+    "note": "MSA 與訂單只能因故（對方違約）終止；照付不議"
+   }
   },
   {
    "id": "nebius",
@@ -576,7 +589,8 @@
    "flow": "採 Vera Rubin，Nebius 股價當日大漲",
    "src": [
     "tnw_nb",
-    "dealroom_nb"
+    "dealroom_nb",
+    "cx_nbmeta"
    ],
    "amtType": "commitment",
    "direction": "out",
@@ -585,7 +599,11 @@
     "s": 2026,
     "e": 2031
    },
-   "pw": true
+   "pw": true,
+   "cxInfo": {
+    "k": "firm",
+    "note": "僅在 Nebius 逾期交付（寬限期後）時可終止訂單或該批次；不論是否使用都要付"
+   }
   },
   {
    "id": "gcp",

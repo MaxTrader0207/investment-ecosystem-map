@@ -161,6 +161,10 @@
   "emag_tr": [
    "Teslarati｜Tesla 向德國卡特爾局申報收購 EMAG 資產，案號 B5-132/26（2026-11-27）",
    "https://www.teslarati.com/tesla-bolster-optimus-company-acquisition-emag-germany/"
+  ],
+  "cx_sams": [
+   "Investing.com｜Samsung 公告：合約主要條款保密至 2033 年底，提醒合約可能變更或終止（2025-07-31）",
+   "https://ng.investing.com/news/company-news/samsung-secures-165-billion-chip-manufacturing-contract-with-tesla-93CH-2035565"
   ]
  },
  "categories": [
@@ -266,7 +270,8 @@
    "status": "執行中",
    "flow": "供應 FSD、Optimus 與資料中心晶片",
    "src": [
-    "ts_sam"
+    "ts_sam",
+    "cx_sams"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -277,6 +282,10 @@
    "term": {
     "s": 2026,
     "e": 2033
+   },
+   "cxInfo": {
+    "k": "unknown",
+    "note": "主要條款保密至 2033 年底；Samsung 公告提醒合約可能變更或終止"
    }
   },
   {
