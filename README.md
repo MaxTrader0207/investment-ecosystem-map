@@ -13,7 +13,7 @@
 ## 檔案地圖
 | 路徑 | 用途 |
 |---|---|
-| `data/<slug>/data.json` | 各家主資料（人工維護，唯一真實來源）；含節點、來源、財務、債務到期（`dues`、`debt`）、算力合約的電力容量（節點的 `pw`、`gw`） |
+| `data/<slug>/data.json` | 各家主資料（人工維護，唯一真實來源）；含節點、來源、財務、債務到期（`dues`、`debt`）、算力合約的電力容量（節點的 `pw`、`gw`）、合約取消條款（節點的 `cancel`、`cxInfo`） |
 | `data/<slug>/pending.json` | 每週自動檢查到、還沒查證的新動態 |
 | `data/extras.json` | 人工維護的補充資料：實體瓶頸、AI 相關營收等 |
 | `data/changelog.json` | 每期的變動紀錄 |
