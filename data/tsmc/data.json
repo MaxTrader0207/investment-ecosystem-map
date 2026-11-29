@@ -231,6 +231,10 @@
   "az5": [
    "World Today Journal｜川普 12/4 出席 TSMC Arizona 第五期動土，白宮與台積電證實（2026-11-28）",
    "https://world-today-journal.com/trump-to-speak-at-tsmc-arizona-phase-5-groundbreaking-as-265-billion-expansion-advances/"
+  ],
+  "esmc_udn": [
+   "聯合新聞網｜台積電：ESMC 德勒斯登廠進度如期（2026-11-27）",
+   "https://udn.com/news/story/7240/9906445"
   ]
  },
  "categories": [
@@ -1234,6 +1238,15 @@
    "src": [
     "tx_kcen",
     "tx_cd"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "ESMC 德勒斯登廠進度如期",
+   "x": "台積電回應稱 ESMC 德勒斯登廠進度如期且順利；外電稱該廠預計 2027 年底開始運作。未提及金額。",
+   "cat": "supply",
+   "src": [
+    "esmc_udn"
    ]
   },
   {

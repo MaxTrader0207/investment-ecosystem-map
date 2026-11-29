@@ -489,6 +489,10 @@
   "sp_cw2": [
    "Neoteo｜標普：評級未調降，90 日內可能下調；治理評分由正面改為中性（2026-11-28）",
    "https://www.neoteo.com/en/sp-placed-nvidias-aa-ratings-on-negative-creditwatch"
+  ],
+  "sea_sina": [
+   "新浪財經｜據報 NVIDIA 暫停向東南亞四國出貨；思靈機器人融資 $5 億（2026-11-27）",
+   "https://k.sina.com.cn/article_7857201856_1d45362c001908w6l5.html"
   ]
  },
  "categories": [
@@ -2458,6 +2462,24 @@
    "src": [
     "sp_cw",
     "sp_cw2"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "據報暫停向東南亞四國出貨（未證實）",
+   "x": "陸媒引述知情人士稱，NVIDIA 已通知合作夥伴暫停向馬來西亞、新加坡、泰國、印尼發運搭載其晶片的伺服器，起因是美國商務部新的出口許可規定；NVIDIA、Dell、Supermicro 均未回應。",
+   "cat": "gov",
+   "src": [
+    "sea_sina"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "思靈機器人（Agile Robots）融資 $5 億",
+   "x": "據報由 SoftBank 領投，NVIDIA、日立與 T.Capital 等參與，投後估值約 $85 億；各家出資額未揭露。單一媒體報導。",
+   "cat": "other",
+   "src": [
+    "sea_sina"
    ]
   }
  ],

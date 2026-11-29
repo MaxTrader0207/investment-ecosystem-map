@@ -2,7 +2,7 @@
  "meta": {
   "entity": "CATL 寧德時代",
   "ticker": "300750.SZ / 3750.HK",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "tz": "台北",
   "accent": "#00a0e9",
   "centerLabel": "資本中樞",
@@ -259,6 +259,10 @@
   "cash_q3": [
    "24TopNews｜CATL 2026 前三季：期末貨幣資金 RMB 3,698.14 億、交易性金融資產 RMB 627.80 億",
    "https://24topnews.com/news/company/catl-2026-nine-month-revenue-up-56-19-net-profit-up-31-60-d35a30a6"
+  ],
+  "lochpine": [
+   "搜狐（引寧德時代公告）｜香港時代認繳 Lochpine Lush 基金不超過 $2.99 億（2026-11-27）",
+   "https://www.sohu.com/a/1107328200_115060"
   ]
  },
  "categories": [
@@ -1684,6 +1688,15 @@
    "src": [
     "huxiu_ds",
     "electrive_ford"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "香港時代認繳境外基金 Lochpine Lush ≤$2.99 億",
+   "x": "公司公告：全資子公司香港時代以有限合夥人身分認繳不超過 $2.99 億，占基金認繳總額 99.90%；投向儲能、礦山微電網與零碳項目，合夥協議已於同日簽署。",
+   "cat": "fin",
+   "src": [
+    "lochpine"
    ]
   }
  ],

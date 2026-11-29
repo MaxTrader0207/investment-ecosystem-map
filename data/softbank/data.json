@@ -226,6 +226,18 @@
   "sb_cds": [
    "Startup Fortune（引 Bloomberg）｜SoftBank 五年期 CDS 升至 516 bp，2022 年以來最高（2026-11-26）",
    "https://startupfortune.com/insuring-softbanks-debt-costs-the-most-since-2022-as-openai-doubts-grow/"
+  ],
+  "sea_sina": [
+   "新浪財經｜據報 NVIDIA 暫停向東南亞四國出貨；思靈機器人融資 $5 億（2026-11-27）",
+   "https://k.sina.com.cn/article_7857201856_1d45362c001908w6l5.html"
+  ],
+  "oa_ask": [
+   "Economy.ac（引 FT）｜OpenAI 上市前探詢既有股東追加投資（2026-11-27）",
+   "https://economy.ac/news/2026/11/202611300671"
+  ],
+  "sb_retail": [
+   "Bloomberg｜SoftBank ¥1 兆零售債利差擴大至約 229 bp（2026-11-27）",
+   "https://www.bloomberg.com/news/articles/2026-11-27/softbank-group-s-1-trillion-retail-bond-shows-more-credit-risk"
   ]
  },
  "categories": [
@@ -1365,11 +1377,30 @@
   },
   {
    "d": "2026-11-26",
-   "t": "五年期 CDS 升至 516 bp",
-   "x": "SoftBank 五年期信用違約交換升至 516 bp，為 2022 年以來最高；前一日股價單日下跌約 15%。屬市場數據，非公司公告。",
+   "t": "五年期 CDS 升至 516 bp、零售債利差擴大",
+   "x": "SoftBank 五年期信用違約交換升至 516 bp，為 2022 年以來最高；9 月發行的 ¥1 兆、4.75%、2033 年到期零售債，利差在 11/26 擴大至約 229 bp，為發行以來最高。屬市場數據，非公司公告。",
    "cat": "gov",
    "src": [
-    "sb_cds"
+    "sb_cds",
+    "sb_retail"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "思靈機器人（Agile Robots）融資 $5 億",
+   "x": "據報由 SoftBank 領投，NVIDIA、日立與 T.Capital 等參與，投後估值約 $85 億；各家出資額未揭露。單一媒體報導。",
+   "cat": "other",
+   "src": [
+    "sea_sina"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "OpenAI 上市前探詢既有股東追加投資（報導）",
+   "x": "媒體引述 FT：OpenAI 向 SoftBank、MGX 等既有股東探詢追加投資意願；新一輪目標由 $300 億降為 $200 億，11/6 前到位 $110 億。SoftBank 是否加碼未公布。",
+   "cat": "lab",
+   "src": [
+    "oa_ask"
    ]
   }
  ],

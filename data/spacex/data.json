@@ -266,6 +266,10 @@
   "mg_ft": [
    "Yahoo Finance（引 FT）｜兩家公司指派五名董事組成特別委員會（2026-11-25）",
    "https://finance.yahoo.com/technology/article/tesla-and-spacex-assemble-deal-teams-for-a-merger-that-could-give-musk-majority-control-144555932.html"
+  ],
+  "spec_247": [
+   "24/7 Wall St.（引 Bloomberg）｜SpaceX 有意取得 Anterix、NextNav 的 900 MHz 頻譜，尚無報價（2026-11-28）",
+   "https://247wallst.com/investing/2026/11/28/anterix-and-nextnav-stocks-soar-as-spacex-goes-spectrum-shopping/"
   ]
  },
  "categories": [
@@ -1371,6 +1375,15 @@
    "src": [
     "mg_bbg",
     "mg_ft"
+   ]
+  },
+  {
+   "d": "2026-11-27",
+   "t": "據報有意取得 Anterix、NextNav 頻譜（未證實）",
+   "x": "Bloomberg 報導 SpaceX 有意取得 Anterix 的 900 MHz 執照以擴大手機直連衛星服務，NextNav 為另一選項；目前沒有報價、協議或金額。",
+   "cat": "gov",
+   "src": [
+    "spec_247"
    ]
   }
  ],

@@ -345,6 +345,10 @@
   "jera_nk": [
    "Nikkei Asia｜JERA 與 Anthropic、Meta 等洽談在電廠旁建資料中心（2026-11-27）",
    "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-jera-aims-to-build-anthropic-meta-data-centers-near-power-plants"
+  ],
+  "spx_neo": [
+   "Neoteo｜Anthropic S-1/A 的 SpaceX 算力合約條款整理（2026-11-27）",
+   "https://www.neoteo.com/en/anthropics-spacex-compute-agreements-sec-filed-terms"
   ]
  },
  "categories": [
@@ -537,7 +541,7 @@
    "amt": 120.5,
    "short": "≤$1,205億",
    "date": "2026-05-20",
-   "amtText": "SpaceX S-1：每月 $12.5 億至 2029/5（2026/5–6 爬坡期費用較低），總額近 $450 億；雙方可 90 天通知終止。Anthropic S-1/A 列 SpaceX 算力最多 $1,205 億，較早版本報導為最多 $845 億，三個數字並列。",
+   "amtText": "SpaceX S-1：每月 $12.5 億至 2029/5（2026/5–6 爬坡期費用較低），總額近 $450 億；雙方可 90 天通知終止。Anthropic S-1/A 列 SpaceX 算力最多 $1,205 億，較早版本報導為最多 $845 億，三個數字並列。Anthropic S-1/A 另載：對象為 SpaceX.AI LLC，全部交付後每月約 $31 億，預計 2026 年 12 月全數交付；兩份合約的不可取消期分別到 2027 年 1 月與 3 月，之後任一方可 90 天書面通知取消。",
    "status": "使用 Colossus 1（22 萬顆 NVIDIA GPU、300MW+）與 Colossus II",
    "flow": "租金流向 SpaceX（xAI 母公司）；Google 也是 SpaceX 大股東並向其租用算力。",
    "src": [
@@ -546,7 +550,8 @@
     "yh_spx",
     "kc_spx",
     "boing",
-    "tt_518"
+    "tt_518",
+    "spx_neo"
    ],
    "amtType": "commitment",
    "direction": "out",
