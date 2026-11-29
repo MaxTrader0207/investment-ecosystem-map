@@ -500,6 +500,11 @@ data={"asOf":ASOF,"ents":ents,"links":links,"hubs":hubs,"amt":AMT,"checks":check
 GT=os.path.join(os.path.dirname(os.path.abspath(TPL)),"guide_template.html")
 if os.path.exists(GT):
     gd={"asOf":data["asOf"],"ents":[{"entity":e["entity"],"ticker":e["ticker"],"accent":e["accent"],"file":e["file"],"asOf":e["asOf"],"nodes":e["nodes"]} for e in ents]}
+    # 指引頁裡會隨資料變動的數字：區塊數、壓力測試的資料筆數、地緣面向各種狀態的公司
+    _gb=lambda e:str(next((d.get("b") or "" for d in (e.get("risk") or {}).get("dims",[]) if d.get("k")=="geo"),""))
+    gd["nSecs"]=len(re.findall(r'<div class="sec" id="s-',open(TPL,encoding="utf-8").read()))
+    gd["stress"]={"flows":len(flows),"pw":sum(1 for f in flows if f.get("pw")),"gw":sum(1 for f in flows if f.get("gw")),"debt":len({d["key"] for d in due if d.get("kind")=="債務到期" and d.get("amt")})}
+    gd["geo"]={k:[e["entity"] for e in ents if _gb(e).startswith(p)] for k,p in (("na","不適用"),("tb","待補"),("ub","上限估計"))}
     open(os.path.join(os.path.dirname(os.path.abspath(OUT)),"guide.html"),"w",encoding="utf-8").write(open(GT,encoding="utf-8").read().replace("/*__GUIDE__*/null",json.dumps(gd,ensure_ascii=False).replace("</","<\\/")))
     data["guide"]="guide.html"; print("📖 已產生使用者指引 guide.html")
 tpl=open(TPL,encoding="utf-8").read()

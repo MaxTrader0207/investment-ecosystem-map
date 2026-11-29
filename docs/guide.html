@@ -187,6 +187,7 @@ table{display:table}
 <a href="#tasks">我想知道… 去哪裡看</a>
 <b>操作</b>
 <a href="#net">總網路圖怎麼操作</a>
+<a href="#stress">付款高峰壓力測試怎麼操作</a>
 <a href="#dash">單家 Dashboard 怎麼操作</a>
 <a href="#ui">顯示設定、收合、鍵盤與手機</a>
 <a href="#export">資料輸出</a>
@@ -220,12 +221,12 @@ table{display:table}
 <figure class="wf" style="--c:var(--net)">
 <figcaption>總網路圖</figcaption>
 <div class="wfb">
- <div class="wr"><span class="wb grow"><i>1</i>標題</span><span class="wb"><i>2</i>使用指引｜全部展開｜顯示設定</span></div>
+ <div class="wr"><span class="wb grow"><i>1</i>標題</span><span class="wb"><i>2</i>搜尋｜使用指引｜全部展開｜顯示設定</span></div>
  <div class="wr"><span class="wb grow thin"><i>3</i>導覽列：點了跳到該區，黃底是目前所在</span></div>
  <div class="wr"><span class="wb grow"><i>4</i>本期結論</span></div>
  <div class="wr"><span class="wb grow"><i>5</i>預警指標（8 張卡片）</span></div>
  <div class="wr tall"><span class="wb grow"><i>6</i>關係網路圖</span><span class="wb side"><i>7</i>右側面板：明細與「若它出事」</span></div>
- <div class="wr"><span class="wb grow thin dim"><i>8</i>其餘 20 個區塊：預設收合，點標題展開</span></div>
+ <div class="wr"><span class="wb grow thin dim"><i>8</i>其餘 <b id="nRest">19</b> 個區塊：預設收合，點標題展開</span></div>
  <span class="wfab"><i>9</i>頁首</span>
 </div>
 </figure>
@@ -244,10 +245,11 @@ table{display:table}
 </div>
 
 <h2 id="routine">每週 5 分鐘怎麼看</h2>
-<p class="hint">網站每週一早上自動更新一次。下面是一套固定的看法，照順序走一遍大約五分鐘。</p>
+<p class="hint">網站每週一早上 8 點多（台北時間）自動更新一次。資料更新後第一次打開總網路圖，最上方會先出現一條「上次來之後變了什麼」的提示。下面是一套固定的看法，照順序走一遍大約五分鐘。</p>
 <ol class="flow">
 <li><a href="Ecosystem_Network_Map.html#s-top"><b>本期結論</b></a><span>第 5 句會寫這一期和上一期差在哪：新增了誰、哪家燈號變了。</span></li>
 <li><a href="Ecosystem_Network_Map.html#s-watch"><b>預警指標</b></a><span>看哪幾張是紅燈，以及卡片上寫的「較上期惡化 ↑／持平 →／改善 ↓」。</span></li>
+<li><a href="Ecosystem_Network_Map.html#s-stress"><b>付款高峰壓力測試</b></a><span>只看最上方的五點結論：高峰在哪一年、誰要靠外部資金、現金哪一年用完，和上週比有沒有變。</span></li>
 <li><a href="Ecosystem_Network_Map.html#s-chg"><b>變動紀錄</b></a><span>逐筆列出哪些數字改了、為什麼改。數字跳動有時是補了資料或改了算法，不一定是實際變化。</span></li>
 <li><a href="Ecosystem_Network_Map.html#s-cal"><b>財報日曆</b></a><span>未來三週誰要公布財報；公布後那家公司的營收、現金要等人工更新。</span></li>
 <li><a href="Ecosystem_Network_Map.html#s-fresh"><b>資料新鮮度</b></a><span>有紅字的公司，代表數字放太久了，引用前先留意基準日。</span></li>
@@ -286,6 +288,12 @@ table{display:table}
 <tr><td>某家公司撐得住嗎？現金夠付幾年？</td><td><a href="Ecosystem_Network_Map.html#s-cash">循環融資與現金缺口</a></td><td>看「缺口靠誰補」欄；細節看該公司的「財務快照」分頁</td></tr>
 <tr><td>承諾支出是營收的幾倍，這個數字有多敏感？</td><td><a href="Ecosystem_Network_Map.html#s-watch">預警指標</a></td><td>「承諾支出相對營收」卡片同時列出最近四季與最新一季年化兩種算法</td></tr>
 <tr><td>如果某件事發生，誰受傷最重？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>在第 5 區選事件、幅度與年度，看一層一層誰少收錢，以及股東與擔保方</td></tr>
+<tr><td>誰要靠外部資金才付得完？現金哪一年用完？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>第 4 區「資金缺口與現金撐多久」；先確認頂部的營收假設是不是你要的</td></tr>
+<tr><td>哪些公司最依賴這些合約的收款？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>第 3 區切到「誰等著收錢」，看應收占營收，以及其中多少來自高壓力的付款方</td></tr>
+<tr><td>利率上升，誰的利息負擔增加最多？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>第 5 區事件選「利率上升」，選升幅與年度；逐家的到期時程在第 6 區</td></tr>
+<tr><td>電力併網或晶片供應延後，影響多大？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>第 5 區事件選「電力與併網延後」或「先進封裝與 HBM 缺口擴大」；高峰前的年份影響最明顯</td></tr>
+<tr><td>各家的債務哪一年到期？哪些擔保還沒解除？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>第 6 區的「債務到期與浮動利率部位」與「尚未解除的擔保與供應商融資」</td></tr>
+<tr><td>數字對假設有多敏感？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>改頂部三個假設（未來營收、可用比例、合約分配方式），結論與所有表格會立刻重算；按「還原預設」回到原樣</td></tr>
 <tr><td>我手上的持股實際押在誰身上？</td><td><a href="Ecosystem_Network_Map.html#s-mine">我的曝險</a></td><td>輸入持有的公司與金額；資料只存在瀏覽器，不會上傳</td></tr>
 <tr><td>股價貴不貴，和風險對得上嗎？</td><td><a href="Ecosystem_Network_Map.html#s-val">估值與風險</a></td><td>看市值相對年營收的倍數落在四個位置中的哪一個</td></tr>
 <tr><td>這些公司的錢是借來的還是募來的？</td><td><a href="Ecosystem_Network_Map.html#s-fs">資金來源結構</a></td><td>看近 24 個月的募資與舉債依工具分成哪五類</td></tr>
@@ -333,6 +341,38 @@ table{display:table}
 <li>頁尾的公司連結，或本頁最下方的<a href="#pages">全部頁面清單</a>。</li>
 </ul>
 
+<h2 id="stress">付款高峰壓力測試怎麼操作</h2>
+<p class="hint">位置在總網路圖的<a href="Ecosystem_Network_Map.html#s-stress">「付款高峰壓力測試」</a>，取代了原本的「付款時程」「到期事項」「情境試算」。目前納入 <b id="stF">—</b> 筆有年期或年金額的合約。由上到下分七區，建議照順序看。</p>
+<div class="ops">
+<div><b>頂部的假設</b><span>三個選單決定全部數字：未來營收怎麼推估、營收中有多少能拿來付這些合約、沒有逐年表的合約怎麼分配到各年。改了以後整個區塊立刻重算。</span></div>
+<div><b>燈號門檻</b><span>按「燈號門檻」展開，可套用標準、嚴格、寬鬆三組，或自己填數字。「還原預設」會把假設與門檻一起還原。</span></div>
+<div><b>五點結論與四個數字</b><span>高峰年、來源集中度、誰要靠外部資金、最依賴收款的公司、數字有多可靠。這一段會跟著假設變動。</span></div>
+<div><b>1　哪一年最吃緊</b><span>各年度已承諾的付款，依付款方堆疊。點任一年的柱子，下面各區就切到那一年。柱子下方的比例條說明這一年的金額有多少是公司公布的、多少是推估的。</span></div>
+<div><b>2　壓力地圖</b><span>每家付款方每一年要付的錢占當年推估營收的比例。紅色小三角代表當年錢不夠，要動用現金或對外募資。點格子也能切換年度。</span></div>
+<div><b>3　主要壓力來源</b><span>兩個視角可切換：「誰要付錢」看付款方的負擔與當年缺口；「誰等著收錢」看收款方有多依賴這些合約。</span></div>
+<div><b>4　資金缺口與現金撐多久</b><span>把明年起每年不夠的錢累加，和手上現金比，得出現金用完的年份與還需要多少外部資金。</span></div>
+<div><b>5　事件的分層影響</b><span>選事件、幅度與年度。由左到右是事件、直接收款方、收款方的下游、再下一層；下方另列各層合計、持股可能減損的股東、可能被觸發的擔保。</span></div>
+<div><b>6　用到的資料</b><span>各家債務到期與浮動利率部位、取決於新資料中心通電的算力合約與電力容量、實體瓶頸現況、尚未解除的擔保。</span></div>
+<div><b>7　算法與限制</b><span>每一個數字怎麼算、哪些是假設、哪些資料還沒建檔。引用數字前請先讀這一段。</span></div>
+</div>
+<h3>十種事件</h3>
+<table>
+<thead><tr><th>類別</th><th>事件</th><th>它在算什麼</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">資金面</td><td>募資市場關閉</td><td>有缺口的公司只付得起自己賺的與手上的現金；少付的比例由缺口算出，不用手動給</td></tr>
+<tr><td>最壞情境</td><td>募資關閉，而且營收不再成長</td></tr>
+<tr><td>某一家公司付不出合約款</td><td>自選公司與少付的比例</td></tr>
+<tr><td>全部付款方同步縮減</td><td>每一家都少付同樣的比例</td></tr>
+<tr><td rowspan="2">營運面</td><td>資料中心延後完工</td><td>自選公司，付款整體晚一年；收款方這一年少收的是兩年之間的差額</td></tr>
+<tr><td>大型業者削減資本支出</td><td>削減的金額依營收比例分攤給晶片與記憶體供應商，只是比例示意</td></tr>
+<tr><td>政策面</td><td>出口管制收緊</td><td>各家營收 × 中國營收占比 × 減少的比例</td></tr>
+<tr><td rowspan="3">利率與實體瓶頸</td><td>利率上升</td><td>多付的利息＝升幅 ×（到期要重借的本金＋浮動利率部位＋為補缺口新借的錢）；只看利息負擔，不往下傳</td></tr>
+<tr><td>電力與併網延後</td><td>當年新增的付款有一定比例延後 6、12 或 18 個月</td></tr>
+<tr><td>先進封裝與 HBM 缺口擴大</td><td>加速器出貨少一截，同時新算力裝不滿</td></tr>
+</tbody>
+</table>
+<div class="note">這一區是機械式的比例推算，用來看方向、先後與相對大小，不是預測。你改過的假設與門檻只記在這台瀏覽器，別人打開看到的仍是預設值。目前有債務到期時程的公司 <b id="stD">—</b> 家；<b id="stP">—</b> 筆算力合約中 <b id="stG">—</b> 筆有電力容量資料。</div>
+
 <h2 id="dash">單家 Dashboard 怎麼操作</h2>
 <div class="ops">
 <div><b>切換分頁</b><span>點六個分頁標籤：族譜圖、資金循環、明細表、時間軸、壓力測試、財務快照。</span></div>
@@ -377,10 +417,11 @@ table{display:table}
 <li><b>總網路圖</b>：區塊第一行標「資料輸出」的那一排（「若它出事」、投資簡覽、風險總覽等），以及網路圖工具列的「樞紐排行 CSV」。</li>
 <li><b>單家 Dashboard</b>：每個區塊右上角有一個淡色的 ⬇，滑鼠移到該區塊會變明顯；設定列最右邊的「⬇ 輸出」可輸出整頁全部資料。</li>
 <li>投資簡覽輸出的檔案包含全部排名（不只前 5 大），PNG 則是畫面上看到的前 5 大。</li>
+<li>「付款高峰壓力測試」目前沒有輸出按鈕。需要留存時，把想看的假設與事件選好，再用瀏覽器列印成 PDF。</li>
 </ul>
 
 <h2 id="lights">燈號與風險分數</h2>
-<p class="hint">網站有兩種燈號：每家公司一個的「風險燈號」，和全站八個的「預警指標燈號」。顏色的意思相同，算法不同。</p>
+<p class="hint">網站有三種燈號：每家公司一個的「風險燈號」、全站八個的「預警指標燈號」，以及「付款高峰壓力測試」裡的燈號。顏色的意思相同，算法不同。</p>
 <div class="lights">
 <div class="lt" style="--c:#ef4444"><b>紅燈</b><span>高度風險，或指標已超過警戒線</span></div>
 <div class="lt" style="--c:#eab308"><b>黃燈</b><span>中度風險，或指標接近警戒線</span></div>
@@ -402,6 +443,14 @@ table{display:table}
 <li><b>先看水位</b>：每張卡片有自己的門檻，點卡片上的「ⓘ 燈號規則」可以看到。</li>
 <li><b>再看方向</b>：和上一期比（變動在 3% 以內視為持平）。比上期惡化升一級；紅燈水位但持平，降為黃燈，表示「高檔但沒有再惡化」；比上期改善降一級。</li>
 <li>「承諾下修」與「擔保條件變動」只計人工確認過的事件；文字比對到但還沒確認的，另外列為「待確認」。</li>
+</ul>
+
+<h3>付款高峰壓力測試的燈號</h3>
+<ul>
+<li><b>付款方壓力</b>：當年要付的錢（合約付款加上已建檔的債務到期）占當年推估營收。預設 50% 以上紅燈、15% 以上黃燈。</li>
+<li><b>收款方依賴</b>：當年應收占自己的推估營收。預設 30% 以上紅燈、10% 以上黃燈。</li>
+<li><b>事件影響</b>：事件發生後少收的錢占推估營收。預設 20% 以上嚴重、5% 以上明顯，其餘輕微。</li>
+<li>三組門檻都能在該區頂部的「燈號門檻」調整，另有嚴格與寬鬆兩組可直接套用。這些燈號只用在那一區，不影響公司的風險燈號與預警指標。</li>
 </ul>
 
 <h2 id="legend">符號與顏色對照</h2>
@@ -464,21 +513,41 @@ table{display:table}
 <tr><td>供應商融資</td><td>賣方借錢或提供額度給買方，讓買方有錢買自己的產品</td></tr>
 <tr><td>擔保、殘值擔保</td><td>替別人的借款或租約作保；殘值擔保是保證設備到期時還值一定金額。事情沒發生前不用付錢，但出事時要承擔</td></tr>
 <tr><td>表外</td><td>不列在公司資產負債表上的融資，例如透過專案公司舉債</td></tr>
-<tr><td>缺口</td><td>每年已承諾要付的錢，超過年營收的部分</td></tr>
+<tr><td>缺口</td><td>「循環融資與現金缺口」裡指每年已承諾要付的錢超過年營收的部分；「付款高峰壓力測試」的算法不同，見下表</td></tr>
 <tr><td>穿透</td><td>沿著營收依賴往上追：你持有的公司靠誰付錢，那個付款方又靠誰</td></tr>
 <tr><td>水位</td><td>預警指標當期的數值落在哪一級門檻，還沒考慮與上期相比的方向</td></tr>
 </tbody>
 </table>
 
+<h3>付款高峰壓力測試</h3>
+<table>
+<thead><tr><th>名詞</th><th>意思</th></tr></thead>
+<tbody>
+<tr><td>付款高峰年</td><td>全部付款方已承諾的合約付款加起來最多的那一年</td></tr>
+<tr><td>推估營收</td><td>依頂部選的假設往後推的營收。預設是各家目前的年增率逐年減半、上限 50%，是折衷算法不是預測</td></tr>
+<tr><td>可用比例</td><td>營收中有多少能拿來付這些合約，其餘要付人事與其他成本。預設 50%</td></tr>
+<tr><td>當年缺口</td><td>當年要付的錢，減掉「當年推估營收 × 可用比例」；大於零代表要動用現金或對外找錢</td></tr>
+<tr><td>累計缺口</td><td>從明年起把每年的缺口加總</td></tr>
+<tr><td>現金用完的年份</td><td>累計缺口超過最新現金的那一年；沒有計入新的募資與舉債，代表「不再對外找錢能撐到哪一年」</td></tr>
+<tr><td>還需外部資金</td><td>到試算最後一年為止，累計缺口超過手上現金的部分</td></tr>
+<tr><td>第 1、2、3 層</td><td>第 1 層是直接少收錢的收款方；它們依受損比例減少自己的對外付款，影響到第 2 層，再傳到第 3 層</td></tr>
+<tr><td>股東層、擔保層</td><td>受衝擊公司的股東可能的持股減損，以及對象是受影響公司的擔保；兩者都只是示意，不是估值或法律判斷</td></tr>
+<tr><td>再融資</td><td>債務到期時借新還舊。利率上升時，到期的部分要用新的利率重借</td></tr>
+<tr><td>浮動利率部位</td><td>利率會隨市場變動的借款，利率一升利息馬上增加</td></tr>
+<tr><td>GW（吉瓦）</td><td>資料中心的電力容量單位，1 GW＝1,000 MW。合約付款能不能如期發生，要看對應的容量有沒有通電</td></tr>
+</tbody>
+</table>
+
 <h2 id="data">資料來源與更新</h2>
 <div class="upd">
-<div style="--c:#22c55e"><b>每週自動更新</b><ul><li>上市持股的現值（股數 × 最新收盤價）</li><li>各家的市值</li><li>歷史走勢多一筆紀錄</li></ul></div>
-<div style="--c:#eab308"><b>財報後人工更新</b><ul><li>營收、現金、資本支出、成長率</li><li>「財報日曆」提醒哪一週要重查</li><li>「資料新鮮度」會把放太久的數字轉紅</li></ul></div>
-<div style="--c:#38bdf8"><b>查證後才寫入</b><ul><li>新的投資、合約、擔保與人事異動</li><li>自動檢查到的新消息先列「待人工確認」</li><li>查證有來源後才併入正式資料</li></ul></div>
+<div style="--c:#22c55e"><b>每週自動更新</b><ul><li>上市持股的現值（股數 × 最新收盤價）</li><li>各家的市值</li><li>各家的新動態檢查（列為待確認）</li><li>燈號變動通知</li><li>歷史走勢多一筆紀錄</li></ul></div>
+<div style="--c:#eab308"><b>財報後人工更新</b><ul><li>營收、現金、資本支出、成長率</li><li>債務到期時程與浮動利率部位</li><li>「財報日曆」提醒哪一週要重查</li><li>「資料新鮮度」會把放太久的數字轉紅</li></ul></div>
+<div style="--c:#38bdf8"><b>查證後才寫入</b><ul><li>新的投資、合約、擔保與人事異動</li><li>算力合約的電力容量、實體瓶頸現況</li><li>自動檢查到的新消息先列「待人工確認」</li><li>查證有來源後才併入正式資料</li></ul></div>
 </div>
 <ul>
 <li><b>資料截止日</b>：每頁標題下方都有標示；目前全站最新為 <b id="asOf"></b>。</li>
-<li><b>更新時間</b>：每週一早上重建全部頁面並做測試，通過才發布。</li>
+<li><b>更新時間</b>：每週一早上 8 點多（台北時間）自動更新現值、檢查新動態、重建全部頁面並做測試，通過才發布。</li>
+<li><b>付款高峰壓力測試</b>：沒有另外的資料來源，全部由各家資料檔的合約、營收、現金、債務到期算出來，資料更新後自動跟著變。</li>
 <li><b>來源</b>：每個節點、指標、事件、循環都附原始連結。沒有來源的數字不會放上來。</li>
 <li><b>說法分歧時並列</b>：不同來源數字不同時，兩種都寫出來，並記在「資料校驗紀錄」。</li>
 </ul>
@@ -488,13 +557,15 @@ table{display:table}
 <li>未上市公司的財務數字多來自媒體報導，不是經審計的財報。</li>
 <li>各家年營收一律採「最近四季合計」，基準日是最近一季的季底，各家不完全同日。成長很快的公司（例如 Anthropic、OpenAI、SpaceX、CoreWeave），這個數字會明顯低於最新一季乘以 4，所以「承諾支出是營收的幾倍」會比年化算法高。</li>
 <li>未上市或沒有季報的公司（OpenAI、ByteDance）有一段營收是推算值，頁面會標「含推算」。</li>
-<li>通膨與負債分數裡的資本支出用最近四季實際數，與營收同期間；Broadcom、Samsung、SK hynix、ByteDance、CoreWeave 因缺少完整四季數字，仍用部分期間或年度預算，依據欄會寫明。Microsoft 的資本支出含融資租賃。</li>
-<li>OpenAI、Anthropic、SpaceX、Palantir 的地緣面向標為「不適用」，不計入總分。</li>
+<li>通膨與負債分數裡的資本支出用最近四季的現金支付數，與營收同期間。例外：Broadcom 有一季是估計值；ByteDance 只有年度預算，兩種說法並列；CoreWeave 用公司口徑，含尚未付現的部分。各家的依據欄會寫明。</li>
+<li>地緣政治面向不是每家都算得出來：<span id="geoNA">部分公司</span>標為「不適用」，<span id="geoTB">部分公司</span>標為「待補」，都不計入總分；<span id="geoUB">部分公司</span>沒有揭露中國營收，改用所屬區域的占比當上限估計。</li>
 <li>晶片商來自被投資公司的營收、沒有逐年表的合約付款分布、預警指標的門檻，都含有整理者的假設，頁面上會標明「估計」或「假設」。</li>
 <li>合約與承諾金額是多年期總額或上限，不等於已經付出的錢。</li>
 <li>同一交易對手是用名稱與代號自動合併的，可能仍有少數未合併或誤合併。</li>
 <li>跨公司的資金閉環只能從已建檔的節點接起來，沒有建檔的關係不會出現。</li>
 <li>「若它出事」的影響程度是依已揭露金額算出的占比，分母只含有揭露金額的節點。</li>
+<li>付款高峰壓力測試的未來營收是依假設推估的，不是預測；結論對假設很敏感，引用時請一併寫出用的是哪一組假設。</li>
+<li>付款高峰壓力測試只納入有揭露年期或每年金額的合約；債務到期只有部分公司建檔，其中有些是去年底的版本，所以是下限；多數算力合約沒有揭露電力容量。</li>
 </ul>
 <div class="note">本網站為公開資訊的整理，<b>不是投資建議</b>。做任何決定前，請以各公司的正式公告與申報文件為準。</div>
 
@@ -502,6 +573,10 @@ table{display:table}
 <div class="faq">
 <details><summary>網站說更新了，我看到的還是舊的</summary><p>網站有大約 10 分鐘的快取。電腦按 Ctrl+F5（Mac 按 Cmd+Shift+R）強制重新整理；手機請下拉重新整理，或關掉分頁再開。</p></details>
 <details><summary>以前看得到的區塊不見了</summary><p>總網路圖的區塊預設是收合的，只展開「本期結論、預警指標、關係網路圖」。點標題展開，或按右上角「全部展開」。你展開過的區塊下次會維持展開。</p></details>
+<details><summary>「付款時程」「到期事項」「情境試算」去哪了？</summary><p>三個區塊已合併成「付款高峰壓力測試」。舊的書籤與連結會自動導到新區塊。原本的付款堆疊圖在第 1 區，未解除的擔保在第 6 區，事件試算在第 5 區，而且從三種事件增加到十種。</p></details>
+<details><summary>壓力測試的缺口，和「循環融資與現金缺口」的數字不一樣</summary><p>兩邊的算法不同。「循環融資與現金缺口」用目前的年營收，看每年承諾支出超過營收多少。「付款高峰壓力測試」逐年計算，營收會依假設成長，而且只把營收的一部分（預設 50%）算作可以拿來付款。想看最保守的結果，把壓力測試的未來營收改成「維持目前營收」。</p></details>
+<details><summary>我改了壓力測試的假設，別人看到的會跟著變嗎？</summary><p>不會。假設與燈號門檻只記在你這台瀏覽器，別人打開看到的是預設值。按「還原預設」可以回到原樣。</p></details>
+<details><summary>我收到 GitHub 寄來的「燈號變動」信，那是什麼？</summary><p>每週更新後如果有公司的風險燈號改變，系統會在 repo 開一則 Issue，GitHub 會寄信通知 repo 擁有者。同一批變動只會通知一次。詳細原因請看總網路圖的「變動紀錄」。</p></details>
 <details><summary>網路圖線太多，看不清楚</summary><p>三個做法：滑鼠移到一家公司上，只會亮出它的線；勾選「只看前 10 大樞紐」；或把「顯示交易對手」改成「≥3 個實體」。</p></details>
 <details><summary>為什麼這家公司是紅燈？</summary><p>到「風險總覽」選那家公司。總分 45 分以上是紅燈；如果總分不到 45 卻是紅燈，是因為有某個面向達 85 分觸發了「單項警示」，卡片上會寫是哪一項。</p></details>
 <details><summary>這裡的營收和新聞上看到的不一樣</summary><p>全站的年營收是「最近四季合計」，不是會計年度數字，也不是最新一季乘以 4。基準日寫在「資料新鮮度」表。未上市公司的數字來自媒體報導，會標「含推算」。</p></details>
@@ -522,11 +597,16 @@ table{display:table}
 </div>
 <footer>使用者指引由建置程式自動產生，公司清單會隨資料更新。本頁為資訊整理，非投資建議。</footer>
 <script>
-const G={"asOf": "2026-11-27", "ents": [{"entity": "Amazon", "ticker": "AMZN", "accent": "#ff9900", "file": "Amazon_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 12}, {"entity": "AMD", "ticker": "AMD", "accent": "#ed1c24", "file": "AMD_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 26}, {"entity": "Anthropic", "ticker": "ANT", "accent": "#d97757", "file": "Anthropic_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 25}, {"entity": "Apple", "ticker": "AAPL", "accent": "#a3a3a3", "file": "Apple_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 12}, {"entity": "Broadcom", "ticker": "AVGO", "accent": "#ef4444", "file": "Broadcom_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 11}, {"entity": "ByteDance 字節跳動", "ticker": "未上市", "accent": "#fe2c55", "file": "ByteDance_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 19}, {"entity": "CATL 寧德時代", "ticker": "300750.SZ / 3750.HK", "accent": "#00a0e9", "file": "CATL_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 33}, {"entity": "CoreWeave", "ticker": "CRWV", "accent": "#3b82f6", "file": "CoreWeave_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 15}, {"entity": "Google（Alphabet）", "ticker": "GOOGL", "accent": "#4285f4", "file": "Google_Alphabet_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 26}, {"entity": "Intel", "ticker": "INTC", "accent": "#0071c5", "file": "Intel_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 18}, {"entity": "Meta", "ticker": "META", "accent": "#0866ff", "file": "Meta_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 25}, {"entity": "MGX", "ticker": "未上市（阿布達比）", "accent": "#10b981", "file": "MGX_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 14}, {"entity": "Microsoft", "ticker": "MSFT", "accent": "#00a4ef", "file": "Microsoft_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 13}, {"entity": "MediaTek 聯發科", "ticker": "2454.TW", "accent": "#f39800", "file": "MediaTek_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 16}, {"entity": "NVIDIA", "ticker": "NVDA", "accent": "#76b900", "file": "NVIDIA_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 46}, {"entity": "OpenAI", "ticker": "未上市", "accent": "#10a37f", "file": "OpenAI_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 22}, {"entity": "Oracle", "ticker": "ORCL", "accent": "#f80000", "file": "Oracle_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 14}, {"entity": "Palantir", "ticker": "PLTR", "accent": "#a3a3a3", "file": "Palantir_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 14}, {"entity": "PIF", "ticker": "未上市（沙烏地）", "accent": "#16a34a", "file": "PIF_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 12}, {"entity": "Samsung", "ticker": "005930.KS", "accent": "#2563eb", "file": "Samsung_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 10}, {"entity": "SK hynix", "ticker": "000660.KS／SKHY", "accent": "#f97316", "file": "SK_hynix_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 12}, {"entity": "SoftBank Group 軟銀集團", "ticker": "9984.T", "accent": "#e6b800", "file": "SoftBank_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 18}, {"entity": "SpaceX", "ticker": "SPCX", "accent": "#22d3ee", "file": "SpaceX_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 20}, {"entity": "Tesla", "ticker": "TSLA", "accent": "#e82127", "file": "Tesla_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 9}, {"entity": "TSMC 台積電", "ticker": "2330／TSM", "accent": "#e11d48", "file": "TSMC_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 16}, {"entity": "Unitree 宇樹科技", "ticker": "688836.SH", "accent": "#22c55e", "file": "Unitree_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 28}]};
+const G={"asOf": "2026-11-27", "ents": [{"entity": "Amazon", "ticker": "AMZN", "accent": "#ff9900", "file": "Amazon_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 12}, {"entity": "AMD", "ticker": "AMD", "accent": "#ed1c24", "file": "AMD_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 26}, {"entity": "Anthropic", "ticker": "ANT", "accent": "#d97757", "file": "Anthropic_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 25}, {"entity": "Apple", "ticker": "AAPL", "accent": "#a3a3a3", "file": "Apple_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 12}, {"entity": "Broadcom", "ticker": "AVGO", "accent": "#ef4444", "file": "Broadcom_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 11}, {"entity": "ByteDance 字節跳動", "ticker": "未上市", "accent": "#fe2c55", "file": "ByteDance_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 19}, {"entity": "CATL 寧德時代", "ticker": "300750.SZ / 3750.HK", "accent": "#00a0e9", "file": "CATL_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 33}, {"entity": "CoreWeave", "ticker": "CRWV", "accent": "#3b82f6", "file": "CoreWeave_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 15}, {"entity": "Google（Alphabet）", "ticker": "GOOGL", "accent": "#4285f4", "file": "Google_Alphabet_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 26}, {"entity": "Intel", "ticker": "INTC", "accent": "#0071c5", "file": "Intel_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 18}, {"entity": "Meta", "ticker": "META", "accent": "#0866ff", "file": "Meta_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 25}, {"entity": "MGX", "ticker": "未上市（阿布達比）", "accent": "#10b981", "file": "MGX_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 14}, {"entity": "Microsoft", "ticker": "MSFT", "accent": "#00a4ef", "file": "Microsoft_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 13}, {"entity": "MediaTek 聯發科", "ticker": "2454.TW", "accent": "#f39800", "file": "MediaTek_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 16}, {"entity": "NVIDIA", "ticker": "NVDA", "accent": "#76b900", "file": "NVIDIA_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 46}, {"entity": "OpenAI", "ticker": "未上市", "accent": "#10a37f", "file": "OpenAI_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 22}, {"entity": "Oracle", "ticker": "ORCL", "accent": "#f80000", "file": "Oracle_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 14}, {"entity": "Palantir", "ticker": "PLTR", "accent": "#a3a3a3", "file": "Palantir_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 14}, {"entity": "PIF", "ticker": "未上市（沙烏地）", "accent": "#16a34a", "file": "PIF_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 12}, {"entity": "Samsung", "ticker": "005930.KS", "accent": "#2563eb", "file": "Samsung_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 10}, {"entity": "SK hynix", "ticker": "000660.KS／SKHY", "accent": "#f97316", "file": "SK_hynix_Ecosystem_Capital_Map.html", "asOf": "2026-11-27", "nodes": 12}, {"entity": "SoftBank Group 軟銀集團", "ticker": "9984.T", "accent": "#e6b800", "file": "SoftBank_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 18}, {"entity": "SpaceX", "ticker": "SPCX", "accent": "#22d3ee", "file": "SpaceX_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 20}, {"entity": "Tesla", "ticker": "TSLA", "accent": "#e82127", "file": "Tesla_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 9}, {"entity": "TSMC 台積電", "ticker": "2330／TSM", "accent": "#e11d48", "file": "TSMC_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 16}, {"entity": "Unitree 宇樹科技", "ticker": "688836.SH", "accent": "#22c55e", "file": "Unitree_Ecosystem_Capital_Map.html", "asOf": "2026-11-26", "nodes": 28}], "nSecs": 22, "stress": {"flows": 21, "pw": 15, "gw": 10, "debt": 10}, "geo": {"na": ["Anthropic", "MGX", "OpenAI", "Palantir", "PIF", "SpaceX"], "tb": ["CATL 寧德時代", "SoftBank Group 軟銀集團"], "ub": ["Amazon", "Google（Alphabet）", "Oracle"]}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 if(G){
  document.getElementById('sub').textContent=`涵蓋 ${G.ents.length} 家公司的 Dashboard 與 1 張總網路圖｜資料截至 ${G.asOf}`;
  document.getElementById('nEnt').textContent=G.ents.length;
+ // 會隨資料變動的數字：區塊數、壓力測試的合約與資料筆數、地緣面向的公司名單
+ const put=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null&&v!=='')el.textContent=v};
+ if(G.nSecs)put('nRest',G.nSecs-3);
+ if(G.stress){put('stF',G.stress.flows);put('stD',G.stress.debt);put('stP',G.stress.pw);put('stG',G.stress.gw)}
+ if(G.geo){put('geoNA',(G.geo.na||[]).join('、'));put('geoTB',(G.geo.tb||[]).join('、'));put('geoUB',(G.geo.ub||[]).join('、'))}
  document.getElementById('asOf').textContent=G.asOf;
  document.getElementById('ents').innerHTML=G.ents.map(e=>`<a class="ent" style="--c:${esc(e.accent)}" href="${esc(e.file)}" target="_blank" rel="noopener" title="在新分頁開啟 ${esc(e.entity)} 的 Dashboard"><b>${esc(e.entity)}</b><small>${esc(e.ticker||'')}・${e.nodes} 個節點・截至 ${esc(e.asOf)} ↗</small></a>`).join('');
 }
@@ -549,13 +629,13 @@ if(G){
    ['cyc','跨實體資金閉環','錢有沒有在幾家之間繞圈','自動找出 2–4 個環節的資金循環，標出金額最小的一段。'],
    ['cmp','多實體比較','兩三家並排比','勾選 2–3 家並排，金額只在同口徑內比較。'],
    ['chk','跨實體一致性檢查','兩邊記的金額對不對得上','同一筆關係在不同 Dashboard 的金額是否一致；有差異的會附說明。']]],
-  ['看風險與錢','誰撐得住、錢從哪來、什麼時候要付',[
+  ['看風險與錢','誰的風險高、撐不撐得住、錢從哪來',[
    ['risk','風險總覽','每家公司的燈號與 11 個面向','左邊是總風險值、紅黃綠燈與排名，中間是雷達圖，右邊是主要風險來源與各面向權重，下方是全部公司的燈號一覽（點選可切換）。'],
    ['cash','循環融資與現金缺口','每年要付多少、付不付得出來','把多年期合約換算成每年金額：被投資方每年回頭付多少、占營收多少、缺口多大、現金或近期募資可以支應幾年。晶片商來自被投資公司的營收若未揭露，以估計區間列出並附假設。'],
-   ['stress','付款高峰壓力測試','哪一年最吃緊、誰付不出來、出事時誰受影響','把各年度已承諾的付款，和付款方的推估營收與手上現金放在一起比：標出高峰年、各家的資金缺口與現金用完的年份。可選十種事件（募資關閉、付不出錢、延後完工、削減資本支出、出口管制、利率上升、電力延後、晶片不足等），看損失一層一層傳到誰身上。頂部的假設與燈號門檻都可以調整。'],
    ['val','估值與風險','貴不貴，和風險對不對得上','市值相對年營收的倍數對照風險分數，以中位數切成四個位置。'],
    ['fs','資金來源結構','錢是借的還是募的','近 24 個月的募資與舉債，分成私募信貸與表外、其他借款、可轉債、公開債券、股權五類。']]],
-  ['做推演','如果某件事發生會怎樣',[
+  ['做推演','什麼時候最吃緊、如果某件事發生會怎樣',[
+   ['stress','付款高峰壓力測試','哪一年最吃緊、誰付不出來、出事時誰受影響','把各年度已承諾的付款，和付款方的推估營收與手上現金放在一起比：標出高峰年、各家的資金缺口與現金用完的年份。可選十種事件，看損失一層一層傳到誰身上，以及股東與擔保方。另附各家債務到期、算力合約的電力容量與未解除的擔保。頂部的假設與燈號門檻都可以調整。'],
    ['mine','我的曝險','我的持股實際押在誰身上','輸入持有的公司與金額，依營收依賴往上追三層。資料只存在瀏覽器，不會上傳。'],
    ['his','歷史對照','和 2000 年電信泡沫比','當年電信設備商的供應商融資比率，與現在 AI 供應商的擔保與融資上限並列。'],
    ['phy','實體瓶頸','錢到位了會不會蓋不出來','變壓器交期、併網排隊、燃氣渦輪、先進封裝、高頻寬記憶體五個環節的現況（人工維護），每張卡片列出受影響的公司。不計入風險分數。'],

@@ -1,11 +1,43 @@
-# 投資生態圈族譜 Dashboard（20 家＋跨實體總網路圖）
+# 投資生態圈族譜 Dashboard（26 家＋跨實體總網路圖）
 
-- 網址：https://maxtrader0207.github.io/investment-ecosystem-map/ （自動轉到總網路圖，各家 Dashboard 從圖上點進去）
-- `data/<slug>/data.json`：各家主資料（人工維護，唯一真實來源）
-- `docs/`：產出的頁面（GitHub Pages），含 `guide.html` 使用者指引與網站功能地圖
-- `guide_template.html`：使用者指引的版型；`build_network.py` 會連同總網路圖一起產生 `docs/guide.html`，公司清單自動更新
-- `build.py`／`template.html`：單家 Dashboard 建置；`build_network.py`／`network_template.html`：總網路圖、一致性檢查與資金閉環偵測
-- `update_prices.py`、`check_updates.py`、`test_all.py`：每週流程用的現值更新、新動態檢查、全頁面測試
+## 網址
+- 總網路圖（主頁）：https://maxtrader0207.github.io/investment-ecosystem-map/Ecosystem_Network_Map.html
+- 使用者指引（含網站功能地圖）：https://maxtrader0207.github.io/investment-ecosystem-map/guide.html
+- 根網址 https://maxtrader0207.github.io/investment-ecosystem-map/ 會自動轉到總網路圖；各家 Dashboard 從圖上點進去
+
+## 網站有什麼
+- **總網路圖**：22 個區塊，包含本期結論、預警指標、關係網路圖、風險總覽、循環融資與現金缺口、付款高峰壓力測試、我的曝險、估值與風險、實體瓶頸、變動紀錄、跨實體一致性檢查等
+- **單家 Dashboard**：每家公司一頁，六個分頁（族譜圖、資金循環、明細表、時間軸、壓力測試、財務快照）
+- **使用者指引**：操作方式、燈號規則、名詞、限制與常見問題
+
+## 檔案地圖
+| 路徑 | 用途 |
+|---|---|
+| `data/<slug>/data.json` | 各家主資料（人工維護，唯一真實來源）；含節點、來源、財務、債務到期（`dues`、`debt`）、算力合約的電力容量（節點的 `pw`、`gw`） |
+| `data/<slug>/pending.json` | 每週自動檢查到、還沒查證的新動態 |
+| `data/extras.json` | 人工維護的補充資料：實體瓶頸、AI 相關營收等 |
+| `data/changelog.json` | 每期的變動紀錄 |
+| `docs/` | 產出的頁面（GitHub Pages 的來源） |
+| `template.html`、`build.py` | 單家 Dashboard 的範本與建置 |
+| `network_template.html`、`build_network.py` | 總網路圖的範本與建置（一致性檢查、資金閉環、風險分數都在這裡算） |
+| `stress_module.html` | 付款高峰壓力測試的模組，建置時放進總網路圖 |
+| `stress_src/` | 壓力測試的原始檔（`stress_standalone.html`）與轉換腳本（`embed.py`） |
+| `guide_template.html` | 使用者指引的範本；公司清單與部分數字由建置自動填入 |
+| `update_prices.py`、`check_updates.py`、`notify_changes.py` | 每週流程：更新現值、檢查新動態、燈號變動時開 Issue 通知 |
+| `test_all.py` | 開啟每一頁做瀏覽器測試，有錯就不發布 |
+| `.github/workflows/ecomap-weekly.yml` | 每週一 08:17（台北）自動執行 |
+
+## 常用指令
+```bash
+# 重建一家公司
+python3 build.py data/nvidia/data.json template.html docs/NVIDIA_Ecosystem_Capital_Map.html
+# 重建總網路圖與使用者指引
+python3 build_network.py network_template.html docs/Ecosystem_Network_Map.html "data/*/data.json"
+# 改了壓力測試的原始檔之後，重新產生模組
+python3 stress_src/embed.py stress_src/stress_standalone.html stress_module.html
+# 測試全部頁面
+python3 test_all.py docs
+```
 
 本專案為資訊整理，非投資建議。
 
@@ -16,7 +48,7 @@
 每週一自動搜尋各實體在資料截止日之後的新交易與公告，寫進 `data/<slug>/pending.json`，重建 Dashboard。新動態會出現在「投資委員會摘要」的「🔔 待人工確認」，**不會自動改正式資料**。
 
 ## 設定步驟
-1. 建一個 repo，放入：`template.html`、`build.py`、`network_template.html`、`build_network.py`（從 skill 取出）、`check_updates.py`、`.github/workflows/ecomap-weekly.yml`。
+1. 建一個 repo，放入：`template.html`、`build.py`、`network_template.html`、`build_network.py`（從 skill 取出）、`stress_module.html` 與 `guide_template.html`（不在 skill 裡，從本 repo 取得）、`check_updates.py`、`.github/workflows/ecomap-weekly.yml`。
 2. 每家實體一個資料夾：`data/intel/data.json`、`data/meta/data.json`……；輸出放 `docs/`，GitHub Pages 指向 `docs/`。
 3. 到 repo 的 Settings → Secrets → Actions 新增 `ANTHROPIC_API_KEY`。
 4. 到 Actions 分頁手動執行一次「投資生態圈每週檢查」確認可用。
@@ -41,7 +73,7 @@
 - 一致性檢查新增「單邊」：一方有記金額關係、另一方完全沒有對應節點。
 
 ## 放上 GitHub Pages（不用再下載 zip）
-1. 把整個資料夾推到一個 repo（`docs/`、`data/`、四個建置檔、`.github/workflows/`）。
+1. 把整個資料夾推到一個 repo（`docs/`、`data/`、建置檔與範本、`stress_module.html`、`.github/workflows/`）。
 2. repo 的 Settings → Pages → Source 選「Deploy from a branch」，Branch 選 `main`、資料夾選 `/docs`。
 3. 網址是 `https://<帳號>.github.io/<repo>/`；`docs/index.html` 會自動轉到總網路圖，各家 Dashboard 從總網路圖點進去。
 4. 之後每週一的流程會自動更新現值、檢查新動態、重建並提交 `docs/`，頁面跟著更新。
