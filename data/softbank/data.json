@@ -238,6 +238,10 @@
   "sb_retail": [
    "Bloomberg｜SoftBank ¥1 兆零售債利差擴大至約 229 bp（2026-11-27）",
    "https://www.bloomberg.com/news/articles/2026-11-27/softbank-group-s-1-trillion-retail-bond-shows-more-credit-risk"
+  ],
+  "sbg_nav": [
+   "SoftBank Group IR｜NAV 與 LTV（2026-09-30）：合併淨有息負債 ¥25.04 兆、SBG 單體淨負債 ¥11.30 兆、LTV 15.9%",
+   "https://group.softbank/en/news/ir/20261110_1"
   ]
  },
  "categories": [
@@ -1537,13 +1541,14 @@
   }
  ],
  "debt": {
-  "total": null,
+  "total": 167,
   "asOf": "2026-09-30",
   "float": 35.0,
   "after": null,
   "afterY": null,
-  "note": "浮動利率部位以兩筆股票擔保貸款估計：Arm 股票擔保貸款額度 $250 億，加上 OpenAI 持股擔保貸款 $100 億（洽談時的定價約 SOFR＋4.25%）。實際動用金額與集團完整的債券到期表未建檔，所以是粗估",
+  "note": "總額為「合併淨有息負債」¥25.04 兆（已扣現金，含子公司；公司 IR 口徑），以約 150 日圓兌 1 美元粗略換算約 $1,670 億，未扣現金的總額與完整到期表未取得。SBG 單體調整後淨負債 ¥11.30 兆、LTV 15.9%。浮動利率部位以兩筆股票擔保貸款估計：Arm 股票擔保貸款額度 $250 億，加上 OpenAI 持股擔保貸款 $100 億（洽談時的定價約 SOFR＋4.25%）。實際動用金額與集團完整的債券到期表未建檔，所以是粗估",
   "src": [
+   "sbg_nav",
    "cb_bridge",
    "tnw_ml",
    "yh_ml"

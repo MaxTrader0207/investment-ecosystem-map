@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Tesla",
   "ticker": "TSLA",
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "tz": "台北",
   "accent": "#e82127",
   "centerLabel": "資本中樞",
@@ -169,6 +169,10 @@
   "debt_q3": [
    "sec-api.io｜Tesla 2026 Q3 財報分析：債務與融資額度（2026-10-25）",
    "https://sec-api.io/insights/financial-analysis-of-tesla-tsla-q3-2026-earnings"
+  ],
+  "mg_wsj": [
+   "Cointelegraph（引 WSJ）｜SpaceX 與 Tesla 可能在年底前後達成全股票合併協議（2026-11-30）",
+   "https://cointelegraph.com/news/spacex-tesla-merger-could-come-as-early-as-year-end-wsj"
   ]
  },
  "categories": [
@@ -864,6 +868,15 @@
    "cat": "supply",
    "src": [
     "emag_tr"
+   ]
+  },
+  {
+   "d": "2026-11-29",
+   "t": "WSJ：接近全股票合併協議，可能年底前後敲定",
+   "x": "WSJ 報導雙方可能在年底或之後不久達成全股票合併協議，也可能拖更久；換股比例仍在談，尚未簽約。SpaceX 市值約 $1.8 兆、Tesla 約 $1.6 兆。歐盟與中國的審查、Tesla 需過半已發行股份同意是主要關卡。兩家公司未對報導表示意見。",
+   "cat": "gov",
+   "src": [
+    "mg_wsj"
    ]
   }
  ],

@@ -2,7 +2,7 @@
  "meta": {
   "entity": "SK hynix",
   "ticker": "000660.KS／SKHY",
-  "asOf": "2026-11-27",
+  "asOf": "2026-11-30",
   "tz": "台北",
   "accent": "#f97316",
   "centerLabel": "HBM 中樞",
@@ -142,6 +142,10 @@
   "debt_q3": [
    "SK hynix｜2026 Q3 業績：借款 15.8 兆韓元、淨現金 98.7 兆韓元（2026-10-28）",
    "https://news.skhynix.com/en/q3-2026-business-results/"
+  ],
+  "skh_ret": [
+   "Investing.com｜SK hynix：庫藏股每日買進量加倍至 70 萬股，第三季股息基準日 11/30（2026-11-30）",
+   "https://ph.investing.com/news/stock-market-news/why-is-sk-hynix-stock-surging-today-93CH-2724940"
   ]
  },
  "categories": [
@@ -787,6 +791,15 @@
    "src": [
     "nv9m",
     "geo9m"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "第三季股息基準日；庫藏股每日買進量加倍",
+   "x": "第三季每股現金股息 20,000 韓元，基準日 11/30，合計約 14.1 兆韓元；庫藏股每日委託量由約 35 萬股加倍到 70 萬股。屬股東回饋，不涉及新的投資或合約。",
+   "cat": "gov",
+   "src": [
+    "skh_ret"
    ]
   }
  ],

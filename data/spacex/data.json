@@ -2,7 +2,7 @@
  "meta": {
   "entity": "SpaceX",
   "ticker": "SPCX",
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "tz": "台北",
   "accent": "#22d3ee",
   "centerLabel": "資本中樞",
@@ -274,6 +274,10 @@
   "cx_gspx": [
    "Reuters（The Star 轉載）｜SpaceX 與 Google 算力合約：2026/12/31 後任一方可 90 天通知終止（2026-06-06）",
    "https://www.thestar.com.my/tech/tech-news/2026/06/06/spacex-signs-cloud-deal-with-google"
+  ],
+  "mg_wsj": [
+   "Cointelegraph（引 WSJ）｜SpaceX 與 Tesla 可能在年底前後達成全股票合併協議（2026-11-30）",
+   "https://cointelegraph.com/news/spacex-tesla-merger-could-come-as-early-as-year-end-wsj"
   ]
  },
  "categories": [
@@ -1394,6 +1398,15 @@
    "cat": "gov",
    "src": [
     "spec_247"
+   ]
+  },
+  {
+   "d": "2026-11-29",
+   "t": "WSJ：接近全股票合併協議，可能年底前後敲定",
+   "x": "WSJ 報導雙方可能在年底或之後不久達成全股票合併協議，也可能拖更久；換股比例仍在談，尚未簽約。SpaceX 市值約 $1.8 兆、Tesla 約 $1.6 兆。歐盟與中國的審查、Tesla 需過半已發行股份同意是主要關卡。兩家公司未對報導表示意見。",
+   "cat": "gov",
+   "src": [
+    "mg_wsj"
    ]
   }
  ],

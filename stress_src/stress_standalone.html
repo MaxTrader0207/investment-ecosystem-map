@@ -65,7 +65,7 @@ ul.note{margin:6px 0 0;padding-left:1.3em;color:var(--muted);font-size:13.5px;li
 <div class="page">
 <h1>付款高峰壓力測試<small>模板預覽 v4</small></h1>
 <div class="sub" id="sub"></div>
-<div class="bx" id="bx" hidden><span class="hint">資料輸出</span><button type="button" data-x="Excel" title="全部表格，每張表一個工作表">Excel</button><button type="button" data-x="CSV" title="全部表格放在同一個檔案，適合匯入其他程式">CSV</button><button type="button" data-x="JSON" title="含假設、結論與全部表格">JSON</button><button type="button" data-x="Markdown" title="結論、資金缺口與事件分層，適合貼到筆記">Markdown</button><span class="hint">依目前的假設、年度與事件輸出</span></div>
+<div class="bx" id="bx" hidden><span class="hint">資料輸出</span><button type="button" data-x="Excel" title="全部表格，每張表一個工作表">Excel</button><button type="button" data-x="CSV" title="全部表格放在同一個檔案，適合匯入其他程式">CSV</button><button type="button" data-x="JSON" title="含假設、結論與全部表格">JSON</button><button type="button" data-x="PNG" title="把整個壓力測試畫面存成圖片（依目前的假設、年度與事件）">PNG</button><button type="button" data-x="Markdown" title="結論、資金缺口與事件分層，適合貼到筆記">Markdown</button><span class="hint">依目前的假設、年度與事件輸出</span></div>
 
 <div class="assume"><b>假設（改了以下全部重算）</b>
  <label>未來營收 <select id="gs"><option value="flat">維持目前營收（最保守）</option><option value="d50" selected>各家年增率逐年減半（上限 50%）</option><option value="d100">各家年增率逐年減半（上限 100%）</option><option value="u15">全部每年 +15%</option><option value="u30">全部每年 +30%</option></select></label>
@@ -130,7 +130,7 @@ const E=D.E,F=D.F,$=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"
 const nm=k=>E[k]?E[k].n:k, bn=v=>v==null?'—':(v>=1?'$'+Math.round(v*10).toLocaleString()+'億':'$'+(v*10).toFixed(1)+'億');
 const pct=r=>r==null?'—':(r*100>=1000?Math.round(r*100).toLocaleString():(r*100).toFixed(r<.1?1:0))+'%';
 const Y0=+D.asOf.slice(0,4), YS=[]; for(let y=Y0-1;y<=Y0+7;y++)YS.push(y); const FUT=YS.filter(y=>y>Y0), YE=YS[YS.length-1];
-let Y, TAB='P', GM=null, CXM=null;
+let Y, TAB='P', GM=null, CXM=null;const CADJ={};
 const TH0={std:{p:[50,15],r:[30,10],h:[20,5]},strict:{p:[30,10],r:[20,5],h:[10,3]},loose:{p:[100,30],r:[50,20],h:[30,10]}};let TH=JSON.parse(JSON.stringify(TH0.std));
 // —— 金額：一筆合約在某一年要付多少 ——
 // 有逐年表→照表；有總額與年期→平均攤提（或前低後高：權重 1,2,3…）；只有「目前每年金額」→假設維持不變
@@ -152,7 +152,7 @@ function rev(k,y){const e=E[k];if(!e||!e.rev)return null;const n=Math.max(0,y-Y0
 const AV=()=>+$('#av').value;
 // 當年缺口＝要付的錢 −（營收 × 可用比例）；累計缺口超過手上現金的那一年，就是需要外部資金的年份
 const gapY=(k,y)=>{const r=rev(k,y);return r==null?null:Math.max(0,need(k,y)-r*AV())};
-function runway(k){const e=E[k];if(!e||!e.rev)return null;let cum=0,dry=null;FUT.forEach(y=>{cum+=gapY(k,y);if(dry==null&&e.cash!=null&&cum>e.cash)dry=y});
+function runway(k){const e0=E[k];if(!e0||!e0.rev)return null;const e=CADJ[k]&&e0.cash!=null?Object.assign({},e0,{cash:Math.max(0,e0.cash+CADJ[k])}):e0;let cum=0,dry=null;FUT.forEach(y=>{cum+=gapY(k,y);if(dry==null&&e.cash!=null&&cum>e.cash)dry=y});
  return {cum,dry,cash:e.cash,ext:e.cash!=null?Math.max(0,cum-e.cash):null,first:FUT.find(y=>gapY(k,y)>0)||null,cashLeft:y=>e.cash==null?0:Math.max(0,e.cash-FUT.filter(z=>z<y).reduce((a,z)=>a+gapY(k,z),0))}}
 const ratio=(k,y)=>{const r=rev(k,y);return r?need(k,y)/r:null}, lv=r=>r==null?0:r*100>=TH.p[0]?3:r*100>=TH.p[1]?2:1, dl=r=>r==null?0:r*100>=TH.r[0]?3:r*100>=TH.r[1]?2:1, LV=['資料不足','低','中','高'];
 const PAL=['#a78bfa','#38bdf8','#fb923c','#f472b6','#2dd4bf','#facc15','#94a3b8'];
@@ -246,6 +246,7 @@ function cascade(){const ev=$('#ev').value,h=+$('#sev').value,X=$('#who').value;
 function summary(sched,G){const pr=payers.map(k=>({k,t:need(k,PEAK)})).filter(x=>x.t>0).sort((a,b)=>b.t-a.t),all=pr.reduce((a,x)=>a+x.t,0),hiY=YS.filter(y=>yTot(y)>=yTot(PEAK)*.8);
  const ext=G.filter(x=>x.w&&x.w.ext>0).sort((a,b)=>a.w.dry-b.w.dry),extT=ext.reduce((a,x)=>a+x.w.ext,0),dep=payees.map(k=>({k,r:rev(k,PEAK)?inn(k,PEAK)/rev(k,PEAK):null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r)[0];
  const cur=yTot(Y0),nx=yTot(Y0+1);
+ const cashK=payers.map(k=>({k,w:runway(k)})).filter(x=>x.w&&x.w.ext>0).sort((a,b)=>b.w.ext-a.w.ext).map(x=>x.k)[0],cashAdj=(D.cashAdj&&D.cashAdj[cashK])||[[50,'多 $500 億'],[100,'多 $1,000 億'],[200,'多 $2,000 億']],cashS=cashK?cashAdj.map(([d,lab])=>{CADJ[cashK]=d;const w=runway(cashK);delete CADJ[cashK];return {d,lab,w}}):null;
  const CX=F.filter(f=>f.cx),cxS=m=>{CXM=m;const r={pk:yTot(PEAK),ext:payers.map(k=>runway(k)).filter(w=>w&&w.ext>0).reduce((s,w)=>s+w.ext,0),part:CX.reduce((s,f)=>s+amt0(f,PEAK),0)};CXM=null;return r},cxA=CX.length?cxS('keep'):null,cxB=CX.length?cxS('cut'):null,cxC=CX.length?cxS('cutu'):null,cxU=F.filter(f=>!f.cx&&!(f.cxi&&f.cxi.k==='firm'));
  const GL={flat:'營收不成長',d50:'年增率逐年減半（上限 50%）',d100:'年增率逐年減半（上限 100%）',u15:'每年 +15%',u30:'每年 +30%'},gNow=$('#gs').value;
  const sens=Object.keys(GL).map(m=>{GM=m;const xs=payers.map(k=>({k,w:runway(k)})).filter(x=>x.w&&x.w.ext>0);GM=null;return {m,t:xs.reduce((s,x)=>s+x.w.ext,0),n:xs.length,dry:xs.length?Math.min(...xs.map(x=>x.w.dry)):null}}),sT=sens.map(x=>x.t),sLo=Math.min(...sT),sHi=Math.max(...sT);
@@ -255,6 +256,7 @@ function summary(sched,G){const pr=payers.map(k=>({k,t:need(k,PEAK)})).filter(x=
   ext.length?`<b>${ext.length} 家要靠外部資金</b>：${ext.map(x=>esc(nm(x.k))+'（'+x.w.dry+' 年現金用完，到 '+YE+' 年還缺 '+bn(x.w.ext)+'）').join('、')}，合計約 ${bn(extT)}。`:`<b>依目前假設，沒有公司需要外部資金</b>：每年不夠的錢，手上現金都補得上。假設調保守一點結果會不同。`,
   sHi>0?`<b>換營收假設，外部資金需求落在 ${bn(sLo)}–${bn(sHi)}</b>（可付款比例與攤法不變）：${sens.map(x=>(x.m===gNow?'<b>':'')+GL[x.m]+' '+(x.t?bn(x.t)+'／'+x.n+' 家／最早 '+x.dry+' 年用完':'不需要')+(x.m===gNow?'（目前）</b>':'')).join('；')}。`:'',
   CX.length?`<b>${CX.length} 筆合約可提前取消或沒有付款義務</b>（另 ${F.filter(f=>!f.cx&&f.cxi&&f.cxi.k==='firm').length} 筆只有在對方違約或延遲交付時才能終止，${F.filter(f=>!f.cx&&!(f.cxi&&f.cxi.k==='firm')).length} 筆條款未公開）：${CX.map(f=>{const e=cxEnd(f);return esc(nm(f.from))+' → '+esc(nm(f.to))+'（最快付到 '+e[0]+' 年 '+e[1]+' 月）'}).join('、')}；高峰年 ${PEAK} 有 ${bn(cxA.part)}（${pct(cxA.part/cxA.pk)}）屬於這類。全部取消的話，高峰年合計 ${bn(cxA.pk)} → ${bn(cxB.pk)}，到 ${YE} 年的外部資金需求${Math.abs(cxA.ext-cxB.ext)<0.05?' '+bn(cxA.ext)+' 不變（需要外部資金的公司不是這些合約的付款方）':' '+bn(cxA.ext)+' → '+bn(cxB.ext)}。${cxU.length?'若連條款未公開的 '+cxU.length+' 筆也從明年起不付（純假設，用來看範圍的另一端），高峰年合計降到 '+bn(cxC.pk)+(cxC.ext<0.05?'，而且沒有公司需要外部資金。':'、外部資金需求降到 '+bn(cxC.ext)+'。'):''}上方「可取消的合約」可切換${$('#cx').value!=='keep'?'，<b>目前已排除</b>':''}。`:'',
+  cashS?`<b>${esc(nm(cashK))} 的現金差多少會改變結論</b>（帳上用的是 ${bn(E[cashK].cash)}${E[cashK].cd?'，'+E[cashK].cd+' 的餘額':''}）：${cashS.map(x=>x.lab+' → '+(x.w.ext>0?x.w.dry+' 年用完、到 '+YE+' 年還缺 '+bn(x.w.ext):'撐得到 '+YE+' 年')).join('；')}。這些調整只是把起點的現金加減，之後每年的缺口不變。`:'',
   old.length?`<b>現金資料偏舊</b>：${old.map(k=>esc(nm(k))+' 用的是 '+E[k].cd+' 的餘額').join('、')}，之後的虧損與募資都沒有反映，現金用完的年份只能當參考。`:'',
   dep?`<b>最依賴這些合約的收款方是 ${esc(nm(dep.k))}</b>：高峰年應收約為它當年推估營收的 ${pct(dep.r)}。`:'',
   `<b>數字可靠度</b>：高峰年金額只有 ${pct(sched)} 來自公司公布的逐年表，其餘是用總額除以年期，或假設目前金額延續。`].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
@@ -331,7 +333,7 @@ if(typeof saveAs==='function'&&typeof makeXLSX==='function'){$('#bx').hidden=fal
    const k=hit(MONEY)?'億美元':hit(PCT)?'%':null;if(!k)return;s.head[i]=h+'（'+k+'）';s.rows.forEach(r=>{if(typeof r[i]==='string')r[i]=(k==='億美元'?MONEY:PCT).test(r[i])?num(r[i]):''})})});
   return S}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`, mdT=s=>`### ${s.name}\n\n| ${s.head.join(' | ')} |\n|${s.head.map(()=>'---').join('|')}|\n`+s.rows.map(r=>'| '+r.map(c=>String(c===''?'—':c).replace(/\|/g,'｜')).join(' | ')+' |').join('\n')+'\n';
- $('#bx').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const f=b.dataset.x,S=sheets(),nmf=`付款高峰壓力測試_${Y}年_${D.asOf}`;
+ $('#bx').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const f=b.dataset.x,nmf=`付款高峰壓力測試_${Y}年_${D.asOf}`;if(f==='PNG')return window.stressPNG&&window.stressPNG(nmf);const S=sheets();
   if(f==='Excel')return saveAs(nmf+'.xlsx',makeXLSX(S));
   if(f==='CSV')return saveAs(nmf+'.csv',S.map(s=>[[`【${s.name}】`],s.head,...s.rows].map(r=>r.map(q).join(',')).join('\r\n')).join('\r\n\r\n'),'text/csv');
   if(f==='JSON')return saveAs(nmf+'.json',JSON.stringify({title:'付款高峰壓力測試',asOf:D.asOf,year:Y,tables:Object.fromEntries(S.map(s=>[s.name,s.rows.map(r=>Object.fromEntries(s.head.map((h,i)=>[h,r[i]==null?'':r[i]])))]))},null,1),'application/json');

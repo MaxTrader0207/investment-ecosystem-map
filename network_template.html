@@ -615,6 +615,23 @@ function elToPNG(el,nm,rm){const w=Math.ceil(el.getBoundingClientRect().width),c
   const img=new Image(),sc=2;img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w*sc;cv.height=h*sc;const g=cv.getContext('2d');g.scale(sc,sc);g.drawImage(img,0,0);cv.toBlob(b=>b?saveAs(nm+'.png',b):saveAs(nm+'.svg',svg,'image/svg+xml'),'image/png');}catch(e){saveAs(nm+'.svg',svg,'image/svg+xml');}};
   img.onerror=()=>saveAs(nm+'.svg',svg,'image/svg+xml');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
+/* 壓力測試在 shadow DOM 裡，樣式不在主頁的 <style> 中，所以另外處理：把 shadow 內的樣式與版面搬出來畫成 PNG（失敗時改存 SVG） */
+window.stressPNG=function(nm){const host=document.getElementById('stress'),root=host&&host.shadowRoot;if(!root)return;const page=root.querySelector('.page'),w=Math.ceil(page.getBoundingClientRect().width),c=page.cloneNode(true);
+  c.querySelectorAll('#bx,#tip').forEach(x=>x.remove());
+  // 下拉選單與滑桿複製後不帶目前的值：換成文字
+  const src=[...page.querySelectorAll('select,input')],dst=[...c.querySelectorAll('select,input')];
+  dst.forEach((el,i)=>{const s=src[i];if(!s)return;const sp=document.createElement('b');sp.textContent=s.tagName==='SELECT'?(s.selectedOptions[0]?s.selectedOptions[0].textContent:''):(s.type==='checkbox'?(s.checked?'☑':'☐'):s.value);sp.style.cssText='border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-weight:600';el.replaceWith(sp)});
+  const cs=getComputedStyle(document.body),hs=getComputedStyle(host),css=[...root.querySelectorAll('style')].map(s=>s.textContent).join('\n').replace(/:host/g,'.sthost');
+  const names=new Set([...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).filter(r=>r.selectorText===':root').flatMap(r=>[...r.style]).filter(p=>p.startsWith('--')));(css.match(/var\((--[\w-]+)/g)||[]).forEach(v=>names.add(v.slice(4)));
+  const vars=[...names].map(p=>{const v=hs.getPropertyValue(p)||cs.getPropertyValue(p);return v?`${p}:${v}`:''}).filter(Boolean).join(';');
+  const wrap=document.createElement('div');wrap.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wrap.className='sthost';if(document.body.dataset.theme)wrap.setAttribute('data-theme',document.body.dataset.theme);
+  wrap.setAttribute('style',`${vars};width:${w}px;padding:12px;box-sizing:border-box;background:${cs.backgroundColor};color:${cs.color};font-family:${cs.fontFamily}`);
+  const st=document.createElement('style');st.textContent=css;wrap.appendChild(st);wrap.appendChild(c);
+  document.body.appendChild(wrap);wrap.style.position='absolute';wrap.style.left='-99999px';const h=Math.ceil(wrap.getBoundingClientRect().height);wrap.style.position='';wrap.style.left='';wrap.remove();
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+  const img=new Image(),sc=h*2>16000||w*h*4>2.6e8?1:2;img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w*sc;cv.height=h*sc;const g=cv.getContext('2d');g.scale(sc,sc);g.drawImage(img,0,0);cv.toBlob(b=>b?saveAs(nm+'.png',b):saveAs(nm+'.svg',svg,'image/svg+xml'),'image/png');}catch(e){saveAs(nm+'.svg',svg,'image/svg+xml');}};
+  img.onerror=()=>saveAs(nm+'.svg',svg,'image/svg+xml');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+};
 /* ---------- 排行表 ---------- */
 let sortK='deg',sortD=-1;
 function table(){

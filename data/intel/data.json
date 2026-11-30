@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Intel",
   "ticker": "INTC",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-30",
   "tz": "台北",
   "accent": "#0071c5",
   "centerLabel": "資本中樞",
@@ -243,6 +243,10 @@
   "intc_debt": [
    "SEC｜Intel 10-K FY2025：各年到期的債務本金（2025/12/27）",
    "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+  ],
+  "paisner": [
+   "Neoteo｜Paisner v. Tan 股東訴訟：12/10 審理駁回動議（2026-11-28）",
+   "https://www.neoteo.com/en/intel-shareholder-suit-over-reported-pressure-has-dec-10-hearing"
   ]
  },
  "categories": [
@@ -1303,6 +1307,15 @@
    "src": [
     "q3",
     "silicon_fab28"
+   ]
+  },
+  {
+   "d": "2026-11-28",
+   "t": "商務部入股案股東訴訟：12/10 審理駁回動議",
+   "x": "股東訴訟 Paisner v. Tan（德拉瓦聯邦地院，1:26-cv-00414）主張董事會在政府壓力下以約 10% 股權換取已核定的 $89 億補助；被告已提出駁回動議，法院訂 2026-12-10 開庭審理。",
+   "cat": "gov",
+   "src": [
+    "paisner"
    ]
   }
  ],

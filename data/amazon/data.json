@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Amazon",
   "ticker": "AMZN",
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "tz": "台北",
   "accent": "#ff9900",
   "centerLabel": "資本中樞",
@@ -230,6 +230,10 @@
   "trainium_ext": [
    "Techzine｜Amazon 洽談在 AWS 以外銷售 Trainium 晶片（引 Bloomberg，2026-06）",
    "https://www.techzine.eu/news/infrastructure/142310/amazon-wants-to-sell-ai-chips-outside-of-aws/"
+  ],
+  "tf_trainium": [
+   "TrendForce（引 Bloomberg 11/29）｜Amazon 準備對外直接銷售自研 AI 晶片，首批預計 2027 年底出貨（2026-11-30）",
+   "https://www.trendforce.com/news/2026/11/30/news-amazon-reportedly-pushes-direct-ai-chip-sales-to-rival-nvidia-tsmc-3nm-capacity-could-pose-a-challenge/"
   ]
  },
  "categories": [
@@ -1121,6 +1125,15 @@
    "cat": "lab",
    "src": [
     "axios_ant"
+   ]
+  },
+  {
+   "d": "2026-11-29",
+   "t": "據報準備對外直接銷售 Trainium，首批 2027 年底出貨",
+   "x": "Bloomberg 報導 Amazon 已在非 AWS 自建的資料中心測試 Trainium，準備以整套系統直接賣給外部客戶，首批出貨預計 2027 年底；台積電產能是主要限制。Amazon 未正式確認，沒有已公布的客戶或金額。",
+   "cat": "gov",
+   "src": [
+    "tf_trainium"
    ]
   }
  ],
