@@ -24,6 +24,15 @@ def _days(a, b):
         f = lambda d: time.mktime(time.strptime(str(d)[:10], "%Y-%m-%d"))
         return abs(f(a) - f(b)) / 86400
     except Exception: return 0 if str(a)[:7] == str(b)[:7] else 99
+_COMMON = set()   # 各家公司與交易對象的名稱：太常出現，不能當成「同一件事」的依據
+def _words(s): return {w for w in re.findall(r"[a-z][a-z0-9\-]{4,}", str(s or "").lower())}
+def load_common(root="."):
+    for slug in os.listdir(os.path.join(root, "data")):
+        p = os.path.join(root, "data", slug, "data.json")
+        if not os.path.exists(p): continue
+        d = json.load(open(p, encoding="utf-8"))
+        _COMMON.update(_words(d["meta"].get("entity")) | _words(d["meta"].get("ticker")))
+        for n in d.get("nodes", []): _COMMON.update(_words(n.get("name")))
 def same_event(a, b):
     """兩筆是不是同一件事：日期相近，且標題的兩字片段重疊夠高；對象相同或金額數字相同時，門檻放寬。"""
     cpg = (_grams(a.get("counterparty")) if a.get("counterparty") else set()) | (_grams(b.get("counterparty")) if b.get("counterparty") else set())
@@ -40,7 +49,11 @@ def same_event(a, b):
     if j >= 0.3 and (same_cp or len(big) >= 2) or j >= 0.42: return True
     # 標題寫法不同時，再比「短的那一邊有多少出現在另一邊的標題＋說明裡」
     fa, fb = _grams(str(a.get("t")) + str(a.get("x") or "")), _grams(str(b.get("t")) + str(b.get("x") or ""))
-    return (len(ga & fb) / max(1, len(ga)) >= 0.55 or len(gb & fa) / max(1, len(gb)) >= 0.55) and (same_cp or len(big) >= 1)
+    ov = max(len(ga & fb) / max(1, len(ga)), len(gb & fa) / max(1, len(gb)))
+    if ov >= 0.55 and (same_cp or len(big) >= 1): return True
+    # 兩邊都提到同一個少見的英文專有名詞（產品、案名、公司），而且內容有一定重疊：多半是同一件事的不同寫法
+    cpw = _words(a.get("counterparty")) | _words(b.get("counterparty")) | _COMMON
+    return bool((_words(a.get("t")) & _words(b.get("t"))) - cpw) and ov >= 0.35
 def dedupe(items, existing, seen_urls):
     """existing：已收錄的事件、待確認、已排除（都是含 d、t 的 dict）。回傳（保留的, 被濾掉的筆數）。"""
     keep, drop = [], 0
@@ -86,6 +99,7 @@ def ask(entity, ticker, since, known, skip=()):
 def main(root="."):
     summary = []; failed = []; stop = ""; dups = 0
     has_key = bool((os.environ.get("ANTHROPIC_API_KEY") or "").strip())
+    load_common(root)
     if not has_key: print("ℹ️ 未設定 ANTHROPIC_API_KEY：略過新動態檢查，只重建各家 Dashboard（讓更新後的現值與市值反映到頁面）")
     for slug in sorted(os.listdir(os.path.join(root, "data"))):
         p = os.path.join(root, "data", slug, "data.json")

@@ -170,6 +170,14 @@
   "debt_q3": [
    "Finsee｜Palantir 2026 Q3：現金與美國公債 $105.6 億、零負債",
    "https://finsee.ai/earnings/pltr/2026/q3/en/"
+  ],
+  "cx_army2": [
+   "Breaking Defense｜陸軍：有更好的方案時可以退出而沒有任何後果（2025-08）",
+   "https://breakingdefense.com/2025/08/army-consolidates-dozens-of-palantir-software-contracts-into-one-deal-worth-up-to-10-billion/"
+  ],
+  "cx_army3": [
+   "Defense-Aerospace｜協議含最低保證金額，官員未透露數字",
+   "https://www.defense-aerospace.com/?p=4201"
   ]
  },
  "categories": [
@@ -216,7 +224,9 @@
    "src": [
     "army_ea",
     "bz_ea",
-    "cx_army"
+    "cx_army",
+    "cx_army2",
+    "cx_army3"
    ],
    "amtType": "contract",
    "direction": "in",
@@ -241,7 +251,7 @@
     "from": "2026-12",
     "notice": 0,
     "label": "非承諾",
-    "note": "$100 億是十年期合約上限，不是撥款義務；每筆訂單才決定經費，陸軍表示未承諾花到上限（據報另有最低採購額，金額未確認）"
+    "note": "$100 億是十年期合約上限，不是撥款義務；每筆訂單才決定經費。陸軍官員表示有更好的方案時可以退出而沒有任何後果。協議含最低保證金額，但官員未透露數字，所以排除試算時是把 2027 年起全部歸零，會略為高估"
    }
   },
   {

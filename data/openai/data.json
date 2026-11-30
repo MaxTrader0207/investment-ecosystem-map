@@ -278,6 +278,14 @@
   "cx_orrisk": [
    "The Register｜Oracle 年報風險因素：客戶不付款與不履約的風險（2026-07-01）",
    "https://theregister.com/ai-and-ml/2026/07/01/oracle-outlines-all-the-ways-it-could-lose-the-farm-it-bet-on-ai/5265438"
+  ],
+  "oa_665": [
+   "The Next Web（引 The Information）｜OpenAI 帳上零負債，另有約 $6,650 億帳外採購承諾",
+   "https://thenextweb.com/news/openai-light-balance-sheet-ipo-scrutiny"
+  ],
+  "oa_burn": [
+   "WebProNews（引 The Information）｜OpenAI 2026 Q1 現金消耗 $37 億、2025 年虧損約 $385 億",
+   "https://www.webpronews.com/openais-852-billion-ipo-test-a-deceptively-light-balance-sheet-hides-665-billion-in-commitments/"
   ]
  },
  "categories": [
@@ -376,7 +384,8 @@
     "tc_ms10",
     "tnw_ms10",
     "aiw_ms10",
-    "cx_msrpo"
+    "cx_msrpo",
+    "oa_665"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -394,7 +403,7 @@
    "pw": true,
    "cxInfo": {
     "k": "unknown",
-    "note": "$2,500 億 Azure 採購承諾已計入 Microsoft 的商業未履約訂單，但年期與取消條款均未公開"
+    "note": "$2,500 億 Azure 採購承諾已計入 Microsoft 的商業未履約訂單，但年期與取消條款均未公開。OpenAI 的 S-1 為機密遞交、尚未公開；報導稱帳外採購承諾合計約 $6,650 億，未提取消條款"
    }
   },
   {
@@ -583,7 +592,8 @@
    "src": [
     "sa_aws",
     "oai_amzn",
-    "abi_aws"
+    "abi_aws",
+    "oa_665"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -597,7 +607,7 @@
    "gwNote": "只對應合約的一部分",
    "cxInfo": {
     "k": "unknown",
-    "note": "取消條款未公開"
+    "note": "取消條款未公開。OpenAI 的 S-1 為機密遞交、尚未公開；報導稱帳外採購承諾合計約 $6,650 億，未提取消條款"
    }
   },
   {
@@ -617,7 +627,8 @@
     "or_oai2",
     "cfi_ipo",
     "cx_orcl",
-    "cx_orrisk"
+    "cx_orrisk",
+    "oa_665"
    ],
    "amtType": "contract",
    "direction": "out",
@@ -639,7 +650,7 @@
    "gw": 4.5,
    "cxInfo": {
     "k": "unknown",
-    "note": "合約全文未公開，已計入 Oracle 的未履約訂單；Oracle 年報把客戶不付款、不履約列為風險。報導稱約五年期滿時 OpenAI 可選擇續約或離開，期中能否取消不明"
+    "note": "合約全文未公開，已計入 Oracle 的未履約訂單；Oracle 年報把客戶不付款、不履約列為風險。報導稱約五年期滿時 OpenAI 可選擇續約或離開，期中能否取消不明。OpenAI 的 S-1 為機密遞交、尚未公開；報導稱帳外採購承諾合計約 $6,650 億，未提取消條款"
    }
   },
   {
@@ -1571,9 +1582,10 @@
   "cashSrc": [
    "cash_q1",
    "cash_nov",
-   "oa_q3"
+   "oa_q3",
+   "oa_burn"
   ],
-  "cashNote": "3/31 現金與有價證券逾 $730 億（2025 年底約 $400 億），為媒體引述的未經審計數字。Q2、Q3 的現金餘額至 11/29 仍未見報導（11/10 投資人更新只流出營收與虧損；Q2、Q3 營業虧損分別約 $101 億、$109 億）；之後已知的流入是新一輪首批約 $110 億於 11/6 入帳。目前餘額應與 3/31 有明顯差距，使用時請留意基準日",
+  "cashNote": "3/31 現金與有價證券逾 $730 億（2025 年底約 $400 億），為媒體引述的未經審計數字。Q2、Q3 的現金餘額至 11/29 仍未見報導（11/10 投資人更新只流出營收與虧損；Q2、Q3 營業虧損分別約 $101 億、$109 億）；之後已知的流入是新一輪首批約 $110 億於 11/6 入帳。目前餘額應與 3/31 有明顯差距，使用時請留意基準日。另據報導，機密遞交的 S-1 顯示第一季現金消耗約 $37 億，遠低於同期營業虧損，所以不能把營業虧損直接當成現金減少",
   "cashDate": "2026-03-31",
   "revRun": 40.0,
   "revRunLabel": "2026 Q3 × 4"

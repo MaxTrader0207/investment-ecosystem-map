@@ -209,10 +209,6 @@
    "MediaTek｜2026 Q3 財報新聞稿：季底現金及流動金融資產 NT$2,783.2 億（2026-10-30）",
    "https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/Press%20Release.pdf"
   ],
-  "debt_q2": [
-   "財報狗｜聯發科負債結構：2026 Q2 短期借款 171 億元、一年內到期長期負債 144 億元",
-   "https://statementdog.com/analysis/2454/liabilities-and-equity"
-  ],
   "debt_cb": [
    "股感｜聯發科 2026 Q3 法說：完成 $39 億海外可轉換公司債發行",
    "https://www.stockfeel.com.tw/?p=278716"
@@ -1342,9 +1338,8 @@
   "float": null,
   "after": null,
   "afterY": null,
-  "note": "粗估：2026 Q2 短期借款 171 億元、一年內到期長期負債 144 億元、長期負債約 88 億元，合計約新台幣 403 億元（約 $13 億）；Q3 另完成 $39 億海外可轉換公司債。兩者口徑與日期不同，到期表未取得",
+  "note": "9/30 短期借款新台幣 419.5 億元（以 31.8 元兌 1 美元約 $13 億），加上第三季完成發行的 $39 億海外可轉換公司債；可轉債的到期日與利率、長期借款餘額未取得。期末現金及約當現金 2,690.6 億元，為淨現金",
   "src": [
-   "debt_q2",
    "debt_cb"
   ]
  }
