@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "d": "2026-11-30",
+  "t": "彭博報導：Amazon 籌備對外直接銷售 Trainium AI 晶片",
+  "x": "彭博報導 Amazon 已在非 AWS 自建的資料中心測試 Trainium，準備直接賣給外部客戶、與 NVIDIA 競爭；Jassy 先前表示 2027 年底開始對外銷售，估計年營收約 $500 億。此為媒體報導，Amazon 尚未公布金額或客戶。AWS re:Invent 2026 於 11/30 至 12/4 舉行，預期會有更多晶片藍圖細節。",
+  "url": "https://www.trendforce.com/news/2026/11/30/news-amazon-reportedly-pushes-direct-ai-chip-sales-to-rival-nvidia-tsmc-3nm-capacity-could-pose-a-challenge/",
+  "counterparty": ""
+ }
+]

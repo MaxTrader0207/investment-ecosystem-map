@@ -115,7 +115,7 @@
    "https://www.webull.com/news/15307406136009728"
   ],
   "px_auto_000660_KS": [
-   "Yahoo Finance｜000660.KS 2026-11-27 收盤 1110000.0",
+   "Yahoo Finance｜000660.KS 2026-11-30 收盤 1209000.0",
    "https://finance.yahoo.com/quote/000660.KS",
    "B"
   ],
@@ -954,8 +954,8 @@
   }
  },
  "mkt": {
-  "cap": 661.3,
-  "date": "2026-11-27",
+  "cap": 823.1,
+  "date": "2026-11-30",
   "src": [
    "mktcap",
    "px_auto_000660_KS"

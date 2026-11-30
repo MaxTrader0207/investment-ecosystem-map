@@ -114,7 +114,7 @@
    "https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results"
   ],
   "px_auto_005930_KS": [
-   "Yahoo Finance｜005930.KS 2026-11-27 收盤 179100.0",
+   "Yahoo Finance｜005930.KS 2026-11-30 收盤 187900.0",
    "https://finance.yahoo.com/quote/005930.KS",
    "B"
   ],
@@ -857,8 +857,8 @@
   }
  },
  "mkt": {
-  "cap": 1004.5,
-  "date": "2026-11-27",
+  "cap": 1204.4,
+  "date": "2026-11-30",
   "src": [
    "mktcap",
    "px_auto_005930_KS"

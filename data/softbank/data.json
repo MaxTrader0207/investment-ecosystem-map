@@ -186,7 +186,7 @@
    "https://wantrich.chinatimes.com/news/20251111900613-420201"
   ],
   "px_auto_ARM": [
-   "Yahoo Finance｜ARM 2026-11-27 收盤 171.55",
+   "Yahoo Finance｜ARM 2026-11-27 收盤 171.57",
    "https://finance.yahoo.com/quote/ARM",
    "B"
   ],
@@ -364,7 +364,7 @@
    ],
    "amtType": "equity",
    "direction": "out",
-   "val": 158.2892,
+   "val": 158.3076,
    "valDate": "2026-11-27",
    "since": "2016",
    "valSrc": [
@@ -372,7 +372,7 @@
     "ms_arm",
     "tikr_arm"
    ],
-   "valNote": "922,700,000 股 × 2026-11-27 收盤 171.55 USD ≈ $1,583 億（自動計算）；其中 7.69 億股質押於保證金貸款",
+   "valNote": "922,700,000 股 × 2026-11-27 收盤 171.57 USD ≈ $1,583 億（自動計算）；其中 7.69 億股質押於保證金貸款",
    "risks": [
     {
      "k": "fin",
