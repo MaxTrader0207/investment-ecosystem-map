@@ -1,7 +1,6 @@
 name: 投資生態圈每週檢查
 on:
-  schedule:
-    - cron: "17 0 * * 1"   # 每週一 08:17（台北）
+  # GitHub 自己的排程曾整次沒觸發（2026-11-30），改由 Claude 的排程任務每週一早上用 workflow_dispatch 觸發；不要同時開兩邊，否則會重複花 API 費用
   workflow_dispatch:
 permissions:
   contents: write

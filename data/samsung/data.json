@@ -66,8 +66,8 @@
    "https://letsdatascience.com/news/samsung-starts-taylor-fab-to-fabricate-tesla-chips-69694598"
   ],
   "taylor2": [
-   "iTechGuides｜Tesla 合約 $165.44 億與 Taylor 廠約 $170 億投資是兩筆不同的錢",
-   "https://www.itechguides.com/tesla-signs-16-5-billion-semiconductor-manufacturing-deal-with-samsung-for-new-ai-chips/"
+   "The Korea Times｜Samsung：Taylor 第 2 廠 2026 年內動工、2030 年開始生產（2026-07-30）",
+   "https://koreatimes.co.kr/business/companies/20260730/samsung-to-begin-construction-of-2nd-chip-fab-in-texas-at-end-of-2026"
   ],
   "musk": [
    "SamMobile｜報導：李在鎔拒絕 Musk 的長期記憶體採購與出資建廠提議（2026-11-27）",
@@ -672,6 +672,15 @@
    "src": [
     "labor",
     "labor2"
+   ]
+  },
+  {
+   "d": "2026-07-30",
+   "t": "Taylor 第 2 廠年底動工、2030 年量產",
+   "x": "第二季財報會議上表示，正準備在 2026 年底前動工興建德州 Taylor 第 2 廠，目標 2030 年量產；第 1 廠維持年內啟用。另因 1.4 奈米詢問增加，評估再增加廠房。未公布金額。",
+   "cat": "capex",
+   "src": [
+    "taylor2"
    ]
   },
   {

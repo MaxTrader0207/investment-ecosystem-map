@@ -226,6 +226,10 @@
   "jassy_tp": [
    "TokenPost｜Jassy 11/17 談話整理：AI 年化營收逾 $250 億、2026 資本支出約 $2,200 億（2026-11-27）",
    "https://www.tokenpost.com/news/business/63944"
+  ],
+  "trainium_ext": [
+   "Techzine｜Amazon 洽談在 AWS 以外銷售 Trainium 晶片（引 Bloomberg，2026-06）",
+   "https://www.techzine.eu/news/infrastructure/142310/amazon-wants-to-sell-ai-chips-outside-of-aws/"
   ]
  },
  "categories": [
@@ -1042,6 +1046,15 @@
    "cat": "mna",
    "src": [
     "mr_gsat2"
+   ]
+  },
+  {
+   "d": "2026-06-18",
+   "t": "洽談對外直接銷售 Trainium 晶片",
+   "x": "AWS 主管 Peter DeSantis 向 Bloomberg 表示，正與潛在客戶洽談把 Trainium 以整櫃方式賣到客戶自己的資料中心，未透露對象。Jassy 先前估計晶片業務若獨立對外銷售，年營收約 $500 億。尚無已公布的客戶或金額。",
+   "cat": "gov",
+   "src": [
+    "trainium_ext"
    ]
   },
   {
