@@ -105,14 +105,40 @@ def rep_hint(d, today=None):
     return (f"另外請查：公司是否已正式公告下一次財報（或法說會）的發布日期？" + (f"目前只有推估日 {nxt}。" if nxt else "目前沒有日期。") +
             "若已公告，加一筆，t 以「財報日確認：」開頭並寫明日期，d 填公告日，url 填公司投資人關係頁或公告；還沒公告就不要列。\n")
 
+# —— 查詢頻率：每家隔週查一次；剛公布財報的公司（財報日在過去 8 天內）當週一定查。每次約可省一半 API 費用 ——
+EVERY_DAYS = int(os.environ.get("CHECK_EVERY_DAYS", "12"))      # 距上次查詢滿幾天才再查（每週一執行時，12 天＝隔週）
+EARN_DAYS = int(os.environ.get("CHECK_EARN_DAYS", "8"))         # 財報日過後幾天內視為「財報週」
+def _since(a, b):
+    """b 比 a 晚幾天（a、b 為 YYYY-MM-DD）；日期不完整時回傳 None。"""
+    try: return (datetime.date.fromisoformat(str(b)[:10]) - datetime.date.fromisoformat(str(a)[:10])).days
+    except Exception: return None
+def should_check(d, last, today, force=False):
+    """回傳（這次要不要查, 原因）。last＝上次成功查詢的日期，沒有紀錄時為 None。"""
+    if force: return True, "全部查詢"
+    rep = (d.get("fin") or {}).get("rep") or {}
+    for k, label in (("last", "剛公布財報"), ("next", "預定財報日剛過")):
+        n = _since(rep.get(k), today)
+        if n is not None and 1 <= n <= EARN_DAYS and (last is None or str(last) <= str(rep.get(k))[:10]):   # 財報日之後還沒查過
+            return True, f"{label}（{rep.get(k)}）"
+    n = _since(last, today) if last else None
+    if n is None: return True, "沒有查詢紀錄"
+    if n >= EVERY_DAYS: return True, f"距上次查詢 {n} 天"
+    return False, f"上次 {last} 已查，隔週再查"
+
 def main(root="."):
-    summary = []; failed = []; stop = ""; dups = 0
+    summary = []; failed = []; stop = ""; dups = 0; skipped = []
+    today = os.environ.get("CHECK_TODAY") or datetime.date.today().isoformat()
+    force = (os.environ.get("CHECK_ALL") or "").strip().lower() in ("1", "true", "yes")
+    st_p = os.path.join(root, "data", "check_state.json")
+    state = json.load(open(st_p, encoding="utf-8")) if os.path.exists(st_p) else {}
+    slugs = [x for x in sorted(os.listdir(os.path.join(root, "data"))) if os.path.exists(os.path.join(root, "data", x, "data.json"))]
+    if not state:   # 第一次啟用：把公司分成兩半錯開，之後兩半輪流，每週的查詢量才會平均
+        state = {x: (datetime.date.fromisoformat(today) - datetime.timedelta(days=14 if i % 2 == 0 else 7)).isoformat() for i, x in enumerate(slugs)}
     has_key = bool((os.environ.get("ANTHROPIC_API_KEY") or "").strip())
     load_common(root)
     if not has_key: print("ℹ️ 未設定 ANTHROPIC_API_KEY：略過新動態檢查，只重建各家 Dashboard（讓更新後的現值與市值反映到頁面）")
-    for slug in sorted(os.listdir(os.path.join(root, "data"))):
+    for slug in slugs:
         p = os.path.join(root, "data", slug, "data.json")
-        if not os.path.exists(p): continue
         d = json.load(open(p, encoding="utf-8")); M = d["meta"]
         known = [n["name"] for n in d["nodes"]]
         seen = {e.get("t") for e in d.get("events", [])}
@@ -124,12 +150,16 @@ def main(root="."):
         seen_urls = {v[1] for v in d.get("sources", {}).values() if len(v) > 1} | {o.get("url") for o in old} | {o.get("url") for o in dismissed}
         skip = [f"{e.get('d')} {e.get('t')}" for e in sorted(existing, key=lambda e: str(e.get("d")), reverse=True)]
         items = []; dup = 0
+        go, why = should_check(d, state.get(slug), today, force)
         if has_key and stop:
             failed.append((M["entity"], "未查詢（" + stop + "）"))
+        elif has_key and not go:
+            skipped.append(M["entity"])
         elif has_key:
             try:
                 items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip, rep_hint(d)) if i.get("t") not in seen]
                 items, dup = dedupe(items, existing, seen_urls); dups += dup
+                state[slug] = today
             except Exception as e:
                 print(f"⚠️ {slug}：查詢失敗 {e}（仍會重建頁面）"); failed.append((M["entity"], str(e)))
                 low = str(e).lower()
@@ -143,12 +173,16 @@ def main(root="."):
         out = os.path.join(root, "docs", f"{M.get('fileSlug', slug)}_Ecosystem_Capital_Map.html")
         subprocess.run([sys.executable, os.path.join(root, "build.py"), p, os.path.join(root, "template.html"), out], check=True)
         new = len(merged) - len(old)
-        summary.append(f"| {M['entity']} | {new} | {len(merged)} |")
-        if has_key and not (failed and failed[-1][0] == M["entity"]): print(f"✅ {M['entity']}：新增待確認 {new} 筆（累計 {len(merged)}）" + (f"，另濾掉重複 {dup} 筆" if dup else ""))
+        summary.append(f"| {M['entity']} | {'—（' + why + '）' if has_key and not go else str(new) + '（' + why + '）' if has_key else new} | {len(merged)} |")
+        if has_key and not go: print(f"⏭️ {M['entity']}：這次不查（{why}）")
+        elif has_key and not (failed and failed[-1][0] == M["entity"]): print(f"✅ {M['entity']}：新增待確認 {new} 筆（累計 {len(merged)}）" + (f"，另濾掉重複 {dup} 筆" if dup else ""))
+    if has_key:
+        json.dump(state, open(st_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"📅 本次查詢 {len(slugs) - len(skipped)} 家、略過 {len(skipped)} 家（隔週輪流；剛公布財報的公司當週必查）")
     s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s:
         with open(s, "a", encoding="utf-8") as f:
-            f.write("## 投資生態圈每週檢查\n\n| 實體 | 本週新增待確認 | 累計待確認 |\n|---|---|---|\n" + "\n".join(summary) + "\n" + (f"\n已濾掉 {dups} 筆重複（同一件事的不同報導，或已收錄、已在待確認、已排除的項目）。\n" if dups else ""))
+            f.write("## 投資生態圈每週檢查\n\n| 實體 | 本週新增待確認 | 累計待確認 |\n|---|---|---|\n" + "\n".join(summary) + "\n" + (f"\n本次查詢 {len(slugs) - len(skipped)} 家、略過 {len(skipped)} 家：每家隔週查一次，剛公布財報的公司當週必查；要一次查全部，手動執行時勾選「全部查詢」。\n" if has_key else "") + (f"\n已濾掉 {dups} 筆重複（同一件事的不同報導，或已收錄、已在待確認、已排除的項目）。\n" if dups else ""))
             if failed:
                 f.write(f"\n### ⚠️ 這次沒查到新動態的公司：{len(failed)} 家\n\n" + (f"**原因：{stop}。** 請到 Claude Console 處理後，再手動執行一次。\n\n" if stop else "") + "| 實體 | 原因 |\n|---|---|\n" + "\n".join(f"| {a} | {b.replace('|', '/')} |" for a, b in failed) + "\n")
     if failed:

@@ -27,7 +27,8 @@
 | `guide_template.html` | 使用者指引的範本；公司清單與部分數字由建置自動填入 |
 | `update_prices.py`、`check_updates.py`、`notify_changes.py` | 每週流程：更新現值、檢查新動態、燈號變動時開 Issue 通知 |
 | `test_all.py` | 開啟每一頁做瀏覽器測試，有錯就不發布 |
-| `.github/workflows/ecomap-weekly.yml` | 每週一 08:17（台北）自動執行 |
+| `.github/workflows/ecomap-weekly.yml` | 每週一早上由 Claude 的排程任務觸發（GitHub 自己的排程曾漏跑，已停用）；手動執行時可勾選「全部查詢」 |
+| `data/check_state.json` | 每家公司上次成功查詢新動態的日期（自動維護）。每家隔週查一次、兩批輪流，剛公布財報（`fin.rep` 的日期在過去 8 天內）的公司當週必查；查詢失敗的不記錄，下週會重試。可用環境變數 `CHECK_EVERY_DAYS`、`CHECK_EARN_DAYS`、`CHECK_ALL=1` 調整 |
 
 ## 常用指令
 ```bash

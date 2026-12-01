@@ -2,6 +2,11 @@ name: 投資生態圈每週檢查
 on:
   # GitHub 自己的排程曾整次沒觸發（2026-11-30），改由 Claude 的排程任務每週一早上用 workflow_dispatch 觸發；不要同時開兩邊，否則會重複花 API 費用
   workflow_dispatch:
+    inputs:
+      all:
+        description: 全部查詢（不分隔週；約多花一倍 API 費用）
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -19,6 +24,7 @@ jobs:
       - name: 檢查新動態並重建 Dashboard（未設定 ANTHROPIC_API_KEY 時略過檢查）
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CHECK_ALL: ${{ inputs.all }}
         run: python check_updates.py .
       - name: 重建跨實體總網路圖並做一致性檢查
         run: python build_network.py network_template.html docs/Ecosystem_Network_Map.html "data/*/data.json"
