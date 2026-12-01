@@ -327,6 +327,11 @@
   "debt_10q": [
    "AMD｜2026 Q3 Form 10-Q 債務附註（2026-09-26）",
    "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm"
+  ],
+  "rep_next": [
+   "Walnut｜AMD 2026 Q4 財報預估約 2027-02-02（推估，公司未確認）",
+   "https://walnutinvest.com/stocks/amd/earnings",
+   "C"
   ]
  },
  "categories": [
@@ -1907,8 +1912,11 @@
   "rep": {
    "last": "2026-11-03",
    "src": [
-    "rep_dt"
-   ]
+    "rep_dt",
+    "rep_next"
+   ],
+   "next": "2027-02-02",
+   "conf": false
   }
  },
  "mkt": {

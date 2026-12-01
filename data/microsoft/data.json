@@ -2,7 +2,7 @@
  "meta": {
   "entity": "Microsoft",
   "ticker": "MSFT",
-  "asOf": "2026-11-26",
+  "asOf": "2026-12-01",
   "tz": "台北",
   "accent": "#00a4ef",
   "centerLabel": "資本中樞",
@@ -204,6 +204,16 @@
   "cx_iren8k": [
    "IREN｜8-K：Microsoft 在 IREN 未如期交付（經改正期後）時可終止",
    "https://iren.gcs-web.com/static-files/87a13320-156c-4f88-8589-dee2d10faa81"
+  ],
+  "ms_debt_q1": [
+   "Microsoft｜10-Q（截至 2026-09-30）：長期債務面額 $412.69 億",
+   "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "A"
+  ],
+  "rep_next": [
+   "MarketBeat｜Microsoft FY2027 Q2 財報預估 2027-01-27（推估，公司未確認）",
+   "https://www.marketbeat.com/instant-alerts/microsoft-q3-earnings-call-highlights-2026-04-29/",
+   "C"
   ]
  },
  "categories": [
@@ -1169,7 +1179,12 @@
   "revRun": 369.12,
   "revRunLabel": "FY2027 Q1 × 4",
   "rep": {
-   "last": "2026-10-28"
+   "last": "2026-10-28",
+   "next": "2027-01-27",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
   }
  },
  "mkt": {
@@ -1190,10 +1205,11 @@
  "dues": [
   {
    "y": 2027,
-   "amt": 9.25,
+   "amt": 4.383,
    "kind": "債務到期",
-   "what": "FY2027（至 2027/6）到期的長期債務本金",
+   "what": "FY2027（至 2027/6）尚未到期的長期債務本金：年報的 $92.5 億減去 7–9 月已償還的約 $48.7 億（以兩期面額差推算）",
    "src": [
+    "ms_debt_q1",
     "ms_debt26"
    ]
   },
@@ -1217,13 +1233,14 @@
   }
  ],
  "debt": {
-  "total": 46.136,
-  "asOf": "2026-06-30",
+  "total": 41.269,
+  "asOf": "2026-09-30",
   "float": null,
   "after": 34.385,
   "afterY": 2031,
-  "note": "長期債務面額 $461 億，其中 $344 億在 FY2031 之後到期；年報的到期表沒有區分固定與浮動利率",
+  "note": "9/30 長期債務面額 $412.69 億（帳面值 $354.81 億，其中一年內到期 $43.91 億）；6/30 面額為 $461.36 億，一季償還約 $48.7 億。$344 億在 FY2031 之後到期（年報到期表，本季沒有新發行）；到期表沒有區分固定與浮動利率",
   "src": [
+   "ms_debt_q1",
    "ms_debt26"
   ]
  }

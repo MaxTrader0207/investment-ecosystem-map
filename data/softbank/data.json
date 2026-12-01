@@ -2,7 +2,7 @@
  "meta": {
   "entity": "SoftBank Group 軟銀集團",
   "ticker": "9984.T",
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-01",
   "tz": "台北",
   "accent": "#e6b800",
   "centerLabel": "資本中樞",
@@ -242,6 +242,26 @@
   "sbg_nav": [
    "SoftBank Group IR｜NAV 與 LTV（2026-09-30）：合併淨有息負債 ¥25.04 兆、SBG 單體淨負債 ¥11.30 兆、LTV 15.9%",
    "https://group.softbank/en/news/ir/20261110_1"
+  ],
+  "sbg_h1": [
+   "SoftBank Group｜截至 2026-09-30 六個月合併財報（英文）",
+   "https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf",
+   "A"
+  ],
+  "sbg_nk": [
+   "日本經濟新聞｜SoftBank Group 決算資料：年度與中間期營收",
+   "https://www.nikkei.com/nkd/company/kessan/?scode=9984",
+   "B"
+  ],
+  "sbg_debt2": [
+   "StockExpress｜SBG 上半年決算：合併有息負債 32.6 兆日圓、現金 7.43 兆日圓（2026-11-10）",
+   "https://stockexpress.jp/sbg20261110/",
+   "C"
+  ],
+  "rep_next": [
+   "MarketScreener｜SoftBank Group 第三季財報預估 2027-02-09（推估，公司未確認）",
+   "https://in.marketscreener.com/quote/stock/SOFTBANK-GROUP-CORP-6492452/calendar/",
+   "C"
   ]
  },
  "categories": [
@@ -1541,17 +1561,50 @@
   }
  ],
  "debt": {
-  "total": 167,
+  "total": 217.3,
   "asOf": "2026-09-30",
   "float": 35.0,
   "after": null,
   "afterY": null,
-  "note": "總額為「合併淨有息負債」¥25.04 兆（已扣現金，含子公司；公司 IR 口徑），以約 150 日圓兌 1 美元粗略換算約 $1,670 億，未扣現金的總額與完整到期表未取得。SBG 單體調整後淨負債 ¥11.30 兆、LTV 15.9%。浮動利率部位以兩筆股票擔保貸款估計：Arm 股票擔保貸款額度 $250 億，加上 OpenAI 持股擔保貸款 $100 億（洽談時的定價約 SOFR＋4.25%）。實際動用金額與集團完整的債券到期表未建檔，所以是粗估",
+  "note": "總額為合併有息負債約 ¥32.6 兆（未扣現金，含子公司；二手整理），以約 150 日圓兌 1 美元粗略換算約 $2,170 億。公司 IR 口徑的合併淨有息負債為 ¥25.04 兆（約 $1,670 億）；SBG 單體調整後淨負債 ¥11.30 兆、LTV 15.9%。浮動利率部位以兩筆股票擔保貸款估計：Arm 股票擔保貸款額度 $250 億，加上 OpenAI 持股擔保貸款 $100 億（洽談時的定價約 SOFR＋4.25%）。實際動用金額與集團完整的債券到期表未建檔，所以是粗估",
   "src": [
    "sbg_nav",
    "cb_bridge",
    "tnw_ml",
-   "yh_ml"
+   "yh_ml",
+   "sbg_debt2"
   ]
+ },
+ "fin": {
+  "rev": 55.3,
+  "period": "2026-09-30",
+  "note": "最近四季合計（2025/10–2026/9）¥8.30 兆：FY2025 全年 ¥7.80 兆，減 FY2025 上半年 ¥3.74 兆，加 FY2026 上半年 ¥4.24 兆；以約 150 日圓兌 1 美元換算。合併營收主要來自電信子公司 SoftBank Corp. 與 Arm，不代表控股公司本身可動用的收入",
+  "src": [
+   "sbg_nk",
+   "sbg_h1"
+  ],
+  "growth": {
+   "ttm": 10.5,
+   "q": 13.3,
+   "qLabel": "FY2026 上半年",
+   "note": "前一年同期四季合計 ¥7.51 兆；最新一期用上半年（4–9 月）年增率",
+   "est": false
+  },
+  "cash": 49.5,
+  "cashDate": "2026-09-30",
+  "cashSrc": [
+   "sbg_h1"
+  ],
+  "cashNote": "合併現金及約當現金 ¥7.43 兆（較 3 月底增加 ¥2.07 兆），以約 150 日圓兌 1 美元換算；其中 ¥0.51 兆屬於銀行子公司，且合併現金含各事業子公司的資金，不能全數視為控股公司可動用",
+  "revRun": 56.5,
+  "revRunLabel": "FY2026 上半年 × 2",
+  "rep": {
+   "last": "2026-11-10",
+   "next": "2027-02-09",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
+  }
  }
 }

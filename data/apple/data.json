@@ -177,6 +177,11 @@
   "debt_10k": [
    "Apple｜FY2026 Form 10-K 附註 10 債務（2026-09-26）",
    "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm"
+  ],
+  "rep_next": [
+   "days.to｜Apple FY2027 Q1 財報預估 2027-01-28（推估，公司未確認；另有行事曆列 1/27）",
+   "https://days.to/apple-earnings/q1-fy2027",
+   "C"
   ]
  },
  "categories": [
@@ -1233,7 +1238,12 @@
   "revRun": 457.92,
   "revRunLabel": "FY2026 Q4 × 4",
   "rep": {
-   "last": "2026-11-02"
+   "last": "2026-11-02",
+   "next": "2027-01-28",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
   }
  },
  "mkt": {

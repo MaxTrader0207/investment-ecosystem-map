@@ -178,6 +178,11 @@
   "cx_army3": [
    "Defense-Aerospace｜協議含最低保證金額，官員未透露數字",
    "https://www.defense-aerospace.com/?p=4201"
+  ],
+  "rep_next": [
+   "days.to｜Palantir 2026 Q4 財報預估 2027-02-01（推估，公司未確認）",
+   "https://days.to/palantir-earnings/q4-2026",
+   "C"
   ]
  },
  "categories": [
@@ -1259,7 +1264,12 @@
   "revRun": 9.25,
   "revRunLabel": "2026 Q3 × 4",
   "rep": {
-   "last": "2026-11-02"
+   "last": "2026-11-02",
+   "next": "2027-02-01",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
   }
  },
  "mkt": {

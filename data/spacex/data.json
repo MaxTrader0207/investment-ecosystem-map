@@ -278,6 +278,11 @@
   "mg_wsj": [
    "Cointelegraph（引 WSJ）｜SpaceX 與 Tesla 可能在年底前後達成全股票合併協議（2026-11-30）",
    "https://cointelegraph.com/news/spacex-tesla-merger-could-come-as-early-as-year-end-wsj"
+  ],
+  "rep_next": [
+   "days.to｜SpaceX 2026 Q4 財報預估 2027-02-02（推估，公司未確認）",
+   "https://days.to/spacex-earnings/q4-2026",
+   "C"
   ]
  },
  "categories": [
@@ -1549,7 +1554,12 @@
   "revRun": 58.3,
   "revRunLabel": "2026 Q3 × 4",
   "rep": {
-   "last": "2026-10-20"
+   "last": "2026-10-20",
+   "next": "2027-02-02",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
   }
  },
  "mkt": {
