@@ -16,7 +16,8 @@
 | `data/<slug>/data.json` | 各家主資料（人工維護，唯一真實來源）；含節點、來源、財務、債務到期（`dues`、`debt`）、算力合約的電力容量（節點的 `pw`、`gw`）、合約取消條款（節點的 `cancel`、`cxInfo`） |
 | `data/<slug>/pending.json` | 每週自動檢查到、還沒查證的新動態 |
 | `data/<slug>/dismissed.json` | 查證後決定不收錄的項目（舊聞、不實、金額太小），格式同 pending 另加 `why`；每週檢查會比對這份清單、已收錄的事件與待確認，同一件事不再重複提報 |
-| `data/extras.json` | 人工維護的補充資料：實體瓶頸、AI 相關營收等 |
+| `data/extras.json` | 人工維護的補充資料：實體瓶頸、AI 相關營收、匯率（`fx`）等 |
+| `apply_fx.py` | 依 `extras.json` 的 `fx` 匯率，把 `data.json` 裡以當地貨幣記錄的金額（`lc` 欄位）換算成美元，並重寫帶 `{fx:JPY}`、`{usd:JPY:32600}` 記號的說明文字（`noteTpl` 等）。改匯率只要改 `fx` 一處，再執行 `python apply_fx.py .` 並重建頁面；每週檢查也會先跑一次 |
 | `data/changelog.json` | 每期的變動紀錄 |
 | `docs/` | 產出的頁面（GitHub Pages 的來源） |
 | `template.html`、`build.py` | 單家 Dashboard 的範本與建置 |

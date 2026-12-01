@@ -8,7 +8,7 @@
   docs/<Slug>_Ecosystem_Capital_Map.html  ← 輸出（GitHub Pages）
 環境變數：ANTHROPIC_API_KEY（必填）、ANTHROPIC_MODEL（預設 claude-sonnet-5-5）、MAX_ITEMS（預設 8）
 """
-import json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 API = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
@@ -62,12 +62,12 @@ def dedupe(items, existing, seen_urls):
         else: keep.append(i)
     return keep, drop
 
-def ask(entity, ticker, since, known, skip=()):
+def ask(entity, ticker, since, known, skip=(), rep_hint=""):
     prompt = f"""請用網路搜尋，找出「{entity}（{ticker}）」在 {since} 之後新公布的：投資、入股、收購、處分、合資、大型採購或算力合約、融資發債，以及財報、監管裁定等重大公告。
 已收錄的交易對象（若只是既有交易的進展，也要列出並在 t 開頭標「更新：」）：{', '.join(known[:60])}
 {("以下事項已經收錄、已在待確認，或查證後已排除，不要再列，除非有新的金額、日期或狀態：" + "；".join(skip[:40]) + chr(10)) if skip else ""}同一件事只列一筆，選最原始的來源（公司公告、申報文件優先於轉載）。
 只回傳 JSON 陣列，不要其他文字。每筆格式：{{"d":"YYYY-MM-DD","t":"一句標題","x":"一句說明（含金額）","url":"原始來源網址","counterparty":"對象名稱或空字串"}}。
-沒有就回傳 []。最多 {MAX_ITEMS} 筆，日期必須晚於 {since}，網址必須是你實際搜尋到的頁面。"""
+{rep_hint}沒有就回傳 []。最多 {MAX_ITEMS} 筆，日期必須晚於 {since}，網址必須是你實際搜尋到的頁面。"""
     body = {"model": MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}],
             "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 6}]}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), headers={
@@ -96,6 +96,15 @@ def ask(entity, ticker, since, known, skip=()):
     except json.JSONDecodeError: items = []
     return [i for i in items if isinstance(i, dict) and str(i.get("d", "")) > since and str(i.get("url", "")).startswith("http")]
 
+def rep_hint(d, today=None):
+    """下次財報日還沒經公司確認（沒填，或是推估且在 60 天內）時，請模型順便查公司是否已公告日期。確認後 data.json 改成 conf:true 就不會再問。"""
+    rep = (d.get("fin") or {}).get("rep")
+    if not isinstance(rep, dict) or rep.get("conf"): return ""
+    nxt = rep.get("next"); today = today or datetime.date.today().isoformat()
+    if nxt and not (0 <= _days(today, nxt) <= 60 and str(nxt) >= today): return ""
+    return (f"另外請查：公司是否已正式公告下一次財報（或法說會）的發布日期？" + (f"目前只有推估日 {nxt}。" if nxt else "目前沒有日期。") +
+            "若已公告，加一筆，t 以「財報日確認：」開頭並寫明日期，d 填公告日，url 填公司投資人關係頁或公告；還沒公告就不要列。\n")
+
 def main(root="."):
     summary = []; failed = []; stop = ""; dups = 0
     has_key = bool((os.environ.get("ANTHROPIC_API_KEY") or "").strip())
@@ -119,7 +128,7 @@ def main(root="."):
             failed.append((M["entity"], "未查詢（" + stop + "）"))
         elif has_key:
             try:
-                items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip) if i.get("t") not in seen]
+                items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip, rep_hint(d)) if i.get("t") not in seen]
                 items, dup = dedupe(items, existing, seen_urls); dups += dup
             except Exception as e:
                 print(f"⚠️ {slug}：查詢失敗 {e}（仍會重建頁面）"); failed.append((M["entity"], str(e)))

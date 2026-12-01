@@ -379,10 +379,23 @@ for e in ents:
        "cash":(_age(_f.get("cashDate"),200) if _f.get("cash") is not None else None),"cashNo":_f.get("cash") is not None and not _f.get("cashDate"),
        "mkt":(_age(_m.get("date"),45) if _m.get("cap") is not None else None),"chk":_age(e["asOf"],120)}
     _n=str(_f.get("note") or ""); r["basis"]=("" if _f.get("rev") is None else "最近四季（含推算）" if ("最近四季" in _n and ("推算值" in _n or "含估算" in _n)) else "最近四季" if "最近四季" in _n else "單季年化" if ("× 4" in _n or "×4" in _n) else "期間年化" if "年化" in _n else "全年估計" if ("估計" in _n or "指引" in _n) else "財年實績")
-    r["stale"]=[n for n,k in (("營收","rev"),("現金","cash"),("市值","mkt")) if r[k] and r[k][2]==3]+[n for n,k in (("營收","revNo"),("現金","cashNo")) if r[k]]
+    # 債務：基準日超過 200 天，或比現金（沒有就比營收）的基準日舊超過 100 天（約一季），都標示過期
+    _d=e.get("debt") or {}; r["debt"]=_age(_d.get("asOf"),200) if _d.get("total") is not None else None; r["debtNo"]=_d.get("total") is not None and not _d.get("asOf"); r["debtLag"]=None
+    _ref=_f.get("cashDate") or _f.get("period")
+    if r["debt"] and _ref:
+        try:
+            _lag=(_dt.date.fromisoformat(str(_ref))-_dt.date.fromisoformat(str(_d["asOf"]))).days
+            if _lag>100: r["debtLag"]=_lag; r["debt"][2]=3
+        except Exception: pass
+    # 到期表涵蓋率：逐年到期（kind＝債務到期）加上「之後到期」占債務總額的比例；零負債或沒有總額時不算
+    _du=[x.get("amt") or 0 for x in (e.get("dues") or []) if x.get("kind")=="債務到期"]
+    r["cov"]=(round((sum(_du)+(_d.get("after") or 0))/_d["total"]*100) if _d.get("total") else None); r["covN"]=len([x for x in _du if x])
+    r["stale"]=[n for n,k in (("營收","rev"),("現金","cash"),("市值","mkt"),("債務","debt")) if r[k] and r[k][2]==3]+[n for n,k in (("營收","revNo"),("現金","cashNo"),("債務","debtNo")) if r[k]]
     fresh.append(r)
 _stale=[r for r in fresh if r["stale"]]
 if _stale: print("⚠️  資料過期或未標示基準日："+"；".join(r["entity"]+"（"+"、".join(r["stale"])+"）" for r in _stale))
+_lowcov=[r for r in fresh if r["cov"] is not None and r["cov"]<90]
+if _lowcov: print("ℹ️  到期表未涵蓋全部債務："+"、".join(f"{r['entity']} {r['cov']}%" for r in _lowcov))
 vfnow=sorted([{"ent":e["entity"],"key":e["key"],"fin":_X[e["key"]]["gonly"],"rev":(e.get("fin") or {}).get("rev")} for e in ents if _X[e["key"]]["gonly"]>0 and (e.get("fin") or {}).get("rev")],key=lambda x:-x["fin"]/x["rev"])
 due=[dict(x,ent=e["entity"],key=e["key"]) for e in ents for x in e.pop("dues",[])]
 guar=sorted([{"ent":_name[k],"key":k,"name":g[0],"amt":g[1],"status":g[2],"date":g[3],"end":g[4]} for k,v in _X.items() for g in v["guar"]],key=lambda g:-(g["amt"] or 0))

@@ -177,5 +177,31 @@
     "比帳上多 $1,000 億"
    ]
   ]
+ },
+ "fx": {
+  "asOf": "2026-11-30",
+  "JPY": 159.6,
+  "KRW": 1327,
+  "TWD": 33.0,
+  "CNY": 6.67,
+  "note": "1 美元可換的當地貨幣。11/30 收盤附近的市場報價：日圓 159.6、韓元 1,325–1,329、人民幣約 6.67；新台幣 33.0 是由臺灣銀行日圓掛牌價推算的近似值。改這裡後執行 python apply_fx.py . 再重建頁面",
+  "src": [
+   [
+    "Trading Economics｜USD/JPY 159.56（2026-11-30）",
+    "https://tradingeconomics.com/japan/currency"
+   ],
+   [
+    "Yahoo Finance｜USD/KRW 收 1,328.88（2026-11-30）",
+    "https://finance.yahoo.com/quote/KRW=X/history/"
+   ],
+   [
+    "Morningstar｜CNY-USD 0.1500（2026-11-30）",
+    "https://www.morningstar.com/markets/currencies"
+   ],
+   [
+    "臺灣銀行｜牌告匯率（2026-11-30）",
+    "https://rate.bot.com.tw/xrt?Lang=en-US"
+   ]
+  ]
  }
 }
