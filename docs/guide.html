@@ -252,7 +252,7 @@ table{display:table}
 <li><a href="Ecosystem_Network_Map.html#s-stress"><b>付款高峰壓力測試</b></a><span>只看最上方的五點結論：高峰在哪一年、誰要靠外部資金、現金哪一年用完，和上週比有沒有變。</span></li>
 <li><a href="Ecosystem_Network_Map.html#s-chg"><b>變動紀錄</b></a><span>逐筆列出哪些數字改了、為什麼改。數字跳動有時是補了資料或改了算法，不一定是實際變化。</span></li>
 <li><a href="Ecosystem_Network_Map.html#s-cal"><b>財報日曆</b></a><span>未來三週誰要公布財報；公布後那家公司的營收、現金要等人工更新。</span></li>
-<li><a href="Ecosystem_Network_Map.html#s-fresh"><b>資料新鮮度</b></a><span>有紅字的公司，代表數字放太久了，引用前先留意基準日。</span></li>
+<li><a href="Ecosystem_Network_Map.html#s-fresh"><b>資料新鮮度</b></a><span>有紅字的公司，代表數字放太久了，引用前先留意基準日。現在也會檢查債務的日期，以及到期表涵蓋了多少債務。</span></li>
 </ol>
 
 <h2 id="map">網站功能地圖</h2>
@@ -303,7 +303,11 @@ table{display:table}
 <tr><td>風險是在升高還是降低？</td><td><a href="Ecosystem_Network_Map.html#s-hist">歷史走勢</a></td><td>選紅燈家數、平均總分，或選單一公司、單一預警指標</td></tr>
 <tr><td>哪家公司的營收在加速、哪家在減速？</td><td><a href="Ecosystem_Network_Map.html#s-grow">營收成長</a></td><td>看「動能」欄；單一公司看其「財務快照」分頁的營收年增率</td></tr>
 <tr><td>哪一週有財報、該重查誰的數字？</td><td><a href="Ecosystem_Network_Map.html#s-cal">財報日曆</a></td><td>最上面一行列出未來三週內要公布的公司</td></tr>
-<tr><td>這個數字是哪一天的？會不會太舊？</td><td><a href="Ecosystem_Network_Map.html#s-fresh">資料新鮮度</a></td><td>紅字代表超過約兩季沒有更新</td></tr>
+<tr><td>這個數字是哪一天的？會不會太舊？</td><td><a href="Ecosystem_Network_Map.html#s-fresh">資料新鮮度</a></td><td>紅字代表超過約兩季沒有更新；債務比現金舊一季以上也會標紅</td></tr>
+<tr><td>這家公司的債務到期表完整嗎？</td><td><a href="Ecosystem_Network_Map.html#s-fresh">資料新鮮度</a></td><td>看「到期表涵蓋債務」欄：低於 90% 代表表上的到期金額不是全部債務，看到期高峰時要打折</td></tr>
+<tr><td>這筆合約可以提前取消嗎？取消了會差多少？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>結論下方展開「各合約的取消條款」看每筆的依據；頂部「可取消的合約」切換後，結論會列出排除前後的差別</td></tr>
+<tr><td>結論會不會因為某家公司的現金數字太舊而失準？</td><td><a href="Ecosystem_Network_Map.html#s-stress">付款高峰壓力測試</a></td><td>結論裡「現金差多少會改變結論」一行，列出現金多一些或少一些時，用完的年份與缺口怎麼變</td></tr>
+<tr><td>下一次財報是哪一天？日期確定了嗎？</td><td><a href="Ecosystem_Network_Map.html#s-cal">財報日曆</a></td><td>標「未確認」的是依往年時間推估，公司公告後會改成確認的日期</td></tr>
 <tr><td>這一期和上一期差在哪？</td><td><a href="Ecosystem_Network_Map.html#s-chg">變動紀錄</a></td><td>逐筆看哪些數字改了、為什麼</td></tr>
 <tr><td>兩三家公司的投資規模怎麼比？</td><td><a href="Ecosystem_Network_Map.html#s-cmp">多實體比較</a></td><td>勾選 2–3 家並排</td></tr>
 <tr><td>兩份 Dashboard 對同一筆交易的說法一致嗎？</td><td><a href="Ecosystem_Network_Map.html#s-chk">跨實體一致性檢查</a></td><td>看檢查表的「結果」欄</td></tr>
@@ -349,6 +353,7 @@ table{display:table}
 <div><b>可取消的合約</b><span>合約載明不可取消期結束後可提前通知取消的付款，表格中會標「可取消」。預設照常付到期滿；切到「通知期滿後不再付」可把這些付款排除試算，結論會列出排除前後高峰年合計與外部資金需求的差別。結論下方可展開「各合約的取消條款」，每筆標為可取消、不可任意取消或條款未公開，並附依據。第三個選項「條款未公開的也從明年起不付」是沒有依據的假設，只用來看範圍的另一端。</span></div>
 <div><b>燈號門檻</b><span>按「燈號門檻」展開，可套用標準、嚴格、寬鬆三組，或自己填數字。「還原預設」會把假設與門檻一起還原。</span></div>
 <div><b>五點結論與四個數字</b><span>高峰年、來源集中度、誰要靠外部資金、最依賴收款的公司、數字有多可靠。這一段會跟著假設變動。</span></div>
+<div><b>結論裡的三行補充</b><span>「換營收假設」列出五種營收推估下外部資金需求的範圍，一眼看出結論對假設有多敏感；「可取消的合約」列出哪幾筆可以提前取消、排除後高峰年少多少；「現金差多少會改變結論」針對現金資料偏舊的公司，列出現金多一些或少一些時用完的年份。現金基準日超過半年的公司會另外提醒。</span></div>
 <div><b>1　哪一年最吃緊</b><span>各年度已承諾的付款，依付款方堆疊。點任一年的柱子，下面各區就切到那一年。柱子下方的比例條說明這一年的金額有多少是公司公布的、多少是推估的。</span></div>
 <div><b>2　壓力地圖</b><span>每家付款方每一年要付的錢占當年推估營收的比例。紅色小三角代表當年錢不夠，要動用現金或對外募資。點格子也能切換年度。</span></div>
 <div><b>3　主要壓力來源</b><span>兩個視角可切換：「誰要付錢」看付款方的負擔與當年缺口；「誰等著收錢」看收款方有多依賴這些合約。</span></div>
@@ -566,12 +571,18 @@ table{display:table}
 <li>同一交易對手是用名稱與代號自動合併的，可能仍有少數未合併或誤合併。</li>
 <li>跨公司的資金閉環只能從已建檔的節點接起來，沒有建檔的關係不會出現。</li>
 <li>「若它出事」的影響程度是依已揭露金額算出的占比，分母只含有揭露金額的節點。</li>
+<li>合約的取消條款只有部分查得到原文：標「條款未公開」的合約照常付到期滿計算，實際上可能可以重新談判或取消，也可能不行。</li>
+<li>未上市公司的現金餘額更新很慢（例如 OpenAI 的數字停在 2026 年 3 月底），之後的虧損與募資都沒有反映；「現金哪一年用完」只能當參考。</li>
+<li>非美元公司的債務用同一組固定匯率換成美元，匯率不會每週更新；個別交易的金額則用交易當時的匯率，兩者口徑不同。</li>
+<li>財報日曆上標「未確認」的日期是推估值，可能差幾天。</li>
 <li>付款高峰壓力測試的未來營收是依假設推估的，不是預測；結論對假設很敏感，引用時請一併寫出用的是哪一組假設。</li>
-<li>付款高峰壓力測試只納入有揭露年期或每年金額的合約；債務到期只有部分公司建檔，其中有些是去年底的版本，所以是下限；多數算力合約沒有揭露電力容量。</li>
+<li>付款高峰壓力測試只納入有揭露年期或每年金額的合約；債務到期只有部分公司建檔，而且多數到期表沒有涵蓋全部債務（各家涵蓋比例見「資料新鮮度」表），所以是下限；多數算力合約沒有揭露電力容量。</li>
 </ul>
 <div class="note">本網站為公開資訊的整理，<b>不是投資建議</b>。做任何決定前，請以各公司的正式公告與申報文件為準。</div>
 
 <h2 id="faq">常見問題</h2>
+<div class="tfilter"><input type="search" id="fq" placeholder="輸入關鍵字篩選，例如：更新、匯率、燈號、現金…" aria-label="篩選常見問題"><span class="hint" id="fcount"></span><button type="button" class="btn" id="fall" style="margin-left:auto">全部展開</button></div>
+<div class="hint" id="fnone" style="display:none;margin:8px 0">沒有符合的問題，換個關鍵字試試，或到上面的「我想知道… 去哪裡看」找。</div>
 <div class="faq">
 <details><summary>網站說更新了，我看到的還是舊的</summary><p>網站有大約 10 分鐘的快取。電腦按 Ctrl+F5（Mac 按 Cmd+Shift+R）強制重新整理；手機請下拉重新整理，或關掉分頁再開。</p></details>
 <details><summary>以前看得到的區塊不見了</summary><p>總網路圖的區塊預設是收合的，只展開「本期結論、預警指標、關係網路圖」。點標題展開，或按右上角「全部展開」。你展開過的區塊下次會維持展開。</p></details>
@@ -588,6 +599,10 @@ table{display:table}
 <details><summary>字太小，或背景看不習慣</summary><p>按「⚙ 顯示設定」放大字體或換背景。設定會記住，三種頁面一起套用。換了瀏覽器或裝置要重新設定一次。</p></details>
 <details><summary>我在「我的曝險」輸入的持股會被上傳嗎？</summary><p>不會。資料只存在你這台瀏覽器裡，換裝置或清除瀏覽資料後就沒有了。</p></details>
 <details><summary>可以引用或下載這些資料嗎？</summary><p>每個區塊都能輸出成 Excel、CSV、JSON、Markdown 或 PNG。引用時請附上資料截止日，並以來源連結的原文為準。</p></details>
+<details><summary>這週為什麼沒有某家公司的新消息？</summary><p>新動態是每家公司隔週查一次，26 家分兩批輪流；剛公布財報的公司當週一定查。所以沒看到新消息，可能只是這週沒輪到，最晚約兩週內會出現。現值、市值與燈號仍是每週更新。查到的新消息會先列在該公司 Dashboard「投資委員會摘要」的「待人工確認」，查證後才併入正式資料。</p></details>
+<details><summary>「到期表涵蓋債務」只有 20%，是資料錯了嗎？</summary><p>不是錯，是不完整。這一欄是「逐年到期金額加上之後到期」占債務總額的比例。偏低的常見原因：只建了最近幾年、五年後到期的部分沒填；今年新發行的債還沒納入；或公司季報根本沒有公布逐年資料（要等年報）。看「哪一年到期最多」時，表上的金額是下限。</p></details>
+<details><summary>財報日曆上的日期準嗎？</summary><p>標「未確認」的是依往年時間推估，或取自行事曆網站，可能差幾天；公司正式公告後會改成確認的日期。每週檢查會順便查公司有沒有公告。</p></details>
+<details><summary>壓力測試說某家公司 2027 年現金用完，可信嗎？</summary><p>那是機械式推算：把每年已承諾的付款減掉推估營收中可用來付款的部分，不夠的從帳上現金扣。它沒有算進未來的募資、新合約或合約重談，而且未上市公司的現金數字可能是半年以前的。請同時看結論裡的三行：換營收假設的範圍、可取消的合約、現金差多少會改變結論，再決定要不要引用。</p></details>
 <details><summary>找不到我要的公司</summary><p>目前只有下方清單列出的公司有完整 Dashboard。其他公司如果是兩家以上的共同交易對手，會以小圓點出現在網路圖上，可用「搜尋公司」找；在「顯示交易對手」選「全部」可以看到只和一家有關的對象。</p></details>
 </div>
 
@@ -652,6 +667,9 @@ if(G){
  if(fm)fm.innerHTML=F.map(([g,sub,items])=>`<div class="fgroup"><h3>${g}<small>${sub}</small></h3><div class="fgrid">${items.map(([k,n,q,d])=>`<details class="fc"><summary>${ico(k)}<b>${n}</b><span>${q}</span></summary><p>${d}</p><a class="go" href="${M+k}">前往「${n}」→</a></details>`).join('')}</div></div>`).join('');
  document.querySelectorAll('i[data-ic]').forEach(e=>{e.outerHTML=ico(e.dataset.ic)});
  // 問題表與公司清單的篩選
+ {const fq=document.getElementById('fq'),fd=[...document.querySelectorAll('.faq details')],fc=document.getElementById('fcount'),fn=document.getElementById('fnone'),fa=document.getElementById('fall');
+  const ff=()=>{const k=fq.value.trim().toLowerCase();let n=0;fd.forEach(d=>{const hit=!k||d.textContent.toLowerCase().includes(k);d.style.display=hit?'':'none';if(hit)n++;if(k)d.open=hit});fc.textContent=k?`符合 ${n}／${fd.length} 題`:`共 ${fd.length} 題`;fn.style.display=n?'none':'';};
+  fq.addEventListener('input',ff);ff();fa.addEventListener('click',()=>{const op=fd.some(d=>!d.open&&d.style.display!=='none');fd.forEach(d=>{if(d.style.display!=='none')d.open=op});fa.textContent=op?'全部收合':'全部展開'});}
  const tq=document.getElementById('tq'),rows=[...document.querySelectorAll('#ttbl tbody tr')],tc=document.getElementById('tcount'),tn=document.getElementById('tnone');
  const ft=()=>{const q=tq.value.trim().toLowerCase();let n=0;rows.forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.hidden=!ok;if(ok)n++});tc.textContent=q?`符合 ${n}／${rows.length} 題`:`共 ${rows.length} 題`;tn.hidden=n>0};
  if(tq){tq.addEventListener('input',ft);ft()}
