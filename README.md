@@ -18,6 +18,7 @@
 | `data/<slug>/dismissed.json` | 查證後決定不收錄的項目（舊聞、不實、金額太小），格式同 pending 另加 `why`；每週檢查會比對這份清單、已收錄的事件與待確認，同一件事不再重複提報 |
 | `data/extras.json` | 人工維護的補充資料：實體瓶頸、AI 相關營收、匯率（`fx`）等 |
 | `apply_fx.py` | 依 `extras.json` 的 `fx` 匯率，把 `data.json` 裡以當地貨幣記錄的金額（`lc` 欄位）換算成美元，並重寫帶 `{fx:JPY}`、`{usd:JPY:32600}` 記號的說明文字（`noteTpl` 等）。改匯率只要改 `fx` 一處，再執行 `python apply_fx.py .` 並重建頁面；每週檢查也會先跑一次 |
+| `notify_changes.py` | 開 GitHub Issue 通知（repo 擁有者會收到 email）：有公司燈號變動時；新動態檢查不完整時（API 餘額不足、金鑰失效，或一次 3 家以上查詢失敗）。流程本身失敗（測試沒過等）由 workflow 最後一步另外通知 |
 | `data/changelog.json` | 每期的變動紀錄 |
 | `docs/` | 產出的頁面（GitHub Pages 的來源） |
 | `template.html`、`build.py` | 單家 Dashboard 的範本與建置 |

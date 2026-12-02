@@ -42,8 +42,15 @@ jobs:
             git pull --rebase origin main
             git push
           fi
-      - name: 有公司燈號變動時開 Issue 通知（repo 擁有者會收到 email）
+      - name: 燈號變動、或新動態檢查不完整（例如 API 餘額不足）時開 Issue 通知（repo 擁有者會收到 email）
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: python notify_changes.py .
+      - name: 流程本身失敗時（程式錯誤、測試沒過、推送失敗）開 Issue 通知
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "每週更新失敗 $(TZ=Asia/Taipei date '+%Y-%m-%d')：流程中斷，網站沒有更新" \
+            --body "每週更新流程在某一步失敗，這次的變更沒有發布，網站維持上一版。請看執行紀錄找出失敗的步驟：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || echo "通知未送出"

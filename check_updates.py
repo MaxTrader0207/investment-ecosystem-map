@@ -151,10 +151,10 @@ def main(root="."):
         skip = [f"{e.get('d')} {e.get('t')}" for e in sorted(existing, key=lambda e: str(e.get("d")), reverse=True)]
         items = []; dup = 0
         go, why = should_check(d, state.get(slug), today, force)
-        if has_key and stop:
-            failed.append((M["entity"], "未查詢（" + stop + "）"))
-        elif has_key and not go:
+        if has_key and not go:
             skipped.append(M["entity"])
+        elif has_key and stop:
+            failed.append((M["entity"], "未查詢（" + stop + "）"))
         elif has_key:
             try:
                 items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip, rep_hint(d)) if i.get("t") not in seen]
@@ -185,6 +185,9 @@ def main(root="."):
             f.write("## 投資生態圈每週檢查\n\n| 實體 | 本週新增待確認 | 累計待確認 |\n|---|---|---|\n" + "\n".join(summary) + "\n" + (f"\n本次查詢 {len(slugs) - len(skipped)} 家、略過 {len(skipped)} 家：每家隔週查一次，剛公布財報的公司當週必查；要一次查全部，手動執行時勾選「全部查詢」。\n" if has_key else "") + (f"\n已濾掉 {dups} 筆重複（同一件事的不同報導，或已收錄、已在待確認、已排除的項目）。\n" if dups else ""))
             if failed:
                 f.write(f"\n### ⚠️ 這次沒查到新動態的公司：{len(failed)} 家\n\n" + (f"**原因：{stop}。** 請到 Claude Console 處理後，再手動執行一次。\n\n" if stop else "") + "| 實體 | 原因 |\n|---|---|\n" + "\n".join(f"| {a} | {b.replace('|', '/')} |" for a, b in failed) + "\n")
+    if has_key:   # 給 notify_changes.py 用：查詢不完整時開 Issue 通知（這個檔案不會提交）
+        json.dump({"date": today, "failed": failed, "stop": stop, "checked": len(slugs) - len(skipped) - len(failed), "skipped": len(skipped)},
+                  open(os.path.join(root, ".check_report.json"), "w", encoding="utf-8"), ensure_ascii=False)
     if failed:
         print(f"\n⚠️ 共 {len(failed)} 家這次沒查到新動態：" + "、".join(a for a, _ in failed) + (f"（{stop}）" if stop else ""))
         # 讓 GitHub 在執行紀錄頁顯示黃色警告，不必點進紀錄才知道
