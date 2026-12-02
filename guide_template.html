@@ -149,6 +149,12 @@ h2{scroll-margin-top:12px}h2 .ico{color:var(--acc)}
 .upd ul{margin:4px 0 0;padding-left:1.2em;color:var(--muted);font-size:calc(13.5px*var(--fs,1))}
 /* 常見問題 */
 .faq{display:grid;gap:6px;margin:10px 0}
+details.ref{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:10px 0}
+details.ref>summary{cursor:pointer;padding:10px 14px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+details.ref>summary::-webkit-details-marker{display:none}details.ref>summary::before{content:"＋";color:var(--acc);font-weight:700;flex:none}
+details.ref[open]>summary::before{content:"－"}details.ref>summary b{font-size:calc(15.5px*var(--fs,1))}details.ref>summary small{color:var(--muted);font-size:calc(12.5px*var(--fs,1))}
+details.ref[open]>summary small{visibility:hidden}details.ref>table,details.ref>.tw{margin:0 12px 12px;width:calc(100% - 24px)}
+.refbar{display:flex;gap:10px;align-items:center;margin:6px 0}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .faq summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"＋";color:var(--acc);font-weight:700;flex:none}
@@ -362,7 +368,7 @@ table{display:table}
 <div><b>6　用到的資料</b><span>各家債務到期與浮動利率部位、取決於新資料中心通電的算力合約與電力容量、實體瓶頸現況、尚未解除的擔保。</span></div>
 <div><b>7　算法與限制</b><span>每一個數字怎麼算、哪些是假設、哪些資料還沒建檔。引用數字前請先讀這一段。</span></div>
 </div>
-<h3>十種事件</h3>
+<details class="ref"><summary><b>十種事件</b><small>10 項，點一下展開</small></summary>
 <table>
 <thead><tr><th>類別</th><th>事件</th><th>它在算什麼</th></tr></thead>
 <tbody>
@@ -378,6 +384,7 @@ table{display:table}
 <tr><td>先進封裝與 HBM 缺口擴大</td><td>加速器出貨少一截，同時新算力裝不滿</td></tr>
 </tbody>
 </table>
+</details>
 <div class="note">這一區是機械式的比例推算，用來看方向、先後與相對大小，不是預測。你改過的假設與門檻只記在這台瀏覽器，別人打開看到的仍是預設值。目前有債務到期時程的公司 <b id="stD">—</b> 家；<b id="stP">—</b> 筆算力合約中 <b id="stG">—</b> 筆有電力容量資料。</div>
 
 <h2 id="dash">單家 Dashboard 怎麼操作</h2>
@@ -461,6 +468,7 @@ table{display:table}
 </ul>
 
 <h2 id="legend">符號與顏色對照</h2>
+<details class="ref"><summary><b>符號與顏色對照表</b><small>16 項，點一下展開</small></summary>
 <table>
 <thead><tr><th>符號</th><th>意思</th></tr></thead>
 <tbody>
@@ -482,10 +490,12 @@ table{display:table}
 <tr><td>「有，但未加總」</td><td>有節點，但金額未揭露、是年度金額，或為避免重複而不加總</td></tr>
 </tbody>
 </table>
+</details>
 
 <h2 id="terms">金額口徑與名詞</h2>
+<div class="refbar"><span class="hint">四張名詞表預設收合，點標題展開。</span><button type="button" class="btn" id="rall" style="margin-left:auto">全部展開</button></div>
 <p class="hint">金額依口徑分開統計，不同口徑不可相加。金額單位預設為美元，「億」指億美元。</p>
-<h3>金額口徑</h3>
+<details class="ref"><summary><b>金額口徑</b><small>7 項，點一下展開</small></summary>
 <table>
 <thead><tr><th>名詞</th><th>意思</th></tr></thead>
 <tbody>
@@ -498,7 +508,8 @@ table{display:table}
 <tr><td>現值與倍數</td><td>持股目前估值，以及相對成本的倍數；部分減持時以剩餘部位的成本計算</td></tr>
 </tbody>
 </table>
-<h3>營收與成長</h3>
+</details>
+<details class="ref"><summary><b>營收與成長</b><small>4 項，點一下展開</small></summary>
 <table>
 <thead><tr><th>名詞</th><th>意思</th></tr></thead>
 <tbody>
@@ -508,7 +519,8 @@ table{display:table}
 <tr><td>含推算</td><td>未上市或沒有季報的公司，有一段營收是推算值</td></tr>
 </tbody>
 </table>
-<h3>循環與融資</h3>
+</details>
+<details class="ref"><summary><b>循環與融資</b><small>11 項，點一下展開</small></summary>
 <table>
 <thead><tr><th>名詞</th><th>意思</th></tr></thead>
 <tbody>
@@ -525,8 +537,9 @@ table{display:table}
 <tr><td>水位</td><td>預警指標當期的數值落在哪一級門檻，還沒考慮與上期相比的方向</td></tr>
 </tbody>
 </table>
+</details>
 
-<h3>付款高峰壓力測試</h3>
+<details class="ref"><summary><b>付款高峰壓力測試</b><small>12 項，點一下展開</small></summary>
 <table>
 <thead><tr><th>名詞</th><th>意思</th></tr></thead>
 <tbody>
@@ -544,6 +557,7 @@ table{display:table}
 <tr><td>GW（吉瓦）</td><td>資料中心的電力容量單位，1 GW＝1,000 MW。合約付款能不能如期發生，要看對應的容量有沒有通電</td></tr>
 </tbody>
 </table>
+</details>
 
 <h2 id="data">資料來源與更新</h2>
 <div class="upd">
@@ -667,6 +681,11 @@ if(G){
  if(fm)fm.innerHTML=F.map(([g,sub,items])=>`<div class="fgroup"><h3>${g}<small>${sub}</small></h3><div class="fgrid">${items.map(([k,n,q,d])=>`<details class="fc"><summary>${ico(k)}<b>${n}</b><span>${q}</span></summary><p>${d}</p><a class="go" href="${M+k}">前往「${n}」→</a></details>`).join('')}</div></div>`).join('');
  document.querySelectorAll('i[data-ic]').forEach(e=>{e.outerHTML=ico(e.dataset.ic)});
  // 問題表與公司清單的篩選
+ {const rd=[...document.querySelectorAll('details.ref')],ra=document.getElementById('rall'),tm=[...document.querySelectorAll('#terms ~ details.ref')].filter(d=>{let e=d.previousElementSibling;while(e&&e.tagName!=='H2')e=e.previousElementSibling;return e&&e.id==='terms'});
+  if(ra)ra.addEventListener('click',()=>{const op=tm.some(d=>!d.open);tm.forEach(d=>d.open=op);ra.textContent=op?'全部收合':'全部展開'});
+  // 從連結直接跳到收合表格裡的某一列，或列印時，自動展開
+  const openHash=()=>{const t=location.hash&&document.querySelector(location.hash);const d=t&&t.closest('details.ref');if(d)d.open=true};openHash();addEventListener('hashchange',openHash);
+  addEventListener('beforeprint',()=>rd.forEach(d=>d.open=true));}
  {const fq=document.getElementById('fq'),fd=[...document.querySelectorAll('.faq details')],fc=document.getElementById('fcount'),fn=document.getElementById('fnone'),fa=document.getElementById('fall');
   const ff=()=>{const k=fq.value.trim().toLowerCase();let n=0;fd.forEach(d=>{const hit=!k||d.textContent.toLowerCase().includes(k);d.style.display=hit?'':'none';if(hit)n++;if(k)d.open=hit});fc.textContent=k?`符合 ${n}／${fd.length} 題`:`共 ${fd.length} 題`;fn.style.display=n?'none':'';};
   fq.addEventListener('input',ff);ff();fa.addEventListener('click',()=>{const op=fd.some(d=>!d.open&&d.style.display!=='none');fd.forEach(d=>{if(d.style.display!=='none')d.open=op});fa.textContent=op?'全部收合':'全部展開'});}
