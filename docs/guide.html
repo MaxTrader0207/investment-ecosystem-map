@@ -275,7 +275,7 @@ table{display:table}
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="table"></i><b>投資明細表</b><span>全部節點的表格</span></summary><p>點欄位標題可排序。適合要一次比較金額、日期或可信度的時候用。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="his"></i><b>時間軸</b><span>依年份排列的事件</span></summary><p>把這家公司的投資、公告與重大事件依時間排開，方便看前後順序。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="scen"></i><b>曝險試算</b><span>假設特定對象出問題</span></summary><p>拉動滑桿假設某個對象出問題，列出這家公司受影響最大的節點（舊名「壓力測試」）。跨公司的傳導要回總網路圖的「付款高峰壓力測試」看。</p></details>
-<details class="fc" style="--c:var(--dash)"><summary><i data-ic="val"></i><b>財務快照</b><span>這家公司自己的體質</span></summary><p>年營收（最近四季合計）、營收年增率、帳上現金、市值、資本支出占營收比、債務到期表、新債票息，以及地緣、匯率、通膨利率、接班四個面向的分數與計算依據。沒有資料的欄位會直接寫「未取得」。</p></details>
+<details class="fc" style="--c:var(--dash)"><summary><i data-ic="val"></i><b>財務快照</b><span>這家公司自己的體質</span></summary><p>年營收（最近四季合計）、營收年增率、帳上現金、有息負債與淨現金（或淨負債）、市值、資本支出占營收比、債務到期表、新債票息，以及地緣、匯率、通膨利率、接班四個面向的分數與計算依據。沒有資料的欄位會直接寫「未取得」。</p></details>
 <details class="fc" style="--c:var(--dash)"><summary><i data-ic="chk"></i><b>資料校驗紀錄與版本差異</b><span>頁面下方</span></summary><p>「資料校驗紀錄」列出已驗算、已修正、仍有分歧、未定案的項目；「與上一版相比」列出這次更新新增、移除、變動了哪些節點。</p></details>
 </div>
 
@@ -319,7 +319,7 @@ table{display:table}
 <tr><td>兩份 Dashboard 對同一筆交易的說法一致嗎？</td><td><a href="Ecosystem_Network_Map.html#s-chk">跨實體一致性檢查</a></td><td>看檢查表的「結果」欄</td></tr>
 <tr><td>某家公司投了哪些對象、各多少？</td><td>該公司 Dashboard</td><td>「投資族譜圖」看卡片，或「投資明細表」排序</td></tr>
 <tr><td>某筆投資現在值多少、賺幾倍？</td><td>該公司 Dashboard</td><td>點節點卡片，看「成本 vs 現值」</td></tr>
-<tr><td>這家公司的現金、負債到期、票息是多少？</td><td>該公司 Dashboard</td><td>「財務快照」分頁</td></tr>
+<tr><td>這家公司的現金、負債、負債到期、票息是多少？</td><td>該公司 Dashboard</td><td>「財務快照」分頁；到期表下方會寫「涵蓋有息負債的百分之幾」，低於 90% 代表表上不是全部債務</td></tr>
 <tr><td>最近有什麼新變化？</td><td>該公司 Dashboard</td><td>看重大動態橫幅、時間軸、「與上一版相比」</td></tr>
 <tr><td>這個數字哪裡來的、可不可信？</td><td>兩種頁面都有</td><td>看 A–D 徽章，點來源連結開原文</td></tr>
 </tbody>
