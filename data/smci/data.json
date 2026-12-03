@@ -1,0 +1,1544 @@
+{
+ "meta": {
+  "entity": "Supermicro",
+  "ticker": "SMCI",
+  "asOf": "2026-12-03",
+  "tz": "台北",
+  "accent": "#84cc16",
+  "centerLabel": "AI 伺服器組裝",
+  "fileSlug": "Supermicro",
+  "subtitle": "涵蓋客戶集中度、NVIDIA 採購承諾、關係人代工、策略入股新雲端業者、可轉債與特別股融資"
+ },
+ "notice": {
+  "title": "近期重大動態",
+  "months": 6,
+  "show": 6,
+  "html": "11/3 公布 FY2027 Q1：營收 $199 億（年增 298%），但單一客戶占 44%、毛利率回落到 12.7%。司法部對晶片轉運中國的調查仍在擴大，12/2 報導檢方已傳喚 NVIDIA 作證；共同創辦人 Liaw 的審判延到 2027/3，公司本身未被起訴（<a href=\"https://qz.com/doj-subpoenas-nvidia-witness-china-chip-smuggling-probe-120226\" target=\"_blank\">Quartz</a>）。"
+ },
+ "sources": {
+  "q1pr": [
+   "SEC 8-K｜Supermicro FY2027 Q1 財報新聞稿：營收 $199 億、毛利率 12.7%（2026-11-03）",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000026/exhibit991_20260930.htm",
+   "A"
+  ],
+  "q1ir": [
+   "Supermicro IR｜FY2027 Q1：9/30 現金 $69 億、銀行借款與可轉債合計 $86 億",
+   "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
+   "A"
+  ],
+  "q1q": [
+   "SEC 10-Q｜Supermicro 截至 2026-09-30：地區別營收、關係人交易、特別股 4,312,500 股",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000027/smci-20260930.htm",
+   "A"
+  ],
+  "q1call": [
+   "Motley Fool｜Supermicro FY2027 Q1 法說逐字稿：全年營收指引 $720–820 億、Q2 指引 $195–215 億（2026-11-04）",
+   "https://www.fool.com/earnings/call-transcripts/2026/11/04/super-micro-smci-q1-2027-earnings-call-transcript/",
+   "B"
+  ],
+  "q1cc": [
+   "Benzinga｜Supermicro FY2027 Q1 法說：資本支出 $0.47 億、自由現金流 −$4.81 億、遞延營收增加約 $31 億",
+   "https://www.benzinga.com/news/26/11/62849385/super-micro-computer-q1-2027-earnings-call-transcript",
+   "B"
+  ],
+  "cust44": [
+   "24/7 Wall St.｜單一客戶占 Supermicro 季營收 44%，公司未具名（2026-11-04）",
+   "https://247wallst.com/investing/2026/11/04/this-one-customer-is-now-44-of-super-micros-revenue/",
+   "C"
+  ],
+  "conc10q": [
+   "DEV Community（依 10-Q 整理）｜最大客戶 44.0%（去年同期 17.3%）、Ablecom 占機殼 97.2%、Compuware 占電源 88.3%、不可取消採購承諾 $333 億",
+   "https://dev.to/dicaria_data/super-micro-sold-199b-in-a-quarter-44-of-it-to-one-customer-3a0k",
+   "C"
+  ],
+  "fy26pr": [
+   "SEC 8-K｜Supermicro FY2026 Q4 與全年財報新聞稿：全年營收 $391 億（2026-08-11）",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000021/exhibit991_20260630.htm",
+   "A"
+  ],
+  "fy26k": [
+   "SEC 10-K｜Supermicro FY2026：營收 $390.63 億、最大客戶 28.1%、美國以外 29.1%、可轉債本金 $47.25 億",
+   "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001375365/e44c0dad-94db-43f7-950d-7dfd0cbcd9d8.html",
+   "A"
+  ],
+  "fy26sup": [
+   "CompaniesMarketCap（轉載 10-K）｜FY2026 單一供應商占總採購 63.1%",
+   "https://companiesmarketcap.com/supermicro/sec-reports-10k/0001375365-26-000022/",
+   "B"
+  ],
+  "fy26capex": [
+   "Finvincio｜Supermicro FY2026 10-K 分析：資本支出 $1.62 億、總資產 $299 億",
+   "https://finvincio.com/super-micro-computer-smci-2026-10k-analysis/",
+   "C"
+  ],
+  "q3pr": [
+   "SEC 8-K｜Supermicro FY2026 Q3 財報新聞稿：營收 $102 億、營業現金流出 $66 億（2026-05-05）",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000013/exhibit991_20260331.htm",
+   "A"
+  ],
+  "q2pr": [
+   "Supermicro IR｜FY2026 Q2 財報：營收 $127 億、毛利率 6.3%（2026-02-03）",
+   "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Second-Quarter-Fiscal-Year-2026-Financial-Results/default.aspx",
+   "A"
+  ],
+  "q1fy25": [
+   "SEC 8-K｜Supermicro FY2025 Q1 初步數字：營收 $59–60 億（2024-11-05）",
+   "https://www.sec.gov/Archives/edgar/data/1375365/000137536524000038/fq125pressreleasedraftv7.htm",
+   "A"
+  ],
+  "q4pre": [
+   "SEC 8-K｜Supermicro FY2026 Q4 初步更新：單季新訂單逾 $600 億、毛利率 15–17%（2026-07-21）",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000019/fq42026businessupdate.htm",
+   "A"
+  ],
+  "orders": [
+   "FinanceFeeds｜$600 億訂單「部分可能不構成確定承諾」；6 月籌資對應約 $390 億、20 多家客戶的 AI 訂單",
+   "https://financefeeds.com/super-micro-smci-stock-58-bull-case-15-bear-case/",
+   "C"
+  ],
+  "eqpr": [
+   "SEC 8-K｜Supermicro 定價：45,454,545 股普通股每股 $27.50、7,500 萬單位存託股每單位 $50（7.0% A 系列強制可轉換特別股）（2026-06-11）",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000119312526269703/d45696dex992.htm",
+   "A"
+  ],
+  "eqann": [
+   "SEC 8-K｜Supermicro 宣布 $70 億股權與股權連結融資，用於採購零組件以履行 AI 訂單（2026-06-09）",
+   "https://www.sec.gov/Archives/edgar/data/0001375365/000119312526269703/d45696dex991.htm",
+   "A"
+  ],
+  "convx": [
+   "FourWeekMBA｜Supermicro 可轉債與特別股整理：2029 年 $17.25 億（3.50%）、2030 年 $23 億（零息，2030-06-15 到期）、特別股約 2029-06-01 強制轉換、股數 6.592 億",
+   "https://fourweekmba.com/ai-supermicros-convertibles-explained-up-to-231m-shares/",
+   "C"
+  ],
+  "conv28": [
+   "Business Wire｜Supermicro 私募 $7 億 2.25% 2028 年到期可轉債，並修改 2029 年可轉債條款（2025-02-12）",
+   "https://www.businesswire.com/news/home/20250212568166/en/Supermicro-Announces-Pricing-of-Private-Placement-of-$700.0-Million-of-New-2.25-Convertible-Senior-Notes-Due-2028-and-Pricing-of-Amended-Convertible-Senior-Notes-Due-2029",
+   "A"
+  ],
+  "rcf": [
+   "Supermicro IR｜與 JPMorgan 等簽訂 $20 億循環信用額度，2030-12-29 到期（2026-01-06）",
+   "https://ir.supermicro.com/news/news-details/2026/Super-Micro-Computer-Announces-Entry-Into-New-Revolving-Credit-Facility/default.aspx",
+   "A"
+  ],
+  "ao": [
+   "Analysis Official（Substack）｜Supermicro 整理：6/30 銀行借款 $40.6 億（流動 $20.4 億＋長期 $20.2 億）、FY2026 營業現金流 −$68 億、DataVolt $200 億合作",
+   "https://analysisofficial.substack.com/p/super-micro-computer-inc-nasdaq-smci",
+   "C"
+  ],
+  "spx": [
+   "CNBC｜Supermicro 股價大漲 15%：執行長稱將為 SpaceX 與 xAI 共建 GW 級 AI 資料中心（2026-07-21）",
+   "https://www.cnbc.com/2026/07/21/super-micro-stock-spacex-announcement.html",
+   "B"
+  ],
+  "colossus": [
+   "Wikipedia｜Colossus：Dell 與 Supermicro 為 xAI 建置",
+   "https://en.wikipedia.org/wiki/Colossus_(supercomputer)",
+   "C"
+  ],
+  "doj1": [
+   "CNBC｜Supermicro 股價重挫 33%：共同創辦人等三人被控把含 NVIDIA 晶片的伺服器轉運中國（2026-03-19）",
+   "https://www.cnbc.com/2026/03/19/us-tech-execs-smuggled-nvidia-chips-to-china-prosecutors-say.html",
+   "B"
+  ],
+  "doj2": [
+   "Fortune｜Supermicro 共同創辦人被控經東南亞公司轉運約 $25 億伺服器；公司未被起訴並稱自己是受害者（2026-11-12）",
+   "https://fortune.com/2026/11/12/jensen-huang-affair-megaspeed-supermicro-nvidia-smuggling-doj/",
+   "B"
+  ],
+  "doj3": [
+   "Quartz｜美國檢方傳喚 NVIDIA 作證，調查涉及 Supermicro 產品轉運（2026-12-02）",
+   "https://qz.com/doj-subpoenas-nvidia-witness-china-chip-smuggling-probe-120226",
+   "B"
+  ],
+  "doj4": [
+   "KRDO（轉載 CNN）｜司法部擴大晶片走私刑事調查，預期還有更多起訴（2026-12-02）",
+   "https://krdo.com/politics/cnn-us-politics/2026/12/02/justice-department-intensifies-criminal-probe-of-companies-connected-to-alleged-nvidia-chip-smuggling/",
+   "B"
+  ],
+  "cfo": [
+   "SEC 8-K｜Supermicro 任命 Mark Long 為財務長，David Weigand 同日卸任（2026-10-14）",
+   "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000024/smci-20261014.htm",
+   "A"
+  ],
+  "cfo2": [
+   "Fortune｜Supermicro 2024/12 承諾更換財務長，近兩年後才到位；Liaw 審判延至 2027/3，公司收到大陪審團傳票（2026-10-15）",
+   "https://fortune.com/2026/10/15/supermicro-new-cfo-mark-long-western-digital-nvidia-smuggling/",
+   "B"
+  ],
+  "ey": [
+   "Fortune｜EY 於 2024/10 辭任簽證會計師；特別委員會稱未發現舞弊，公司將更換財務長、改聘 BDO（2024-12-02）",
+   "https://fortune.com/2024/12/02/super-micro-cfo-audit-investigation-misconduct-accounting-probe",
+   "B"
+  ],
+  "hind": [
+   "Hindenburg Research（放空機構報告）｜指 Supermicro 2024/2 入股客戶 Lambda，並質疑關係人交易（2024-08）",
+   "https://hindenburgresearch.com/smci/",
+   "C"
+  ],
+  "neo": [
+   "New Market Pitch｜新雲端業者的投資人統計：Supermicro 參與 Crusoe、Lambda、Verda、DeepInfra 四輪，最大一輪為 2025 年 Crusoe $14 億",
+   "https://newmarketpitch.com/blogs/news/neocloud-top-investors",
+   "C"
+  ],
+  "pb": [
+   "PitchBook｜Supermicro 投資紀錄：Verda（2026-09-22）、Panthalassa、Deep Infra、Turing",
+   "https://pitchbook.com/profiles/company/42082-75",
+   "C"
+  ],
+  "verda": [
+   "Runtime Wire｜Verda 完成 $1.89 億 B 輪，Supermicro 參與",
+   "https://runtimewire.com/article/verda-raises-189m-series-b-ai-cloud",
+   "B"
+  ],
+  "deepinfra": [
+   "Multiples.vc｜DeepInfra $1.07 億 B 輪（2026-05），投資人含 NVIDIA 與 Supermicro",
+   "https://multiples.vc/private-comps/deep-infra",
+   "C"
+  ],
+  "panth": [
+   "Business News Today｜Panthalassa $1.4 億 B 輪由 Peter Thiel 領投，Supermicro 參與（2026-05）",
+   "https://business-news-today.com/panthalassa-wants-to-run-ai-inference-at-sea-and-thiel-doerr-and-supermicro-just-funded-it/",
+   "C"
+  ],
+  "samba": [
+   "The Inference｜Supermicro 將採購 10,000 顆 SambaNova 晶片；未公布金額與終端客戶（2026-11）",
+   "https://theinference.org/article/supermicro-will-buy-10-000-sambanova-chips-to-write-ai-answers-alongside-nvidia-gross-margin-fell-to-12-7",
+   "C"
+  ],
+  "px": [
+   "24/7 Wall St.｜Supermicro 一週上漲 14% 至約 $26，司法部調查仍是陰影（2026-12-02）",
+   "https://247wallst.com/investing/2026/12/02/super-micro-just-gained-14-in-a-week-is-25-the-final-floor-for-smci-stock/",
+   "C"
+  ],
+  "ceo": [
+   "Supermicro IR｜經營團隊：Charles Liang 自 1993 年創立起任總裁、執行長兼董事長",
+   "https://ir.supermicro.com/governance/executive-management/default.aspx",
+   "A"
+  ],
+  "org": [
+   "Creately｜Supermicro 組織圖：沒有營運長，創辦人直接管理各部門",
+   "https://creately.com/org-chart/fortune-500/super-micro-computer/",
+   "C"
+  ],
+  "rep_next": [
+   "days.to｜Supermicro FY2027 Q2 財報預估 2027-02-02（推估，公司未確認）",
+   "https://days.to/super-micro-computer-earnings/q2-fy2027",
+   "C"
+  ],
+  "dcbbs": [
+   "GuruFocus｜Supermicro 宣布擴充後的 DCBBS 產品線開始量產出貨（2026-12-01）",
+   "https://www.gurufocus.com/news/9231910/super-micro-computer-smci-ramps-data-center-building-block-solutions-as-shares-rise",
+   "C"
+  ]
+ },
+ "categories": [
+  {
+   "id": "cust",
+   "name": "客戶與訂單",
+   "color": "#a78bfa",
+   "sumNote": "訂單與合作規模不是已認列營收，不加總"
+  },
+  {
+   "id": "supply",
+   "name": "供應鏈與採購承諾",
+   "color": "#fb923c"
+  },
+  {
+   "id": "inv",
+   "name": "策略入股",
+   "color": "#2dd4bf",
+   "sumNote": "入股金額都沒有揭露"
+  },
+  {
+   "id": "fin",
+   "name": "股權融資",
+   "color": "#facc15"
+  },
+  {
+   "id": "debt",
+   "name": "負債",
+   "color": "#f472b6",
+   "sumNote": "Supermicro 自身負債"
+  },
+  {
+   "id": "capex",
+   "name": "資本支出",
+   "color": "#38bdf8"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "bigcust",
+   "name": "最大客戶（未具名）",
+   "tk": "",
+   "cat": "cust",
+   "type": "伺服器銷售",
+   "amt": 8.78,
+   "short": "$88億（單季，占 44%）",
+   "date": "2026-09-30",
+   "amtText": "FY2027 Q1 單一客戶占營收 44.0%（$199.46 億 × 44.0% ≈ $87.8 億，自行計算）；去年同期最大客戶為 17.3%，FY2026 全年為 28.1%。公司與法說會上的分析師都沒有點名。媒體依執行長 6 月的貼文推測是 SpaceX／xAI，但沒有文件證實。",
+   "status": "執行中；集中度快速上升",
+   "flow": "客戶付款是最主要的現金來源；一家客戶延後拉貨就會影響近半營收",
+   "src": [
+    "conc10q",
+    "cust44",
+    "q1pr",
+    "fy26k"
+   ],
+   "amtType": "inflow",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "單一客戶占季營收 44%",
+     "src": [
+      "conc10q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spacex",
+   "name": "SpaceX／xAI",
+   "tk": "SPCX",
+   "cat": "cust",
+   "type": "資料中心建置（金額未揭露）",
+   "amt": null,
+   "short": "未揭露（GW 級資料中心）",
+   "date": "2026-06-12",
+   "amtText": "執行長 Charles Liang 2026/6/12 在 X 表示將在一年內為 SpaceX 與 xAI 共建另一座 GW 級 AI 資料中心；合約金額與 GPU 數量都沒有公布。Supermicro 先前與 Dell 一起為 xAI 建置 Colossus。",
+   "status": "建置中（公司說法）",
+   "flow": "SpaceX／xAI 付款採購伺服器與機櫃；是否就是占營收 44% 的客戶，沒有文件證實",
+   "src": [
+    "spx",
+    "colossus"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "可能是最大客戶，但未證實",
+     "src": [
+      "cust44"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "name": "FY2026 Q4 新訂單",
+   "tk": "",
+   "cat": "cust",
+   "type": "訂單（非全為確定承諾）",
+   "amt": 60.0,
+   "short": ">$600億（單季接單）",
+   "date": "2026-07-21",
+   "amtText": "公司 7/21 表示 FY2026 Q4 單季新訂單逾 $600 億，來自 20 多家客戶；同一份文件註明其中部分可能不構成確定承諾、可能取消或延後。約七成屬純 AI 訂單。",
+   "status": "陸續出貨；Q1 已認列 $199 億",
+   "flow": "訂單轉為出貨後才成為營收與現金",
+   "src": [
+    "q4pre",
+    "orders"
+   ],
+   "amtType": "contract",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "exec",
+     "x": "部分訂單非確定承諾，可能取消或延後",
+     "src": [
+      "orders"
+     ]
+    }
+   ],
+   "excludeFromSum": true
+  },
+  {
+   "id": "datavolt",
+   "name": "DataVolt（沙烏地）",
+   "tk": "未上市",
+   "cat": "cust",
+   "type": "合作協議",
+   "amt": 20.0,
+   "short": "$200億（合作規模）",
+   "date": "2025-05",
+   "amtText": "2025/5 宣布與沙烏地資料中心業者 DataVolt 的 $200 億合作，供應 GPU 平台與機櫃系統給沙烏地與美國的 AI 園區。之後的出貨進度沒有查到。",
+   "status": "已宣布；出貨進度未查到",
+   "flow": "若履行，DataVolt 分批採購伺服器",
+   "src": [
+    "ao"
+   ],
+   "amtType": "contract",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "exec",
+     "x": "合作規模為宣布數字，履行進度未知",
+     "src": [
+      "ao"
+     ]
+    }
+   ],
+   "excludeFromSum": true
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "tk": "NVDA",
+   "cat": "supply",
+   "type": "GPU 供應商",
+   "amt": null,
+   "short": "未揭露（約占採購 63%）",
+   "date": "2026-06-30",
+   "amtText": "FY2026 單一供應商占總採購 63.1%（FY2025 為 64.4%）；年報沒有點名，一般認為是 NVIDIA。採購金額未單獨揭露。",
+   "status": "持續採購",
+   "flow": "Supermicro 收到訂單後向 NVIDIA 買 GPU，組成機櫃交貨；GPU 配貨量直接決定能出多少貨",
+   "src": [
+    "fy26sup"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "單一供應商占採購六成以上",
+     "src": [
+      "fy26sup"
+     ]
+    },
+    {
+     "k": "reg",
+     "x": "檢方已傳喚 NVIDIA 就 Supermicro 產品轉運案作證",
+     "src": [
+      "doj3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commit",
+   "name": "不可取消的採購承諾",
+   "tk": "",
+   "cat": "supply",
+   "type": "採購承諾",
+   "amt": 33.3,
+   "short": "$333億（9/30）",
+   "date": "2026-09-30",
+   "amtText": "9/30 不可取消的採購承諾 $333 億（二手整理引述 10-Q），主要是為已接訂單備料的零組件。",
+   "status": "執行中",
+   "flow": "承諾金額將陸續付給供應商；若客戶延後或取消，庫存與現金壓力留在 Supermicro",
+   "src": [
+    "conc10q"
+   ],
+   "amtType": "commitment",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "fin",
+     "x": "承諾金額約為帳上現金的 4.8 倍",
+     "src": [
+      "conc10q",
+      "q1ir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ablecom",
+   "name": "Ablecom／Compuware（關係人）",
+   "tk": "未上市",
+   "cat": "supply",
+   "type": "關係人代工與採購",
+   "amt": 0.73,
+   "short": "約 $7.3億（FY2026 採購）",
+   "date": "2026-06-30",
+   "amtText": "兩家台灣公司由執行長的兄弟經營：Steve Liang 家族持有 Ablecom 約 35.5%，Charles Liang 夫婦持有約 10.5%；Bill Liang 是 Compuware 執行長。FY2026 向兩家採購合計占銷貨成本 2.1%（$348.4 億 × 2.1% ≈ $7.3 億，自行計算）。二手整理指 Ablecom 供應 97.2% 的機殼、Compuware 供應 88.3% 的電源。",
+   "status": "持續往來",
+   "flow": "Supermicro 付款給關係人買機殼與電源；Compuware 另在部分地區經銷 Supermicro 產品",
+   "src": [
+    "q1q",
+    "fy26k",
+    "conc10q"
+   ],
+   "amtType": "contract",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "acct",
+     "x": "關鍵零組件高度依賴執行長家族的公司",
+     "src": [
+      "q1q",
+      "conc10q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samba",
+   "name": "SambaNova",
+   "tk": "未上市",
+   "cat": "supply",
+   "type": "晶片採購合作",
+   "amt": null,
+   "short": "未揭露（10,000 顆）",
+   "date": "2026-11-06",
+   "amtText": "2026/11 宣布與 SambaNova 策略合作，將採購 10,000 顆晶片用於推論系統；金額、規格與終端客戶都沒有公布。",
+   "status": "已宣布",
+   "flow": "Supermicro 先買晶片備貨，再賣整機",
+   "src": [
+    "samba"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "lambda",
+   "name": "Lambda",
+   "tk": "未上市",
+   "cat": "inv",
+   "type": "參與輪次",
+   "amt": null,
+   "short": "未揭露",
+   "date": "2024-02",
+   "amtText": "2024/2 參與 Lambda $3.2 億募資（放空機構 Hindenburg 引述 Bloomberg 與 Lambda 營運長確認）。Lambda 同時是 Supermicro 的伺服器客戶。",
+   "status": "持有中（未查到出售）",
+   "flow": "Lambda 採購 Supermicro 伺服器出租算力，貨款回流",
+   "src": [
+    "hind",
+    "neo"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "acct",
+     "x": "入股對象同時是客戶",
+     "src": [
+      "hind"
+     ]
+    }
+   ],
+   "pos": "held"
+  },
+  {
+   "id": "crusoe",
+   "name": "Crusoe",
+   "tk": "未上市",
+   "cat": "inv",
+   "type": "參與輪次",
+   "amt": null,
+   "short": "未揭露",
+   "date": "2025",
+   "amtText": "參與 Crusoe 2025 年 $14 億募資（第三方統計），金額未揭露。",
+   "status": "持有中（未查到出售）",
+   "flow": "Crusoe 建置 AI 資料中心並採購伺服器",
+   "src": [
+    "neo"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "pos": "held"
+  },
+  {
+   "id": "verda",
+   "name": "Verda",
+   "tk": "未上市",
+   "cat": "inv",
+   "type": "參與輪次",
+   "amt": null,
+   "short": "未揭露",
+   "date": "2026-09-22",
+   "amtText": "2026/9 參與芬蘭 GPU 雲端業者 Verda 的 $1.89 億 B 輪，金額未揭露。",
+   "status": "持有中",
+   "flow": "Verda 擴充算力需要採購伺服器",
+   "src": [
+    "verda",
+    "pb"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "pos": "held"
+  },
+  {
+   "id": "deepinfra",
+   "name": "DeepInfra",
+   "tk": "未上市",
+   "cat": "inv",
+   "type": "參與輪次",
+   "amt": null,
+   "short": "未揭露",
+   "date": "2026-05",
+   "amtText": "2026/5 參與推論雲端業者 DeepInfra 的 $1.07 億 B 輪，NVIDIA 也在投資人名單中。金額未揭露。",
+   "status": "持有中",
+   "flow": "DeepInfra 擴充推論算力",
+   "src": [
+    "deepinfra",
+    "pb"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "pos": "held"
+  },
+  {
+   "id": "panth",
+   "name": "Panthalassa",
+   "tk": "未上市",
+   "cat": "inv",
+   "type": "參與輪次",
+   "amt": null,
+   "short": "未揭露",
+   "date": "2026-05",
+   "amtText": "2026/5 參與 Panthalassa $1.4 億 B 輪（Peter Thiel 領投）；該公司開發以海浪發電的海上運算節點。金額未揭露。",
+   "status": "持有中",
+   "flow": "屬能源與算力的早期布局，短期沒有明確回流",
+   "src": [
+    "panth",
+    "pb"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "pos": "held"
+  },
+  {
+   "id": "eq",
+   "name": "2026/6 普通股增資",
+   "tk": "SMCI",
+   "cat": "fin",
+   "type": "現金增資",
+   "amt": 1.25,
+   "short": "$12.5億",
+   "date": "2026-06-12",
+   "amtText": "45,454,545 股，每股 $27.50，募得約 $12.5 億（淨額約 $12.2 億）。另有最高 $12.5 億的市價發行（ATM）計畫，預計第三季起執行。",
+   "status": "已完成",
+   "flow": "資金用於採購零組件以履行 AI 訂單",
+   "src": [
+    "eqpr",
+    "eqann"
+   ],
+   "amtType": "inflow",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "pref",
+   "name": "7.0% 強制可轉換特別股",
+   "tk": "SMCI",
+   "cat": "fin",
+   "type": "特別股",
+   "amt": 4.31,
+   "short": "$43.1億（清算價值）",
+   "date": "2026-06-15",
+   "amtText": "4,312,500 股 A 系列強制可轉換特別股，每股清算價值 $1,000（合計 $43.1 億，帳列 $42.3 億）；年息 7.0%，按季發放，預計約 2029/6/1 強制轉換為普通股。",
+   "status": "流通在外",
+   "flow": "不必還本，但每年約 $3 億股息（$43.1 億 × 7.0%，自行計算），到期轉股會稀釋股東",
+   "src": [
+    "q1q",
+    "eqpr",
+    "convx"
+   ],
+   "amtType": "inflow",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "fin",
+     "x": "每年約 $3 億股息，2029 年強制轉股",
+     "src": [
+      "convx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conv28",
+   "name": "2028 年可轉債",
+   "tk": "",
+   "cat": "debt",
+   "type": "可轉換公司債",
+   "amt": 0.7,
+   "short": "$7億（2.25%）",
+   "date": "2025-02-20",
+   "amtText": "$7 億、票息 2.25%、2028 年到期，2025/2 私募發行。",
+   "status": "流通在外",
+   "flow": "到期時以現金、股票或兩者償付，由公司選擇",
+   "src": [
+    "conv28",
+    "convx"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "rate": 2.25
+  },
+  {
+   "id": "conv29",
+   "name": "2029 年可轉債",
+   "tk": "",
+   "cat": "debt",
+   "type": "可轉換公司債",
+   "amt": 1.725,
+   "short": "$17.25億（3.50%）",
+   "date": "2024-02",
+   "amtText": "$17.25 億，2024/2 發行時為零息，2025 年修改為票息 3.50%，轉換價約 $83.44。",
+   "status": "流通在外",
+   "flow": "到期時以現金、股票或兩者償付",
+   "src": [
+    "convx",
+    "conv28"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "rate": 3.5
+  },
+  {
+   "id": "conv30",
+   "name": "2030 年可轉債",
+   "tk": "",
+   "cat": "debt",
+   "type": "可轉換公司債",
+   "amt": 2.3,
+   "short": "$23億（零息）",
+   "date": "2025-06-23",
+   "amtText": "$23 億，零息，2030/6/15 到期，轉換價約 $55.20。",
+   "status": "流通在外",
+   "flow": "到期時以現金、股票或兩者償付",
+   "src": [
+    "convx"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "bank",
+   "name": "銀行借款",
+   "tk": "",
+   "cat": "debt",
+   "type": "信用額度與定期貸款",
+   "amt": 3.9,
+   "short": "約 $39億（9/30，推算）",
+   "date": "2026-09-30",
+   "amtText": "公司公布 9/30 銀行借款與可轉債合計 $86 億，減去可轉債本金 $47.25 億，銀行借款約 $39 億（推算）。6/30 時為 $40.6 億，其中 $20.4 億在一年內到期；9 月已還清兩筆定期貸款。9/30 的明細與到期日沒有取得。另有 $20 億循環額度（2030/12/29 到期，可再加 $10 億）。",
+   "status": "流通在外",
+   "flow": "短期借款支應備料，出貨收款後償還",
+   "src": [
+    "q1ir",
+    "ao",
+    "rcf",
+    "q1q"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "fin",
+     "x": "約半數在一年內到期（6/30 口徑）",
+     "src": [
+      "ao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capex",
+   "name": "FY2026 資本支出",
+   "tk": "",
+   "cat": "capex",
+   "type": "廠房與設備",
+   "amt": 0.162,
+   "short": "$1.62億",
+   "date": "2026-06-30",
+   "amtText": "FY2026 資本支出 $1.62 億；FY2027 Q1 單季 $0.47 億。相對 $391 億營收很小，資金主要壓在存貨與應收帳款。",
+   "status": "持續",
+   "flow": "擴充美國、台灣、馬來西亞等地的機櫃產能",
+   "src": [
+    "fy26capex",
+    "q1cc"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "per": "year"
+  }
+ ],
+ "flows": [
+  [
+   "eq",
+   "commit",
+   "增資支應零組件採購"
+  ],
+  [
+   "pref",
+   "commit",
+   "特別股支應零組件採購"
+  ],
+  [
+   "bank",
+   "commit",
+   "短期借款支應備料"
+  ],
+  [
+   "commit",
+   "nvidia",
+   "多數流向單一供應商"
+  ],
+  [
+   "lambda",
+   "nvidia",
+   "被投資公司也向 NVIDIA 生態採購"
+  ]
+ ],
+ "kpis": [
+  {
+   "v": "$199億",
+   "l": "FY2027 Q1 營收（年增 298%）",
+   "src": [
+    "q1pr"
+   ]
+  },
+  {
+   "v": "44%",
+   "l": "單一客戶占 Q1 營收（去年同期 17.3%）",
+   "src": [
+    "conc10q"
+   ]
+  },
+  {
+   "v": "12.7%",
+   "l": "Q1 毛利率（上季 17.5%）",
+   "src": [
+    "q1pr"
+   ]
+  },
+  {
+   "v": "$720–820億",
+   "l": "FY2027 全年營收指引（原 $650–720 億）",
+   "src": [
+    "q1call"
+   ]
+  },
+  {
+   "v": "$69億",
+   "l": "9/30 現金；銀行借款與可轉債 $86 億",
+   "src": [
+    "q1ir"
+   ]
+  },
+  {
+   "v": "$333億",
+   "l": "不可取消的採購承諾（9/30）",
+   "src": [
+    "conc10q"
+   ]
+  },
+  {
+   "v": "63%",
+   "l": "FY2026 單一供應商占總採購",
+   "src": [
+    "fy26sup"
+   ]
+  },
+  {
+   "v": "−$68億",
+   "l": "FY2026 營業現金流（獲利 $22 億但現金流出）",
+   "src": [
+    "ao"
+   ]
+  }
+ ],
+ "center": [
+  {
+   "title": "商業模式",
+   "text": "Supermicro 向 NVIDIA 等買 GPU 與零組件，組成整櫃 AI 伺服器（含液冷）賣給大型資料中心客戶。毛利率只有一成上下，成長靠接單量；接單後要先墊錢備料，所以營收越高，存貨與應收帳款占用的資金越多。",
+   "src": [
+    "q1pr",
+    "fy26capex"
+   ]
+  },
+  {
+   "title": "資金怎麼來",
+   "text": "FY2026 帳上獲利 $22 億，營業現金流卻是 −$68 億，缺口靠借款、增資與特別股補上：一年內新增約 $95 億資金。資本支出很小，錢主要壓在營運資金。",
+   "src": [
+    "ao",
+    "eqann"
+   ]
+  },
+  {
+   "title": "兩個集中",
+   "text": "銷售端單一客戶占季營收 44%，採購端單一供應商占六成以上；機殼與電源則高度依賴執行長家族經營的兩家公司。",
+   "src": [
+    "conc10q",
+    "fy26sup",
+    "q1q"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "title": "① 接單 → 備料 → 籌資循環",
+   "sub": "訂單越多，要先墊的錢越多",
+   "nodes": [
+    [
+     "大型客戶",
+     "cust"
+    ],
+    [
+     "Supermicro",
+     "accent"
+    ],
+    [
+     "NVIDIA 等供應商",
+     "supply"
+    ],
+    [
+     "股權與借款",
+     "fin"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "下單\n（單季逾 $600 億）"
+    ],
+    [
+     1,
+     2,
+     "採購承諾\n$333 億"
+    ],
+    [
+     3,
+     1,
+     "增資＋特別股\n約 $55 億"
+    ],
+    [
+     1,
+     0,
+     "交貨"
+    ],
+    [
+     0,
+     1,
+     "貨款回流",
+     "chord"
+    ]
+   ],
+   "text": "客戶下單後，Supermicro 要先向供應商承諾採購並備庫存，出貨後才收款。2026/6 的增資與特別股明講是為了買零組件履行訂單。若客戶延後拉貨，承諾與庫存留在 Supermicro 手上。",
+   "src": [
+    "q4pre",
+    "conc10q",
+    "eqann"
+   ],
+   "dep": "high"
+  },
+  {
+   "id": "L2",
+   "title": "② 入股新雲端業者循環",
+   "sub": "投資客戶，客戶再買伺服器",
+   "nodes": [
+    [
+     "Supermicro",
+     "accent"
+    ],
+    [
+     "Lambda・Crusoe\nVerda・DeepInfra",
+     "inv"
+    ],
+    [
+     "GPU 伺服器採購",
+     "supply"
+    ],
+    [
+     "Supermicro 營收",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "參與募資\n（金額未揭露）"
+    ],
+    [
+     1,
+     2,
+     "擴充算力"
+    ],
+    [
+     2,
+     3,
+     "訂單"
+    ],
+    [
+     3,
+     0,
+     "回流營收"
+    ]
+   ],
+   "text": "Supermicro 參與多家新雲端業者的募資，這些公司擴充算力時採購伺服器；NVIDIA 也出現在其中幾輪。入股金額都沒有揭露，占營收比重也查不到，規模應遠小於大型客戶。",
+   "src": [
+    "neo",
+    "hind",
+    "verda",
+    "deepinfra"
+   ],
+   "dep": "low"
+  },
+  {
+   "id": "L3",
+   "title": "③ 關係人代工循環",
+   "sub": "執行長家族的公司供應機殼與電源",
+   "nodes": [
+    [
+     "Supermicro",
+     "accent"
+    ],
+    [
+     "Ablecom\n（機殼）",
+     "supply"
+    ],
+    [
+     "Compuware\n（電源・經銷）",
+     "supply"
+    ],
+    [
+     "成品出貨",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "採購"
+    ],
+    [
+     0,
+     2,
+     "採購"
+    ],
+    [
+     1,
+     3,
+     "零組件"
+    ],
+    [
+     2,
+     3,
+     "零組件"
+    ],
+    [
+     2,
+     0,
+     "經銷回銷",
+     "chord"
+    ]
+   ],
+   "text": "Ablecom 與 Compuware 由執行長的兄弟經營，執行長夫婦持有 Ablecom 約 10.5%。向兩家的採購只占銷貨成本 2.1%，但二手整理指它們供應絕大部分的機殼與電源，屬於金額不大、依賴度很高的關係。",
+   "src": [
+    "q1q",
+    "fy26k",
+    "conc10q"
+   ],
+   "dep": "mid"
+  }
+ ],
+ "loopNote": {
+  "text": "支持者認為訂單與營收是真實出貨，44% 的集中度只是大型 AI 建置的規模使然（財務長說法）；質疑者指出毛利率低、營業現金流為負、對單一客戶與單一供應商的依賴都在升高，加上出口管制調查與過去的會計爭議尚未完全落幕。",
+  "src": [
+   "cust44",
+   "ao",
+   "doj2",
+   "ey"
+  ]
+ },
+ "events": [
+  {
+   "d": "2024-02",
+   "t": "入股客戶 Lambda",
+   "x": "參與 $3.2 億募資，金額未揭露。",
+   "cat": "inv",
+   "src": [
+    "hind"
+   ]
+  },
+  {
+   "d": "2024-08",
+   "t": "Hindenburg 發布放空報告",
+   "x": "質疑會計與關係人交易。",
+   "cat": "gov",
+   "src": [
+    "hind"
+   ]
+  },
+  {
+   "d": "2024-10",
+   "t": "簽證會計師 EY 辭任",
+   "x": "公司延遲提交年報；之後改聘 BDO，特別委員會稱未發現舞弊。",
+   "cat": "gov",
+   "src": [
+    "ey"
+   ]
+  },
+  {
+   "d": "2025-02-12",
+   "t": "發行 $7 億 2028 年可轉債",
+   "x": "同時把 2029 年可轉債票息由 0% 改為 3.50%。",
+   "cat": "debt",
+   "src": [
+    "conv28"
+   ]
+  },
+  {
+   "d": "2025-05",
+   "t": "與 DataVolt 宣布 $200 億合作",
+   "x": "供應沙烏地與美國的 AI 園區。",
+   "cat": "cust",
+   "src": [
+    "ao"
+   ]
+  },
+  {
+   "d": "2025-06-23",
+   "t": "發行 $23 億 2030 年零息可轉債",
+   "x": "轉換價約 $55.20。",
+   "cat": "debt",
+   "src": [
+    "convx"
+   ]
+  },
+  {
+   "d": "2025-12-29",
+   "t": "取得 $20 億循環信用額度",
+   "x": "JPMorgan 牽頭，2030/12 到期。",
+   "cat": "debt",
+   "src": [
+    "rcf"
+   ]
+  },
+  {
+   "d": "2026-02-03",
+   "t": "FY2026 Q2 營收 $127 億",
+   "x": "毛利率降到 6.3%。",
+   "cat": "cust",
+   "src": [
+    "q2pr"
+   ]
+  },
+  {
+   "d": "2026-03-19",
+   "t": "共同創辦人等三人被起訴",
+   "x": "被控把約 $25 億含 NVIDIA 晶片的伺服器轉運中國；公司未被起訴，股價單日重挫。",
+   "cat": "gov",
+   "src": [
+    "doj1",
+    "doj2"
+   ]
+  },
+  {
+   "d": "2026-05-05",
+   "t": "FY2026 Q3 營收 $102 億",
+   "x": "單季營業現金流出 $66 億。",
+   "cat": "cust",
+   "src": [
+    "q3pr"
+   ]
+  },
+  {
+   "d": "2026-05",
+   "t": "入股 DeepInfra 與 Panthalassa",
+   "x": "分別為 $1.07 億與 $1.4 億的 B 輪，金額未揭露。",
+   "cat": "inv",
+   "src": [
+    "deepinfra",
+    "panth"
+   ]
+  },
+  {
+   "d": "2026-06-11",
+   "t": "普通股與特別股定價，合計約 $55 億",
+   "x": "公司說明用途是採購零組件以履行 AI 訂單。",
+   "cat": "fin",
+   "src": [
+    "eqpr",
+    "eqann"
+   ]
+  },
+  {
+   "d": "2026-06-12",
+   "t": "執行長稱將為 SpaceX／xAI 共建 GW 級資料中心",
+   "x": "金額未揭露。",
+   "cat": "cust",
+   "src": [
+    "spx"
+   ]
+  },
+  {
+   "d": "2026-07-21",
+   "t": "FY2026 Q4 新訂單逾 $600 億",
+   "x": "毛利率預估由 8% 上修到 15–17%，股價大漲。",
+   "cat": "cust",
+   "src": [
+    "q4pre",
+    "spx"
+   ]
+  },
+  {
+   "d": "2026-08-11",
+   "t": "FY2026 全年營收 $391 億",
+   "x": "年增 78%；Q4 營收 $111 億。",
+   "cat": "cust",
+   "src": [
+    "fy26pr"
+   ]
+  },
+  {
+   "d": "2026-09-22",
+   "t": "入股 Verda",
+   "x": "參與 $1.89 億 B 輪。",
+   "cat": "inv",
+   "src": [
+    "verda",
+    "pb"
+   ]
+  },
+  {
+   "d": "2026-10-14",
+   "t": "財務長換人",
+   "x": "Mark Long 接任，David Weigand 卸任；公司 2024/12 即承諾更換。",
+   "cat": "gov",
+   "src": [
+    "cfo",
+    "cfo2"
+   ]
+  },
+  {
+   "d": "2026-11-03",
+   "t": "FY2027 Q1 營收 $199 億",
+   "x": "年增 298%；全年指引上修到 $720–820 億。",
+   "cat": "cust",
+   "src": [
+    "q1pr",
+    "q1call"
+   ]
+  },
+  {
+   "d": "2026-11-06",
+   "t": "與 SambaNova 策略合作",
+   "x": "將採購 10,000 顆晶片。",
+   "cat": "supply",
+   "src": [
+    "samba"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "擴充後的 DCBBS 產品線量產出貨",
+   "x": "整合硬體、軟體與服務的資料中心模組。",
+   "cat": "cust",
+   "src": [
+    "dcbbs"
+   ]
+  },
+  {
+   "d": "2026-12-02",
+   "t": "檢方傳喚 NVIDIA 作證，調查擴大",
+   "x": "報導稱預期還有更多起訴。",
+   "cat": "gov",
+   "src": [
+    "doj3",
+    "doj4"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "tag": "已驗算",
+   "html": "最近四季營收＝FY2026 全年 $390.63 億 − FY2026 Q1 $50.18 億＋FY2027 Q1 $199.46 億＝$539.9 億。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "可轉債本金 $7 億＋$17.25 億＋$23 億＝$47.25 億，與年報的 $47.25 億一致。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "最大客戶金額＝$199.46 億 × 44.0% ≈ $87.8 億；關係人採購＝銷貨成本 $348.4 億 × 2.1% ≈ $7.3 億。兩者都是自行計算，公司沒有直接公布金額。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "占營收 44% 的客戶：公司未具名；媒體推測為 SpaceX／xAI，沒有文件證實，所以分成兩個節點記載。"
+  },
+  {
+   "tag": "未讀原文",
+   "html": "不可取消採購承諾 $333 億、Ablecom 97.2% 與 Compuware 88.3% 的占比、6/30 銀行借款明細，取自依 10-Q／10-K 整理的二手來源，沒有直接讀到原文段落。"
+  },
+  {
+   "tag": "未定案",
+   "html": "9/30 銀行借款約 $39 億是以公司公布的合計 $86 億減可轉債本金推算；明細與到期日未取得，到期表因此只涵蓋可轉債。"
+  },
+  {
+   "tag": "未定案",
+   "html": "單一供應商占採購 63.1%，年報未點名；一般認為是 NVIDIA，節點以此標示但金額留空。"
+  }
+ ],
+ "method": "<b>方法與注意事項：</b>（1）訂單與合作規模是公司宣布的數字，不是已認列營收，其中部分不是確定承諾。（2）入股金額都沒有揭露，不估算。（3）最大客戶與最大供應商在財報中未具名，節點標示的是文件數字與市場普遍看法，兩者分開註明。（4）部分數字取自第三方依 SEC 申報整理的摘要，已在校驗紀錄標明。（5）本 Dashboard 為資訊整理，非投資建議。",
+ "ic": {
+  "thesis": "Supermicro 是 AI 伺服器循環裡「量大利薄、先墊錢後收款」的一環：單季營收衝到 $199 億，但 44% 來自一家客戶、六成採購來自一家供應商，獲利沒有轉成現金，成長要靠不斷對外籌資。",
+  "src": [
+   "q1pr",
+   "conc10q",
+   "fy26sup",
+   "ao"
+  ],
+  "opps": [
+   {
+    "t": "FY2027 營收指引上修到 $720–820 億，單季新訂單逾 $600 億",
+    "src": [
+     "q1call",
+     "q4pre"
+    ]
+   },
+   {
+    "t": "9/30 現金 $69 億，可轉債最早 2028 年到期，另有 $20 億循環額度",
+    "src": [
+     "q1ir",
+     "rcf"
+    ]
+   },
+   {
+    "t": "新任財務長到位，現金轉換天數單季改善 52 天",
+    "src": [
+     "cfo",
+     "q1call"
+    ]
+   }
+  ],
+  "risks": [
+   {
+    "t": "單一客戶占季營收 44%，且未具名",
+    "src": [
+     "conc10q",
+     "cust44"
+    ]
+   },
+   {
+    "t": "不可取消採購承諾 $333 億，約為現金的 4.8 倍",
+    "src": [
+     "conc10q",
+     "q1ir"
+    ]
+   },
+   {
+    "t": "司法部晶片轉運調查擴大，共同創辦人 2027/3 受審",
+    "src": [
+     "doj3",
+     "doj4",
+     "cfo2"
+    ]
+   },
+   {
+    "t": "毛利率回落到 12.7%，FY2026 營業現金流 −$68 億",
+    "src": [
+     "q1pr",
+     "ao"
+    ]
+   },
+   {
+    "t": "關鍵零組件依賴執行長家族的公司；EY 2024 年辭任後內控缺失仍在改善",
+    "src": [
+     "q1q",
+     "ey"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "t": "2027/2 的 FY2027 Q2 財報：客戶集中度與毛利率",
+    "src": [
+     "rep_next"
+    ]
+   },
+   {
+    "t": "2027/3 Liaw 案開庭與是否有新的起訴",
+    "src": [
+     "cfo2",
+     "doj4"
+    ]
+   },
+   {
+    "t": "最大客戶的拉貨節奏與資料中心完工進度",
+    "src": [
+     "spx"
+    ]
+   }
+  ]
+ },
+ "macro": {
+  "geo": {
+   "score": 41,
+   "basis": "FY2027 Q1 亞洲營收 $10.9 億 ÷ $199.5 億＝5.5%，中國占比不會高於此數，以上限 5.5% × 2＝11；共同創辦人被控把約 $25 億伺服器轉運中國、司法部調查仍在擴大，屬出口管制的直接影響（＋30）。公司本身未被起訴",
+   "src": [
+    "q1q",
+    "doj2",
+    "doj4"
+   ]
+  },
+  "fx": {
+   "score": 29,
+   "basis": "FY2026 美國以外營收占 29.1%（FY2027 Q1 單季為 19.9%：$199.5 億中美國 $159.9 億）",
+   "src": [
+    "fy26k",
+    "q1q"
+   ]
+  },
+  "infl": {
+   "score": 8,
+   "basis": "FY2026 資本支出 $1.62 億 ÷ 最近四季營收 $539.9 億＝0.3% × 2＝1；9/30 銀行借款與可轉債 $86 億 ÷ 營收＝16%；兩項平均 8。未計入年息 7% 的特別股 $43.1 億",
+   "src": [
+    "fy26capex",
+    "q1ir",
+    "q1pr",
+    "fy26pr"
+   ]
+  },
+  "ceo": {
+   "score": 80,
+   "basis": "創辦人 Charles Liang 自 1993 年起任執行長（＋25）；兼任董事長（＋15）；公司沒有營運長，未查到公開的二號人物或接班人選（＋25）；任期逾 15 年（＋15）。配偶 Sara Liu 為共同創辦人並任董事；另一位共同創辦人 Liaw 2026/3 遭起訴後離開",
+   "src": [
+    "ceo",
+    "org",
+    "cfo2"
+   ]
+  }
+ },
+ "fin": {
+  "rev": 53.99,
+  "note": "最近四季合計（2025/10–2026/9）$539.9 億：FY2026 全年 $390.63 億，減 FY2026 Q1 $50.18 億，加 FY2027 Q1 $199.46 億。會計年度結束於 6 月底",
+  "src": [
+   "fy26pr",
+   "q1pr",
+   "q1fy25"
+  ],
+  "period": "2026-09-30",
+  "growth": {
+   "ttm": 156.5,
+   "q": 297.5,
+   "qLabel": "FY2027 Q1",
+   "note": "前一年同期四季合計約 $210.5 億：FY2025 全年 $219.72 億，減 FY2025 Q1 約 $59.4 億（公司初步公布 $59–60 億，取近似值），加 FY2026 Q1 $50.18 億",
+   "est": true
+  },
+  "cash": 6.9,
+  "cashSrc": [
+   "q1ir"
+  ],
+  "cashNote": "9/30 現金及約當現金 $69 億（6/30 為 $75 億）",
+  "cashDate": "2026-09-30",
+  "revRun": 79.78,
+  "revRunLabel": "FY2027 Q1 × 4",
+  "burnNote": "FY2026 帳上獲利約 $22 億，但營業現金流 −$68 億，主因存貨與應收帳款增加；FY2027 Q1 營業現金流 −$4.34 億、自由現金流 −$4.81 億",
+  "burnSrc": [
+   "ao",
+   "q1cc"
+  ],
+  "rep": {
+   "last": "2026-11-03",
+   "next": "2027-02-02",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
+  }
+ },
+ "mkt": {
+  "cap": 17.1,
+  "date": "2026-12-02",
+  "src": [
+   "px",
+   "convx"
+  ],
+  "pxTk": "SMCI",
+  "note": "股數約 6.592 億 × 12/2 股價約 $26（自行計算）；未含特別股與可轉債轉換後的股數"
+ },
+ "debt": {
+  "total": 8.6,
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "src": [
+   "q1ir",
+   "convx",
+   "conv28",
+   "ao",
+   "rcf"
+  ],
+  "note": "公司公布 9/30 銀行借款與可轉債合計 $86 億。可轉債本金 $47.25 億分三檔：2028 年 $7 億（2.25%）、2029 年 $17.25 億（3.50%）、2030 年 $23 億（零息）；到期時可用現金、股票或兩者償付。其餘約 $39 億是銀行借款（推算），6/30 時約半數在一年內到期，9/30 的明細與利率條件未取得，所以到期表只涵蓋可轉債。另有 $20 億循環額度（2030/12 到期）。$43.1 億強制可轉換特別股不計入負債，年息 7.0%"
+ },
+ "dues": [
+  {
+   "y": 2028,
+   "amt": 0.7,
+   "kind": "債務到期",
+   "what": "2.25% 可轉債 $7 億到期（可用股票償付）",
+   "src": [
+    "conv28",
+    "convx"
+   ]
+  },
+  {
+   "y": 2029,
+   "amt": 1.725,
+   "kind": "債務到期",
+   "what": "3.50% 可轉債 $17.25 億到期（轉換價約 $83.44，可用股票償付）",
+   "src": [
+    "convx"
+   ]
+  },
+  {
+   "y": 2029,
+   "amt": null,
+   "kind": "承諾付款",
+   "what": "7.0% 特別股 $43.1 億約 2029/6/1 強制轉換為普通股：不必還本，但轉換前每年股息約 $3 億",
+   "src": [
+    "convx",
+    "eqpr"
+   ]
+  },
+  {
+   "y": 2030,
+   "amt": 2.3,
+   "kind": "債務到期",
+   "what": "零息可轉債 $23 億，2030/6/15 到期（轉換價約 $55.20，可用股票償付）",
+   "src": [
+    "convx"
+   ]
+  },
+  {
+   "y": 2030,
+   "amt": null,
+   "kind": "融資額度",
+   "what": "$20 億循環信用額度 2030/12/29 到期（可再增加 $10 億；動用金額未取得）",
+   "src": [
+    "rcf"
+   ]
+  }
+ ]
+}
