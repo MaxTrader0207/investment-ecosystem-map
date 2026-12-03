@@ -1,0 +1,1426 @@
+{
+ "meta": {
+  "entity": "Kioxia 鎧俠",
+  "ticker": "285A.T",
+  "asOf": "2026-12-03",
+  "tz": "台北",
+  "accent": "#e11d48",
+  "centerLabel": "NAND 快閃記憶體",
+  "fileSlug": "Kioxia",
+  "subtitle": "涵蓋雲端長約、Sandisk 合資、政府補助、南亞科入股、股東結構變動、負債與股東回饋"
+ },
+ "notice": {
+  "title": "近期重大動態",
+  "months": 6,
+  "show": 6,
+  "html": "10/30 公布 7–9 月營收 ¥2 兆 4,800 億，單季就超過上一年度全年，營業利益率約 80%；但 10–12 月指引幾乎持平，低於市場預期。11/20 SK hynix 公告把可轉債轉成股份，將間接持有約 14.1% 成為最大股東；11/26 宣布與 NVIDIA 合作測試用 SSD 擴充 GPU 記憶體（<a href=\"https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html\" target=\"_blank\">Kioxia</a>）。"
+ },
+ "sources": {
+  "tanshin": [
+   "東證｜鎧俠 2027/3 期第 2 季決算短信：單季營收 ¥2 兆 4,800 億、9 月底現金 ¥1 兆 3,973 億（2026-10-30）",
+   "https://www2.jpx.co.jp/disc/285A0/140120261030561535.pdf",
+   "A"
+  ],
+  "q2slide": [
+   "Kioxia IR｜FY2026 Q2 法說簡報：Non-GAAP 營業利益 ¥1 兆 9,883 億、買回 ¥8,000 億、期中股利（2026-10-30）",
+   "https://ssl4.eir-parts.net/doc/285A/ir_material_for_fiscal_ym4/216829/00.pdf",
+   "A"
+  ],
+  "hanki": [
+   "Kioxia｜第 9 期半期報告書（2026/4–9）：現金流量、Nanya 股份取得 ¥782 億",
+   "https://ssl4.eir-parts.net/doc/285A/yuho_pdf/S100ZCHE/00.pdf",
+   "A"
+  ],
+  "yuho": [
+   "Kioxia｜FY2025 有價證券報告書（英文版）：地區別營收、中國 ¥3,819 億",
+   "https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/securities/asset/Annual-Securities-Report-FY2025-EN.pdf",
+   "A"
+  ],
+  "yuhojp": [
+   "Kioxia｜第 8 期有價證券報告書：FY2025 設備投資 ¥2,837 億",
+   "https://ssl4.eir-parts.net/doc/285A/yuho_pdf/S100YJ18/00.pdf",
+   "A"
+  ],
+  "q2elec": [
+   "The Elec｜Kioxia Q2 營業利益率 80.4%，營收年增 453.2%（2026-11）",
+   "https://www.thelec.net/news/articleView.html?idxno=15147",
+   "B"
+  ],
+  "q2xeno": [
+   "XenoSpectrum｜鎧俠 Q3 指引僅增 0.8%：公司債與借款降至 ¥6,039 億、淨現金 ¥8,127 億、FY2026 設備投資 ¥4,700 億（2026-10-31）",
+   "https://xenospectrum.com/kioxia-guidance-yen-nand-price/",
+   "B"
+  ],
+  "q2inv": [
+   "Investing.com｜Kioxia Q2 FY2026 簡報摘要：營收超過 FY2025 全年、買回完成、期中股利 ¥480 億（2026-11）",
+   "https://www.investing.com/news/company-news/kioxia-q2-fy2026-slides-record-revenue-tops-full-fy2025-stock-falls-93CH-4989453",
+   "C"
+  ],
+  "q3guide": [
+   "Gyokai Digest｜Kioxia Q2 FY2027：Q3 營收預期 ¥2.5 兆、營業利益 ¥1.995 兆",
+   "https://www.gyokaidigest.com/en/companies/kioxia/report/2027-Q2",
+   "C"
+  ],
+  "q3miss": [
+   "explainx.ai｜Kioxia Q2 2026：Q3 指引比分析師預期低約 15%",
+   "https://www.explainx.ai/blog/kioxia-q2-operating-profit-1-995-trillion-yen-q3-guide-below-estimates-sold-out-2027-claimed-vs-verified-2026",
+   "C"
+  ],
+  "q3fy25": [
+   "TrendForce｜Kioxia FY2025 Q3 營收 ¥5,436 億創新高（2026-02-13）",
+   "https://www.trendforce.com/news/2026/02/13/news-kioxia-posts-record-%C2%A5543-6b-q3-fy25-revenue-confirms-2026-nand-fully-booked/",
+   "B"
+  ],
+  "sa": [
+   "StockAnalysis｜Kioxia 財務數字：FY2025 營收 ¥2 兆 3,376 億、截至 2026/6 最近四季 ¥3 兆 7,619 億",
+   "https://stockanalysis.com/quote/tyo/285A/financials/",
+   "C"
+  ],
+  "h1fy25": [
+   "Quartr｜Kioxia FY2025 Q2 摘要：上半年營收 ¥7,911 億、年減 13%",
+   "https://quartr.com/events/kioxia-holdings-corporation-285a-q2-2026_FP6ZSGV3",
+   "C"
+  ],
+  "alumina": [
+   "Alumina AI｜鎧俠現金流整理：上半年償還借款 ¥5,231 億、買回 ¥8,003 億",
+   "https://alumina-ai.jp/stocks/285A/",
+   "C"
+  ],
+  "jvext": [
+   "Kioxia｜與 Sandisk 把四日市合資契約延長到 2034 年（2026-01-30）",
+   "https://www.kioxia.com/en-jp/about/news/2026/20260130-1.html",
+   "A"
+  ],
+  "jvsd": [
+   "Sandisk｜合資延長新聞稿：Sandisk 將於 2026–2029 年分期支付 $11.65 億（2026-01-29）",
+   "https://www.sandisk.com/en-gb/company/newsroom/press-releases/2026/2026-01-29-kioxia-and-sandisk-extend-yokkaichi-joint-venture-agreement-through-2034",
+   "A"
+  ],
+  "jv31": [
+   "Sandisk｜Kioxia 與 Sandisk 至 2032 年在日本投資逾 $310 億（2026-08-27）",
+   "https://www.sandisk.com/company/newsroom/press-releases/2026/2026-08-27-kioxia-and-sandisk-to-invest-over-31-billion-in-japan-extending-leadership-in-memory-industry",
+   "A"
+  ],
+  "jvtt": [
+   "Taipei Times／Bloomberg｜Kioxia、Sandisk 擴產計畫：北上新廠 ¥1.8 兆，將爭取政府補助（2026-08-28）",
+   "https://www.taipeitimes.com/News/biz/archives/2026/08/28/2003863248",
+   "B"
+  ],
+  "jvfool": [
+   "Motley Fool｜Sandisk 持有 Flash Ventures 49.9%，須負擔約一半資本支出（2026-08-29）",
+   "https://www.fool.com/investing/2026/08/29/sandisk-and-kioxia-plan-to-invest-more-than-usd31-billion-in-japanese-memory-plants-about-60-of-what-they-have-spent-there-in-25-years/",
+   "B"
+  ],
+  "jvxeno": [
+   "XenoSpectrum｜¥5 兆投資取決於政府支持；既有補助上限約 ¥2,429 億；未來三年設備投資年均約 ¥4,700 億（2026-08-27）",
+   "https://xenospectrum.com/en/kioxia-sandisk-japan-nand-investment/",
+   "B"
+  ],
+  "subsidy": [
+   "Business Wire｜Kioxia 與 Western Digital 合資廠獲日本政府最高 ¥1,500 億補助；2022 年另獲最高 ¥929 億（2024-02-05）",
+   "https://www.businesswire.com/news/home/20240205717067/en/Kioxia-and-Western-Digital%E2%80%99s-Joint-Venture-To-Receive-Up-To-150-Billion-Yen-Government-Subsidy-for-Yokkaichi-and-Kitakami-Plants",
+   "A"
+  ],
+  "skreu": [
+   "Reuters（The Star 轉載）｜SK hynix 轉換債券後將成為 Kioxia 最大股東，間接持股約 14.1%（2026-11-20）",
+   "https://www.thestar.com.my/tech/tech-news/2026/11/20/sk-hynix-to-become-top-shareholder-in-rival-kioxia-after-bond-conversion",
+   "B"
+  ],
+  "skkt": [
+   "Korea Times｜SK hynix 轉換 ¥1,290 億 Kioxia 相關可轉債；東芝 11 月初持股 10.46%（2026-11-20）",
+   "https://www.koreatimes.co.kr/business/companies/20261120/sk-hynix-to-convert-kioxia-related-bonds-into-shares",
+   "B"
+  ],
+  "skedge": [
+   "The Edge／Bloomberg｜SK hynix 承諾 2028 年前持股不超過 15%（2026-11-20）",
+   "https://theedgemalaysia.com/node/826663",
+   "B"
+  ],
+  "sksec": [
+   "SEC｜SK hynix 上市申請文件：2018 年對 Kioxia 的投資結構（SPC1 ₩2.637 兆、SPC2 可轉債 ₩1.279 兆）",
+   "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526213985/filename1.htm",
+   "A"
+  ],
+  "jt811": [
+   "Japan Times／Bloomberg｜與 SK hynix 有關的投資工具成為 Kioxia 最大股東，東芝降至 14.12%（2026-08-11）",
+   "https://www.japantimes.co.jp/business/2026/08/11/companies/kioxia-sk-hynix-top-shareholder/",
+   "B"
+  ],
+  "bain": [
+   "Japan Times／Bloomberg｜Bain Capital 已出清全部 Kioxia 持股（2026-07-09）",
+   "https://www.japantimes.co.jp/business/2026/07/09/companies/bain-exits-kioxia-big-returns/",
+   "B"
+  ],
+  "bainbg": [
+   "BigGo Finance｜Bain 自 2025/11 起分批減持，持股由約 44% 降至 6 月中約 14%（2026-07）",
+   "https://finance.biggo.com/news/ee09950c-55e9-40d9-9a29-93d7c48a8bfd",
+   "C"
+  ],
+  "nanya": [
+   "Evertiq｜Kioxia 認購南亞科 7,000 萬股、NT$156.7 億，並簽 DRAM 長期供應協議（2026-04-02）",
+   "https://evertiq.com/design/2026-04-02-kioxia-to-invest-in-nanya-technology-secure-long-term-dram-supply",
+   "B"
+  ],
+  "nanyatt": [
+   "Taipei Times｜南亞科私募 NT$787.2 億：Kioxia 約取得 2%（2026-03-27）",
+   "https://www.taipeitimes.com/News/biz/archives/2026/03/27/2003854528",
+   "B"
+  ],
+  "nv": [
+   "Kioxia｜與 NVIDIA 合作以 SSD 擴充 GPU 有效記憶體容量（2026-11-26）",
+   "https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html",
+   "A"
+  ],
+  "nvtf": [
+   "TrendForce｜Kioxia、NVIDIA 開始機櫃級概念驗證測試（2026-11-27）",
+   "https://www.trendforce.com/news/2026/11/27/news-kioxia-nvidia-begin-1-1-pb-ssd-based-gpu-memory-expansion-tests-to-address-hbm-capacity-limits/",
+   "B"
+  ],
+  "lta": [
+   "Implicator｜Meta、Microsoft、Amazon 今年以較高價格與 Kioxia 簽長期供應合約（2026-10-31）",
+   "https://www.implicator.ai/nand-maker-kioxia-reports-fy-q2-operating-profit-up-22x-yoy/",
+   "C"
+  ],
+  "ltaceo": [
+   "BigGo Finance｜Kioxia 執行長太田裕雄：多年期長約已涵蓋 2028 年預估銷量過半，並設價格下限（2026-12-03）",
+   "https://finance.biggo.com/news/bcd206bb-df62-46f9-8b1c-ec544ca952cd",
+   "C"
+  ],
+  "ltavlsi": [
+   "VLSI.kr｜Kioxia 稱 2027 年產能已全數有買家（2026-11）",
+   "https://www.vlsi.kr/en/nand-peak-kioxia-sandisk-en/",
+   "C"
+  ],
+  "sed": [
+   "Seoul Economic Daily｜Goldman Sachs 與 TrendForce 預期 2027 年起 NAND 價格下跌（2026-12-01）",
+   "https://en.sedaily.com/world/2026/12/01/kioxia-faces-earnings-risk-as-nand-prices-set-to-fall",
+   "B"
+  ],
+  "apple": [
+   "note｜有價證券報告書整理：Apple 集團 ¥4,760 億、占合併營收 20%；美國 ¥1 兆 988 億、台灣 ¥3,009 億",
+   "https://note.com/company_scope/n/nb37df31677bc?hl=en",
+   "C"
+  ],
+  "bonds": [
+   "Kioxia｜美元無擔保優先債發行條件：2030 年與 2033 年各 $11 億（2025-07-17）",
+   "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20250717/20250717516157.pdf",
+   "A"
+  ],
+  "bondbb": [
+   "Bloomberg｜Kioxia 首次發債 $22 億，殖利率 6.25% 與 6.625%（2025-07-16）",
+   "https://www.bloomberg.com/news/articles/2025-07-16/japan-chipmaker-kioxia-sells-2-2-billion-of-bonds-in-debut-deal",
+   "B"
+  ],
+  "rating": [
+   "Bondsupermart｜S&P 與 Fitch 2026/5 同步把 Kioxia 評等由 BB+ 調升到 BBB-",
+   "https://www.bondsupermart.com/bsm/article-detail/credit-rating-upgraded-to-investment-grade-nand-amid-the-ai-wave-RSS394",
+   "C"
+  ],
+  "loanrepay": [
+   "note｜FY2025 決算整理：2026/4/27 提前償還優先貸款 ¥1,275 億，5/25 全數清償",
+   "https://note.com/ny_bird/n/na46405c0bd0c?hl=en",
+   "C"
+  ],
+  "ret": [
+   "Kioxia Q2 法說逐字稿（456X 整理）：¥8,000 億買回 8 月完成、期中股利每股 ¥90、10 月 1 拆 3",
+   "https://456xresearch.substack.com/p/kioxia-holdings-fy2026-q2-earnings",
+   "C"
+  ],
+  "ceo": [
+   "Bloomberg｜Kioxia 任命太田裕雄為新任執行長，接替早坂伸夫（2026-01-29）",
+   "https://www.bloomberg.com/news/articles/2026-01-29/memory-maker-kioxia-names-new-ceo-in-midst-of-ai-chip-boom",
+   "B"
+  ],
+  "ceoir": [
+   "Kioxia Holdings｜執行役員名單：太田裕雄 2026/4/1 起任社長兼 CEO（2026-02-27）",
+   "https://www.kioxia-holdings.com/en-jp/news/2026/20260227-1.html",
+   "A"
+  ],
+  "px": [
+   "MSN Money｜Kioxia 12/2 收 ¥9,644、市值 ¥15.64 兆",
+   "https://www.msn.com/en-us/money/stockdetails/285a-jp-stock/fi-cf9ejc",
+   "C"
+  ],
+  "rep_next": [
+   "Quartr｜Kioxia 去年同一季（FY2025 Q3）於 2026/2/12 公布，作為下次財報日的推估依據",
+   "https://quartr.com/events/kioxia-holdings-corporation-285a-q3-2026_FP6ZSMGA",
+   "C"
+  ]
+ },
+ "categories": [
+  {
+   "id": "cust",
+   "name": "客戶與合作",
+   "color": "#a78bfa",
+   "sumNote": "長約金額未揭露"
+  },
+  {
+   "id": "jv",
+   "name": "Sandisk 合資",
+   "color": "#38bdf8",
+   "sumNote": "¥5 兆為兩家合計的計畫，不加總"
+  },
+  {
+   "id": "capex",
+   "name": "設備投資與補助",
+   "color": "#fb923c"
+  },
+  {
+   "id": "supply",
+   "name": "供應鏈入股",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "holder",
+   "name": "股東結構",
+   "color": "#94a3b8",
+   "sumNote": "股東之間的買賣，資金不進 Kioxia"
+  },
+  {
+   "id": "debt",
+   "name": "負債",
+   "color": "#f472b6",
+   "sumNote": "Kioxia 自身負債"
+  },
+  {
+   "id": "ret",
+   "name": "股東回饋",
+   "color": "#facc15"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lta",
+   "name": "雲端大廠長期供應合約",
+   "tk": "",
+   "cat": "cust",
+   "type": "長期供應合約",
+   "amt": null,
+   "short": "金額未揭露",
+   "date": "2026-10-30",
+   "amtText": "報導指出 Meta、Microsoft、Amazon 今年以較高價格與 Kioxia 簽了多年期供應合約；個別金額與是否有預付款都沒有公布。執行長表示多年期長約已涵蓋 2028 年預估銷量的一半以上，並設有價格下限；公司另稱 2027 年產能已全數有買家。",
+   "status": "執行中",
+   "flow": "客戶以高於以往的價格鎖定供貨，貨款是 Kioxia 主要的現金來源；價格下限在跌價時保護營收",
+   "src": [
+    "lta",
+    "ltaceo",
+    "ltavlsi"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "需求集中在少數 AI 資料中心客戶",
+     "src": [
+      "lta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple 集團（最大客戶）",
+   "tk": "AAPL",
+   "cat": "cust",
+   "type": "NAND 銷售",
+   "amt": null,
+   "short": "¥4,760億（FY2025，占 20%）",
+   "date": "2026-03-31",
+   "amtText": "有價證券報告書列示 Apple 集團為唯一占營收 10% 以上的客戶：FY2025 為 ¥4,760 億、占 20%（前一年度 ¥3,005 億）。節點金額不填，以免與 Apple 檔案的口徑不一致。",
+   "status": "持續供貨",
+   "flow": "Apple 付款採購 NAND；報導稱 Apple 也在洽談多年期長約，尚未確認",
+   "src": [
+    "apple"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "單一客戶占年營收兩成",
+     "src": [
+      "apple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "tk": "NVDA",
+   "cat": "cust",
+   "type": "技術合作",
+   "amt": null,
+   "short": "無金額",
+   "date": "2026-11-26",
+   "amtText": "11/26 宣布合作：在 NVIDIA GB200 NVL72 機櫃上用 144 顆 Kioxia XD8 SSD、搭配 NVIDIA SCADA 軟體，把 GPU 可用的記憶體空間擴到 PB 級。目前是概念驗證，沒有採購金額。",
+   "status": "概念驗證階段",
+   "flow": "沒有資金往來；若成為正式架構，SSD 會隨 NVIDIA 機櫃出貨給資料中心客戶",
+   "src": [
+    "nv",
+    "nvtf"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "sandisk",
+   "name": "Sandisk（合資夥伴）",
+   "tk": "SNDK",
+   "cat": "jv",
+   "type": "合資延長對價",
+   "amt": 1.17,
+   "short": "$11.65億（2026–2029 分期）",
+   "date": "2026-01-29",
+   "amtText": "四日市合資契約由 2029 年底延長到 2034 年底，與北上工場一致。Sandisk 為製造服務與持續供貨，將在 2026–2029 年分期支付 Kioxia $11.65 億（Sandisk 10-Q 寫約 $12 億）。合資公司 Flash Ventures 由 Kioxia 持 50.1%、Sandisk 持 49.9%，產出大致各半。",
+   "status": "執行中",
+   "flow": "Sandisk 付現金給 Kioxia，並負擔約一半的設備投資與固定成本；Kioxia 負責營運工廠",
+   "src": [
+    "jvext",
+    "jvsd",
+    "jvfool"
+   ],
+   "amtType": "contract",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "jv5t",
+   "name": "至 2032 年在日投資 ¥5 兆",
+   "tk": "",
+   "cat": "jv",
+   "type": "投資計畫",
+   "amt": 31.33,
+   "short": "¥5兆（約 $313億，兩家合計）",
+   "date": "2026-08-27",
+   "amtText": "Kioxia 與 Sandisk 8/27 宣布預計到 2032 年在四日市與北上投資約 ¥5 兆（逾 $310 億），其中北上新廠約 ¥1.8 兆、目標 2029 年度投產。計畫明寫取決於政府支持與市況；兩家的分攤比例、補助金額與年度進度都沒有公布。",
+   "status": "已宣布；前提是政府補助",
+   "flow": "無直接回流；新產能要到 2029 年度才開出",
+   "src": [
+    "jv31",
+    "jvtt",
+    "jvxeno"
+   ],
+   "amtType": "commitment",
+   "direction": "out",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "exec",
+     "x": "取決於政府補助，且新產能 2029 年度才投產",
+     "src": [
+      "jvxeno"
+     ]
+    }
+   ],
+   "excludeFromSum": true
+  },
+  {
+   "id": "capex",
+   "name": "FY2026 設備投資",
+   "tk": "",
+   "cat": "capex",
+   "type": "設備投資",
+   "amt": 2.94,
+   "short": "¥4,700億（約 $29億）",
+   "date": "2026-10-30",
+   "amtText": "FY2026 設備投資預估由 ¥4,500 億上修到 ¥4,700 億，其中 ¥3,300 億排在下半年；上半年實際取得有形固定資產支出 ¥1,353 億。6 月投資人日的三年計畫為年均約 ¥4,700 億。FY2025 實績 ¥2,837 億。",
+   "status": "執行中",
+   "flow": "支出對象是設備供應商；一部分由 Sandisk 透過合資分攤",
+   "src": [
+    "q2xeno",
+    "hanki",
+    "yuhojp",
+    "jvxeno"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "subsidy",
+   "name": "日本政府補助",
+   "tk": "",
+   "cat": "capex",
+   "type": "政府補助",
+   "amt": 1.52,
+   "short": "上限 ¥2,429億（約 $15億）",
+   "date": "2024-02-05",
+   "amtText": "合資工廠兩度獲經產省核定補助：2022 年四日市最高 ¥929 億、2024 年四日市與北上最高 ¥1,500 億，合計上限 ¥2,429 億。FY2025 實際收到補助 ¥564 億。¥5 兆新計畫的補助尚未核定。",
+   "status": "分期撥付中",
+   "flow": "政府撥款抵減設備投資的現金支出",
+   "src": [
+    "subsidy",
+    "jvxeno"
+   ],
+   "amtType": "inflow",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "nanya",
+   "name": "南亞科技 Nanya",
+   "tk": "2408.TW",
+   "cat": "supply",
+   "type": "策略入股",
+   "amt": 0.49,
+   "short": "¥782億（NT$156.7億）",
+   "date": "2026-04-08",
+   "amtText": "認購南亞科私募 7,000 萬股、NT$156.7 億（半期報告書列支出 ¥782 億），持股約 2%，並簽 DRAM 長期供應協議。這是 Kioxia 第一次入股記憶體同業；同一輪還有 Sandisk、SK hynix 旗下 Solidigm 與 Cisco。",
+   "status": "持有中",
+   "flow": "Kioxia 出資給南亞科擴產，換取企業級 SSD 所需 DRAM 的穩定供應",
+   "src": [
+    "nanya",
+    "nanyatt",
+    "hanki"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "skhynix",
+   "name": "SK hynix（間接最大股東）",
+   "tk": "000660.KS",
+   "cat": "holder",
+   "type": "股東（競爭對手）",
+   "amt": null,
+   "short": "間接約 14.1%",
+   "date": "2026-12-04",
+   "amtText": "SK hynix 2018 年隨 Bain 財團投資：SPC1 有限合夥權益 ₩2.637 兆、SPC2 可轉債 ₩1.279 兆。SPC1 部分已在 2026/6 前全數出售；11/20 公告把 ¥1,290 億可轉債轉為 SPC2 股份（預定 12/4），完成後間接持有 Kioxia 約 14.1%，成為最大股東。SK hynix 表示沒有增減持計畫，並承諾 2028 年前持股不超過 15%。這是股東之間的交易，Kioxia 沒有收到資金，所以不填金額。",
+   "status": "轉換預定 12/4 完成",
+   "flow": "沒有資金流入 Kioxia；SK hynix 是 NAND 市占第二的直接競爭者，Kioxia 在年報把這項持股列為風險",
+   "src": [
+    "skreu",
+    "skkt",
+    "skedge",
+    "sksec",
+    "jt811"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03",
+   "risks": [
+    {
+     "k": "reg",
+     "x": "最大股東是直接競爭對手，Kioxia 列為利益衝突風險",
+     "src": [
+      "jt811",
+      "skedge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toshiba",
+   "name": "東芝 Toshiba",
+   "tk": "",
+   "cat": "holder",
+   "type": "股東（原母公司）",
+   "amt": null,
+   "short": "持股 10.46%",
+   "date": "2026-11",
+   "amtText": "原母公司東芝持續減持：8/3 為 14.12%，11 月初降到 10.46%，為第二大股東。賣股所得歸東芝，不進 Kioxia。",
+   "status": "減持中",
+   "flow": "沒有資金流入 Kioxia；持續賣股形成股票供給",
+   "src": [
+    "jt811",
+    "skkt"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "bain",
+   "name": "Bain Capital（已出場）",
+   "tk": "",
+   "cat": "holder",
+   "type": "前控股股東",
+   "amt": null,
+   "short": "已全數出清",
+   "date": "2026-07-09",
+   "amtText": "Bain 財團 2018 年以約 $180 億買下東芝記憶體。2025/11 起分批減持，持股由約 44% 降到 2026/6 中約 14%，7/9 經營合夥人證實已無持股。報導估計獲利逾 $150 億。",
+   "status": "已出場",
+   "flow": "沒有資金流入 Kioxia",
+   "src": [
+    "bain",
+    "bainbg"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "notes",
+   "name": "美元優先無擔保債",
+   "tk": "",
+   "cat": "debt",
+   "type": "公司債",
+   "amt": 2.2,
+   "short": "$22億",
+   "date": "2025-07-24",
+   "amtText": "2025/7 首次發債：2030/7/24 到期 $11 億（票面 6.25%）與 2033/7/24 到期 $11 億（6.625%），換匯後日圓利率約 3.29% 與 3.66%。分別自 2027/7、2028/7 起可提前贖回。資金用於買回日本政策投資銀行持有的特別股並重整借款。2026/5 S&P 與 Fitch 把評等由 BB+ 調升到 BBB-。",
+   "status": "流通在外",
+   "flow": "債券投資人出資；以營業現金流付息還本",
+   "src": [
+    "bonds",
+    "bondbb",
+    "rating"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "loans",
+   "name": "銀行借款",
+   "tk": "",
+   "cat": "debt",
+   "type": "借款",
+   "amt": 1.58,
+   "short": "約 ¥2,500億（推算）",
+   "date": "2026-09-30",
+   "amtText": "9 月底公司債與借款合計 ¥6,039 億（3 月底 ¥1 兆 476 億）；扣掉美元債 $22 億（以 159.6 日圓換算約 ¥3,511 億）後，銀行借款約 ¥2,500 億，這是推算值。上半年償還借款 ¥5,231 億，優先貸款已在 5 月全數清償。",
+   "status": "流通在外；快速下降",
+   "flow": "以營業現金流償還",
+   "src": [
+    "q2xeno",
+    "alumina",
+    "loanrepay"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "buyback",
+   "name": "庫藏股買回",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 5.01,
+   "short": "¥8,003億（約 $50億）",
+   "date": "2026-08",
+   "amtText": "2026/8 完成 ¥8,000 億買回（現金流量表為 ¥8,003 億），之後仍維持淨現金。公司政策是把成長投資後的多餘現金 100% 回饋股東。",
+   "status": "已完成",
+   "flow": "現金流向賣出股票的股東",
+   "src": [
+    "ret",
+    "alumina",
+    "q2inv"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-03"
+  },
+  {
+   "id": "div",
+   "name": "首次期中股利",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 0.3,
+   "short": "¥480億（約 $3億）",
+   "date": "2026-10-30",
+   "amtText": "上市後首次配息：期中股利每股 ¥90（10 月 1 拆 3 後相當於 ¥30），總額約 ¥480 億；期末股利未定。方針為累進配息加彈性買回。",
+   "status": "已宣布",
+   "flow": "現金流向股東",
+   "src": [
+    "q2slide",
+    "ret",
+    "q2inv"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-03"
+  }
+ ],
+ "flows": [
+  [
+   "lta",
+   "capex",
+   "長約支撐擴產投資"
+  ],
+  [
+   "sandisk",
+   "capex",
+   "合資分攤設備投資"
+  ],
+  [
+   "subsidy",
+   "capex",
+   "補助抵減設備投資"
+  ],
+  [
+   "capex",
+   "jv5t",
+   "年度投資是長期計畫的一部分"
+  ],
+  [
+   "nanya",
+   "lta",
+   "DRAM 供應支援企業級 SSD 出貨"
+  ],
+  [
+   "bain",
+   "skhynix",
+   "Bain 出場後 SK hynix 成為最大股東"
+  ],
+  [
+   "notes",
+   "loans",
+   "發債重整借款結構"
+  ]
+ ],
+ "kpis": [
+  {
+   "v": "¥2.48兆",
+   "l": "7–9 月營收（年增 453%，超過上年度全年）",
+   "src": [
+    "tanshin",
+    "q2elec"
+   ]
+  },
+  {
+   "v": "80.4%",
+   "l": "7–9 月營業利益率（營業利益 ¥1 兆 9,947 億）",
+   "src": [
+    "q2elec"
+   ]
+  },
+  {
+   "v": "¥2.5兆",
+   "l": "10–12 月營收指引（季增 0.8%）",
+   "src": [
+    "q3guide"
+   ]
+  },
+  {
+   "v": "¥1.40兆",
+   "l": "9 月底現金；淨現金 ¥8,127 億",
+   "src": [
+    "tanshin",
+    "q2xeno"
+   ]
+  },
+  {
+   "v": "¥6,039億",
+   "l": "9 月底公司債與借款（3 月底 ¥1 兆 476 億）",
+   "src": [
+    "q2xeno"
+   ]
+  },
+  {
+   "v": "¥8,003億",
+   "l": "8 月完成的庫藏股買回",
+   "src": [
+    "alumina",
+    "ret"
+   ]
+  },
+  {
+   "v": "14.1%",
+   "l": "SK hynix 轉換後的間接持股，成為最大股東",
+   "src": [
+    "skreu"
+   ]
+  },
+  {
+   "v": "¥5兆",
+   "l": "與 Sandisk 至 2032 年的在日投資計畫",
+   "src": [
+    "jv31"
+   ]
+  }
+ ],
+ "center": [
+  {
+   "title": "商業模式",
+   "text": "Kioxia 只做 NAND 快閃記憶體與 SSD，在四日市與北上的工廠和 Sandisk 合資生產、產出大致各半。FY2025 營收約六成來自資料中心與 PC 用的 SSD，Apple 一家占兩成。",
+   "src": [
+    "jvfool",
+    "apple",
+    "q3fy25"
+   ]
+  },
+  {
+   "title": "錢怎麼流",
+   "text": "2026 年 NAND 價格大漲，上半年營業現金流 ¥2 兆 3,796 億，遠高於設備投資（上半年 ¥1,353 億）。多出的現金先還債（¥5,231 億）、再買回庫藏股（¥8,003 億），並入股南亞科確保 DRAM。",
+   "src": [
+    "hanki",
+    "alumina"
+   ]
+  },
+  {
+   "title": "在 AI 生態的位置",
+   "text": "Kioxia 是 AI 資料中心的儲存供應商，不對客戶做投資；資金關係是客戶用長約與較高價格鎖產能。它和 NVIDIA 的關係是技術合作，沒有持股或金額。",
+   "src": [
+    "lta",
+    "ltaceo",
+    "nv"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "title": "① 長約 → 現金流 → 擴產",
+   "sub": "客戶鎖價鎖量，支撐下一輪投資",
+   "nodes": [
+    [
+     "雲端大廠\nMeta・Microsoft・Amazon",
+     "cust"
+    ],
+    [
+     "Kioxia",
+     "accent"
+    ],
+    [
+     "設備投資\n年約 ¥4,700 億",
+     "capex"
+    ],
+    [
+     "新產能\n2029 年度起",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "多年期長約\n含價格下限"
+    ],
+    [
+     1,
+     2,
+     "營業現金流\n半年 ¥2.38 兆"
+    ],
+    [
+     2,
+     3,
+     "建廠與設備"
+    ],
+    [
+     3,
+     0,
+     "供貨"
+    ]
+   ],
+   "text": "客戶以較高價格簽多年期合約，Kioxia 的現金流因此遠大於投資需求。風險在時間差：長約涵蓋到 2028 年過半銷量，但新廠 2029 年度才投產；若 2027 年起價格如部分機構預期下跌，價格下限的實際保護程度要到時才知道。",
+   "src": [
+    "lta",
+    "ltaceo",
+    "hanki",
+    "sed"
+   ],
+   "dep": "mid"
+  },
+  {
+   "id": "L2",
+   "title": "② Sandisk 合資循環",
+   "sub": "成本各半、產出各半",
+   "nodes": [
+    [
+     "Sandisk",
+     "jv"
+    ],
+    [
+     "Flash Ventures\n合資公司",
+     "accent"
+    ],
+    [
+     "Kioxia 工廠\n四日市・北上",
+     "accent"
+    ],
+    [
+     "NAND 晶圓",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "負擔約一半\n設備投資"
+    ],
+    [
+     1,
+     2,
+     "設備租給工廠"
+    ],
+    [
+     2,
+     3,
+     "生產"
+    ],
+    [
+     3,
+     0,
+     "約一半產出"
+    ],
+    [
+     0,
+     2,
+     "$11.65 億\n2026–2029",
+     "chord"
+    ]
+   ],
+   "text": "Kioxia 擁有並營運工廠，合資公司持有設備，Sandisk 出約一半資金並拿走約一半產出。2026/1 延長契約時，Sandisk 另付 $11.65 億作為製造服務與持續供貨的對價，等於把合資從「分攤成本」往「付費取得產能」調整。",
+   "src": [
+    "jvext",
+    "jvsd",
+    "jvfool"
+   ],
+   "dep": "high"
+  },
+  {
+   "id": "L3",
+   "title": "③ 補助 → 投資 → 國內產能",
+   "sub": "¥5 兆計畫取決於政府",
+   "nodes": [
+    [
+     "日本政府",
+     "capex"
+    ],
+    [
+     "Kioxia＋Sandisk",
+     "accent"
+    ],
+    [
+     "四日市・北上擴產",
+     "capex"
+    ],
+    [
+     "國內先進記憶體產能",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "既有補助\n上限 ¥2,429 億"
+    ],
+    [
+     1,
+     2,
+     "至 2032 年\n¥5 兆"
+    ],
+    [
+     2,
+     3,
+     "北上新廠\n2029 年度"
+    ],
+    [
+     3,
+     0,
+     "供應鏈安全"
+    ]
+   ],
+   "text": "兩家公司的 ¥5 兆計畫明寫以政府支持為前提，但新的補助金額尚未核定。既有兩次補助合計上限 ¥2,429 億，相對 ¥5 兆只有約 5%。",
+   "src": [
+    "subsidy",
+    "jv31",
+    "jvxeno"
+   ],
+   "dep": "mid"
+  },
+  {
+   "id": "L4",
+   "title": "④ 現金分配：還債 → 買回 → 配息",
+   "sub": "從高槓桿到淨現金",
+   "nodes": [
+    [
+     "營業現金流",
+     "accent"
+    ],
+    [
+     "償還借款\n¥5,231 億",
+     "debt"
+    ],
+    [
+     "庫藏股買回\n¥8,003 億",
+     "ret"
+    ],
+    [
+     "股利\n¥480 億",
+     "ret"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "先還債"
+    ],
+    [
+     1,
+     2,
+     "轉為淨現金後"
+    ],
+    [
+     2,
+     3,
+     "再配息"
+    ],
+    [
+     0,
+     3,
+     "多餘現金\n100% 回饋",
+     "chord"
+    ]
+   ],
+   "text": "Kioxia 2018 年被收購時背了大量借款，2025 年還在發垃圾等級債券；2026 年上半年靠現金流還掉大半借款、轉為淨現金，並在原大股東陸續賣股期間買回 ¥8,003 億自家股票。",
+   "src": [
+    "alumina",
+    "q2xeno",
+    "ret",
+    "bondbb"
+   ],
+   "dep": "low"
+  }
+ ],
+ "loopNote": {
+  "text": "支持者認為長約與價格下限讓這一輪記憶體循環不同以往，2027 年產能已售完，且公司已轉為淨現金；質疑者指出 10–12 月指引幾乎持平、Goldman Sachs 與 TrendForce 預期 2027 年起 NAND 價格下跌，營業利益率 80% 難以持續，而 ¥5 兆擴產要到 2029 年度才有產出。",
+  "src": [
+   "ltaceo",
+   "ltavlsi",
+   "q3guide",
+   "sed",
+   "jvxeno",
+   "q3miss"
+  ]
+ },
+ "events": [
+  {
+   "d": "2018-06",
+   "t": "Bain 財團收購東芝記憶體",
+   "x": "約 $180 億；SK hynix 以 SPC 參與。",
+   "cat": "holder",
+   "src": [
+    "bainbg",
+    "sksec"
+   ]
+  },
+  {
+   "d": "2022",
+   "t": "四日市工廠獲補助上限 ¥929 億",
+   "x": "經產省核定。",
+   "cat": "capex",
+   "src": [
+    "subsidy"
+   ]
+  },
+  {
+   "d": "2024-02-05",
+   "t": "第二次補助上限 ¥1,500 億",
+   "x": "涵蓋四日市與北上。",
+   "cat": "capex",
+   "src": [
+    "subsidy"
+   ]
+  },
+  {
+   "d": "2025-07-16",
+   "t": "首次發行美元債 $22 億",
+   "x": "2030 與 2033 年到期各 $11 億，用於買回特別股與重整借款。",
+   "cat": "debt",
+   "src": [
+    "bondbb",
+    "bonds"
+   ]
+  },
+  {
+   "d": "2026-01-29",
+   "t": "與 Sandisk 延長四日市合資到 2034 年",
+   "x": "Sandisk 分期支付 $11.65 億。",
+   "cat": "jv",
+   "src": [
+    "jvext",
+    "jvsd"
+   ]
+  },
+  {
+   "d": "2026-01-29",
+   "t": "宣布太田裕雄接任執行長",
+   "x": "4/1 起任社長，接替早坂伸夫。",
+   "cat": "gov",
+   "src": [
+    "ceo",
+    "ceoir"
+   ]
+  },
+  {
+   "d": "2026-04-08",
+   "t": "入股南亞科",
+   "x": "NT$156.7 億、約 2%，並簽 DRAM 長期供應協議。",
+   "cat": "supply",
+   "src": [
+    "nanya",
+    "hanki"
+   ]
+  },
+  {
+   "d": "2026-05",
+   "t": "信評升至投資等級",
+   "x": "S&P 與 Fitch 由 BB+ 調升到 BBB-；優先貸款同月全數清償。",
+   "cat": "debt",
+   "src": [
+    "rating",
+    "loanrepay"
+   ]
+  },
+  {
+   "d": "2026-07-09",
+   "t": "Bain Capital 證實已出清持股",
+   "x": "自 2025/11 起分批減持。",
+   "cat": "holder",
+   "src": [
+    "bain"
+   ]
+  },
+  {
+   "d": "2026-08",
+   "t": "完成 ¥8,003 億庫藏股買回",
+   "x": "完成後仍為淨現金。",
+   "cat": "ret",
+   "src": [
+    "ret",
+    "alumina"
+   ]
+  },
+  {
+   "d": "2026-08-11",
+   "t": "SK hynix 相關投資工具成為最大股東",
+   "x": "東芝減持到 14.12%，SPC2 持 14.19%。",
+   "cat": "holder",
+   "src": [
+    "jt811"
+   ]
+  },
+  {
+   "d": "2026-08-27",
+   "t": "與 Sandisk 宣布 ¥5 兆在日投資計畫",
+   "x": "至 2032 年；前提是政府支持。",
+   "cat": "jv",
+   "src": [
+    "jv31",
+    "jvtt"
+   ]
+  },
+  {
+   "d": "2026-10-30",
+   "t": "公布 7–9 月財報與首次配息",
+   "x": "營收 ¥2.48 兆、營業利益率約 80%；10–12 月指引持平。期中股利每股 ¥90。",
+   "cat": "gov",
+   "src": [
+    "tanshin",
+    "q2slide",
+    "q3guide"
+   ]
+  },
+  {
+   "d": "2026-11-20",
+   "t": "SK hynix 公告轉換可轉債",
+   "x": "¥1,290 億轉為股份，間接持股約 14.1%，預定 12/4 完成。",
+   "cat": "holder",
+   "src": [
+    "skreu",
+    "skkt"
+   ]
+  },
+  {
+   "d": "2026-11-26",
+   "t": "與 NVIDIA 合作測試 SSD 擴充 GPU 記憶體",
+   "x": "機櫃級概念驗證，無採購金額。",
+   "cat": "cust",
+   "src": [
+    "nv",
+    "nvtf"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "機構預期 2027 年起 NAND 價格下跌",
+   "x": "Goldman Sachs 與 TrendForce 的看法。",
+   "cat": "gov",
+   "src": [
+    "sed"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "tag": "已驗算",
+   "html": "最近四季營收（2025/10–2026/9）＝FY2025 Q3 ¥5,436 億＋Q4 ¥1 兆 29 億＋FY2026 Q1 ¥1 兆 7,671 億＋Q2 ¥2 兆 4,800 億＝¥5 兆 7,936 億。其中 FY2025 Q4 是以全年 ¥2 兆 3,376 億減上半年 ¥7,911 億與 Q3 ¥5,436 億推得；StockAnalysis 列示截至 2026/6 的四季合計 ¥3 兆 7,619 億，與同一組數字相符。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "前一年同期四季約 ¥1 兆 5,882 億：FY2024 全年 ¥1 兆 7,065 億，減 FY2024 上半年約 ¥9,094 億（由 FY2025 上半年 ¥7,911 億「年減 13%」回推），加 FY2025 上半年 ¥7,911 億。因含回推值，成長率 265% 標為估算。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "淨現金＝現金 ¥1 兆 3,973 億 − 公司債與借款 ¥6,039 億＝¥7,934 億；公司定義的淨現金為 ¥8,127 億，差異來自公司口徑（未取得明細）。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "中國營收占比＝¥3,819 億 ÷ ¥2 兆 3,376 億＝16.3%；日本以外營收占比＝1 − ¥2,633 億 ÷ ¥2 兆 3,376 億＝88.7%。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "Sandisk 的合資延長對價：新聞稿為 $11.65 億，Sandisk 10-Q 寫合計約 $12 億；本頁採新聞稿數字。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "半期報告書摘要列「公司債與借款」¥5,432 億，報導引用的合計為 ¥6,039 億；前者應為非流動部分，本頁採合計數，原文未逐頁核對。"
+  },
+  {
+   "tag": "未定案",
+   "html": "銀行借款約 ¥2,500 億是「合計減美元債」的推算值，沒有取得借款的到期表與利率條件，所以到期表只涵蓋美元債。"
+  },
+  {
+   "tag": "未定案",
+   "html": "長約的個別金額、是否有預付款都沒有公布；Meta、Microsoft、Amazon 的名單來自媒體報導，不是公司公告。"
+  },
+  {
+   "tag": "未定案",
+   "html": "下次財報日公司尚未公告，暫以去年同季的 2/12 推估並標為未確認。董事長是否由執行長兼任，本次沒有查到可引用的文件。"
+  },
+  {
+   "tag": "已補充",
+   "html": "SK hynix 的持股是股東之間的交易，資金不進 Kioxia，節點不填金額；SK hynix 的 Dashboard 目前沒有對應節點。決算短信與法說簡報的原文連結本次無法直接開啟，數字取自搜尋摘要與第三方整理。"
+  }
+ ],
+ "method": "<b>方法與注意事項：</b>（1）日圓金額以 1 美元兌 159.6 日圓換算（全站統一匯率）。（2）股東之間的買賣（Bain、東芝、SK hynix）資金不進 Kioxia，節點不填金額。（3）「¥5 兆」是 Kioxia 與 Sandisk 合計、以政府支持為前提的計畫，不列入加總。（4）Apple 與雲端客戶的金額為營收或未揭露，不當作投資。（5）會計年度結束於 3 月底，文中 FY2026 指 2026/4–2027/3。（6）部分數字取自搜尋摘要而非全文，已在校驗紀錄標明。（7）本 Dashboard 為資訊整理，非投資建議。",
+ "ic": {
+  "thesis": "Kioxia 是這一輪 AI 儲存需求中獲利彈性最大的純 NAND 廠：客戶用長約鎖產能，現金流足以同時還債、買回與擴產。它不靠投資客戶換訂單，風險集中在 NAND 價格循環、單一產品線，以及最大股東是競爭對手。",
+  "src": [
+   "tanshin",
+   "ltaceo",
+   "skreu"
+  ],
+  "opps": [
+   {
+    "t": "單季營業利益率約 80%，上半年營業現金流 ¥2.38 兆",
+    "src": [
+     "q2elec",
+     "hanki"
+    ]
+   },
+   {
+    "t": "多年期長約涵蓋 2028 年過半銷量並設價格下限",
+    "src": [
+     "ltaceo"
+    ]
+   },
+   {
+    "t": "已轉為淨現金，信評升至投資等級",
+    "src": [
+     "q2xeno",
+     "rating"
+    ]
+   },
+   {
+    "t": "與 NVIDIA 合作把 SSD 用於擴充 GPU 記憶體",
+    "src": [
+     "nv"
+    ]
+   }
+  ],
+  "risks": [
+   {
+    "t": "10–12 月營收指引僅季增 0.8%；機構預期 2027 年起 NAND 跌價",
+    "src": [
+     "q3guide",
+     "sed"
+    ]
+   },
+   {
+    "t": "只做 NAND，Apple 占年營收兩成",
+    "src": [
+     "apple"
+    ]
+   },
+   {
+    "t": "最大股東 SK hynix 是直接競爭對手；東芝持續賣股",
+    "src": [
+     "skreu",
+     "skkt"
+    ]
+   },
+   {
+    "t": "¥5 兆擴產取決於補助，新產能 2029 年度才開出",
+    "src": [
+     "jvxeno"
+    ]
+   },
+   {
+    "t": "製造完全依賴與 Sandisk 的合資架構",
+    "src": [
+     "jvfool"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "t": "2027/2 的 10–12 月財報與期末股利",
+    "src": [
+     "rep_next",
+     "q2slide"
+    ]
+   },
+   {
+    "t": "12/4 SK hynix 轉換完成後的持股申報",
+    "src": [
+     "skkt"
+    ]
+   },
+   {
+    "t": "¥5 兆計畫的政府補助核定",
+    "src": [
+     "jvxeno"
+    ]
+   },
+   {
+    "t": "2027 年 NAND 合約價走勢",
+    "src": [
+     "sed"
+    ]
+   }
+  ]
+ },
+ "macro": {
+  "geo": {
+   "score": 33,
+   "basis": "FY2025 中國營收 ¥3,819 億 ÷ ¥2 兆 3,376 億＝16.3% × 2＝33；未查到出口管制的直接影響（＋0）。台灣另占約 12.9%（¥3,009 億），生產全在日本",
+   "src": [
+    "yuho",
+    "apple"
+   ]
+  },
+  "fx": {
+   "score": 89,
+   "basis": "FY2025 日本以外營收占 88.7%（日本 ¥2,633 億 ÷ ¥2 兆 3,376 億＝11.3%）；美國一地約 47%。7–9 月日圓每貶 1 圓使營業利益增加約 ¥150 億",
+   "src": [
+    "yuho",
+    "apple",
+    "q2slide"
+   ]
+  },
+  "infl": {
+   "score": 13,
+   "basis": "FY2026 設備投資 ¥4,700 億 ÷ 最近四季營收 ¥5 兆 7,936 億＝8.1% × 2＝16；公司債與借款 ¥6,039 億 ÷ 營收＝10.4%；兩項平均 13。營收處於循環高點，若回落兩項比率都會上升",
+   "src": [
+    "q2xeno",
+    "tanshin"
+   ]
+  },
+  "ceo": {
+   "score": 25,
+   "basis": "執行長太田裕雄不是創辦人（＋0）；是否兼任董事長本次未查到可引用文件（暫計＋0）；2026/4 才完成交接，未查到公開的二號人物或下一任人選（＋25）；任期不到一年（＋0）。前任早坂伸夫轉任資深顧問",
+   "src": [
+    "ceo",
+    "ceoir"
+   ]
+  }
+ },
+ "fin": {
+  "lc": {
+   "cur": "JPY",
+   "rev": 5793.6,
+   "revRun": 9920.0,
+   "cash": 1397.3
+  },
+  "noteTpl": "最近四季合計（2025/10–2026/9）¥5 兆 7,936 億：¥5,436 億＋¥1 兆 29 億＋¥1 兆 7,671 億＋¥2 兆 4,800 億，以 {fx:JPY} 日圓兌 1 美元換算。會計年度結束於 3 月底",
+  "src": [
+   "tanshin",
+   "q3fy25",
+   "sa",
+   "h1fy25"
+  ],
+  "period": "2026-09-30",
+  "growth": {
+   "ttm": 264.8,
+   "q": 453.2,
+   "qLabel": "FY2026 Q2（7–9 月）",
+   "note": "前一年同期四季約 ¥1 兆 5,882 億：FY2024 全年 ¥1 兆 7,065 億，減 FY2024 上半年約 ¥9,094 億（由年減 13% 回推），加 FY2025 上半年 ¥7,911 億",
+   "est": true
+  },
+  "cashSrc": [
+   "tanshin"
+  ],
+  "cashNoteTpl": "9 月底現金及約當現金 ¥1 兆 3,973 億（3 月底 ¥4,707 億），以 {fx:JPY} 日圓兌 1 美元換算",
+  "cashDate": "2026-09-30",
+  "revRunLabel": "FY2026 Q2 × 4",
+  "burnNote": "2026/4–9 營業現金流 ¥2 兆 3,796 億；投資現金流 −¥1,930 億（設備 ¥1,353 億、南亞科 ¥782 億）；財務現金流 −¥1 兆 2,574 億（買回 ¥8,003 億、還款 ¥5,231 億）",
+  "burnSrc": [
+   "hanki",
+   "alumina"
+  ],
+  "rep": {
+   "last": "2026-10-30",
+   "next": "2027-02-12",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
+  },
+  "rev": 36.3,
+  "revRun": 62.2,
+  "cash": 8.76,
+  "note": "最近四季合計（2025/10–2026/9）¥5 兆 7,936 億：¥5,436 億＋¥1 兆 29 億＋¥1 兆 7,671 億＋¥2 兆 4,800 億，以 159.6 日圓兌 1 美元換算。會計年度結束於 3 月底",
+  "cashNote": "9 月底現金及約當現金 ¥1 兆 3,973 億（3 月底 ¥4,707 億），以 159.6 日圓兌 1 美元換算"
+ },
+ "mkt": {
+  "cap": 98.0,
+  "date": "2026-12-02",
+  "src": [
+   "px"
+  ],
+  "pxTk": "285A.T",
+  "note": "12/2 收盤 ¥9,644、市值 ¥15.64 兆，以 159.6 日圓兌 1 美元換算；2026/10 已 1 拆 3"
+ },
+ "debt": {
+  "lc": {
+   "cur": "JPY",
+   "total": 603.9
+  },
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "src": [
+   "q2xeno",
+   "bonds",
+   "alumina"
+  ],
+  "noteTpl": "9 月底公司債與借款合計 ¥6,039 億（3 月底 ¥1 兆 476 億），以 {fx:JPY} 日圓兌 1 美元換算約 {usd:JPY:603.9}；現金 ¥1 兆 3,973 億，公司定義的淨現金 ¥8,127 億。其中美元債 $22 億（2030、2033 年到期各 $11 億），其餘約 ¥2,500 億為銀行借款（推算），到期表與利率條件未取得，所以到期表只涵蓋美元債",
+  "total": 3.78,
+  "note": "9 月底公司債與借款合計 ¥6,039 億（3 月底 ¥1 兆 476 億），以 159.6 日圓兌 1 美元換算約 $37.8 億；現金 ¥1 兆 3,973 億，公司定義的淨現金 ¥8,127 億。其中美元債 $22 億（2030、2033 年到期各 $11 億），其餘約 ¥2,500 億為銀行借款（推算），到期表與利率條件未取得，所以到期表只涵蓋美元債"
+ },
+ "dues": [
+  {
+   "y": 2030,
+   "amt": 1.1,
+   "kind": "債務到期",
+   "what": "6.25% 美元優先債 $11 億，2030/7/24 到期（2027/7 起可提前贖回）",
+   "src": [
+    "bonds"
+   ]
+  },
+  {
+   "y": 2033,
+   "amt": 1.1,
+   "kind": "債務到期",
+   "what": "6.625% 美元優先債 $11 億，2033/7/24 到期（2028/7 起可提前贖回）",
+   "src": [
+    "bonds"
+   ]
+  }
+ ]
+}
