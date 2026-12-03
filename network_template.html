@@ -147,6 +147,8 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:mid
 /* —— 手機：表格在區塊內左右捲動，不撐寬整頁 —— */
 @media (max-width:900px){.rcard,.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.rcard{padding:12px}.rcard table{min-width:520px}.rgrid>*,.wgrid>*{min-width:0}}
 
+.sxp{margin-left:auto;display:inline-flex;gap:4px;align-items:center;font-weight:400}.sxp .hint{white-space:nowrap}.sxp .btn{padding:2px 7px;font-size:calc(12px*var(--fs))}
+@media print{.sxp{display:none}}
 /* —— 區塊收合 —— */
 .sec{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .secx{flex:none;width:28px;min-height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text);cursor:pointer;font-family:inherit;font-size:14px;line-height:1}
@@ -826,6 +828,37 @@ build(); side(null); table(); cmp();
 })();
 </script>
 <!--__STRESS__-->
+<script id="secx-js">
+/* 各區塊標題列右側的「資料輸出」：CSV／Excel／JSON／Markdown／PNG。表格型區塊直接讀畫面上的表；資金來源、實體瓶頸、政策層、樞紐排行用原始資料，數字保留為數值 */
+(function(){
+ const $=s=>document.querySelector(s),txt=c=>{const x=c.cloneNode(true);x.querySelectorAll('br,hr').forEach(b=>b.replaceWith(' ／ '));x.querySelectorAll('div').forEach(d=>d.prepend(' '));return x.textContent.replace(/\s+/g,' ').replace(/\s*↗/g,'').replace(/^ ／ | ／ $/g,'').trim()};
+ const dom=(sel,name)=>()=>[...document.querySelectorAll(sel+' table')].map((t,i,a)=>{const head=[...t.querySelectorAll('thead th')].map(txt),rows=[...t.querySelectorAll('tbody tr')].map(r=>[...r.children].map(txt)).filter(r=>r.length===head.length);return {name:a.length>1?name+(i+1):name,head,rows}}).filter(s=>s.head.length&&s.rows.length);
+ const r3=v=>v==null?'':+(+v).toFixed(3), LT=['無資料','緩解','偏緊','嚴重'], FS=[['off','私募信貸與表外'],['loan','其他借款'],['conv','可轉債'],['bond','公開債券'],['eq','股權']];
+ const CFG={
+  's-stress':{name:'付款高峰壓力測試',stress:1,box:'#stress'},
+  's-val':{name:'估值與風險',box:'#valB',get:dom('#valB','估值與風險')},
+  's-fs':{name:'資金來源結構',box:'#fsB',get:()=>[{name:'資金來源結構',head:['公司','合計（US$十億）',...FS.map(c=>c[1]+'（US$十億）'),'私募信貸與表外占比%','主要項目'],rows:DATA.ents.filter(e=>e.fs).sort((a,b)=>b.fs.tot-a.fs.tot).map(e=>[e.entity,r3(e.fs.tot),...FS.map(c=>r3(e.fs.mix[c[0]]||0)),+(e.fs.mix.off/e.fs.tot*100).toFixed(1),(e.fs.top||[]).map(x=>`${x[0]} ${r3(x[1])}`).join('；')])}]},
+  's-phy':{name:'實體瓶頸',box:'#phyB',get:()=>[{name:'實體瓶頸',head:['瓶頸','狀態','目前數值','說明','影響','對應到已建檔的公司','來源','來源網址'],rows:((DATA.extras&&DATA.extras.bottlenecks)||[]).map(w=>[w.n,LT[w.light]||'',w.v||'',w.detail||'',w.affects||'',(w.hit||[]).map(h=>h[0]).join('、'),(w.src||[]).map(s=>s[0]).join('；'),(w.src||[]).map(s=>s[1]).join(' ')])}]},
+  's-pol':{name:'主權與政策層',box:'#polB',get:()=>[{name:'主權與政策層',head:['類別','公司','日期','事項','內容','來源網址'],rows:(DATA.policy||[]).map(p=>[p.cat,p.ent,p.d,p.n,p.x||'',p.u||''])}]},
+  's-grow':{name:'營收成長',box:'#growB',get:dom('#growB','營收成長')},
+  's-chk':{name:'跨實體一致性檢查',box:'#chk',get:dom('#s-chk-body','跨實體一致性檢查')},
+  's-cyc':{name:'跨實體資金閉環',box:'#cyc',get:dom('#s-cyc-body','跨實體資金閉環')},
+  's-hub':{name:'系統性樞紐排行',box:'#tbl',get:()=>[{name:'系統性樞紐排行',head:['交易對手','涉及實體數','關係筆數','涉及實體','已揭露金額（依口徑）','主要交易型態','A','B','C','D','傳聞／未定案'],rows:(window._rows||[]).map(r=>[r.k,r.deg,r.links,r.ents,r.tot,r.roles,...r.g,r.rumor])}]}};
+ const q=v=>`"${String(v).replace(/"/g,'""')}"`,md=s=>`### ${s.name}\n\n| ${s.head.join(' | ')} |\n|${s.head.map(()=>'---').join('|')}|\n`+s.rows.map(r=>'| '+r.map(c=>String(c===''?'—':c).replace(/\|/g,'｜').replace(/\n/g,' ')).join(' | ')+' |').join('\n')+'\n';
+ const open=sec=>{const b=document.getElementById(sec.id+'-body');if(b&&b.hasAttribute('hidden'))sec.click()};
+ function run(id,f){const c=CFG[id],sec=document.getElementById(id),nm=`${c.name}_${DATA.asOf}`;
+  if(c.stress){open(sec);const h=$('#stress'),b=h&&h.shadowRoot&&h.shadowRoot.querySelector(`#bx button[data-x="${f}"]`);return b&&b.click()}
+  if(f==='PNG'){open(sec);const el=$(c.box);return setTimeout(()=>elToPNG(el.closest('.tablewrap')||el,nm),60)}
+  const S=c.get();if(!S.length)return;
+  if(f==='Excel')return saveAs(nm+'.xlsx',makeXLSX(S.map(s=>({...s,name:s.name.slice(0,28)}))));
+  if(f==='CSV')return saveAs(nm+'.csv',S.map(s=>[...(S.length>1?[[`【${s.name}】`]]:[]),s.head,...s.rows].map(r=>r.map(q).join(',')).join('\r\n')).join('\r\n\r\n'),'text/csv');
+  if(f==='JSON')return saveAs(nm+'.json',JSON.stringify({title:c.name,asOf:DATA.asOf,tables:Object.fromEntries(S.map(s=>[s.name,s.rows.map(r=>Object.fromEntries(s.head.map((h,i)=>[h,r[i]==null?'':r[i]])))]))},null,1),'application/json');
+  if(f==='Markdown')return saveAs(nm+'.md',`# ${c.name}（資料截至 ${DATA.asOf}）\n\n`+S.map(md).join('\n')+'\n> 本檔為資訊整理，非投資建議。\n','text/markdown');}
+ Object.keys(CFG).forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const sp=document.createElement('span');sp.className='sxp';
+  sp.innerHTML='<span class="hint">資料輸出</span>'+['CSV','Excel','JSON','Markdown','PNG'].map(f=>`<button type="button" class="btn" data-x="${f}" title="把「${CFG[id].name}」輸出為 ${f}">${f}</button>`).join('');
+  sp.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-x]');if(b)run(id,b.dataset.x)});sec.appendChild(sp)});
+})();
+</script>
 <script id="sec-js">
 (function(){
  const KEEP=new Set(['s-top','s-watch','s-net']),K='ecomap_sec_v1';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
