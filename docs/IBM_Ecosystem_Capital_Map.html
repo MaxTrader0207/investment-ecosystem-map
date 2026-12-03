@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBM｜投資族譜 Dashboard</title>
+<meta name="description" content="IBM 的投資族譜、資金循環與財務快照，資料截至 2026-12-03，每個節點都附來源。">
+<meta property="og:title" content="IBM｜投資族譜 Dashboard">
+<meta property="og:description" content="IBM 的投資族譜、資金循環與財務快照，資料截至 2026-12-03，每個節點都附來源。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maxtrader0207.github.io/investment-ecosystem-map/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%230a0e13%27/%3E%3Cg fill=%27none%27 stroke=%27%23facc15%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%272.3%27/%3E%3Ccircle cx=%2717%27 cy=%279%27 r=%272.3%27/%3E%3Ccircle cx=%2711%27 cy=%2717.5%27 r=%272.3%27/%3E%3Cpath d=%27m9.2 7.6 5.6 1M7.8 9.2l2.4 6.2M15.8 11l-3.6 4.6%27/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+--bg:#0a0e13; --panel:#11171f; --panel2:#161e28; --line:#243041; --text:#e6edf3; --muted:#8b9bb0;
+--nv:#76b900; --lab:#a78bfa; --cloud:#38bdf8; --supply:#fb923c; --semi:#f472b6; --mna:#2dd4bf; --fin:#facc15; --other:#94a3b8; --cp:#64748b;
+--warn:#f87171; --fs:1;
+--node:#0d131b; --rootbg:#0f1a06; --line2:#1c2633; --hover:#0f151d;
+--gov-bg:#1a160b; --gov-bd:#3b2f12; --ok-bg:#0c1510; --ok-bd:#1e3a2a; --edge-t:#d9f99d; --chord-t:#fecaca;
+}
+[data-theme="graphite"]{--bg:#18181b;--panel:#222226;--panel2:#2a2a2f;--line:#3a3a42;--text:#f4f4f5;--muted:#a1a1aa;--node:#1f1f23;--rootbg:#1a2410;--line2:#33333a;--hover:#26262b}
+[data-theme="navy"]{--bg:#0b1628;--panel:#10203a;--panel2:#152a4a;--line:#24406a;--text:#e8f0ff;--muted:#93a8c8;--node:#0e1c33;--rootbg:#10240f;--line2:#1d3456;--hover:#12243f}
+[data-theme="black"]{--bg:#000;--panel:#0a0a0a;--panel2:#121212;--line:#262626;--text:#fafafa;--muted:#a3a3a3;--node:#050505;--rootbg:#0a1400;--line2:#1a1a1a;--hover:#111}
+[data-theme="light"]{--bg:#f5f7fa;--panel:#ffffff;--panel2:#eef2f6;--line:#d5dde7;--text:#111827;--muted:#5b6b80;--node:#ffffff;--rootbg:#eef8dc;--line2:#e2e8f0;--hover:#f0f4f8;--gov-bg:#fff8e1;--gov-bd:#f3d48a;--ok-bg:#eefbea;--ok-bd:#b6e2a8;--edge-t:#3f6212;--chord-t:#b91c1c}
+[data-theme="light"] .lcard .la,[data-theme="light"] .ccard .cn,[data-theme="light"] .gov b{filter:brightness(.72) saturate(1.4)}
+[data-theme="light"] a{color:#0369a1}
+.settings{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.settings .lbl{color:var(--muted);font-size:calc(13px*var(--fs))}
+.settings input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+.fsval{min-width:44px;text-align:center;font-family:Consolas,monospace;font-size:calc(14px*var(--fs))}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.xwrap{position:relative;display:inline-block}
+.xbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:calc(13px*var(--fs));font-family:inherit;white-space:nowrap}
+.xbtn:hover{border-color:var(--nv)}
+.xmenu{display:none;position:absolute;right:0;top:calc(100% + 4px);z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:190px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.xmenu.on{display:block}
+.xmenu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:6px 10px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:calc(14px*var(--fs))}
+.xmenu button:hover{background:var(--panel2)}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--muted);font-size:calc(13px*var(--fs))}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 0;color:var(--muted);font-size:calc(14px*var(--fs))}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--nv);color:var(--text);padding:8px 14px;border-radius:8px;font-size:calc(14px*var(--fs));z-index:99;display:none}
+@media print{
+body.printing *{visibility:hidden}
+body.printing .print-target,body.printing .print-target *{visibility:visible}
+body.printing .print-target{position:absolute!important;left:0;top:0;width:100%;max-height:none!important;overflow:visible!important}
+.xwrap,.settings{display:none!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:calc(14px*var(--fs))}
+a{color:#7dd3fc;text-decoration:none} a:hover{text-decoration:underline}
+.mono{font-family:"JetBrains Mono","SF Mono",Consolas,monospace}
+header{padding:16px 22px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;justify-content:space-between}
+header h1{margin:0;font-size:calc(20px*var(--fs));letter-spacing:.5px}
+header h1 b{color:var(--nv)}
+header .sub{color:var(--muted);font-size:calc(13px*var(--fs));margin-top:4px}
+.gov{position:relative;margin:10px 22px 0;padding:9px 14px;border:1px solid var(--gov-bd);background:var(--gov-bg);border-radius:8px;font-size:calc(14px*var(--fs));line-height:1.6}
+.gov b{color:var(--fin)}
+.gov .gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.gov .gh b{font-size:calc(14px*var(--fs))}
+.gov .gh .rng{color:var(--muted);font-size:calc(12px*var(--fs))}
+.gov .gf{display:inline-flex;gap:4px;margin-left:auto;margin-right:8px}
+.gov .gf button{background:none;border:1px solid var(--gov-bd);color:var(--muted);border-radius:999px;padding:1px 9px;cursor:pointer;font-family:inherit;font-size:calc(12px*var(--fs))}
+.gov .gf button.on{color:var(--text);border-color:var(--fin)}
+.gov .glead{margin:0 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--gov-bd)}
+.gov ul.gl{list-style:none;margin:0;padding:0}
+.gov ul.gl li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--gov-bd)}
+.gov ul.gl li:first-child{border-top:none}
+.gov ul.gl .gd{font-family:Consolas,monospace;color:var(--muted);font-size:calc(13px*var(--fs))}
+.gov ul.gl .gd small{display:block;font-size:calc(12px*var(--fs))}
+.gov ul.gl .gt{font-weight:600}
+.gov ul.gl .gx{color:var(--muted);font-size:calc(13px*var(--fs))}
+.gov ul.gl .gtag{display:inline-block;font-size:calc(12px*var(--fs));padding:0 6px;border-radius:4px;margin-right:6px;border:1px solid var(--c);color:var(--c)}
+.gov ul.gl .gs a{font-size:calc(12px*var(--fs));margin-right:6px}
+.gov .gmore{margin-top:4px;background:none;border:none;color:var(--fin);cursor:pointer;font-family:inherit;font-size:calc(13px*var(--fs));padding:2px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:12px 22px}
+.finv{padding:0 22px 30px}.finv h3{margin:18px 0 8px;font-size:calc(16px*var(--fs))}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.fcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.fcard .v{font-size:calc(20px*var(--fs));font-weight:700;color:var(--nv)}.fcard .l{color:var(--muted);font-size:calc(13px*var(--fs))}.fcard .n{color:var(--muted);font-size:calc(12px*var(--fs));line-height:1.6;margin-top:4px}.finv table{margin-top:4px}.finv .sc{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;border:1px solid var(--line)}.finv .sc.r{color:#f87171;border-color:#f87171}.finv .sc.y{color:#facc15;border-color:#facc15}.finv .sc.g{color:#4ade80;border-color:#4ade80}.finv .bar{display:inline-block;height:9px;background:var(--nv);border-radius:2px;vertical-align:middle;margin-right:6px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.kpi .v{font-size:calc(20px*var(--fs));font-weight:700;color:var(--nv)}
+.kpi .l{color:var(--muted);font-size:calc(13px*var(--fs));margin-top:2px}
+.kpi .s{position:absolute;top:8px;right:10px;font-size:calc(12px*var(--fs))}
+nav.tabs{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;font-size:calc(14px*var(--fs));border-bottom:2px solid transparent;font-family:inherit}
+nav.tabs button.on{color:var(--text);border-bottom-color:var(--nv)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 22px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:4px 10px;font-size:calc(13px*var(--fs));cursor:pointer;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.35}
+input[type=search],select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 9px;font-family:inherit;font-size:calc(14px*var(--fs))}
+input[type=search]{width:200px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:calc(14px*var(--fs));font-family:inherit}
+.btn:hover{border-color:var(--nv)}
+label.tg{font-size:calc(14px*var(--fs));color:var(--muted);display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.view{display:none} .view.on{display:block}
+.graphwrap{display:grid;grid-template-columns:1fr 370px;gap:0;border-top:1px solid var(--line);align-items:start}
+.ftree{position:relative;display:grid;grid-template-columns:150px 1fr;gap:0 56px;padding:18px 22px 30px}
+.froot{align-self:center;position:relative;z-index:2;border:2px solid var(--nv);background:var(--rootbg);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer}
+.froot b{display:block;color:var(--nv);font-size:calc(20px*var(--fs));font-weight:800}
+.froot span{color:#a3c46b;font-size:calc(12px*var(--fs))}
+.rows{display:flex;flex-direction:column;gap:16px;position:relative;z-index:2}
+.crow{display:grid;grid-template-columns:190px 1fr;gap:0 44px;align-items:center}
+.ccard{border:1.5px solid var(--c);border-radius:10px;padding:9px 11px;background:var(--node)}
+.ccard .cn{color:var(--c);font-weight:700;font-size:calc(14px*var(--fs))}
+.ccard .cs{color:var(--muted);font-size:calc(12px*var(--fs));margin-top:3px;line-height:1.5}
+.leafgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lcard{position:relative;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:7px 9px 8px;background:var(--panel);cursor:pointer;transition:border-color .12s}
+.lcard:hover{border-color:var(--c)}
+.lcard .ln{font-weight:600;font-size:calc(14px*var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .ln small{color:var(--muted);font-weight:400;font-family:Consolas,monospace;font-size:calc(12px*var(--fs));margin-left:5px}
+.lcard .la{color:var(--c);font-family:Consolas,monospace;font-size:calc(14px*var(--fs));font-weight:700;margin-top:2px}
+.lcard .lm{color:var(--muted);font-size:calc(12px*var(--fs));margin-top:1px}
+.lcard .bar{height:3px;background:var(--line2);border-radius:2px;margin-top:6px}
+.lcard .bar i{display:block;height:100%;background:var(--c);border-radius:2px}
+.lcard .flag{position:absolute;top:6px;right:7px;font-size:calc(12px*var(--fs));padding:0 5px;border-radius:4px;border:1px solid #f87171;color:#fca5a5}
+.lcard.sel{box-shadow:0 0 0 2px var(--c);border-color:var(--c)}
+.lcard.rel{box-shadow:0 0 0 1px #e2e8f0}
+.lcard.rel::after{content:"循環關聯";position:absolute;bottom:6px;right:7px;font-size:calc(12px*var(--fs));color:#e2e8f0;background:#334155;padding:0 5px;border-radius:4px}
+.lcard.dim{opacity:.22}
+.lcard .badges{position:absolute;top:6px;right:7px;display:flex;gap:3px}
+.lcard .badges .flag{position:static}
+.gb{display:inline-block;min-width:15px;text-align:center;font-size:calc(12px*var(--fs));font-weight:700;padding:0 4px;border-radius:4px;color:#0a0e13;font-family:Consolas,monospace}
+.gA{background:#4ade80}.gB{background:#38bdf8}.gC{background:#fbbf24}.gD{background:#f87171}
+.at{display:inline-block;font-size:calc(12px*var(--fs));padding:0 5px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-right:4px;white-space:nowrap}
+.at.in{border-color:#4ade80;color:#86efac}
+.lcard.rumor{border-style:dashed;opacity:.72}
+.lcard .ln{padding-right:22px}
+.lcard.hasflag .ln{padding-right:60px}
+.lcard.rumor .la{text-decoration:underline dotted}
+.lcard.stale{filter:grayscale(.85)}
+.lcard .stl{font-size:calc(12px*var(--fs));color:#fbbf24;margin-left:4px}
+.amtbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 22px 8px}
+.amtbar .ab{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:calc(13px*var(--fs))}
+.amtbar .ab b{font-family:Consolas,monospace;color:var(--text);margin-left:6px}
+.amtbar .ab.on{border-color:var(--nv);box-shadow:0 0 0 1px var(--nv) inset}
+.amtbar .ab.in b{color:#86efac}
+.amtbar .lg{color:var(--muted);font-size:calc(12px*var(--fs));margin-left:auto}
+.freshw{color:#fbbf24}
+.rk{display:inline-block;font-size:calc(12px*var(--fs));padding:0 4px;border-radius:4px;border:1px solid #f97316;color:#fdba74;margin:0 3px 2px 0}
+.lcard .rks{margin-top:3px;line-height:1.3}
+.pos{display:inline-block;font-size:calc(12px*var(--fs));padding:0 5px;border-radius:4px;background:#1d4ed8;color:#fff;margin:0 4px 2px 0}
+.moic{font-size:calc(12px*var(--fs));color:var(--muted);margin-left:6px;font-weight:400}
+.ic{margin:10px 22px 0;padding:10px 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:calc(14px*var(--fs));line-height:1.65}
+.ic .ich{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ic .ich b{font-size:calc(14px*var(--fs))}
+.ic .ich .xslot{margin-left:auto}
+.ic .thesis{margin:0 0 8px;padding:6px 10px;border-left:3px solid var(--nv);background:var(--panel2);border-radius:4px}
+.ic .icg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.ic .icg>div{background:var(--panel2);border-radius:6px;padding:8px 10px}
+.ic .icg>div>b{display:block;margin-bottom:4px;color:var(--nv)}
+.ic ul{margin:0;padding-left:18px}
+.ic .auto{color:var(--muted);font-size:calc(12px*var(--fs));font-weight:400;margin-left:4px}
+.diffbar{margin:0 22px 8px;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;font-size:calc(14px*var(--fs));color:var(--muted)}
+.diffbar summary{cursor:pointer}
+.diffbar ul{margin:6px 0 0;padding-left:20px;max-height:260px;overflow:auto}
+.diffbar .add{color:#86efac}.diffbar .del{color:#fca5a5}.diffbar .chg{color:#fde68a}
+.stress{padding:4px 22px 30px;display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.stress .ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stress .ctl label{display:block;margin:12px 0 4px;font-size:calc(14px*var(--fs))}
+.stress input[type=range]{width:100%}
+.stress .rv{float:right;font-family:Consolas,monospace;color:var(--nv)}
+.terms{width:100%;font-size:calc(13px*var(--fs))}
+.terms td{padding:2px 6px;border-bottom:1px solid var(--line2)}
+@media (max-width:1000px){.stress{grid-template-columns:1fr}}
+svg.links{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+aside#detail{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px;position:sticky;top:0;max-height:100vh}
+aside h2{margin:0 0 4px;font-size:calc(20px*var(--fs))}
+.tag{display:inline-block;font-size:calc(12px*var(--fs));padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin:2px 4px 2px 0;color:var(--muted)}
+.kv{margin:10px 0;font-size:calc(14px*var(--fs));line-height:1.65}
+.kv dt{color:var(--muted);font-size:calc(12px*var(--fs));margin-top:8px}
+.kv dd{margin:2px 0 0}
+.srcs{margin:8px 0 0;padding-left:18px;font-size:calc(14px*var(--fs));line-height:1.6}
+.hint{color:var(--muted);font-size:calc(14px*var(--fs));line-height:1.7}
+.tooltip{position:fixed;pointer-events:none;background:#0d131b;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:calc(13px*var(--fs));display:none;z-index:50;max-width:280px}
+svg text{font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:calc(12px*var(--fs));color:var(--muted)}
+/* flow */
+.flowwrap{display:grid;grid-template-columns:260px 1fr 340px;min-height:calc(100vh - 120px);border-top:1px solid var(--line)}
+.looplist{border-right:1px solid var(--line);padding:12px;background:var(--panel)}
+.looplist button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:calc(14px*var(--fs));line-height:1.45}
+.looplist button.on{border-color:var(--nv);box-shadow:0 0 0 1px var(--nv) inset}
+.looplist small{color:var(--muted);display:block;font-size:calc(12px*var(--fs))}
+#flow{width:100%;height:calc(100vh - 120px);min-height:620px}
+.loopinfo{border-left:1px solid var(--line);padding:14px;background:var(--panel);overflow:auto}
+/* table */
+.tablewrap{padding:0 22px 30px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:calc(14px*var(--fs))}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel2);cursor:pointer;white-space:nowrap;font-weight:600}
+th:hover{color:var(--nv)}
+td.amt{font-family:"JetBrains Mono",Consolas,monospace;white-space:nowrap;text-align:right}
+td .srcmini a{display:inline-block;margin-right:6px;font-size:calc(12px*var(--fs))}
+tr:hover td{background:var(--hover)}
+/* timeline */
+.tl{padding:10px 22px 40px;max-width:1100px}
+.tl .yr{font-size:calc(16px*var(--fs));color:var(--nv);margin:18px 0 6px;font-weight:700}
+.ev{display:grid;grid-template-columns:110px 14px 1fr;gap:10px;align-items:start;padding:6px 0}
+.ev .d{color:var(--muted);font-family:Consolas,monospace;font-size:calc(14px*var(--fs));text-align:right;padding-top:1px}
+.ev .dot{width:11px;height:11px;border-radius:50%;margin-top:4px}
+.ev .t{font-weight:600}
+.ev .x{color:var(--muted);font-size:calc(14px*var(--fs));line-height:1.6}
+footer{padding:16px 22px 30px;color:var(--muted);font-size:calc(12px*var(--fs));line-height:1.7;border-top:1px solid var(--line)}
+@media (max-width:1000px){.graphwrap,.flowwrap{grid-template-columns:1fr;height:auto}.ftree,.crow{grid-template-columns:1fr;gap:10px}svg.links{display:none}aside#detail{position:static;max-height:none}aside#detail,.loopinfo,.looplist{border:none}}
+
+/* —— 操作舒適度：點擊範圍 —— */
+button,select,.btn,.chip,.xbtn,input[type=search]{min-height:32px}
+.btn,.chip,.xbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+a{padding-block:5px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:middle}
+:is(a,button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,var(--nv,#76b900));outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){button,select,.btn,.chip,.xbtn,input[type=search],.toc a,nav.tabs button{min-height:44px}.toc a,.btn,.chip,.xbtn{padding-left:14px;padding-right:14px}}
+
+/* —— 區塊的輸出鈕：平時只留淡淡的圖示 —— */
+.xslot:not([data-x="all"]) .xl{display:none}
+.xslot:not([data-x="all"]) .xbtn{opacity:.6;min-width:32px;padding:4px 6px;transition:opacity .15s}
+*:hover>.xslot .xbtn,.xslot .xbtn:hover,.xslot .xbtn:focus-visible,.xwrap:has(.xmenu.on) .xbtn{opacity:1}
+@media (hover:none){.xslot:not([data-x="all"]) .xbtn{opacity:1}}
+
+/* —— 顯示設定（各頁共用同一組，存在 ecomap_prefs_v1） —— */
+.pref{position:relative;display:inline-block}
+.prefp{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:96;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;font-weight:400;color:var(--text)}
+.prefp.on{display:block}.pref.l .prefp{right:auto;left:0}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;white-space:nowrap}
+.prow .lbl{color:var(--muted)}.prow input[type=color]{width:40px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+.fsval{display:inline-block;min-width:48px;text-align:center;font-family:Consolas,monospace}
+@media (max-width:640px){.prefp,.pref.l .prefp{position:fixed;left:12px;right:12px;top:auto;bottom:12px}}
+@media print{.pref{display:none}}
+
+/* —— 回頁首按鈕：上緣避開置頂導覽列；觸控裝置固定在右下角 —— */
+body #toTop{transform:translateY(max(64px,var(--ty,70vh)))}
+@media (hover:none){body #toTop{transform:none;top:auto;bottom:24px}}
+
+/* —— 資金循環頁：循環清單改成上方一排，不再佔一整欄留白 —— */
+@media (min-width:1001px){
+.flowwrap{grid-template-columns:1fr 340px}
+.looplist{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-right:none;border-bottom:1px solid var(--line);padding:10px 22px}
+.looplist button{width:auto;flex:1 1 200px;max-width:340px;margin-bottom:0}
+}
+
+/* —— 線條圖示（自繪，24×24，跟著文字顏色） —— */
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.3em}
+.looplist>:not(button){flex:1 1 100%}
+
+/* —— 中等寬度（約 1001–1100px）右側明細不再超出畫面 —— */
+.graphwrap{grid-template-columns:minmax(0,1fr) 370px}.ftree{min-width:0}
+
+/* —— 淺色背景的文字對比：代表色與彩色標籤自動加深 —— */
+:root{--nv:var(--nv0,#76b900)}
+[data-theme="light"]{--nv:color-mix(in srgb,var(--nv0,#76b900) 55%,#000)}
+[data-theme="light"] :is(.rk,.gtag,.gmore,.add,.del,.chg,.flag,.froot span){filter:brightness(.6) saturate(1.5)}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1><b id="hEnt"></b> 生態資本投資循環架構 · 投資族譜 Dashboard</h1>
+<div class="sub" id="hSub"></div>
+</div>
+<div class="legend" id="legend"></div>
+</header>
+<div class="settings">
+<span class="pref l"><button class="btn" id="prefBtn" type="button" aria-haspopup="true" aria-expanded="false" title="背景與字體大小">⚙ 顯示設定</button><div class="prefp" id="prefPanel"><div class="prow"><span class="lbl">背景</span><select id="themeSel"><option value="">深夜（預設）</option><option value="graphite">石墨灰</option><option value="navy">深海藍</option><option value="black">純黑</option><option value="light">淺色</option></select></div><div class="prow"><span class="lbl">自訂背景色</span><input type="color" id="bgPick" value="#0a0e13" title="自訂背景色"></div><div class="prow"><span class="lbl">字體大小</span><span><button class="btn" id="fsDown" type="button" aria-label="縮小字體">A−</button><span class="fsval" id="fsVal">100%</span><button class="btn" id="fsUp" type="button" aria-label="放大字體">A＋</button></span></div><div class="prow"><span class="hint">記在這台瀏覽器，各頁共用</span><button class="btn" id="prefReset" type="button">還原預設</button></div></div></span>
+<span style="flex:1"></span>
+<span id="siteNav" style="display:none"><a class="btn" href="Ecosystem_Network_Map.html" style="text-decoration:none">總網路圖</a> <a class="btn" id="guideLink" href="guide.html" style="text-decoration:none;background:#fbbf24;border-color:#fbbf24;color:#111;font-weight:700" title="操作方式、符號對照、每個功能在哪裡">使用指引</a></span>
+<span class="xslot" data-x="all"></span>
+</div>
+<div class="gov" id="gov"><div class="gh"><b id="govT"></b><span class="rng" id="govR"></span><span class="gf" id="govF"></span><span class="xslot" data-x="gov"></span></div><div class="glead" id="govH"></div><ul class="gl" id="govL"></ul><button class="gmore" id="govM"></button></div>
+<div class="ic" id="ic"></div>
+<div class="shead"><span>關鍵指標</span><span class="xslot" data-x="kpi"></span></div>
+<div class="kpis" id="kpis"></div>
+<div class="amtbar" id="amtbar"></div>
+<div class="diffbar" id="diffbar"></div>
+<nav class="tabs">
+<button data-v="v-tree" class="on">投資族譜圖</button>
+<button data-v="v-flow">資金循環架構</button>
+<button data-v="v-table">投資明細表</button>
+<button data-v="v-tl">時間軸</button>
+<button data-v="v-stress">曝險試算</button>
+<button data-v="v-fin">財務快照</button>
+</nav>
+<section class="view on" id="v-tree">
+<div class="toolbar">
+<span id="catchips"></span>
+<select id="typeSel"><option value="">全部交易型態</option></select>
+<select id="gradeSel"><option value="">全部可信度</option><option value="A">僅 A（公告／申報）</option><option value="B">A–B（含主流媒體）</option><option value="C">A–C</option></select>
+<label class="tg"><input type="checkbox" id="staleOnly"> 只看待更新</label>
+<select id="riskSel"><option value="">全部風險</option></select>
+<select id="posSel"><option value="">全部部位</option></select>
+<label class="tg"><input type="checkbox" id="noGov"> 只看無治理權</label>
+<input type="search" id="q" placeholder="搜尋公司 / 代號…">
+<span class="xslot" data-x="tree"></span>
+<span class="hint">點選卡片看明細；長條為金額相對規模（對數尺度）。卡片右上字母＝來源最高可信度（<span class="gb gA">A</span> 公告申報、<span class="gb gB">B</span> 主流媒體、<span class="gb gC">C</span> 其他媒體、<span class="gb gD">D</span> 傳聞）；紅框「擔保」；虛線框＝傳聞或未定案；灰階＝超過 90 天或未重新查證。</span>
+</div>
+<div class="graphwrap">
+<div class="ftree" id="ftree"></div>
+<aside id="detail"><div class="bhead"><span>節點明細</span><span class="xslot" data-x="detail"></span></div><div id="detailBody"></div></aside>
+</div>
+</section>
+<section class="view" id="v-flow">
+<div class="flowwrap">
+<div class="looplist" id="looplist"></div>
+<svg id="flow" viewBox="-520 -430 1040 860"></svg>
+<div class="loopinfo" id="loopinfo"><div class="bhead"><span>循環說明</span><span class="xslot" data-x="flow"></span></div><div id="loopBody"></div></div>
+</div>
+</section>
+<section class="view" id="v-table">
+<div class="toolbar">
+<input type="search" id="tq" placeholder="篩選明細…">
+<select id="tcat"><option value="">全部類別</option></select>
+<label class="tg"><input type="checkbox" id="tcp" checked> 含循環對手方</label>
+<span class="xslot" data-x="table"></span>
+<span class="hint" id="tcount"></span>
+</div>
+<div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</section>
+<section class="view" id="v-tl"><div class="toolbar"><span class="xslot" data-x="tl"></span></div><div class="tl" id="tl"></div></section>
+<section class="view" id="v-stress"><div class="toolbar"><span class="xslot" data-x="stress"></span><span class="hint">粗估工具：只用本頁已揭露金額做線性假設，不含稅、匯率、對沖與二階效應，不是預測。</span></div>
+<div class="stress"><div class="ctl" id="stCtl"></div><div id="stOut"></div></div></section>
+<section class="view" id="v-fin"><div class="toolbar"><span class="xslot" data-x="fin"></span><span class="hint">本頁實體自己的財務體質與到期壓力，數字都附來源；沒有公開資料的欄位會直接寫明。跨公司比較與風險分數在網路圖頁。</span></div><div class="finv" id="finBody"></div></section>
+<section id="verify" style="margin:0 22px 18px;padding:12px 16px;border:1px solid var(--ok-bd);background:var(--ok-bg);border-radius:8px;font-size:calc(14px*var(--fs));line-height:1.75">
+<span class="xslot" data-x="verify" style="float:right"></span><b style="color:var(--nv)" id="verifyT"></b>
+<ul style="margin:6px 0 0;padding-left:20px" id="verifyList"></ul>
+</section>
+<footer id="method"></footer>
+<div class="tooltip" id="tip"></div><div class="toast" id="toast"></div>
+<script>
+/* ===== 資料（由 build.py 注入） ===== */
+const DATA = {"meta": {"entity": "IBM", "ticker": "IBM", "asOf": "2026-12-03", "tz": "台北", "accent": "#4589ff", "centerLabel": "企業 IT 整合商", "fileSlug": "IBM", "subtitle": "涵蓋軟體收購、創投基金、AI 模型商合作、雲端合約、融資事業與負債"}, "notice": {"title": "近期重大動態", "months": 6, "show": 6, "html": "10/21 公布 2026 Q3：營收 $171 億（年增 5%），全年成長指引維持 4–5%、自由現金流預期上調。7/14 曾因大型主機與大型合約延後而發布預警，股價單日跌約 25%，為史上最大跌幅；8 月接連宣布與 Together AI（$2.4 億）、OpenAI 的合作，並完成收購量子研究機構 HRL（<a href=\"https://newsroom.ibm.com/2026-10-21-IBM-RELEASES-THIRD-QUARTER-RESULTS\" target=\"_blank\">IBM Newsroom<\/a>）。"}, "sources": {"q3pr": ["SEC 8-K｜IBM 2026 Q3 財報新聞稿：營收 $171 億、負債 $638 億（2026-10-21）", "https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000093/ibm-20261021xex991.htm", "A"], "q3nr": ["IBM Newsroom｜IBM Releases Third-Quarter Results（2026-10-21）", "https://newsroom.ibm.com/2026-10-21-IBM-RELEASES-THIRD-QUARTER-RESULTS", "A"], "q10": ["SEC 10-Q｜IBM 2026/9/30 季報：負債明細、長期債到期表、收購對價", "https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000095/ibm-20260930.htm", "A"], "q4pr": ["SEC 8-K｜IBM 2025 Q4 與全年財報新聞稿（2026-01-28）", "https://www.sec.gov/Archives/edgar/data/51143/000005114326000004/ibm-20260128xex991.htm", "A"], "q4nr": ["IBM Newsroom｜IBM Releases Fourth-Quarter Results：全年營收 $675 億、自由現金流 $147 億（2026-01-28）", "https://newsroom.ibm.com/2026-01-28-IBM-RELEASES-FOURTH-QUARTER-RESULTS", "A"], "q1pr": ["SEC 8-K｜IBM 2026 Q1 財報新聞稿（2026-04-22）", "https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000036/ibm-20260422xex991.htm", "A"], "q2pre": ["SEC 8-K｜執行長 Krishna 致投資人信：Q2 初步營收 $172 億、「我們失誤了」（2026-07-14）", "https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000070/ibm-20260714xex991.htm", "A"], "q2pr": ["SEC 8-K｜IBM 2026 Q2 財報新聞稿：全年成長指引降為 4–5%（2026-07-22）", "https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000077/ibm-20260722xex991.htm", "A"], "q2cnbc": ["CNBC｜IBM 發布 Q2 預警，股價單日跌 25%、史上最大跌幅（2026-07-14）", "https://www.cnbc.com/2026/07/14/ibm-warns-second-quarter-earnings-fell-short-of-expectations.html", "B"], "q2inv": ["Investing.com｜IBM Q2 2026 法說逐字稿摘要：營收 $171.6 億、下修全年指引（2026-07-22）", "https://www.investing.com/news/transcripts/earnings-call-transcript-ibm-misses-q2-2026-estimates-trims-revenue-outlook-93CH-4807180", "C"], "q2mlq": ["MLQ.ai｜IBM 下修 2026 營收預測，Z 大型主機銷售降 42%（2026-07-23）", "https://mlq.ai/news/ibm-cuts-2026-revenue-forecast-as-mainframe-sales-plunge-42-in-q2-miss/", "C"], "q3_25": ["IBM Newsroom｜2025 Q3 財報：營收 $163 億、9/30 負債 $631 億（2025-10-22）", "https://newsroom.ibm.com/2025-10-22-IBM-RELEASES-THIRD-QUARTER-RESULTS", "A"], "ar25": ["IBM｜2025 年報：營收 $675 億、完成 10 件收購、研發 $83 億", "https://www.ibm.com/downloads/documents/us-en/15db52348fc203a4", "A"], "k25": ["IBM 2025 年 10-K（Fortune 轉載的申報檔）：地區營收、利率交換、債券清單", "https://fortune.com/company-assets/1656/quartr/annual-report-10-k-3bb7f-2026-02-24-09-20-08.pdf", "B"], "lease": ["SEC 10-K 附註｜IBM 租賃與融資應收款（2025/12/31）", "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/R23.htm", "A"], "confl": ["IBM Newsroom｜IBM 完成收購 Confluent（2026-03-17）", "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents", "A"], "conflpr": ["PR Newswire｜IBM 完成收購 Confluent：每股 $31 現金、企業價值約 $110 億（2026-03-17）", "https://tools.prnewswire.com/en-us/live/20823/release/20260317EN11741", "A"], "hashi": ["IBM Newsroom｜IBM 完成收購 HashiCorp（2025-02-27）", "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform", "A"], "hashitr": ["TechRepublic｜IBM 以 $64 億完成收購 HashiCorp；Red Hat 為 2019 年 $340 億收購（2025-02-28）", "https://www.techrepublic.com/article/ibm-hashicorp-acquisition-completed/", "B"], "hrl": ["IBM Newsroom｜IBM 完成收購 HRL Laboratories，金額未揭露（2026-08-26）", "https://newsroom.ibm.com/2026-08-26-ibm-completes-acquisition-of-hrl-laboratories-to-accelerate-the-future-of-quantum", "A"], "openai": ["IBM Newsroom｜IBM 與 OpenAI 策略合作、成立 OpenAI Practice（2026-08-13）", "https://newsroom.ibm.com/2026-08-13-ibm-partners-with-openai-to-accelerate-secure-ai-deployment-for-enterprises-across-core-operations", "A"], "openaiab": ["AI Business｜IBM、OpenAI 合作，條件未揭露；不到一年前與 Anthropic 有類似合作（2026-08-14）", "https://aibusiness.com/generative-ai/ibm-openai-partner-accelerate-enterprise-ai", "B"], "anth": ["IBM Newsroom｜IBM 與 Anthropic 策略合作，把 Claude 整合進 IBM 軟體（2025-10-07）", "https://newsroom.ibm.com/2025-10-07-2025-ibm-and-anthropic-partner-to-advance-enterprise-software-development-with-proven-security-and-governance", "A"], "anthtc": ["TechCrunch｜Anthropic 與 IBM 宣布策略合作，條件未揭露（2025-10-07）", "https://techcrunch.com/2025/10/07/anthropic-and-ibm-announce-strategic-partnership", "B"], "goog": ["IBM Newsroom｜IBM 與 Google Cloud 策略合作、成立 Google Cloud Practice（2026-06-04）", "https://newsroom.ibm.com/2026-06-04-ibm-and-google-cloud-announce-strategic-partnership-to-scale-ai-with-human-expertise-and-ai-powered-delivery", "A"], "googpc": ["Google Cloud Press Corner｜IBM 與 Google Cloud 合作：數十億美元規模的服務商機（2026-06-04）", "https://www.googlecloudpresscorner.com/2026-06-04-IBM-and-Google-Cloud-Announce-Strategic-Partnership-to-Scale-AI-with-Human-Expertise-and-AI-Powered-Delivery?linkId=62180933", "A"], "tog": ["IBM Newsroom｜IBM 與 Together AI 簽多年期 $2.4 億協議，在 IBM Cloud 部署 NVIDIA HGX B300（2026-08-11）", "https://newsroom.ibm.com/2026-08-11-IBM-and-Together-AI-Sign-Multi-Year-Agreement-to-Scale-Open-Source-AI-Inference-with-NVIDIA-AI-Infrastructure-on-IBM-Cloud", "A"], "togr": ["Reuters（BNN Bloomberg 轉載）｜IBM、Together AI 簽 $2.4 億協議，首批約 2,000 顆 Blackwell 晶片（2026-08-11）", "https://www.bnnbloomberg.ca/business/2026/08/11/ibm-together-ai-ink-240-million-deal-for-nvidia-powered-ai-inference-cluster/", "B"], "us150": ["IBM Newsroom｜IBM 宣布五年在美投資 $1,500 億，其中逾 $300 億用於大型主機與量子研發（2025-04-28）", "https://newsroom.ibm.com/2025-04-28-ibm-unveils-150-billion-investment-in-america-to-accelerate-technology-opportunity", "A"], "us150f": ["Fortune／Bloomberg｜IBM 五年 $1,500 億投資：過去五年全球研發支出約 $336 億（2025-04-28）", "https://fortune.com/article/ibm-ai-investment-trump-tariff-jobs-employer/", "B"], "vfund": ["IBM Newsroom｜IBM 成立 $5 億 Enterprise AI Venture Fund（2023-11-07）", "https://newsroom.ibm.com/2023-11-07-IBM-Launches-500-Million-Enterprise-AI-Venture-Fund?sf183509148=1", "A"], "vfort": ["Fortune｜IBM $5 億 AI 與量子創投基金負責人專訪：已投資 23 家（2025-11-27）", "https://fortune.com/2025/11/27/ibm-ai-and-quantum-venture-fund/", "B"], "vtqi": ["The Quantum Insider｜IBM Ventures 已做 23 筆投資，聚焦 AI 工具、資料、量子糾錯與資安（2025-11-27）", "https://thequantuminsider.com/2025/11/27/ibm-backs-startups-that-fit-its-ai-and-quantum-playbook", "B"], "vvb": ["VentureBeat｜IBM 參與 Hugging Face $2.35 億 D 輪後成立 $5 億基金（2023-11-07）", "https://venturebeat.com/ai/ibm-which-invested-in-hugging-face-launches-500m-enterprise-ai-venture-fund", "B"], "china": ["財新｜IBM 關閉中國兩大研發單位，影響逾 1,600 人（2024-08-26）", "https://www.caixinglobal.com/2024-08-26/ibm-pulls-rd-units-out-of-china-in-latest-withdrawal-by-us-firm-102230045.html", "B"], "chinacnn": ["CNN｜IBM 中國裁員：年報稱 2023 年中國營收降 19.6%（2024-08-27）", "https://amp.cnn.com/cnn/2024/08/27/business/china-ibm-layoffs-us-tensions-intl-hnk", "B"], "lead": ["IBM｜Senior Leadership 名單", "https://www.ibm.com/investor/governance/senior-leadership", "A"], "ceo": ["UnifyGTM｜IBM CEO Arvind Krishna 經歷（依 2026-03-10 委託書整理）", "https://www.unifygtm.com/insights/executives/ibm-ceo", "C"], "px": ["Forbes｜IBM 股價與市值：12/2 收 $252.66、市值 $2,388 億", "https://www.forbes.com/companies/ibm/", "B"], "shares": ["Investing.com｜IBM 流通股數 9.4512 億", "https://www.investing.com/equities/ibm", "C"], "rep_next": ["Yahoo Finance｜IBM 報價頁：下次財報日 2027-01-27（預估）", "https://finance.yahoo.com/quote/IBM/", "C"], "repew": ["Earnings Whispers｜IBM 預計 2027-01-20 盤後公布財報（預估）", "https://www.earningswhispers.com/stocks/IBM", "C"]}, "categories": [{"id": "mna", "name": "收購", "color": "#2dd4bf", "sumNote": "Red Hat 為歷史交易、「前九個月收購支出」與 Confluent 重複，都不加總"}, {"id": "inv", "name": "創投基金", "color": "#a78bfa", "sumNote": "個別投資金額多未揭露"}, {"id": "partner", "name": "AI 夥伴與雲端合約", "color": "#38bdf8", "sumNote": "多數合作沒有股權、條件未揭露"}, {"id": "debt", "name": "負債", "color": "#f472b6", "sumNote": "IBM 自身負債"}, {"id": "capex", "name": "投資承諾", "color": "#fb923c", "sumNote": "公司宣布的五年目標，含日常營運支出"}, {"id": "ret", "name": "股東回饋", "color": "#facc15"}], "nodes": [{"id": "confluent", "name": "Confluent（收購）", "tk": "", "cat": "mna", "type": "收購", "amt": 11.6, "short": "$116億", "date": "2026-03-17", "amtText": "每股 $31 現金收購全部股份。IBM 新聞稿稱企業價值約 $110 億；10-Q 列示的總對價為 $116.02 億，其中商譽 $72.25 億。兩個數字口徑不同（企業價值扣除標的現金）。", "status": "2026/3/17 完成，併入軟體部門", "flow": "沒有直接回流：靠 Confluent 的訂閱營收併入軟體部門，以及帶動 watsonx.data、IBM Z 的銷售", "src": ["confl", "conflpr", "q10"], "amtType": "equity", "direction": "out", "verified": "2026-12-03", "risks": [{"k": "exec", "x": "商譽占對價六成以上，需靠整合後成長支撐", "src": ["q10"]}]}, {"id": "hashicorp", "name": "HashiCorp（收購）", "tk": "", "cat": "mna", "type": "收購", "amt": 6.4, "short": "$64億", "date": "2025-02-27", "amtText": "2024/4 宣布、2025/2/27 完成，交易金額 $64 億。產品為 Terraform、Vault，併入 IBM 軟體而非 Red Hat。", "status": "已完成並整合", "flow": "訂閱營收併入軟體部門的「自動化」類別", "src": ["hashi", "hashitr"], "amtType": "equity", "direction": "out", "verified": "2026-12-03"}, {"id": "redhat", "name": "Red Hat（收購）", "tk": "", "cat": "mna", "type": "收購", "amt": 34, "short": "$340億", "date": "2019-07", "amtText": "2019 年以 $340 億收購，是 IBM 史上最大收購，也是現任執行長主導的交易。2026 Q3「Hybrid Cloud（Red Hat）」營收年增 11%。", "status": "已完成；軟體部門成長主力", "flow": "Red Hat 訂閱營收是軟體部門最大的成長來源之一", "src": ["hashitr", "q3nr"], "amtType": "equity", "direction": "out", "verified": "2026-12-03", "excludeFromSum": true}, {"id": "hrl", "name": "HRL Laboratories（收購）", "tk": "", "cat": "mna", "type": "收購", "amt": null, "short": "未揭露", "date": "2026-08-26", "amtText": "向 Boeing 與 GM 收購量子與先進材料研究機構 HRL，金額未揭露。HRL 專長為矽自旋量子位元，與 IBM 的超導路線互補。", "status": "2026/8/26 完成", "flow": "沒有近期營收回流；屬量子路線圖（Starling，目標 2029 年）的研發投入。Boeing、GM 續為合作夥伴", "src": ["hrl"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "acq26", "name": "2026 年前九個月收購支出", "tk": "", "cat": "mna", "type": "收購現金支出", "amt": 11.364, "short": "$114億（9 個月）", "date": "2026-09-30", "amtText": "10-Q 現金流量表：2026 年前九個月用於收購的現金 $113.64 億，絕大部分是 Confluent。2025 年全年完成 10 件收購（含 HashiCorp）。", "status": "已支出", "flow": "同 Confluent；此節點與 Confluent 重複，不加總", "src": ["q10", "ar25"], "amtType": "equity", "direction": "out", "verified": "2026-12-03", "excludeFromSum": true}, {"id": "vfund", "name": "IBM Enterprise AI Venture Fund", "tk": "", "cat": "inv", "type": "創投基金", "amt": 0.5, "short": "$5億", "date": "2023-11-07", "amtText": "2023/11 成立的 $5 億基金，投資早期到成長期的企業 AI 新創；截至 2025/11 已做 23 筆投資，範圍擴及量子糾錯與資安。個別投資金額多未揭露。", "status": "投資中", "flow": "被投資公司多半也是 IBM 的技術夥伴或供應商，部分產品被 IBM 內部採用；已有出場案例（Gem Security、Lightspin）", "src": ["vfund", "vfort", "vtqi"], "amtType": "commitment", "direction": "out", "verified": "2026-12-03"}, {"id": "hf", "name": "Hugging Face", "tk": "未上市", "cat": "inv", "type": "參與輪次", "amt": null, "short": "未揭露（$2.35億 D 輪）", "date": "2023-08", "amtText": "IBM 參與 Hugging Face 2023/8 的 $2.35 億 D 輪，個別出資額未揭露。IBM 在其平台上發布數百個開源模型與資料集。", "status": "持有中", "flow": "IBM 的 Granite 等開源模型透過 Hugging Face 散布，帶動 watsonx 採用", "src": ["vvb", "vfund"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "portfolio", "name": "其他被投資新創", "tk": "未上市", "cat": "inv", "type": "參與輪次", "amt": null, "short": "未揭露", "date": "2025-11-27", "amtText": "Fortune 點名的被投資公司包括 Not Diamond（模型路由）、Unstructured（資料整理）、QEDMA（量子糾錯）等；金額都沒有揭露。", "status": "持有中", "flow": "策略綜效為主，財務回收金額未揭露", "src": ["vfort", "vtqi"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "openai", "name": "OpenAI", "tk": "未上市", "cat": "partner", "type": "策略合作（無股權）", "amt": null, "short": "條件未揭露", "date": "2026-08-13", "amtText": "2026/8/13 宣布策略合作：把 GPT-5.6、Codex、ChatGPT Work 嵌入 IBM Consulting Advantage，並成立專屬 OpenAI Practice。沒有股權投資，財務條件未揭露。", "status": "進行中", "flow": "IBM 向企業客戶收顧問費；客戶的模型用量付給 OpenAI。IBM 與 OpenAI 之間的金流未揭露", "src": ["openai", "openaiab"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "anthropic", "name": "Anthropic", "tk": "未上市", "cat": "partner", "type": "策略合作（無股權）", "amt": null, "short": "條件未揭露", "date": "2025-10-07", "amtText": "2025/10/7 宣布策略合作，把 Claude 整合進部分 IBM 軟體，先從 AI 開發環境開始。沒有股權投資，財務條件未揭露。", "status": "進行中", "flow": "IBM 軟體內的 Claude 用量付給 Anthropic；IBM 以軟體授權收費", "src": ["anth", "anthtc"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "google", "name": "Google Cloud", "tk": "GOOGL", "cat": "partner", "type": "策略合作（無股權）", "amt": null, "short": "條件未揭露", "date": "2026-06-04", "amtText": "2026/6/4 成立 Google Cloud Practice，數千名 IBM 顧問取得 Google Cloud 認證；Google 稱這是數十億美元規模的服務商機（商機估計，不是合約金額）。", "status": "進行中", "flow": "IBM 收顧問與導入費；客戶的雲端支出付給 Google Cloud", "src": ["goog", "googpc"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "together", "name": "Together AI", "tk": "未上市", "cat": "partner", "type": "雲端合約", "amt": 0.24, "short": "$2.4億（多年期）", "date": "2026-08-11", "amtText": "多年期 $2.4 億協議：IBM 在 IBM Cloud 部署 NVIDIA HGX B300 叢集供 Together AI 做開源模型推論，預計 2027 Q1 上線；首批約 2,000 顆 Blackwell 晶片，設在美國。", "status": "已簽約，建置中", "flow": "Together AI 付費給 IBM Cloud；IBM 先向 NVIDIA 採購設備", "src": ["tog", "togr"], "amtType": "contract", "direction": "in", "verified": "2026-12-03", "risks": [{"k": "exec", "x": "叢集 2027 Q1 才上線，營收認列在後", "src": ["tog"]}]}, {"id": "nvidia", "name": "NVIDIA", "tk": "NVDA", "cat": "partner", "type": "設備供應商", "amt": null, "short": "未揭露", "date": "2026-08-11", "amtText": "Together AI 叢集採用 NVIDIA HGX B300 與 Spectrum-X 網路；IBM 的採購金額未揭露。", "status": "供貨中", "flow": "資金方向為 IBM 付款給 NVIDIA，再以雲端服務費向 Together AI 回收", "src": ["tog", "togr"], "amtType": "none", "direction": "out", "verified": "2026-12-03"}, {"id": "corpdebt", "name": "核心負債（不含融資事業）", "tk": "", "cat": "debt", "type": "公司債與借款", "amt": 51.1, "short": "$511億", "date": "2026-09-30", "amtText": "9/30 總負債 $638 億，扣掉 IBM Financing 負債 $127 億後約 $511 億（自行計算）。年初至今總負債增加 $26 億，同期收購支出 $114 億。", "status": "流通在外", "flow": "借款支應收購；以自由現金流（前九個月 $78 億）與再融資償還", "src": ["q3pr", "q10"], "amtType": "liability", "direction": "in", "verified": "2026-12-03", "risks": [{"k": "fin", "x": "總負債約為現金與有價證券的 5.7 倍", "src": ["q3pr"]}]}, {"id": "ibmfin", "name": "IBM Financing 負債", "tk": "", "cat": "debt", "type": "融資事業借款", "amt": 12.7, "short": "$127億", "date": "2026-09-30", "amtText": "IBM Financing 為客戶提供租賃與分期，自身借款 $127 億（一年前為 $113 億）。2025 年底帳上融資租賃應收款現值 $38.6 億，其餘為貸款與經銷商融資。", "status": "流通在外", "flow": "借款轉貸給客戶買 IBM 產品，客戶分期還款後回收", "src": ["q3pr", "q3_25", "lease"], "amtType": "liability", "direction": "in", "verified": "2026-12-03"}, {"id": "us150", "name": "五年在美投資 $1,500 億", "tk": "", "cat": "capex", "type": "投資承諾", "amt": 150, "short": "$1,500億（五年）", "date": "2025-04-28", "amtText": "2025/4/28 宣布五年內在美投資 $1,500 億，其中逾 $300 億用於大型主機與量子電腦的研發與製造。Bloomberg 指出 IBM 過去五年的全球研發支出約 $336 億、營業費用合計 $1,418 億，顯示這個數字包含日常營運支出，不等於新增資本支出。", "status": "執行中（公司宣布的目標，非合約承諾）", "flow": "無直接回流；支出對象包括員工、研發與美國製造", "src": ["us150", "us150f"], "amtType": "commitment", "direction": "out", "verified": "2026-12-03", "excludeFromSum": true}, {"id": "div", "name": "股利", "tk": "", "cat": "ret", "type": "股東回饋", "amt": 4.762, "short": "$48億（9 個月）", "date": "2026-09-30", "amtText": "2026 年前九個月發放股利 $47.62 億，Q3 單季 $16 億；2025 年全年 $63 億。", "status": "持續發放", "flow": "現金流向股東；約占前九個月自由現金流 $78 億的六成", "src": ["q10", "q3pr", "ar25"], "amtType": "return", "direction": "out", "verified": "2026-12-03"}], "flows": [["corpdebt", "confluent", "借款與現金支應收購"], ["corpdebt", "hashicorp", "借款與現金支應收購"], ["ibmfin", "together", "融資事業支援客戶採購（一般機制，非此案專屬）"], ["together", "nvidia", "雲端合約對應的設備採購"], ["vfund", "hf", "基金成立前後的代表性投資"], ["vfund", "portfolio", "基金投資"]], "kpis": [{"v": "$171億", "l": "2026 Q3 營收（年增 5%）", "src": ["q3pr"]}, {"v": "+8%", "l": "Q3 軟體營收年增（Red Hat +11%、資料 +19%）", "src": ["q3nr"]}, {"v": "4–5%", "l": "2026 全年固定匯率營收成長指引（年初為 >5%）", "src": ["q2pr", "q4nr"]}, {"v": "$78億", "l": "前九個月自由現金流（營業現金流 $118 億）", "src": ["q3pr"]}, {"v": "$638億", "l": "9/30 總負債（含融資事業 $127 億）", "src": ["q3pr"]}, {"v": "$111億", "l": "9/30 現金、受限制現金與有價證券（年初至今 −$34 億）", "src": ["q3pr"]}, {"v": "$114億", "l": "前九個月收購支出（主要為 Confluent）", "src": ["q10"]}, {"v": "−25%", "l": "7/14 預警當日股價跌幅，史上最大", "src": ["q2cnbc"]}], "center": [{"title": "商業模式", "text": "IBM 賣三樣東西：軟體（Red Hat、資料、自動化、交易處理，約占營收 45%）、顧問服務、基礎設施（大型主機與儲存）。軟體與主機帶來高毛利與穩定現金流，顧問則是把產品帶進企業客戶的通路。", "src": ["ar25", "q3nr"]}, {"title": "資本怎麼用", "text": "IBM 不像雲端大廠砸錢蓋資料中心，主要的資本動作是收購軟體公司：2019 年 Red Hat $340 億、2025 年 HashiCorp $64 億、2026 年 Confluent $116 億。錢來自發債與自由現金流，另外每年發約 $63 億股利。", "src": ["hashitr", "q10", "ar25"]}, {"title": "在 AI 生態的位置", "text": "IBM 沒有入股 OpenAI 或 Anthropic，而是當「導入商」：把各家模型接進自己的顧問平台與軟體，向企業收導入與授權費。唯一有明確金額的 AI 基礎設施合約是 Together AI 的 $2.4 億。", "src": ["openai", "anth", "goog", "tog"]}], "loops": [{"id": "L1", "title": "① 發債 → 收購 → 軟體現金流", "sub": "用借來的錢買成長，再用現金流還", "nodes": [["債券市場", "debt"], ["IBM", "accent"], ["收購標的\nConfluent・HashiCorp", "mna"], ["軟體訂閱營收", "accent"]], "edges": [[0, 1, "總負債\n$638 億"], [1, 2, "9 個月收購\n$114 億"], [2, 3, "併入軟體部門"], [3, 1, "自由現金流\n9 個月 $78 億"], [1, 0, "還本付息", "chord"]], "text": "IBM 的成長主要靠收購軟體公司，資金來自發債與手上現金：2026 年前九個月收購支出 $114 億，同期現金減少 $34 億、負債增加 $26 億。循環能否持續，取決於買來的軟體能否帶動營收成長，以及自由現金流在發完股利後還剩多少可以還債。", "src": ["q10", "q3pr"], "dep": "mid"}, {"id": "L2", "title": "② 融資事業循環", "sub": "借錢給客戶買自家產品", "nodes": [["債券市場", "debt"], ["IBM Financing", "accent"], ["企業客戶", "partner"], ["IBM 硬體與軟體", "accent"]], "edges": [[0, 1, "融資負債\n$127 億"], [1, 2, "租賃與分期"], [2, 3, "採購 IBM 產品"], [2, 1, "分期還款", "chord"]], "text": "IBM Financing 舉債後以租賃或分期方式借給客戶，客戶拿來買 IBM 的主機、儲存與軟體。這是常見的製造商融資模式，風險在客戶違約與殘值；融資負債一年內由 $113 億增至 $127 億。", "src": ["q3pr", "q3_25", "lease"], "dep": "low"}, {"id": "L3", "title": "③ AI 模型商 × 顧問通路", "sub": "沒有股權，只有通路", "nodes": [["OpenAI・Anthropic\nGoogle", "partner"], ["IBM Consulting", "accent"], ["企業客戶", "partner"], ["模型用量費", "partner"]], "edges": [[0, 1, "模型嵌入\n顧問平台"], [1, 2, "導入服務"], [2, 1, "顧問費", "chord"], [2, 3, "付費使用模型"], [3, 0, "回到模型商"]], "text": "IBM 一年內先後與 Anthropic、Google Cloud、OpenAI 建立合作，由數千名顧問取得認證後替企業導入。IBM 賺顧問費，模型商賺用量費，雙方沒有互相持股，財務條件也都未揭露，所以這條循環不存在「投資換訂單」的結構。", "src": ["anth", "goog", "openai", "openaiab"], "dep": "low"}, {"id": "L4", "title": "④ Together AI 雲端合約", "sub": "先買設備，後收服務費", "nodes": [["Together AI", "partner"], ["IBM Cloud", "accent"], ["NVIDIA", "partner"], ["推論算力", "accent"]], "edges": [[0, 1, "多年期\n$2.4 億"], [1, 2, "採購\nHGX B300"], [2, 3, "交貨建置"], [3, 0, "2027 Q1 上線"]], "text": "IBM 先向 NVIDIA 買設備建叢集，再以多年期合約向 Together AI 收費。規模相對 IBM 年營收近 $700 億很小，但這是 IBM Cloud 少數公開金額的 AI 算力合約。", "src": ["tog", "togr"], "dep": "low"}], "loopNote": {"text": "支持者認為 IBM 靠軟體收購把營收結構轉向高毛利訂閱，自由現金流創十多年新高，且不必像雲端大廠承擔巨額資本支出；質疑者指出成長有相當部分來自併購，負債 $638 億遠高於現金，而 7 月的預警顯示企業把預算轉向 AI 基礎設施時，大型主機與大型合約會受擠壓。", "src": ["ar25", "q3pr", "q2pre", "q2mlq"]}, "events": [{"d": "2019-07", "t": "完成收購 Red Hat", "x": "$340 億，IBM 史上最大收購。", "cat": "mna", "src": ["hashitr"]}, {"d": "2020-04", "t": "Arvind Krishna 接任執行長", "x": "同年底起兼任董事長。", "cat": "gov", "src": ["ceo"]}, {"d": "2023-08", "t": "參與 Hugging Face D 輪", "x": "該輪 $2.35 億，IBM 出資額未揭露。", "cat": "inv", "src": ["vvb"]}, {"d": "2023-11-07", "t": "成立 $5 億企業 AI 創投基金", "x": "投資早期到成長期的企業 AI 新創。", "cat": "inv", "src": ["vfund"]}, {"d": "2024-08-26", "t": "關閉中國研發單位", "x": "影響逾 1,600 人，研發移往印度等地。", "cat": "gov", "src": ["china"]}, {"d": "2025-02-27", "t": "完成收購 HashiCorp", "x": "$64 億，併入 IBM 軟體。", "cat": "mna", "src": ["hashi", "hashitr"]}, {"d": "2025-04-28", "t": "宣布五年在美投資 $1,500 億", "x": "其中逾 $300 億用於主機與量子研發。", "cat": "capex", "src": ["us150"]}, {"d": "2025-10-07", "t": "與 Anthropic 策略合作", "x": "Claude 整合進 IBM 軟體，條件未揭露。", "cat": "partner", "src": ["anth"]}, {"d": "2025-11-27", "t": "IBM Ventures 累計 23 筆投資", "x": "範圍擴及量子糾錯與資安。", "cat": "inv", "src": ["vfort"]}, {"d": "2026-01-28", "t": "公布 2025 全年財報", "x": "營收 $675 億、自由現金流 $147 億；預期 2026 年成長逾 5%。", "cat": "gov", "src": ["q4nr"]}, {"d": "2026-03-17", "t": "完成收購 Confluent", "x": "每股 $31 現金，總對價 $116 億。", "cat": "mna", "src": ["confl", "q10"]}, {"d": "2026-04-22", "t": "公布 2026 Q1 財報", "x": "營收 $159 億。", "cat": "gov", "src": ["q1pr"]}, {"d": "2026-06-04", "t": "與 Google Cloud 成立專屬 Practice", "x": "數千名顧問取得認證。", "cat": "partner", "src": ["goog"]}, {"d": "2026-07-14", "t": "發布 Q2 預警，股價單日跌約 25%", "x": "初步營收 $172 億、基礎設施年減 7%；執行長稱多筆大型合約未如期簽訂。", "cat": "gov", "src": ["q2pre", "q2cnbc"]}, {"d": "2026-07-22", "t": "Q2 財報下修全年指引", "x": "固定匯率營收成長由 >5% 降為 4–5%。", "cat": "gov", "src": ["q2pr"]}, {"d": "2026-08-11", "t": "與 Together AI 簽 $2.4 億雲端合約", "x": "在 IBM Cloud 部署 NVIDIA HGX B300。", "cat": "partner", "src": ["tog"]}, {"d": "2026-08-13", "t": "與 OpenAI 策略合作", "x": "成立 OpenAI Practice，條件未揭露。", "cat": "partner", "src": ["openai"]}, {"d": "2026-08-26", "t": "完成收購 HRL Laboratories", "x": "量子研究機構，金額未揭露。", "cat": "mna", "src": ["hrl"]}, {"d": "2026-10-21", "t": "公布 2026 Q3 財報", "x": "營收 $171 億、軟體年增 8%；維持全年成長指引，上調自由現金流預期。", "cat": "gov", "src": ["q3pr", "q3nr"]}], "verify": [{"tag": "已驗算", "html": "最近四季營收＝2025 Q4 $196.9 億＋2026 Q1 $159 億＋Q2 $171.6 億＋Q3 $171 億＝$698.5 億。Q1 與 Q3 用的是四捨五入到億的公布數，Investing.com 列示的最近四季營收為 $698.7 億，差異在進位範圍內。"}, {"tag": "已驗算", "html": "前一年同期四季＝2025 全年 $675.35 億 − 2025 Q4 $196.9 億＋2024 Q4 約 $175.5 億＝$654.0 億；2024 Q4 是由「2025 Q4 年增 12%」回推的近似值，所以成長率 6.8% 標為估算。"}, {"tag": "已驗算", "html": "長期債本金到期表：2026 年剩餘 $3.59 億＋2027 年 $67.32 億＋2028 年 $60.36 億＋2029 年 $56.14 億＋2030 年 $57.06 億＋之後 $405.64 億＝$650.11 億，與 10-Q 的合計 $650.12 億一致（進位差）。這是本金，帳面總負債為 $638.17 億，兩者差在折溢價與避險調整，且到期表不含商業本票等短期借款。"}, {"tag": "已驗算", "html": "市值＝12/2 收盤 $252.66 × 9.4512 億股＝$2,388 億，與 Forbes 列示的 $2,387.9 億一致。"}, {"tag": "仍有分歧", "html": "Confluent 的金額有兩種說法：新聞稿稱企業價值約 $110 億，10-Q 的總對價為 $116.02 億；本頁採 10-Q 數字。"}, {"tag": "仍有分歧", "html": "下次財報日：Yahoo Finance 與 Investing.com 列 2027/1/27，Earnings Whispers 列 1/20，公司尚未公告；本頁暫採 1/27 並標為未確認。"}, {"tag": "仍有分歧", "html": "7/14 股價跌幅：CNBC 報導收盤跌 25%，Yahoo Finance／Quartz 早盤報導為 24%。"}, {"tag": "未定案", "html": "資本支出金額本次未取得可引用的數字，通膨與利率敏感度的資本支出項暫以 0 計；IBM 定義的自由現金流另排除融資應收款變動，不能直接用「營業現金流減自由現金流」回推。"}, {"tag": "未定案", "html": "中國營收占比公司未單獨揭露，地緣分數以亞太區占比作為上限；美國單獨營收本次未取得，匯率分數以「美洲以外」占比作為下限。"}, {"tag": "已補充", "html": "AMD、NVIDIA 與 IBM 的其他合作本次沒有取得原始公告，未建節點；NVIDIA 只以 Together AI 合約的設備供應商身分列入。"}], "method": "<b>方法與注意事項：<\/b>（1）IBM 與 OpenAI、Anthropic、Google Cloud 的合作都沒有股權、財務條件未揭露，節點不填金額。（2）「五年 $1,500 億」是公司宣布的目標，含日常營運支出，不列入加總。（3）Red Hat 為歷史交易、「前九個月收購支出」與 Confluent 重複，都不加總。（4）負債採公司新聞稿的總負債 $638 億（含融資事業）；到期表是 10-Q 的長期債本金。（5）部分數字取自搜尋摘要而非全文，已在校驗紀錄標明。（6）本 Dashboard 為資訊整理，非投資建議。", "ic": {"thesis": "IBM 在 AI 資本循環裡是「不押注模型商、只做導入與軟體」的角色：資本主要用在收購軟體公司，靠發債支應、用自由現金流償還；風險不在循環融資，而在收購後的成長能否持續，以及企業預算轉向 AI 基礎設施時對主機與大型合約的排擠。", "src": ["q10", "q3pr", "q2pre"], "opps": [{"t": "Q3 軟體營收年增 8%，Red Hat +11%、資料 +19%", "src": ["q3nr"]}, {"t": "前九個月自由現金流 $78 億，全年預期年增逾 $10 億", "src": ["q3pr", "q3nr"]}, {"t": "一年內與 Anthropic、Google Cloud、OpenAI 建立顧問通路合作", "src": ["anth", "goog", "openai"]}], "risks": [{"t": "總負債 $638 億，現金與有價證券 $111 億", "src": ["q3pr"]}, {"t": "7 月預警：大型合約延後、基礎設施年減 7%，Z 主機銷售降 42%", "src": ["q2pre", "q2mlq"]}, {"t": "2027–2030 年每年約 $56–67 億長期債到期", "src": ["q10"]}, {"t": "Confluent 對價中商譽 $72 億，整合成效待驗證", "src": ["q10"]}, {"t": "顧問營收持平", "src": ["q3nr"]}], "triggers": [{"t": "2027/1 下旬的 Q4 財報與 2027 年指引", "src": ["rep_next", "repew"]}, {"t": "Together AI 叢集 2027 Q1 上線與後續算力合約", "src": ["tog"]}, {"t": "2027 年 $67 億長期債的再融資條件", "src": ["q10"]}]}, "macro": {"geo": {"score": 36, "basis": "公司未單獨揭露中國營收；2025 年亞太區營收 $120.04 億 ÷ $675.35 億＝17.8%，中國占比不會高於此數（亞太含日本，實際應明顯較低），以上限 17.8% × 2＝36。2024 年已關閉中國研發單位；未查到出口管制的直接影響（＋0）", "src": ["k25", "china", "chinacnn"]}, "fx": {"score": 51, "basis": "2025 年美洲以外營收（歐非中東 $221.89 億＋亞太 $120.04 億）占 50.6%；美國單獨數字本次未取得，美國以外的實際占比會高於此數", "src": ["k25"]}, "infl": {"score": 46, "basis": "9/30 總負債 $638 億 ÷ 最近四季營收 $698.5 億＝91%；資本支出金額本次未取得，暫以 0 計，兩項平均 46（實際會略高）。IBM 屬輕資本模式，利率敏感度主要來自負債再融資", "src": ["q3pr", "q10"]}, "ceo": {"score": 15, "basis": "執行長 Krishna 不是創辦人（＋0）；兼任董事長（＋15）；設有副董事長 Gary Cohn，軟體、顧問、財務各有資深副總裁，有可辨識的高層梯隊但未公開指定接班人（＋0）；2020/4 接任，任期未滿 15 年（＋0）", "src": ["lead", "ceo"]}}, "fin": {"rev": 69.85, "note": "最近四季合計（2025/10–2026/9）約 $698.5 億：2025 Q4 $196.9 億＋2026 Q1 $159 億＋Q2 $171.6 億＋Q3 $171 億", "src": ["q4pr", "q1pr", "q2inv", "q3pr"], "period": "2026-09-30", "growth": {"ttm": 6.8, "q": 5, "qLabel": "2026 Q3", "note": "前一年同期四季合計約 $654.0 億：2025 全年 $675.35 億，減 2025 Q4 $196.9 億，加 2024 Q4 約 $175.5 億（由 2025 Q4 年增 12% 回推）", "est": true}, "cash": 11.1, "cashSrc": ["q3pr"], "cashNote": "9/30 現金、受限制現金與有價證券合計 $111 億（2025 年底為 $145 億）", "cashDate": "2026-09-30", "revRun": 68.4, "revRunLabel": "2026 Q3 × 4", "burnNote": "2026 年前九個月營業現金流 $118 億、自由現金流 $78 億；同期收購支出 $114 億、股利 $48 億，現金因此減少 $34 億", "burnSrc": ["q3pr", "q10"], "rep": {"last": "2026-10-21", "next": "2027-01-27", "conf": false, "src": ["rep_next", "repew"]}}, "mkt": {"cap": 238.8, "date": "2026-12-02", "src": ["px", "shares"], "pxTk": "IBM", "note": "12/2 收盤 $252.66 × 流通股數 9.4512 億"}, "debt": {"total": 63.8, "asOf": "2026-09-30", "float": null, "after": 40.564, "afterY": 2030, "src": ["q3pr", "q10"], "note": "公司公布 9/30 總負債 $638 億，其中 IBM Financing 負債 $127 億；10-Q 列短期負債 $70.13 億、長期負債 $568.04 億。到期表為長期債本金（含一年內到期部分、未計利率交換），合計 $650 億，略高於帳面總負債，差在折溢價與避險調整；商業本票等短期借款不在表內。浮動利率占比本次未取得"}, "dues": [{"y": 2026, "amt": 0.359, "kind": "債務到期", "what": "2026 年剩餘月份到期的長期債本金 $3.59 億", "src": ["q10"]}, {"y": 2027, "amt": 6.732, "kind": "債務到期", "what": "長期債本金 $67.32 億到期", "src": ["q10"]}, {"y": 2028, "amt": 6.036, "kind": "債務到期", "what": "長期債本金 $60.36 億到期", "src": ["q10"]}, {"y": 2029, "amt": 5.614, "kind": "債務到期", "what": "長期債本金 $56.14 億到期", "src": ["q10"]}, {"y": 2030, "amt": 5.706, "kind": "債務到期", "what": "長期債本金 $57.06 億到期", "src": ["q10"]}], "pending": []};
+const M = DATA.meta;
+const S = DATA.sources;
+/* 來源可信度：A 公司公告／監管申報 B 主流財經媒體 C 其他媒體／彙整 D 傳聞／推估（S[key][2] 可手動指定） */
+const GRADE_TXT={A:'A 公司公告／監管申報',B:'B 主流財經媒體',C:'C 其他媒體／彙整',D:'D 傳聞／推估'};
+const autoGrade=(t,u)=>{t=String(t);u=String(u).toLowerCase();
+ if(/洽談|傳出|據傳|傳聞|消息人士|知情人士|reportedly|in talks|rumou?r|weighs|considers|擬參與/i.test(t)) return 'D';
+ if(/sec\.gov|hkexnews|\.gov\b|\.gov\.|newsroom|investor\.|\/\/ir\.|about\.fb\.com|nvidianews|businesswire|prnewswire|globenewswire|mops\.twse|cninfo|szse\.cn|sse\.com|dfcfw\.com\/pdf|intc\.com|media\.stellantis|pr\.tsmc|media-room/.test(u)) return 'A';
+ if(/caifuhao|hao\.cnyes|blog|medium\.com|substack|reddit|stocktwits|etoro|sacra\.com|dev\.to|towardsai|wikipedia|fourweekmba|fool\.com|247wallst|tradingview|uanalyze|stockfeel|statementdog|line\.me/.test(u)) return 'C';
+ if(/reuters|bloomberg|wsj\.com|ft\.com|cnbc|caixinglobal|nikkei|cna\.com\.tw|udn\.com|ctee\.com|technews|economist|theinformation|techcrunch|scmp\.com|aljazeera|fortune\.com|digitimes|trendforce|jiemian|cls\.cn|wallstreetcn|yicai|stheadline|apnews|anuenews|theregister|tomshardware|datacenterdynamics|36kr\.com|chinatimes|ltn\.com|barrons|axios|nytimes|washingtonpost|theverge|wired|businessinsider|insidermonkey|seekingalpha|thenextweb|siliconangle|finance\.yahoo|aol\.com|marketwatch|techrepublic|electrive|engadget|nownews|ifeng|sina\.c|eastmoney|mining\.com|world-nuclear-news|ans\.org|verdict\.co|energytrend|businesstoday|business-standard|livemint|heise\.de|calcalistech|timesofisrael|ynetnews/.test(u)||/Reuters|Bloomberg|路透|彭博|AP（|WSJ/.test(t)) return 'B';
+ if(/新聞稿|Newsroom|官方公告|重大訊息|10-Q|8-K|10-K|20-F|press release|Reports (First|Second|Third|Fourth)/i.test(t)) return 'A';
+ return 'C';};
+const gradeOf=x=>{const s=S[x];return (s[2]&&/^[ABCD]$/.test(s[2]))?s[2]:autoGrade(s[0],s[1])};
+const src = (...k)=>k.map(x=>{if(!S[x])throw new Error('未知來源 key：'+x);return {t:S[x][0],u:S[x][1],g:gradeOf(x)}});
+const gbadge=g=>`<span class="gb g${g}" title="${GRADE_TXT[g]}">${g}</span>`;
+/* 金額口徑 */
+const AMT_TYPES={equity:'股權成本',capex:'自建投資',commitment:'承諾上限',contract:'合約價值',project:'專案總額',inflow:'流入資金',disposal:'處分回收',return:'股東回饋',liability:'會計負債',none:'未揭露'};
+const IN_TYPES=new Set(['inflow','disposal']);
+const TODAY=new Date(); const STALE_DAYS=(M.staleDays||90);
+const daysSince=d=>d?Math.floor((TODAY-new Date(d+'T00:00:00'))/864e5):null;
+/* 風險旗標、我方部位、條款 */
+const RISK_TYPES={reg:'監管',geo:'地緣／出口管制',conc:'客戶集中',acct:'會計',exec:'執行／未定案',fin:'財務／擔保'};
+const POS_TYPES={held:'已持有',same:'同輪參與',coinv:'可共同投資',watch:'關注中'};
+const POS_KEY='ecomap_pos_'+(M.fileSlug||M.entity);
+let POS={}; try{POS=JSON.parse(localStorage.getItem(POS_KEY)||'{}')}catch(e){}
+const savePos=()=>{try{localStorage.setItem(POS_KEY,JSON.stringify(POS))}catch(e){}};
+const posOf=n=>(POS[n.id]&&POS[n.id].p!==undefined)?POS[n.id].p:(n.pos||'');
+const TERM_LBL={sec:'證券類型',price:'價格／轉換價／行使價',maturity:'到期日',lockup:'鎖定期',liqPref:'清算優先權',vote:'表決權',board:'董事席位',antiDilution:'反稀釋',vesting:'歸屬條件'};
+const termsHTML=n=>{const t=n.terms;const ks=Object.keys(TERM_LBL).filter(k=>t[k]!=null&&t[k]!=='');if(!ks.length)return '';
+ const f=v=>v===true?'有':v===false?'無':esc(v);
+ return `<dt>條款${t.auto?'<span class="hint">（依說明文字自動擷取，待確認）</span>':''}</dt><dd><table class="terms">${ks.map(k=>`<tr><td>${TERM_LBL[k]}</td><td>${f(t[k])}</td></tr>`).join('')}</table></dd>`};
+const srcLinks=ks=>' '+(ks||[]).filter(k=>S[k]).map((k,i)=>`<a href="${S[k][1]}" target="_blank" title="${esc(S[k][0])}">[${i+1}]</a>`).join(' ');
+const CATS = DATA.categories;
+const CAT = Object.fromEntries(CATS.map(c=>[c.id,c]));
+const colorOf = c => c==='accent'?M.accent:(CAT[c]?CAT[c].color:c);
+const N = DATA.nodes.map(n=>{const o={tk:'',status:'',flow:'',amtText:'',short:'',...n,src:src(...n.src)};
+ o.amtType=o.amtType||(o.amt==null?'none':'equity'); if(o.per==='year')o.excludeFromSum=true; o.direction=o.direction||(IN_TYPES.has(o.amtType)?'in':'out');
+ o.grade=o.src.map(s=>s.g).sort()[0]||'D';
+ o.rumor=o.unconfirmed===true||o.grade==='D'; o.weak=!o.rumor&&o.grade==='C';
+ o.verified=o.verified===undefined?M.asOf:o.verified; o.age=daysSince(o.verified); o.stale=o.verified===null||o.age>STALE_DAYS;
+ o.risks=(o.risks||[]).filter(r=>RISK_TYPES[r.k]); o.terms=o.terms||{};
+ o.val=(typeof o.val==='number')?o.val:null; o.costB=(o.amt&&!o.costUnknown)?(o.paid!=null&&o.paid>0&&o.amtType==='commitment'?o.paid:o.amt):null; o.moic=(o.val!=null&&o.costB)?(typeof o.realized==='number'?(o.val+o.realized)/o.costB:o.val/(o.costB*(o.soldPct>0&&o.soldPct<100?1-o.soldPct/100:1))):null;
+ o.noGov=(o.terms.board===false||o.terms.vote===false)&&o.terms.board!==true&&o.terms.vote!==true;
+ return o;});
+const NODE = Object.fromEntries(N.map(n=>[n.id,n]));
+const XL = DATA.flows||[];
+const KPI = (DATA.kpis||[]).map(k=>[k.v,k.l,k.src||[]]);
+const EV = (DATA.events||[]).map(e=>[e.d,e.t,e.x||'',e.cat,e.src||[]]);
+const LOOPS = (DATA.loops||[]).map(l=>({...l,nodes:l.nodes.map(([lab,c])=>[lab,colorOf(c)]),src:src(...(l.src||[]))}));
+document.title = `${M.entity} 生態資本投資循環架構｜投資族譜 Dashboard`;
+document.documentElement.style.setProperty('--nv0', M.accent||'#76b900');   // 代表色存在 --nv0；--nv 由樣式決定，淺色背景會自動加深
+document.getElementById('hEnt').textContent = M.entity;
+document.getElementById('hSub').textContent = `資料整理時間：${M.asOf}${M.tz?'（'+M.tz+'）':''}｜${M.subtitle||'涵蓋股權投資、認股權證、擔保、收購、技術授權與融資合作'}｜每個節點均附資訊來源`;
+(function(){
+ /* 近半年重大動態：notice.items（手動）＋ events 中落在 asOf 前 N 個月內者，依日期新到舊 */
+ const N0=DATA.notice||{}, MON=N0.months||6, SHOW=N0.show||6;
+ const asOf=new Date((M.asOf||new Date().toISOString().slice(0,10))+'T00:00:00');
+ const start=new Date(asOf); start.setMonth(start.getMonth()-MON);
+ const pd=d=>{const p=String(d||'').split('-');return p.length<2?null:new Date(+p[0],+p[1]-1,p[2]?+p[2]:1)};
+ const fmt=x=>x.toISOString().slice(0,10);
+ const seen=new Set(), list=[];
+ const add=(e,manual)=>{const dt=pd(e.d); if(!dt||dt<start||dt>new Date(asOf.getTime()+864e5)) return;
+   const k=e.d+'|'+e.t; if(seen.has(k)) return; seen.add(k); list.push({...e,dt,manual});};
+ (N0.items||[]).forEach(e=>add(e,true)); (DATA.events||[]).forEach(e=>add(e,false));
+ list.sort((a,b)=>b.dt-a.dt||(b.d.length-a.d.length));
+ const box=document.getElementById('gov');
+ if(!list.length&&!N0.html){box.style.display='none';return;}
+ document.getElementById('govT').textContent=''+(N0.title||'近半年重大動態');
+ document.getElementById('govR').textContent=`${fmt(start)} ～ ${M.asOf}｜共 ${list.length} 則`;
+ const lead=document.getElementById('govH'); if(N0.html) lead.innerHTML='<b>重點摘要</b>：'+N0.html; else lead.style.display='none';
+ const tagOf=e=>e.tag||(e.cat==='gov'?'公告／財報':(CAT[e.cat]?CAT[e.cat].name:'事件'));
+ const colOf=e=>e.cat==='gov'?'#f87171':(CAT[e.cat]?CAT[e.cat].color:'#94a3b8');
+ const ago=dt=>{const n=Math.round((asOf-dt)/864e5);return n<=0?'本日':n<31?n+' 天前':Math.round(n/30)+' 個月前'};
+ const srcA=ks=>{const c={};return (ks||[]).filter(k=>DATA.sources[k]).map(k=>{const s=DATA.sources[k],nm=String(s[0]).split('｜')[0];c[nm]=(c[nm]||0)+1;return `<a href="${s[1]}" target="_blank" title="${String(s[0]).replace(/"/g,'&quot;')}">↗${nm}${c[nm]>1?' '+c[nm]:''}</a>`}).join('')};
+ const hasX=x=>x&&!/^[—\-–\s]*$/.test(x);
+ let mode='all', expanded=false;
+ const F=document.getElementById('govF');
+ const hasGov=list.some(e=>e.cat==='gov'), hasInv=list.some(e=>e.cat!=='gov');
+ if(hasGov&&hasInv){F.innerHTML='<button data-m="all" class="on">全部</button><button data-m="gov">公告／財報</button><button data-m="inv">投資與合作</button>';
+   F.onclick=ev=>{const b=ev.target.closest('button'); if(!b) return; mode=b.dataset.m; F.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); render();};}
+ const L=document.getElementById('govL'), MB=document.getElementById('govM');
+ function render(){
+  const f=list.filter(e=>mode==='all'||(mode==='gov'?e.cat==='gov':e.cat!=='gov'));
+  const v=expanded?f:f.slice(0,SHOW);
+  L.innerHTML=v.map(e=>`<li><div class="gd">${e.d}<small>${ago(e.dt)}</small></div><div><span class="gtag" style="--c:${colOf(e)}">${tagOf(e)}</span><span class="gt">${e.t}</span>${hasX(e.x)?` <span class="gx">— ${e.x}</span>`:''} <span class="gs">${srcA(e.src)}</span></div></li>`).join('')||'<li><div></div><div class="gx">此分類近半年無紀錄</div></li>';
+  MB.style.display=f.length>SHOW?'':'none'; MB.textContent=expanded?'收合 ▲':`展開全部 ${f.length} 則 ▼`;
+ }
+ MB.onclick=()=>{expanded=!expanded;render();};
+ render();
+})();
+document.getElementById('verifyT').textContent = `資料校驗紀錄（${M.asOf}）`;
+document.getElementById('verifyList').innerHTML = (DATA.verify||[]).map(v=>`<li><b>${v.tag}</b>：${v.html}</li>`).join('') || '<li>無</li>';
+function listify(h){h=h||'';const p=h.split(/（\d+）/);if(p.length<3)return h;let tail='';const last=p[p.length-1],i=last.search(/<br\s*\/?>/i);if(i>=0){tail=last.slice(i).replace(/^(<br\s*\/?>)+/i,'');p[p.length-1]=last.slice(0,i);}
+ return `<div>${p[0].replace(/[：:]\s*(<\/b>)?\s*$/,'$1')}</div><ol style="margin:6px 0 8px;padding-left:1.6em;line-height:1.8">${p.slice(1).map(x=>`<li>${x.trim()}</li>`).join('')}</ol>${tail?`<div>${tail}</div>`:''}`;}
+document.getElementById('method').innerHTML = listify(DATA.method);
+/* 放在網站上（http/https）時才顯示回總網路圖與使用指引的連結；單檔離線開啟時隱藏，避免連到不存在的頁面 */
+if(/^https?:$/.test(location.protocol)) document.getElementById('siteNav').style.display='';
+(function(){const a=document.getElementById('guideLink');if(!a)return;try{if(localStorage.getItem('ecomap_guide_seen'))a.style.cssText='text-decoration:none'}catch(e){}a.addEventListener('click',()=>{try{localStorage.setItem('ecomap_guide_seen','1')}catch(e){}})})();
+/* ============================ 共用 ============================ */
+const $ = s=>document.querySelector(s);
+const tip = $('#tip');
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const srcHTML = arr => '<ol class="srcs">'+arr.map(s=>`<li>${s.g?gbadge(s.g)+' ':''}<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')+'</ol>';
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+// legend & kpis
+$('#legend').innerHTML = CATS.map(c=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c.color};margin-right:4px"></i>${c.name}</span>`).join('');
+$('#kpis').innerHTML = KPI.map(k=>`<div class="kpi"><div class="v mono">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2].map((x,i)=>`<a href="${S[x][1]}" target="_blank" title="${esc(S[x][0])}">[${i+1}]</a>`).join(' ')}</div></div>`).join('');
+// tabs
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+if(b.dataset.v==='v-tree') drawLinks();
+});
+/* ============================ 族譜圖（固定版面） ============================ */
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const activeCats = new Set(CATS.filter(c=>!c.hidden).map(c=>c.id));
+let selected=null;
+const TYPES=[...new Set(N.map(n=>n.type))];
+$('#typeSel').innerHTML += TYPES.map(t=>`<option>${t}</option>`).join('');
+$('#catchips').innerHTML = CATS.map(c=>`<span class="chip ${activeCats.has(c.id)?'':'off'}" data-c="${c.id}"><i style="background:${c.color}"></i>${c.name}</span>`).join(' ');
+document.querySelectorAll('#catchips .chip').forEach(ch=>ch.onclick=()=>{const c=ch.dataset.c;activeCats.has(c)?activeCats.delete(c):activeCats.add(c);ch.classList.toggle('off');drawTree()});
+$('#typeSel').onchange=drawTree; $('#q').oninput=applyHighlight; $('#gradeSel').onchange=drawTree; $('#staleOnly').onchange=drawTree; $('#riskSel').onchange=drawTree; $('#posSel').onchange=drawTree; $('#noGov').onchange=drawTree;
+$('#riskSel').innerHTML+=Object.entries(RISK_TYPES).filter(([k])=>N.some(n=>n.risks.some(r=>r.k===k))).map(([k,v])=>`<option value="${k}">⚑ ${v}（${N.filter(n=>n.risks.some(r=>r.k===k)).length}）</option>`).join('');
+$('#posSel').innerHTML+='<option value="any">任何我方部位</option>'+Object.entries(POS_TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let amtFilter='';
+function drawAmtBar(){const tot={};N.forEach(n=>{if(n.amt==null||n.excludeFromSum||CAT[n.cat].counterparty)return;tot[n.amtType]=(tot[n.amtType]||0)+n.amt;});
+ const cnt={};N.forEach(n=>cnt[n.amtType]=(cnt[n.amtType]||0)+1);
+ const st=N.filter(n=>n.stale).length, rm=N.filter(n=>n.rumor).length;
+ const order=Object.keys(AMT_TYPES).filter(k=>cnt[k]);
+ $('#amtbar').innerHTML='<span class="hint" style="margin-right:2px">金額口徑（只加總同口徑，不含對手方）</span>'+order.map(k=>`<span class="ab${IN_TYPES.has(k)?' in':''}" data-k="${k}">${IN_TYPES.has(k)?'↙':'↗'}${AMT_TYPES[k]}<b>${tot[k]?fmtB(tot[k]):'—'}</b> <small style="color:var(--muted)">${cnt[k]} 筆</small></span>`).join('')+
+ `<span class="lg">可信度（節點最高來源）${['A','B','C','D'].map(g=>gbadge(g)+' '+N.filter(n=>n.grade===g).length).join('　')}　｜　虛線＝傳聞／未定案 ${rm}　｜　<span class="${st?'freshw':''}">🕒 待更新 ${st}</span>（>${STALE_DAYS} 天或未重新查證）</span>`;
+ document.querySelectorAll('#amtbar .ab').forEach(b=>b.onclick=()=>{amtFilter=amtFilter===b.dataset.k?'':b.dataset.k;document.querySelectorAll('#amtbar .ab').forEach(x=>x.classList.toggle('on',x.dataset.k===amtFilter));drawTree();});
+}
+const barW = n => n.amt==null ? 0 : Math.max(4, Math.log10(n.amt*10+1)/Math.log10(301)*100);
+const fmtB = v => v>=1 ? '$'+(v*10).toLocaleString('zh-TW',{maximumFractionDigits:0})+'億' : '$'+(v*10).toFixed(1)+'億';
+drawAmtBar();
+function drawTree(){
+const ft=$('#typeSel').value;
+const fg=$('#gradeSel').value, so=$('#staleOnly').checked, fr=$('#riskSel').value, fp=$('#posSel').value, ng=$('#noGov').checked;
+const pass=n=>(!ft||n.type===ft)&&(!fg||n.grade<=fg)&&(!so||n.stale)&&(!amtFilter||n.amtType===amtFilter)&&(!fr||n.risks.some(r=>r.k===fr))&&(!fp||(fp==='any'?!!posOf(n):posOf(n)===fp))&&(!ng||n.noGov);
+const groups=CATS.filter(c=>activeCats.has(c.id)).map(c=>({c,items:N.filter(n=>n.cat===c.id&&pass(n)).sort((a,b)=>(b.amt??-1)-(a.amt??-1))})).filter(x=>x.items.length);
+const rows=groups.map(({c,items})=>{
+const by={}; items.forEach(n=>{if(n.excludeFromSum||n.amt==null)return; by[n.amtType]=(by[n.amtType]||0)+n.amt;});
+const disclosed=items.filter(n=>n.amt!=null).length;
+const brk=Object.entries(by).map(([k,v])=>`${AMT_TYPES[k]} ${fmtB(v)}`).join('｜')||'金額未揭露';
+const sub = `${brk}（${disclosed}/${items.length} 家揭露）${c.sumNote?'<br>'+esc(c.sumNote):''}`;
+return `<div class="crow" data-cat="${c.id}">
+<div class="ccard" style="--c:${c.color}"><div class="cn">${c.name}</div><div class="cs">${items.length} 個節點<br>${sub}</div></div>
+<div class="leafgrid">${items.map(n=>`<div class="lcard${n.rumor?' rumor':''}${n.stale?' stale':''}${(n.guarantee||n.type.includes('擔保'))?' hasflag':''}" data-id="${n.id}" tabindex="0" role="button" style="--c:${c.color}">
+<span class="badges">${(n.guarantee||n.type.includes('擔保'))?'<span class="flag">擔保</span>':''}${gbadge(n.grade)}</span>
+<div class="ln">${esc(n.name)}<small>${esc(n.tk&&n.tk!=='未上市'?n.tk:'')}</small></div>
+<div class="la">${esc(n.short||'—')}${n.per==='year'?'<span class="moic">年度金額，不計入加總</span>':''}${n.moic!=null?`<span class="moic">現值 ${fmtB(n.val)}・${n.moic.toFixed(2)}x</span>`:(n.val!=null&&n.costUnknown?`<span class="moic">現值 ${fmtB(n.val)}</span>`:'')}</div>
+<div class="lm"><span class="at${n.direction==='in'?' in':''}">${n.direction==='in'?'↙':'↗'}${AMT_TYPES[n.amtType]}</span>${esc(n.type)}・${esc(n.date.slice(0,7))}${n.stale?`<span class="stl">🕒${n.verified===null?'未重新查證':'待更新'}</span>`:''}</div>
+${n.risks.length||posOf(n)?`<div class="rks">${posOf(n)?`<span class="pos">${POS_TYPES[posOf(n)]}</span>`:''}${n.risks.map(r=>`<span class="rk" title="${esc(r.x||'')}">⚑${RISK_TYPES[r.k]}</span>`).join('')}</div>`:''}
+<div class="bar"><i style="width:${barW(n)}%"></i></div></div>`).join('')}</div></div>`}).join('');
+$('#ftree').innerHTML=`<svg class="links"></svg><div class="froot" id="froot"><b>${esc(M.entity)}</b><span>${esc(M.ticker||'')}・${esc(M.centerLabel||'資本中樞')}</span></div><div class="rows">${rows||'<p class="hint">無符合條件的節點</p>'}</div>`;
+$('#froot').onclick=showCenter;
+document.querySelectorAll('.lcard').forEach(card=>{card.onclick=()=>{selected=card.dataset.id;showDetail(NODE[selected]);applyHighlight()};card.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();card.onclick()}}});
+applyHighlight(); drawLinks();
+}
+function drawLinks(){
+const wrap=$('#ftree'); if(!wrap||!wrap.offsetParent) return;
+const svgL=wrap.querySelector('svg.links'); svgL.innerHTML='';
+svgL.setAttribute('width',wrap.scrollWidth); svgL.setAttribute('height',wrap.scrollHeight);
+const W=wrap.getBoundingClientRect(); const R=e=>{const r=e.getBoundingClientRect();return{l:r.left-W.left,r:r.right-W.left,t:r.top-W.top,b:r.bottom-W.top,m:(r.top+r.bottom)/2-W.top}};
+const root=R($('#froot')); const cards=[...wrap.querySelectorAll('.crow')];
+if(!cards.length) return;
+const trunkX=root.r+26;
+const mids=cards.map(r=>R(r.querySelector('.ccard')).m);
+el('path',{d:`M${root.r},${root.m} H${trunkX}`,stroke:M.accent,'stroke-width':2,fill:'none'},svgL);
+el('path',{d:`M${trunkX},${Math.min(...mids,root.m)} V${Math.max(...mids,root.m)}`,stroke:M.accent,'stroke-width':2,fill:'none',opacity:.7},svgL);
+cards.forEach(row=>{
+const c=CAT[row.dataset.cat].color; const cc=R(row.querySelector('.ccard')); const lg=R(row.querySelector('.leafgrid'));
+el('path',{d:`M${trunkX},${cc.m} H${cc.l}`,stroke:c,'stroke-width':2,fill:'none'},svgL);
+el('circle',{cx:trunkX,cy:cc.m,r:3.5,fill:c},svgL);
+const bx=lg.l-16;
+el('path',{d:`M${cc.r},${cc.m} H${bx}`,stroke:c,'stroke-width':1.6,fill:'none',opacity:.8},svgL);
+el('path',{d:`M${bx+8},${lg.t+4} H${bx} V${lg.b-4} H${bx+8}`,stroke:c,'stroke-width':1.6,fill:'none',opacity:.8},svgL);
+});
+}
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawLinks,120)});
+function applyHighlight(){
+const q=$('#q').value.trim().toLowerCase();
+const rel=new Set(); if(selected) XL.forEach(([a,b])=>{if(a===selected)rel.add(b);if(b===selected)rel.add(a)});
+document.querySelectorAll('.lcard').forEach(card=>{
+const n=NODE[card.dataset.id];
+card.classList.toggle('dim', !!q && !(n.name+n.tk+n.type).toLowerCase().includes(q));
+card.classList.toggle('sel', selected===n.id);
+card.classList.toggle('rel', rel.has(n.id));
+});
+}
+function showDetail(n){
+const c=CAT[n.cat];
+const rel=XL.filter(x=>x[0]===n.id||x[1]===n.id).map(x=>`<li>${esc(NODE[x[0]].name)} → ${esc(NODE[x[1]].name)}：${esc(x[2])}</li>`).join('');
+$('#detailBody').innerHTML=`
+<h2>${esc(n.name)}</h2>
+<span class="tag" style="border-color:${c.color};color:${c.color}">${c.name}</span><span class="tag">${esc(n.type)}</span>${n.tk?`<span class="tag mono">${esc(n.tk)}</span>`:''}
+<dl class="kv">
+<dt>投資／交易金額</dt><dd><b style="color:var(--nv)">${esc(n.short||'—')}</b>　${esc(n.amtText)}</dd>
+<dt>金額口徑／方向</dt><dd><span class="at${n.direction==='in'?' in':''}">${n.direction==='in'?'↙ 流入':'↗ 流出'}</span>${AMT_TYPES[n.amtType]}${n.per==='year'?'｜年度金額（每年），不與累計金額加總':''}${n.paid!=null?`｜已付 ${fmtB(n.paid)}${n.amt!=null?`、未付 ${fmtB(Math.max(0,n.amt-n.paid))}`:''}`:''}${n.excludeFromSum?'｜不計入加總':''}</dd>
+<dt>可信度／查證</dt><dd>${gbadge(n.grade)} ${GRADE_TXT[n.grade]}${n.rumor?'｜<span style="color:#fbbf24">僅傳聞、推估或未定案</span>':n.weak?'｜<span style="color:var(--muted)">僅次級來源，建議補官方出處</span>':''}<br>最後查證：<span class="mono">${n.verified||'未重新查證'}</span>${n.age!=null?`（${n.age} 天前）`:''}${n.stale?' <span class="freshw">🕒 待更新</span>':''}</dd>
+<dt>日期（最近關鍵事件）</dt><dd class="mono">${esc(n.date)}</dd>
+${n.val!=null||n.valNote?`<dt>成本 vs 現值</dt><dd>${n.costUnknown?'成本未揭露（金額欄為申報市值）':'成本 '+(n.paid!=null&&n.paid>0&&n.amtType==='commitment'?fmtB(n.paid)+'（已付）':(n.amt!=null?fmtB(n.amt):'—'))} → 現值 <b>${n.val!=null?fmtB(n.val):'—'}</b>${n.moic!=null?`（${n.moic.toFixed(2)}x）`:''}${typeof n.realized==='number'?`｜已回收 ${fmtB(n.realized)}（計入倍數）`:(n.soldPct>0?`｜已減持 ${n.soldPct}%（倍數以剩餘部位的成本計算）`:'')}${n.valDate?`｜估值日 ${esc(n.valDate)}`:''}${n.since?`｜持有自 ${esc(n.since)}`:''}${n.shares&&n.pxTk?`｜<span class="mono">${Number(n.shares).toLocaleString('en-US')} 股 × ${esc(n.pxTk)}</span>（每週自動更新）`:''}${n.valNote?`<br><span class="hint">${esc(n.valNote)}</span>`:''}${n.valSrc&&n.valSrc.length?srcHTML(src(...n.valSrc)):''}</dd>`:''}
+${termsHTML(n)}
+${n.risks.length?`<dt>風險旗標</dt><dd>${n.risks.map(r=>`<div><span class="rk">⚑${RISK_TYPES[r.k]}</span>${esc(r.x||'')}${r.auto?' <span class="hint">（依說明文字自動標記，待確認）</span>':''}</div>`).join('')}</dd>`:''}
+<dt>最新狀態</dt><dd>${esc(n.status)}</dd>
+<dt>資金循環／回流機制</dt><dd>${esc(n.flow)}</dd>
+${rel?`<dt>相關循環連線（已於左側標示「循環關聯」）</dt><dd><ul style="margin:4px 0;padding-left:18px">${rel}</ul></dd>`:''}
+<dt>資訊來源（${n.src.length}）</dt><dd>${srcHTML(n.src)}</dd>
+<dt>我方部位／備註（只存在這台電腦的瀏覽器）</dt><dd><select id="posEdit"><option value="">無</option>${Object.entries(POS_TYPES).map(([k,v])=>`<option value="${k}" ${posOf(n)===k?'selected':''}>${v}</option>`).join('')}</select> <input id="posNote" placeholder="備註" style="width:58%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 7px" value="${esc((POS[n.id]||{}).note||'')}"></dd>
+</dl>`;
+const pe=$('#posEdit'),pn=$('#posNote');
+const sv=()=>{POS[n.id]={p:pe.value,note:pn.value}; if(!pe.value&&!pn.value) delete POS[n.id]; savePos(); drawTree(); selected=n.id; applyHighlight();};
+pe.onchange=sv; pn.onchange=sv;
+}
+function showCenter(){
+selected=null;applyHighlight();
+$('#detailBody').innerHTML=`<h2 style="color:var(--nv)">${esc(M.entity)}（${esc(M.ticker||'')}）${esc(M.centerLabel||'資本中樞')}</h2>
+<p class="hint">版面固定不會隨滑鼠移動。點選任一公司卡片查看金額、日期、循環機制與資訊來源；與其有資金往來的公司會標示「循環關聯」。勾選上方灰色類別可顯示非持股的循環對手方。</p>
+<dl class="kv">${(DATA.center||[]).map(c=>`<dt>${esc(c.title)}</dt><dd>${esc(c.text)}</dd>${c.src&&c.src.length?`<dd>${srcHTML(src(...c.src))}</dd>`:''}`).join('')}</dl>`;
+}
+/* ============================ 資金循環圖 ============================ */
+const fsvg=$('#flow');
+const DEP={high:['高','#f87171'],mid:['中','#fbbf24'],low:['低','#4ade80']};
+const loopQ=l=>(l.back!=null||l.share!=null||l.dep)?`<small>回流 ${l.back!=null?fmtB(l.back):'—'}${l.share!=null?`｜占營收 ${l.share}%`:''}${l.dep&&DEP[l.dep]?`｜依存度 <span style="color:${DEP[l.dep][1]}">●${DEP[l.dep][0]}</span>`:''}</small>`:'<small style="opacity:.6">回流金額未量化</small>';
+$('#looplist').innerHTML=`<div class="hint" style="margin-bottom:10px">選擇一個循環，查看資金如何流出並回到 ${esc(M.entity)}。實線＝循環主路徑，虛線＝內部捷徑（擔保、反向承購等）。</div>`+
+LOOPS.map((l,i)=>`<button data-i="${i}" class="${i?'':'on'}">${l.title}<small>${l.sub}</small>${loopQ(l)}</button>`).join('');
+document.querySelectorAll('#looplist button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#looplist button').forEach(x=>x.classList.toggle('on',x===b));drawLoop(+b.dataset.i)});
+function multiText(parent,x,y,str,attrs,lh=15*FS()){
+const lines=str.split('\n'); const t=el('text',{x,y:y-(lines.length-1)*lh/2,'text-anchor':'middle','dominant-baseline':'middle',...attrs},parent);
+lines.forEach((ln,i)=>{const s=el('tspan',{x,dy:i?lh:0},t);s.textContent=ln});return t;
+}
+let curLoop=0;
+const FS=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1;
+function drawLoop(i){
+curLoop=i; const L=LOOPS[i]; fsvg.innerHTML='';
+const defs=el('defs',{},fsvg);
+const mk=(id,col)=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:col},m)};
+mk('fa',M.accent);mk('fb','#f87171');
+const R=270, n=L.nodes.length, P=L.nodes.map((_,k)=>{const a=-Math.PI/2+k*2*Math.PI/n;return{x:R*Math.cos(a)*1.25,y:R*Math.sin(a),a}});
+el('ellipse',{cx:0,cy:0,rx:R*1.25,ry:R,fill:'none',style:'stroke:var(--line2)','stroke-dasharray':'2 8'},fsvg);
+const NR=74*Math.max(1,FS());
+L.edges.forEach(([a,b,lab,kind],k)=>{
+const p=P[a],q=P[b]; const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
+const sx=p.x+dx/d*NR, sy=p.y+dy/d*NR, ex=q.x-dx/d*(NR+6), ey=q.y-dy/d*(NR+6);
+let path,lx,ly;
+if(kind==='chord'){
+const mx=(sx+ex)/2, my=(sy+ey)/2; const nx=-dy/d, ny=dx/d; const off=-40;
+path=`M${sx},${sy} Q${mx+nx*off},${my+ny*off} ${ex},${ey}`; lx=mx+nx*off*0.6; ly=my+ny*off*0.6;
+} else {
+const mx=(sx+ex)/2, my=(sy+ey)/2; const len=Math.hypot(mx,my)||1; const bow=70;
+const cx=mx+mx/len*bow, cy=my+my/len*bow; path=`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`; lx=mx+mx/len*(bow+38); ly=my+my/len*(bow+30);
+}
+const col=kind==='chord'?'#f87171':M.accent;
+const pe=el('path',{d:path,fill:'none',stroke:col,'stroke-width':kind==='chord'?1.8:2.6,'stroke-dasharray':kind==='chord'?'6 5':'','marker-end':`url(#${kind==='chord'?'fb':'fa'})`,opacity:.9},fsvg);
+const anim=el('circle',{r:4,fill:col},fsvg); const am=el('animateMotion',{dur:(3+k*0.4)+'s',repeatCount:'indefinite',path},anim);
+const bg=el('g',{},fsvg);
+const t=multiText(bg,lx,ly,lab,{style:kind==='chord'?'fill:var(--chord-t)':'fill:var(--edge-t)','font-size':12.5*FS()});
+try{const bb=t.getBBox();bg.insertBefore(el('rect',{x:bb.x-6,y:bb.y-4,width:bb.width+12,height:bb.height+8,rx:6,style:'fill:var(--node)',stroke:col,'stroke-opacity':.4}),t)}catch(e){}
+});
+L.nodes.forEach(([name,col],k)=>{
+const p=P[k]; const g=el('g',{},fsvg);
+el('circle',{cx:p.x,cy:p.y,r:NR,style:'fill:var(--node)',stroke:col,'stroke-width':3},g);
+multiText(g,p.x,p.y,name,{fill:col,'font-size':(name.includes('\n')?11:15)*FS(),'font-weight':700},13.5*FS());
+});
+$('#loopBody').innerHTML=`<h2>${L.title}</h2><p class="hint" style="color:var(--text)">${esc(L.text)}</p><div class="hint" style="margin:6px 0">${loopQ(L)}${L.backNote?`<br>${esc(L.backNote)}`:''}</div>${L.backSrc&&L.backSrc.length?srcHTML(src(...L.backSrc)):''}<dl class="kv"><dt>資訊來源（${L.src.length}）</dt><dd>${srcHTML(L.src)}</dd></dl>
+${DATA.loopNote?`<dl class="kv"><dt>判讀提醒</dt><dd class="hint">${esc(DATA.loopNote.text)}</dd>${DATA.loopNote.src&&DATA.loopNote.src.length?`<dd>${srcHTML(src(...DATA.loopNote.src))}</dd>`:''}</dl>`:''}`;
+}
+/* ============================ 明細表 ============================ */
+const COLS=[['name','公司'],['tk','代號'],['cat','類別'],['type','交易型態'],['amt','金額 (US$億)'],['amtType','口徑'],['grade','可信度'],['verified','最後查證'],['date','日期'],['status','最新狀態'],['flow','循環／回流機制'],['src','資訊來源']];
+let sortK='amt', sortD=-1;
+$('#tcat').innerHTML+=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+function drawTable(){
+const q=$('#tq').value.trim().toLowerCase(), fc=$('#tcat').value, cp=$('#tcp').checked;
+let rows=N.filter(n=>(!fc||n.cat===fc)&&(cp||!CAT[n.cat].counterparty)&&(!q||JSON.stringify(n).toLowerCase().includes(q)));
+rows.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK==='cat'){x=CAT[x].name;y=CAT[y].name}if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortD});
+$('#tbl thead').innerHTML='<tr>'+COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(sortD>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+$('#tbl tbody').innerHTML=rows.map(n=>`<tr>
+<td><b>${esc(n.name)}</b></td><td class="mono">${esc(n.tk)}</td>
+<td><span style="color:${CAT[n.cat].color}">●</span> ${CAT[n.cat].name}</td><td>${esc(n.type)}</td>
+<td class="amt">${n.amt==null?'—':(n.amt*10).toLocaleString('zh-TW',{maximumFractionDigits:1})}<div style="color:var(--muted);font-size:calc(12px*var(--fs));text-align:right">${esc(n.short)}</div></td>
+<td><span class="at${n.direction==='in'?' in':''}">${n.direction==='in'?'↙':'↗'}${AMT_TYPES[n.amtType]}</span></td><td>${gbadge(n.grade)}${n.rumor?' 傳聞':''}</td><td class="mono">${n.verified||'未查證'}${n.stale?' 🕒':''}</td>
+<td class="mono">${esc(n.date)}</td><td>${esc(n.status)}</td><td style="min-width:240px">${esc(n.amtText)}<br><span style="color:var(--muted)">${esc(n.flow)}</span></td>
+<td class="srcmini" style="min-width:150px">${n.src.map((s,i)=>`${gbadge(s.g)} <a href="${s.u}" target="_blank" title="${esc(s.t)}">[${i+1}] ${esc(s.t.split('｜')[0])}</a>`).join('<br>')}</td></tr>`).join('');
+window.tableRows=rows; $('#tcount').textContent=`共 ${rows.length} 筆`;
+document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='src'||k==='flow')return;sortD=sortK===k?-sortD:-1;sortK=k;drawTable()});
+}
+['#tq','#tcat','#tcp'].forEach(s=>$(s).addEventListener('input',drawTable));
+/* ============================ 時間軸 ============================ */
+function drawTL(){
+const col=c=>c==='gov'?'#f87171':(CAT[c]?CAT[c].color:'#94a3b8');
+let html='',yr='';
+EV.slice().sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0).forEach(([d,t,x,c,s])=>{
+const y=d.slice(0,4); if(y!==yr){html+=`<div class="yr">${y}</div>`;yr=y}
+html+=`<div class="ev"><div class="d">${d}</div><div class="dot" style="background:${col(c)}"></div><div><div class="t">${esc(t)}</div><div class="x">${esc(x)}　${s.map((k,i)=>`<a href="${S[k][1]}" target="_blank" title="${esc(S[k][0])}">[來源${s.length>1?i+1:''}]</a>`).join(' ')}</div></div></div>`;
+});
+$('#tl').innerHTML='<p class="hint">紅點＝公司治理／財報／監管事件；其餘顏色對應投資類別。</p>'+html;
+}
+function drawIC(){
+ const ic=DATA.ic||{}, box=$('#ic'), asOf=M.asOf;
+ const li=a=>a.map(x=>`<li>${typeof x==='string'?esc(x):esc(x.t)+(x.d?` <span class="mono hint">${esc(x.d)}</span>`:'')+srcLinks(x.src)}</li>`).join('');
+ const big=N.filter(n=>!CAT[n.cat].counterparty&&n.amt!=null&&!n.excludeFromSum).sort((a,b)=>b.amt-a.amt).slice(0,3)
+   .map(n=>({t:`${n.name}：${n.short}（${AMT_TYPES[n.amtType]}）`,src:[]}));
+ const rk={}; N.forEach(n=>n.risks.forEach(r=>{(rk[r.k]=rk[r.k]||[]).push(n.name)}));
+ const rkTop=Object.entries(rk).sort((a,b)=>b[1].length-a[1].length).slice(0,3).map(([k,v])=>`${RISK_TYPES[k]}：${v.length} 個節點（${v.slice(0,3).join('、')}${v.length>3?'…':''}）`);
+ const fut=[...(DATA.events||[]),...((DATA.notice||{}).items||[])].filter(e=>e.d>asOf).sort((a,b)=>a.d<b.d?-1:1).map(e=>({t:e.t,d:e.d,src:e.src}));
+ const pendN=N.filter(n=>n.unconfirmed).slice(0,4).map(n=>({t:`${n.name}：${n.status||'未定案'}`,src:[]}));
+ const auto='<span class="auto">自動整理，未含判斷</span>';
+ const cols=[
+  ['主要機會',ic.opps?li(ic.opps):'',ic.opps?'':`<b>金額最大的節點${auto}</b><ul>${li(big)}</ul>`],
+  ['主要風險',ic.risks?li(ic.risks):'',ic.risks?'':`<b>風險旗標最多${auto}</b><ul>${rkTop.length?li(rkTop):'<li>尚無風險旗標</li>'}</ul>`],
+  ['觀察觸發事件',ic.triggers?li(ic.triggers):'',ic.triggers?'':`<b>觀察觸發事件${auto}</b><ul>${(fut.length||pendN.length)?li([...fut,...pendN].slice(0,5)):'<li>無已排定事件</li>'}</ul>`]];
+ const pend=(DATA.pending||[]);
+ if(!ic.thesis&&!N.length){box.style.display='none';return;}
+ box.innerHTML=`<div class="ich"><b>投資委員會摘要</b><span class="hint">${ic.thesis?'「判斷」由分析師撰寫，與事實資料分開':'尚未撰寫判斷，以下為自動整理'}</span><span class="xslot" data-x="ic"></span></div>
+ ${ic.thesis?`<p class="thesis"><b>資本策略（判斷）</b>：${esc(ic.thesis)}${srcLinks(ic.src)}</p>`:''}
+ <div class="icg">${cols.map(([t,man,au])=>man?`<div><b>${t}（判斷）</b><ul>${man}</ul></div>`:`<div>${au}</div>`).join('')}
+ ${pend.length?`<div><b>🔔 待人工確認（${pend.length}）</b><ul>${pend.slice(0,6).map(p=>`<li class="pend">${p.d?`<span class="mono">${esc(p.d)}</span> `:''}${esc(p.t)}${p.url?` <a href="${p.url}" target="_blank">↗</a>`:''}</li>`).join('')}</ul></div>`:''}</div>`;
+}
+function drawDiff(){const d=DATA.diff, b=$('#diffbar'); if(!d){b.style.display='none';return;}
+ const A=d.added||[],D=d.removed||[],C=d.changed||[], n=A.length+D.length+C.length;
+ b.innerHTML=`<details><summary>🔄 與上一版（${esc(d.prevAsOf||'?')}）相比：<span class="add">新增 ${A.length}</span>・<span class="del">移除 ${D.length}</span>・<span class="chg">變動 ${C.length}</span>${n?'（點開看明細）':'，沒有變動'}</summary><ul>${A.map(x=>`<li class="add">＋ ${esc(x.name)}${x.short?'　'+esc(x.short):''}</li>`).join('')}${D.map(x=>`<li class="del">－ ${esc(x.name)}${x.short?'　'+esc(x.short):''}</li>`).join('')}${C.map(x=>`<li class="chg">△ ${esc(x.name)}｜${esc(x.field)}：${esc(x.old)} → ${esc(x.new)}</li>`).join('')}</ul></details>`;}
+function initStress(){
+ const used=Object.keys(RISK_TYPES).filter(k=>N.some(n=>n.risks.some(r=>r.k===k)));
+ $('#stCtl').innerHTML=`<b>情境假設</b>
+ <label>被投資部位估值折減 <span class="rv" id="v1">0%</span></label><input type="range" id="s1" min="0" max="90" step="5" value="0">
+ <label>AI／資本支出縮減（承諾、合約與循環回流） <span class="rv" id="v2">0%</span></label><input type="range" id="s2" min="0" max="90" step="5" value="0">
+ <label>外部流入資金取消 <span class="rv" id="v3">0%</span></label><input type="range" id="s3" min="0" max="100" step="10" value="0">
+ <label>下列風險成真（相關節點部位歸零、承諾取消）</label>${used.map(k=>`<label class="tg" style="display:flex;margin:4px 0"><input type="checkbox" class="sr" value="${k}"> ⚑${RISK_TYPES[k]}（${N.filter(n=>n.risks.some(r=>r.k===k)).length}）</label>`).join('')||'<span class="hint">本頁沒有風險旗標</span>'}
+ <p class="hint">部位價值優先用「現值」，沒有現值時用成本；承諾與合約以未付金額計算。不含循環對手方與不計入加總的節點。</p>`;
+ document.querySelectorAll('#stCtl input').forEach(i=>i.oninput=runStress); runStress();}
+function runStress(){
+ const h=+$('#s1').value/100, c=+$('#s2').value/100, f=+$('#s3').value/100;
+ ['1','2','3'].forEach(i=>$('#v'+i).textContent=$('#s'+i).value+'%');
+ const hit=new Set([...document.querySelectorAll('.sr:checked')].map(x=>x.value));
+ const B={hold:0,com:0,inf:0}, Sx={hold:0,com:0,inf:0}, imp=[];
+ N.filter(n=>!CAT[n.cat].counterparty&&!n.excludeFromSum&&n.amt!=null).forEach(n=>{
+  const killed=n.risks.some(r=>hit.has(r.k)); let k=null,b=0,s=0;
+  if(['equity','project'].includes(n.amtType)&&n.direction!=='in'){k='hold';b=n.val??n.amt;s=killed?0:b*(1-h);}
+  else if(['commitment','contract','capex'].includes(n.amtType)){k='com';b=n.paid!=null?Math.max(0,n.amt-n.paid):n.amt;s=killed?0:b*(1-c);}
+  else if(n.amtType==='inflow'){k='inf';b=n.amt;s=killed?0:b*(1-f);}
+  if(!k)return; B[k]+=b; Sx[k]+=s; if(b-s>1e-9) imp.push([n,k,b,s,killed]);});
+ const lb=LOOPS.filter(l=>l.back!=null), L0=lb.reduce((a,l)=>a+l.back,0), L1=L0*(1-c);
+ const LBL={hold:'被投資部位',com:'未付承諾／合約',inf:'外部流入資金'};
+ const row=(t,a,b,note)=>`<tr><td>${t}</td><td class="amt">${fmtB(a)}</td><td class="amt">${fmtB(b)}</td><td class="amt" style="color:${b<a?'#f87171':'inherit'}">${a?((b-a)/a*100).toFixed(0)+'%':'—'}</td><td class="hint">${note}</td></tr>`;
+ imp.sort((a,b)=>(b[2]-b[3])-(a[2]-a[3]));
+ $('#stOut').innerHTML=`<table><thead><tr><th>項目</th><th>基準</th><th>情境</th><th>變動</th><th>說明</th></tr></thead><tbody>
+ ${row('被投資部位價值',B.hold,Sx.hold,'股權成本或現值、專案總額')}
+ ${row('未付承諾與合約',B.com,Sx.com,'對手方縮減或取消的金額')}
+ ${row('外部流入資金',B.inf,Sx.inf,'入股、可轉債、發債等')}
+ ${lb.length?row('循環回流金額',L0,L1,`${lb.length} 條已量化的循環`):'<tr><td>循環回流金額</td><td colspan="4" class="hint">循環尚未量化回流金額</td></tr>'}
+ </tbody></table>
+ <h3 style="margin:16px 0 6px;font-size:calc(14px*var(--fs))">受影響最大的節點</h3>
+ <table><thead><tr><th>節點</th><th>口徑</th><th>基準</th><th>情境</th><th>減少</th></tr></thead><tbody>${imp.slice(0,12).map(([n,k,b,s,kd])=>`<tr><td>${esc(n.name)}${kd?' <span class="rk">風險成真</span>':''}</td><td>${LBL[k]}</td><td class="amt">${fmtB(b)}</td><td class="amt">${fmtB(s)}</td><td class="amt" style="color:#f87171">−${fmtB(b-s)}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">調整左側假設即可看到影響</td></tr>'}</tbody></table>`;
+ window.stressRows=imp.map(([n,k,b,s])=>[n.name,LBL[k],+b.toFixed(3),+s.toFixed(3)]);}
+drawIC(); drawDiff(); initStress();
+drawTree(); showCenter(); if(LOOPS.length) drawLoop(0); else document.querySelector('[data-v="v-flow"]').style.display='none'; drawTable(); drawTL();
+</script>
+<script>
+/* ============================ 外觀設定 ============================ */
+const ROOT=document.documentElement;
+const PREF_KEY='ecomap_prefs_v1';
+let prefs={theme:'',bg:'',fs:1};
+try{prefs={...prefs,...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}}catch(e){}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}}
+function redrawAll(){try{drawLinks()}catch(e){} try{if(LOOPS.length)drawLoop(curLoop)}catch(e){}}
+function applyPrefs(){
+if(prefs.theme) ROOT.dataset.theme=prefs.theme; else delete ROOT.dataset.theme;
+if(prefs.bg) ROOT.style.setProperty('--bg',prefs.bg); else ROOT.style.removeProperty('--bg');
+ROOT.style.setProperty('--fs',prefs.fs);
+$('#themeSel').value=prefs.theme;
+$('#bgPick').value=prefs.bg||getComputedStyle(ROOT).getPropertyValue('--bg').trim().slice(0,7)||'#0a0e13';
+$('#fsVal').textContent=Math.round(prefs.fs*100)+'%';
+savePrefs(); requestAnimationFrame(redrawAll);
+}
+$('#themeSel').onchange=e=>{prefs.theme=e.target.value;prefs.bg='';applyPrefs()};
+$('#bgPick').oninput=e=>{prefs.bg=e.target.value;applyPrefs()};
+$('#fsDown').onclick=()=>{prefs.fs=Math.max(0.8,Math.round((prefs.fs-0.1)*10)/10);applyPrefs()};
+$('#fsUp').onclick=()=>{prefs.fs=Math.min(1.6,Math.round((prefs.fs+0.1)*10)/10);applyPrefs()};
+$('#prefReset').onclick=()=>{prefs={theme:'',bg:'',fs:1};applyPrefs()};
+/* ============================ 輸出工具 ============================ */
+const STAMP=M.asOf; const PFX=(M.fileSlug||M.entity).replace(/[\\/:*?"<>| ]+/g,'_');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+function download(name,data,mime){const b=data instanceof Blob?data:new Blob([data],{type:mime});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('已輸出：'+name)}
+const csvCell=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+const toCSV=rows=>'\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+const mdEsc=v=>String(v??'').replace(/\|/g,'\\|').replace(/\n/g,' ');
+const toMDTable=(head,rows)=>`| ${head.join(' | ')} |\n| ${head.map(()=>'---').join(' | ')} |\n`+rows.map(r=>`| ${r.map(mdEsc).join(' | ')} |`).join('\n');
+const srcMD=arr=>arr.map((x,i)=>`${i+1}. [${x.t}](${x.u})`).join('\n');
+/* 產生真正的 .xlsx（零相依：inline 字串＋不壓縮的 zip），Excel 與 LibreOffice 都能直接開，不會跳匯入選項或亂碼 */
+function makeXLSX(sheets){ // sheets:[{name,head,rows,styleOf?}]；styleOf(row) 回傳 2（淺綠底）或 3（淺橘底）可為整列上色
+const te=new TextEncoder(),x=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const col=i=>{let s='';for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+const cell=(v,r,c,st)=>{const ref=col(c)+(r+1),s=r===0?' s="1"':(st?` s="${st}"`:'');if(typeof v==='number'&&isFinite(v))return `<c r="${ref}"${s}><v>${v}</v></c>`;if(v==null||v==='')return st&&r>0?`<c r="${ref}"${s}/>`:'';return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${x(v)}</t></is></c>`};
+const wid=(sh,i)=>Math.min(60,Math.max(8,...[sh.head,...sh.rows.slice(0,200)].map(r=>{const s=String(r[i]??'');let n=0;for(const ch of s)n+=ch.charCodeAt(0)>255?2:1;return n+2})));
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PK='http://schemas.openxmlformats.org/package/2006';
+const used=new Set(),names=sheets.map((sh,i)=>{let n=String(sh.name||('Sheet'+(i+1))).replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||('Sheet'+(i+1));while(used.has(n))n=n.slice(0,28)+'_'+(i+1);used.add(n);return n});
+const F={'[Content_Types].xml':XH+`<Types xmlns="${PK}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`,
+'_rels/.rels':XH+`<Relationships xmlns="${PK}/relationships"><Relationship Id="rId1" Type="${RL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+'xl/workbook.xml':XH+`<workbook xmlns="${NS}" xmlns:r="${RL}"><sheets>${names.map((n,i)=>`<sheet name="${x(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,
+'xl/_rels/workbook.xml.rels':XH+`<Relationships xmlns="${PK}/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RL}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${RL}/styles" Target="styles.xml"/></Relationships>`,
+'xl/styles.xml':XH+`<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2F0D9"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFCE4D6"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1"/></cellXfs></styleSheet>`};
+sheets.forEach((sh,i)=>{F[`xl/worksheets/sheet${i+1}.xml`]=XH+`<worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0"${i===0?' tabSelected="1"':''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${sh.head.map((_,c)=>`<col min="${c+1}" max="${c+1}" width="${wid(sh,c)}" customWidth="1"/>`).join('')}</cols><sheetData>${[sh.head,...sh.rows].map((r,ri)=>{const st=ri>0&&sh.styleOf?sh.styleOf(r):0;return `<row r="${ri+1}">${r.map((v,ci)=>cell(v,ri,ci,st)).join('')}</row>`}).join('')}</sheetData></worksheet>`});
+const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+const parts=[],cen=[];let off=0;const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];
+for(const [name,str] of Object.entries(F)){const nb=te.encode(name),db=te.encode(str),c=crc(db),meta=[...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)];
+ const lh=new Uint8Array([0x50,0x4b,3,4,...meta]);parts.push(lh,nb,db);
+ cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...meta,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=lh.length+nb.length+db.length}
+const cs=cen.reduce((a,b)=>a+b.length,0),n=Object.keys(F).length;
+return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(n),...u16(n),...u32(cs),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const toXLS=makeXLSX;
+const nodeRow=n=>[n.name,n.tk,CAT[n.cat].name,n.type,n.amt??'',n.short,AMT_TYPES[n.amtType],n.direction==='in'?'流入':'流出',n.val??'',n.moic!=null?n.moic.toFixed(2):'',n.risks.map(r=>RISK_TYPES[r.k]).join('、'),Object.keys(TERM_LBL).filter(k=>n.terms[k]!=null&&n.terms[k]!=='').map(k=>TERM_LBL[k]+'：'+(n.terms[k]===true?'有':n.terms[k]===false?'無':n.terms[k])).join('；'),POS_TYPES[posOf(n)]||'',n.grade,n.verified||'未查證',n.amtText,n.date,n.status,n.flow,n.src.map(x=>`[${x.g}] `+x.t+' '+x.u).join(' ; ')];
+const NODE_HEAD=['公司','代號','類別','交易型態','金額(US$十億)','金額(顯示)','金額口徑','方向','現值(US$十億)','MOIC','風險旗標','條款','我方部位','來源可信度','最後查證','金額說明','日期','最新狀態','循環/回流機制','資訊來源'];
+const nodeMD=n=>`### ${n.name}（${n.tk||'—'}）\n- 類別：${CAT[n.cat].name}\n- 交易型態：${n.type}\n- 金額：${n.short||'—'}｜${n.amtText}\n- 日期：${n.date}\n- 最新狀態：${n.status}\n- 循環／回流：${n.flow}\n- 來源：\n${srcMD(n.src).replace(/^/gm,'  ')}\n`;
+const kpiRows=()=>KPI.map(k=>[k[0],k[1],k[2].map(x=>S[x][0]+' '+S[x][1]).join(' ; ')]);
+const evRows=()=>EV.slice().sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0).map(e=>[e[0],e[1],e[2],e[3]==='gov'?'治理／財報':CAT[e[3]].name,e[4].map(k=>S[k][0]+' '+S[k][1]).join(' ; ')]);
+const EV_HEAD=['日期','事件','說明','類別','來源'];
+const loopMD=L=>`## ${L.title}\n${L.sub}\n\n${L.text}\n\n**資金流向**\n${L.edges.map(([a,b,lab,k])=>`- ${L.nodes[a][0].replace(/\n/g,' ')} → ${L.nodes[b][0].replace(/\n/g,' ')}：${lab.replace(/\n/g,' ')}${k==='chord'?'（內部捷徑）':''}`).join('\n')}\n\n**來源**\n${srcMD(L.src)}\n`;
+const visibleNodes=()=>[...document.querySelectorAll('#ftree .lcard')].map(c=>NODE[c.dataset.id]);
+const blockText=el=>el.innerText.replace(/⬇ 輸出 ▾/g,'').trim();
+/* 列印單一區塊 */
+function printBlock(el){
+document.body.classList.add('printing');el.classList.add('print-target');
+const done=()=>{document.body.classList.remove('printing');el.classList.remove('print-target');window.removeEventListener('afterprint',done)};
+window.addEventListener('afterprint',done);window.print();setTimeout(done,1500);
+}
+/* 區塊轉 PNG（foreignObject；失敗時改輸出 SVG） */
+async function elToPNG(el,name){
+const w=Math.ceil(Math.max(el.scrollWidth,el.getBoundingClientRect().width)), h=Math.ceil(el.scrollHeight);
+const clone=el.cloneNode(true);
+clone.querySelectorAll('.xwrap,.xslot').forEach(x=>x.remove());
+Object.assign(clone.style,{margin:'0',width:w+'px',maxHeight:'none',overflow:'visible'});
+if(getComputedStyle(el).position==='sticky') clone.style.position='static';
+const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/:root/g,':root,.xroot').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const vars=(ROOT.getAttribute('style')||'').replace(/"/g,"'");
+const theme=ROOT.dataset.theme||'';
+const body=new XMLSerializer().serializeToString(clone);
+const svgStr=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="xroot" ${theme?`data-theme="${theme}"`:''} style="${vars};width:${w}px;height:${h}px;background:var(--bg);color:var(--text);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;font-size:calc(14px*var(--fs))"><style>${css}</style>${body}</div></foreignObject></svg>`;
+const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgStr);
+try{
+const img=new Image(); img.src=url; await img.decode();
+const k=2, cv=document.createElement('canvas'); cv.width=w*k; cv.height=h*k;
+const ctx=cv.getContext('2d'); ctx.scale(k,k); ctx.drawImage(img,0,0);
+const blob=await new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')}catch(e){rej(e)}});
+download(name+'.png',blob);
+}catch(e){ download(name+'.svg',svgStr,'image/svg+xml'); toast('此瀏覽器限制 PNG 轉換，已改輸出 SVG（可用瀏覽器開啟）'); }
+}
+/* 循環圖 SVG（將 CSS 變數解析為實際色彩） */
+function flowSVGString(){
+const cs=getComputedStyle(ROOT); const vars=['--bg','--node','--line2','--edge-t','--chord-t','--text'].map(v=>`${v}:${cs.getPropertyValue(v).trim()}`).join(';');
+const c=$('#flow').cloneNode(true); const vb=c.getAttribute('viewBox').split(' ').map(Number);
+c.setAttribute('xmlns','http://www.w3.org/2000/svg'); c.setAttribute('width',vb[2]*1.4); c.setAttribute('height',vb[3]*1.4);
+c.setAttribute('style',vars+";font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif");
+c.querySelectorAll('animateMotion').forEach(a=>a.parentNode.remove());
+const bg=document.createElementNS(NS,'rect'); Object.entries({x:vb[0],y:vb[1],width:vb[2],height:vb[3],style:'fill:var(--bg)'}).forEach(([k,v])=>bg.setAttribute(k,v)); c.insertBefore(bg,c.firstChild);
+const t=document.createElementNS(NS,'text'); Object.entries({x:vb[0]+16,y:vb[1]+28,'font-size':18,'font-weight':700,style:'fill:var(--text)'}).forEach(([k,v])=>t.setAttribute(k,v)); t.textContent=M.entity+' 資金循環｜'+LOOPS[curLoop].title; c.appendChild(t);
+return {str:new XMLSerializer().serializeToString(c),w:vb[2]*1.4,h:vb[3]*1.4};
+}
+async function flowPNG(){
+const {str,w,h}=flowSVGString(); const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str); await img.decode();
+const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const ctx=cv.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0);
+cv.toBlob(b=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.png`,b),'image/png');
+}
+/* 各區塊輸出選單 */
+const X={
+all:[
+['全部資料 JSON',()=>download(`${PFX}_生態資本_全部資料_${STAMP}.json`,JSON.stringify({meta:M,categories:CATS,nodes:N,flows:XL,kpi:KPI.map(k=>({value:k[0],label:k[1],sources:k[2].map(x=>({t:S[x][0],u:S[x][1]}))})),loops:LOOPS,timeline:EV,sources:S},null,2),'application/json')],
+['全部資料 Excel（.xlsx 多表）',()=>download(`${PFX}_生態資本_全部資料_${STAMP}.xlsx`,toXLS([{name:'投資節點',head:NODE_HEAD,rows:N.map(nodeRow)},{name:'資金循環連線',head:['From','To','說明'],rows:XL.map(([a,b,l])=>[NODE[a].name,NODE[b].name,l])},{name:'關鍵指標',head:['數值','說明','來源'],rows:kpiRows()},{name:'時間軸',head:EV_HEAD,rows:evRows()}]),'application/vnd.ms-excel')],
+['完整報告 Markdown',()=>download(`${PFX}_生態資本_報告_${STAMP}.md`,`# ${M.entity} 生態資本投資循環架構（${STAMP}）\n\n## 關鍵指標\n${toMDTable(['數值','說明','來源'],kpiRows())}\n\n## 投資節點\n${CATS.map(c=>`\n### ${c.name}\n`+N.filter(n=>n.cat===c.id).map(nodeMD).join('\n')).join('')}\n\n## 資金循環\n${LOOPS.map(loopMD).join('\n')}\n\n## 時間軸\n${toMDTable(EV_HEAD,evRows())}\n`,'text/markdown')],
+['匯出我方部位 JSON',()=>download(`${PFX}_我方部位_${STAMP}.json`,JSON.stringify(POS,null,2),'application/json')],
+['匯入我方部位 JSON',()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{POS=JSON.parse(await i.files[0].text());savePos();drawTree();toast('已匯入我方部位')}catch(e){toast('匯入失敗：檔案格式不對')}};i.click()}],
+['清除我方部位',()=>{POS={};savePos();drawTree();toast('已清除我方部位')}],
+['列印／存成 PDF（整頁）',()=>window.print()]
+],
+gov:[['Markdown',()=>download(`${PFX}_重要動態_${STAMP}.md`,'## '+($('#govT').textContent||'重要動態')+'\n\n'+blockText($('#gov')),'text/markdown')],['PNG 圖片',()=>elToPNG($('#gov'),`${PFX}_重要動態_${STAMP}`)],['列印／PDF',()=>printBlock($('#gov'))]],
+kpi:[['CSV',()=>download(`${PFX}_關鍵指標_${STAMP}.csv`,toCSV([['數值','說明','來源'],...kpiRows()]),'text/csv')],
+['JSON',()=>download(`${PFX}_關鍵指標_${STAMP}.json`,JSON.stringify(KPI.map(k=>({value:k[0],label:k[1],sources:k[2].map(x=>({t:S[x][0],u:S[x][1]}))})),null,2),'application/json')],
+['Markdown',()=>download(`${PFX}_關鍵指標_${STAMP}.md`,toMDTable(['數值','說明','來源'],kpiRows()),'text/markdown')],
+['PNG 圖片',()=>elToPNG($('#kpis'),`${PFX}_關鍵指標_${STAMP}`)],['列印／PDF',()=>printBlock($('#kpis'))]],
+tree:[['PNG 圖片（族譜圖）',()=>elToPNG($('#ftree'),`${PFX}_投資族譜_${STAMP}`)],
+['CSV（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.csv`,toCSV([NODE_HEAD,...visibleNodes().map(nodeRow)]),'text/csv')],
+['JSON（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.json`,JSON.stringify(visibleNodes(),null,2),'application/json')],
+['Markdown（依類別分層）',()=>{const v=new Set(visibleNodes().map(n=>n.id));download(`${PFX}_投資族譜_${STAMP}.md`,`# ${M.entity} 投資族譜（${STAMP}）\n`+CATS.map(c=>{const it=N.filter(n=>n.cat===c.id&&v.has(n.id));return it.length?`\n## ${c.name}\n`+it.map(nodeMD).join('\n'):''}).join(''),'text/markdown')}],
+['列印／PDF',()=>printBlock($('#ftree'))]],
+detail:[['Markdown',()=>download(`${PFX}_節點_${selected||PFX}_${STAMP}.md`,selected?nodeMD(NODE[selected]):blockText($('#detailBody')),'text/markdown')],
+['JSON',()=>download(`${PFX}_節點_${selected||PFX}_${STAMP}.json`,JSON.stringify(selected?{...NODE[selected],relatedFlows:XL.filter(x=>x.includes(selected))}:{note:blockText($('#detailBody'))},null,2),'application/json')],
+['PNG 圖片',()=>elToPNG($('#detail'),`${PFX}_節點_${selected||PFX}_${STAMP}`)],['列印／PDF',()=>printBlock($('#detail'))]],
+flow:[['SVG 向量圖（本循環）',()=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.svg`,flowSVGString().str,'image/svg+xml')],
+['PNG 圖片（本循環）',()=>flowPNG()],
+['Markdown（本循環說明）',()=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.md`,loopMD(LOOPS[curLoop]),'text/markdown')],
+['Markdown（全部循環）',()=>download(`${PFX}_資金循環_全部_${STAMP}.md`,`# ${M.entity} 資金循環架構（${STAMP}）\n\n`+LOOPS.map(loopMD).join('\n'),'text/markdown')],
+['JSON（全部循環）',()=>download(`${PFX}_資金循環_${STAMP}.json`,JSON.stringify(LOOPS,null,2),'application/json')],
+['列印／PDF',()=>printBlock(document.querySelector('.flowwrap'))]],
+table:[['CSV（目前篩選）',()=>download(`${PFX}_投資明細_${STAMP}.csv`,toCSV([NODE_HEAD,...(window.tableRows||N).map(nodeRow)]),'text/csv')],
+['Excel（.xlsx）',()=>download(`${PFX}_投資明細_${STAMP}.xlsx`,toXLS([{name:M.entity+' 投資明細（'+STAMP+'）',head:NODE_HEAD,rows:(window.tableRows||N).map(nodeRow)}]),'application/vnd.ms-excel')],
+['JSON',()=>download(`${PFX}_投資明細_${STAMP}.json`,JSON.stringify(window.tableRows||N,null,2),'application/json')],
+['Markdown 表格',()=>download(`${PFX}_投資明細_${STAMP}.md`,toMDTable(NODE_HEAD,(window.tableRows||N).map(nodeRow)),'text/markdown')],
+['PNG 圖片',()=>elToPNG($('#tbl'),`${PFX}_投資明細_${STAMP}`)],['列印／PDF',()=>printBlock($('.tablewrap'))]],
+tl:[['CSV',()=>download(`${PFX}_時間軸_${STAMP}.csv`,toCSV([EV_HEAD,...evRows()]),'text/csv')],
+['Markdown',()=>download(`${PFX}_時間軸_${STAMP}.md`,toMDTable(EV_HEAD,evRows()),'text/markdown')],
+['JSON',()=>download(`${PFX}_時間軸_${STAMP}.json`,JSON.stringify(evRows().map(r=>Object.fromEntries(EV_HEAD.map((h,i)=>[h,r[i]]))),null,2),'application/json')],
+['PNG 圖片',()=>elToPNG($('#tl'),`${PFX}_時間軸_${STAMP}`)],['列印／PDF',()=>printBlock($('#tl'))]],
+stress:[['CSV（受影響節點）',()=>download(`${PFX}_曝險試算_${STAMP}.csv`,toCSV([['節點','口徑','基準(US$十億)','情境(US$十億)'],...(window.stressRows||[])]),'text/csv')],['PNG 圖片',()=>elToPNG($('.stress'),`${PFX}_曝險試算_${STAMP}`)],['列印／PDF',()=>printBlock($('.stress'))]],
+ic:[['Markdown',()=>download(`${PFX}_投委會摘要_${STAMP}.md`,'## 投資委員會摘要\n\n'+blockText($('#ic')),'text/markdown')],['PNG 圖片',()=>elToPNG($('#ic'),`${PFX}_投委會摘要_${STAMP}`)],['列印／PDF',()=>printBlock($('#ic'))]],
+verify:[['Markdown',()=>download(`${PFX}_資料校驗紀錄_${STAMP}.md`,'## 資料校驗紀錄\n\n'+[...document.querySelectorAll('#verify li')].map(li=>'- '+li.innerText).join('\n'),'text/markdown')],
+['PNG 圖片',()=>elToPNG($('#verify'),`${PFX}_資料校驗紀錄_${STAMP}`)],['列印／PDF',()=>printBlock($('#verify'))]]
+};
+
+/* 財務快照：把 data.json 的 fin、mkt、dues、paySched、macro 與節點上的資本支出、票息整理成一頁 */
+(function(){
+ const F=DATA.fin||{},M=DATA.mkt||{},MA=DATA.macro||{},box=$('#finBody'); if(!box) return;
+ const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const sl=ks=>(ks||[]).filter(k=>DATA.sources[k]).map(k=>`<a href="${DATA.sources[k][1]}" target="_blank" rel="noopener" title="${e(DATA.sources[k][0])}">↗${e(String(DATA.sources[k][0]).split('｜')[0])}</a>`).join(' ');
+ const B=v=>v==null?'未取得':v>=1000?'$'+(v/1000).toFixed(2)+'兆':fmtB(v);
+ const card=(l,v,n,s)=>`<div class="fcard"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${e(n||'')} ${sl(s)}</div></div>`;
+ const cap=DATA.nodes.filter(n=>n.amtType==='capex'&&n.amt&&(n.per==='year'||n.id==='capex')).sort((a,b)=>b.amt-a.amt)[0];
+ const rows=[], csv=[['項目','數值','說明']];
+ const add=(l,v,n,s)=>{rows.push(card(l,v,n,s));csv.push([l,v,n||''])};
+ add('年營收',B(F.rev),F.rev==null?'沒有公開的營收數字':F.note,F.src);
+ if(F.growth){const g=F.growth,pp=v=>v==null?'未取得':(v>=0?'+':'')+(Math.abs(v)>=100?Math.round(v).toLocaleString():v.toFixed(1))+'%';add('營收年增率','最近四季 '+pp(g.ttm)+'｜'+(g.qLabel||'最新一期')+' '+pp(g.q),(g.est?'含估計；':'')+(g.note||''),F.src)}
+ add('帳上現金',B(F.cash),F.cash==null?'尚未建檔或未揭露':F.cashNote,F.cashSrc);
+ const DB=DATA.debt||{}, dLag=(DB.asOf&&(F.cashDate||F.period))?Math.round((new Date(F.cashDate||F.period)-new Date(DB.asOf))/864e5):null;
+ if(DB.total!=null){add('有息負債',DB.total===0?'零負債':B(DB.total),(DB.asOf?DB.asOf+(dLag>100?`（比現金的基準日舊 ${dLag} 天，可能已變動）`:'')+'；':'')+(DB.note||''),DB.src);
+  if(DB.total>0&&F.cash!=null) add(F.cash>=DB.total?'淨現金':'淨負債',B(Math.abs(F.cash-DB.total)),'帳上現金減有息負債；兩者基準日可能不同，'+(F.cash>=DB.total?'現金大於負債':'負債大於現金'));}
+ add('市值／估值',B(M.cap),M.cap==null?'未上市或尚未建檔':((M.date||'')+(M.note?'；'+M.note:'')+(M.hand?'；'+M.hand:'')),M.src);
+ if(M.cap&&F.rev) add('市值 ÷ 年營收',(M.cap/F.rev).toFixed(1)+' 倍','市值與營收的日期口徑不同，僅供比較');
+ if(cap) add('年度資本支出',B(cap.amt),cap.short+(F.rev?'；約為年營收的 '+Math.round(cap.amt/F.rev*100)+'%':''),(cap.src||[]).map(s=>s.k||s));
+ if(F.burnNote) add('現金消耗','見說明',F.burnNote,F.burnSrc);
+ let h=`<h3>體質一覽</h3><div class="fgrid">${rows.join('')}</div>`;
+ const du=(DATA.dues||[]).slice().sort((a,b)=>a.y-b.y);
+ // 到期表涵蓋率：逐年到期（性質＝債務到期）加「之後到期」占有息負債總額的比例，算法與網路圖「資料新鮮度」表相同
+ const dSum=du.filter(d=>d.kind==='債務到期'&&d.amt).reduce((a,d)=>a+d.amt,0), cov=DB.total>0?Math.round((dSum+(DB.after||0))/DB.total*100):null;
+ const covLine=cov==null?'':`<div class="hint" style="margin-top:6px">到期表涵蓋有息負債的 <b style="color:${cov>=90?'var(--nv)':cov>=50?'#facc15':'#f87171'}">${Math.min(cov,100)}%</b>（逐年 ${B(dSum)}${DB.after?'＋之後到期 '+B(DB.after):''}，總額 ${B(DB.total)}）。${cov>=90?'':'低於 90% 代表表上的到期金額不是全部債務：常見原因是五年後到期的部分沒填、缺新發行的債，或公司沒有公布逐年資料，看到期高峰時是下限。'}</div>`;
+ if(cov!=null) csv.push(['到期表涵蓋有息負債',Math.min(cov,100)+'%','逐年到期加之後到期，占有息負債總額的比例']);
+ h+=`<h3>債務到期與已知付款</h3>`+(du.length?`<table><thead><tr><th>年度</th><th>金額</th><th>性質</th><th>內容</th><th>來源</th></tr></thead><tbody>${du.map(d=>`<tr><td class="mono">${d.y}</td><td class="amt">${d.amt==null?'未取得':B(d.amt)}</td><td>${e(d.kind)}</td><td>${e(d.what)}</td><td class="srcmini">${sl(d.src)}</td></tr>`).join('')}${DB.after?`<tr><td class="mono">${DB.afterY?DB.afterY+' 之後':'之後'}</td><td class="amt">${B(DB.after)}</td><td>債務到期</td><td>${DB.afterY?DB.afterY+' 年之後':'表列年度之後'}到期的本金合計</td><td class="srcmini">${sl(DB.src)}</td></tr>`:''}</tbody></table>${covLine}${F.cash!=null&&du.some(d=>d.amt)?`<div class="hint" style="margin-top:6px">未來三年（至 ${new Date(DATA.meta.asOf).getFullYear()+3} 年）已建檔的到期金額合計 ${B(du.filter(d=>d.amt&&d.y<=new Date(DATA.meta.asOf).getFullYear()+3).reduce((a,d)=>a+d.amt,0))}，帳上現金 ${B(F.cash)}。</div>`:''}`:`<div class="hint">尚未建檔逐年到期表。${DB.total>0?(DB.after?`已知 ${DB.afterY||''} 年之後到期 ${B(DB.after)}。`:'')+`有息負債 ${B(DB.total)}，到期表涵蓋 ${Math.min(cov,100)}%。`:''}</div>`);
+ du.forEach(d=>csv.push(['到期 '+d.y,d.amt==null?'未取得':d.amt,d.what]));
+ if(DB.after) csv.push(['到期 '+(DB.afterY?DB.afterY+' 之後':'之後'),DB.after,'表列年度之後到期的本金合計']);
+ const rt=DATA.nodes.filter(n=>n.rate!=null).sort((a,b)=>b.rate-a.rate);
+ if(rt.length){h+=`<h3>新債票息</h3><table><thead><tr><th>債務</th><th>票息（最高一檔）</th><th>金額</th><th>日期</th><th>來源</th></tr></thead><tbody>${rt.map(n=>`<tr><td>${e(n.name)}</td><td class="amt">${n.rate}%</td><td class="amt">${e(n.short)}</td><td class="mono">${e(n.date)}</td><td class="srcmini">${sl((n.src||[]).map(s=>s.k||s))}</td></tr>`).join('')}</tbody></table>`;rt.forEach(n=>csv.push(['票息 '+n.name,n.rate+'%',n.short]))}
+ const ps=DATA.paySched;
+ if(ps&&ps.y){const ys=Object.keys(ps.y).sort(),mx=Math.max(...ys.map(y=>ps.y[y]),1);h+=`<h3>公司揭露的逐年付款義務</h3><table><tbody>${ys.map(y=>`<tr><td class="mono" style="width:70px">${y}</td><td><span class="bar" style="width:${Math.round(ps.y[y]/mx*240)}px"></span>${B(ps.y[y])}</td></tr>`).join('')}${ps.after?`<tr><td class="mono">之後</td><td>${B(ps.after[0])}</td></tr>`:''}</tbody></table><div class="hint" style="margin-top:6px">${e(ps.note||'')} ${sl(ps.src)}</div>`;ys.forEach(y=>csv.push(['付款義務 '+y,ps.y[y],'']))}
+ const C=F.circEst;
+ if(C){h+=`<h3>來自被投資公司的營收（估計）</h3><div class="fgrid">${card('估計區間',B(C.lo)+' – '+B(C.hi),F.rev?'約占年營收 '+Math.round(C.lo/F.rev*100)+'%–'+Math.round(C.hi/F.rev*100)+'%':'',C.src)}${(C.parts||[]).map(p=>card(e(p.k),B(p.lo)+' – '+B(p.hi),p.basis)).join('')}</div><div class="hint" style="margin-top:6px">${e(C.note||'')}</div>`}
+ const MN={geo:'地緣政治（中國營收與出口管制）',fx:'匯率（本國以外營收占比）',infl:'通膨／利率（資本支出與負債相對營收）',ceo:'接班與關鍵人物'};
+ h+=`<h3>總體與治理面向</h3><table><thead><tr><th>面向</th><th>分數</th><th>依據</th><th>來源</th></tr></thead><tbody>${Object.keys(MN).map(k=>{const m=MA[k]||{},s=m.score,na=String(m.basis||'').startsWith('不適用');csv.push([MN[k],s==null?(na?'不適用':'待補'):s,m.basis||'']);return `<tr><td>${MN[k]}${k==='geo'&&m.cn!=null?`<br><span class="hint">中國營收占比 ${m.cn}%</span>`:''}</td><td>${s==null?`<span class="hint">${na?'不適用':'待補'}</span>`:`<span class="sc ${s>=60?'r':s>=40?'y':'g'}">${s}</span>`}</td><td style="line-height:1.6">${e(m.basis||'尚未建檔')}</td><td class="srcmini">${sl(m.src)}</td></tr>`}).join('')}</tbody></table><div class="hint" style="margin-top:6px">分數 0–100，越高風險越大；60 以上紅、40–59 黃。公式與跨公司排名見網路圖頁的風險總覽。</div>`;
+ box.innerHTML=h; window.finCSV=csv;
+})();
+X.fin=[['CSV',()=>download(`${PFX}_財務快照_${STAMP}.csv`,toCSV(window.finCSV||[]),'text/csv')],['PNG 圖片',()=>elToPNG($('#finBody'),`${PFX}_財務快照_${STAMP}`)],['列印／PDF',()=>printBlock($('#finBody'))]];
+document.querySelectorAll('.xslot').forEach(slot=>{
+const items=X[slot.dataset.x]; if(!items) return;
+const w=document.createElement('span'); w.className='xwrap';
+w.innerHTML=`<button class="xbtn" type="button" title="輸出這個區塊" aria-label="輸出這個區塊">⬇<span class="xl"> 輸出 ▾</span></button><div class="xmenu">${items.map((it,i)=>`<button data-i="${i}">${it[0]}</button>`).join('')}</div>`;
+const menu=w.querySelector('.xmenu');
+w.querySelector('.xbtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.xmenu.on').forEach(m=>m!==menu&&m.classList.remove('on'));menu.classList.toggle('on')};
+menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();menu.classList.remove('on');items[+b.dataset.i][1]()});
+slot.appendChild(w);
+});
+document.addEventListener('click',()=>document.querySelectorAll('.xmenu.on').forEach(m=>m.classList.remove('on')));
+if(!LOOPS.length){const f=document.querySelector('[data-x="flow"]');if(f)f.innerHTML='';}
+applyPrefs();
+</script>
+<script id="ico-js">
+(function(){
+ const IC={'top': '<path d="M6 3h12v18l-6-4-6 4z"/>', 'watch': '<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.5v.4"/>', 'hist': '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>', 'net': '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="11" cy="18" r="2.5"/><path d="m8.4 6.6 7.2 1M7 8.3l3 7.4M16.6 10l-4.2 6"/>', 'brief': '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>', 'risk': '<path d="M4 17a8 8 0 0 1 16 0"/><path d="m12 17 4-6"/>', 'cash': '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>', 'wall': '<path d="M3 20h18M5 20V11h4v9M10 20V5h4v15M15 20v-7h4v7"/>', 'scen': '<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19L14 9V3"/><path d="M7.5 15h9"/>', 'mine': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>', 'val': '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>', 'fs': '<path d="m3 10 9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>', 'phy': '<path d="M3 20V10l6 4v-4l6 4V5h6v15z"/>', 'pol': '<path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', 'his': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'fresh': '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4m-7 8 2 2 4-4"/>', 'grow': '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>', 'cal': '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', 'chg': '<path d="M4 6h12M4 12h8M4 18h5"/><path d="m14 20 6-6-2-2-6 6v2z"/>', 'cmp': '<rect x="4" y="4" width="6" height="16" rx="1"/><rect x="14" y="4" width="6" height="16" rx="1"/>', 'chk': '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8.5 11l2 2 3-3.5"/>', 'cyc': '<path d="M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4"/>', 'hub': '<path d="M4 20v-6h5v6M9.5 20V8h5v12M15 20v-9h5v9M3 20h18"/>', 'tree': '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>', 'table': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/>', 'kpi': '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>', 'pin': '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'ic': '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'};
+ const ico=k=>IC[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`:'';
+ const T={'v-tree':'tree','v-flow':'cyc','v-table':'table','v-tl':'his','v-stress':'scen','v-fin':'val'};
+ document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>{const k=T[b.dataset.v];if(k)b.insertAdjacentHTML('afterbegin',ico(k))});
+ const H={'關鍵指標':'kpi','節點明細':'pin','循環說明':'cyc','投資委員會摘要':'ic'};
+ document.querySelectorAll('.shead>span:first-child,.bhead>span:first-child,.ich>b').forEach(e=>{const k=H[e.textContent.trim()];if(k)e.insertAdjacentHTML('afterbegin',ico(k))});
+ // 「近半年重大動態」的標題切換篩選時會重畫，所以每次重畫後補回圖示
+ const gov=document.getElementById('gov'),addGov=()=>{const t=document.getElementById('govT');if(t&&t.textContent.trim()&&!t.querySelector('.ico'))t.insertAdjacentHTML('afterbegin',ico('his'))};
+ if(gov){addGov();new MutationObserver(addGov).observe(gov,{childList:true,subtree:true,characterData:true})}
+})();
+</script>
+<script id="pref-toggle">
+(function(){const b=document.getElementById('prefBtn'),p=document.getElementById('prefPanel');if(!b||!p)return;
+ const set=o=>{p.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('on'))});p.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
+</script>
+<style id="totop-css">
+#toTop{position:fixed;right:14px;top:0;z-index:95;width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(var(--ty,70vh));transition:transform .22s ease-out,opacity .2s,border-color .15s}
+#toTop.show{opacity:.92;pointer-events:auto}
+#toTop:hover,#toTop:focus-visible{opacity:1;border-color:var(--acc,var(--nv,#76b900));outline:none}
+#toTop b{font-size:24px;line-height:1}
+@media (prefers-reduced-motion:reduce){#toTop{transition:opacity .2s}}
+@media print{#toTop{display:none}}
+</style>
+<button id="toTop" type="button" aria-label="回到頁首" title="回到頁首"><b>↑</b>頁首</button>
+<script id="totop-js">
+(function(){
+ const b=document.getElementById('toTop'),H=64,PAD=12;let y=null;
+ const clamp=v=>Math.max(PAD,Math.min(innerHeight-H-PAD,v));
+ const place=()=>b.style.setProperty('--ty',clamp(y==null?innerHeight-H-28:y)+'px');
+ const vis=()=>b.classList.toggle('show',scrollY>300);
+ addEventListener('mousemove',e=>{
+  if(e.clientX>innerWidth-110)return;   // 滑鼠靠近按鈕時停止移動，避免按鈕在指標下亂跑
+  y=e.clientY-H/2;place();
+ },{passive:true});
+ addEventListener('resize',place);addEventListener('scroll',vis,{passive:true});
+ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ place();vis();
+})();
+</script>
+</body>
+</html>
