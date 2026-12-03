@@ -210,11 +210,8 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:mid
 :is(a,button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,var(--nv,#76b900));outline-offset:2px;border-radius:4px}
 @media (pointer:coarse){button,select,.btn,.chip,.xbtn,input[type=search],.toc a,nav.tabs button{min-height:44px}.toc a,.btn,.chip,.xbtn{padding-left:14px;padding-right:14px}}
 
-/* —— 區塊的輸出鈕：平時只留淡淡的圖示 —— */
-.xslot:not([data-x="all"]) .xl{display:none}
-.xslot:not([data-x="all"]) .xbtn{opacity:.6;min-width:32px;padding:4px 6px;transition:opacity .15s}
-*:hover>.xslot .xbtn,.xslot .xbtn:hover,.xslot .xbtn:focus-visible,.xwrap:has(.xmenu.on) .xbtn{opacity:1}
-@media (hover:none){.xslot:not([data-x="all"]) .xbtn{opacity:1}}
+/* —— 區塊的輸出鈕：固定顯示「資料輸出」 —— */
+.xslot .xbtn{white-space:nowrap}
 
 /* —— 顯示設定（各頁共用同一組，存在 ecomap_prefs_v1） —— */
 .pref{position:relative;display:inline-block}
@@ -793,6 +790,9 @@ const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const ct
 cv.toBlob(b=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.png`,b),'image/png');
 }
 /* 各區塊輸出選單 */
+const LOOP_HEAD=['循環','標題','起點','終點','說明','類型'],loopRows=()=>LOOPS.flatMap(L=>L.edges.map(([a,b,lab,k])=>[L.id,L.title,L.nodes[a][0].replace(/\n/g,' '),L.nodes[b][0].replace(/\n/g,' '),String(lab||'').replace(/\n/g,' '),k==='chord'?'內部捷徑':'主線']));
+const ST_HEAD=['節點','口徑','基準(US$十億)','情境(US$十億)'],stressSet=()=>{const el=document.querySelector('.stress');if(!el)return [];return [...el.querySelectorAll('select,input')].map(x=>{const lb=x.closest('label'),nm=(lb?lb.textContent:(x.previousElementSibling?x.previousElementSibling.textContent:'')||x.id||x.name||'').replace(/\s+/g,' ').trim().slice(0,40);return [nm||x.id||'設定',x.tagName==='SELECT'?(x.selectedOptions[0]?x.selectedOptions[0].textContent:''):(x.type==='checkbox'?(x.checked?'是':'否'):x.value)]})};
+const ST_SUM=()=>{const tb=document.querySelector('.stress table');if(!tb)return {head:[],rows:[]};const c=x=>x.textContent.replace(/\s+/g,' ').trim();return {head:[...tb.querySelectorAll('thead th')].map(c),rows:[...tb.querySelectorAll('tbody tr')].map(r=>[...r.children].map(c))}};
 const X={
 all:[
 ['全部資料 JSON',()=>download(`${PFX}_生態資本_全部資料_${STAMP}.json`,JSON.stringify({meta:M,categories:CATS,nodes:N,flows:XL,kpi:KPI.map(k=>({value:k[0],label:k[1],sources:k[2].map(x=>({t:S[x][0],u:S[x][1]}))})),loops:LOOPS,timeline:EV,sources:S},null,2),'application/json')],
@@ -810,6 +810,7 @@ kpi:[['CSV',()=>download(`${PFX}_關鍵指標_${STAMP}.csv`,toCSV([['數值','�
 ['PNG 圖片',()=>elToPNG($('#kpis'),`${PFX}_關鍵指標_${STAMP}`)],['列印／PDF',()=>printBlock($('#kpis'))]],
 tree:[['PNG 圖片（族譜圖）',()=>elToPNG($('#ftree'),`${PFX}_投資族譜_${STAMP}`)],
 ['CSV（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.csv`,toCSV([NODE_HEAD,...visibleNodes().map(nodeRow)]),'text/csv')],
+['Excel（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.xlsx`,toXLS([{name:'投資族譜',head:NODE_HEAD,rows:visibleNodes().map(nodeRow)}]),'application/vnd.ms-excel')],
 ['JSON（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.json`,JSON.stringify(visibleNodes(),null,2),'application/json')],
 ['Markdown（依類別分層）',()=>{const v=new Set(visibleNodes().map(n=>n.id));download(`${PFX}_投資族譜_${STAMP}.md`,`# ${M.entity} 投資族譜（${STAMP}）\n`+CATS.map(c=>{const it=N.filter(n=>n.cat===c.id&&v.has(n.id));return it.length?`\n## ${c.name}\n`+it.map(nodeMD).join('\n'):''}).join(''),'text/markdown')}],
 ['列印／PDF',()=>printBlock($('#ftree'))]],
@@ -818,6 +819,8 @@ detail:[['Markdown',()=>download(`${PFX}_節點_${selected||PFX}_${STAMP}.md`,se
 ['PNG 圖片',()=>elToPNG($('#detail'),`${PFX}_節點_${selected||PFX}_${STAMP}`)],['列印／PDF',()=>printBlock($('#detail'))]],
 flow:[['SVG 向量圖（本循環）',()=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.svg`,flowSVGString().str,'image/svg+xml')],
 ['PNG 圖片（本循環）',()=>flowPNG()],
+['CSV（全部循環的資金流向）',()=>download(`${PFX}_資金循環_${STAMP}.csv`,toCSV([LOOP_HEAD,...loopRows()]),'text/csv')],
+['Excel（全部循環）',()=>download(`${PFX}_資金循環_${STAMP}.xlsx`,toXLS([{name:'資金流向',head:LOOP_HEAD,rows:loopRows()},{name:'循環說明',head:['循環','標題','副標','說明','來源'],rows:LOOPS.map(L=>[L.id,L.title,L.sub||'',L.text||'',(L.src||[]).map(k=>S[k]?S[k][0]+' '+S[k][1]:k).join(' ; ')])}]),'application/vnd.ms-excel')],
 ['Markdown（本循環說明）',()=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.md`,loopMD(LOOPS[curLoop]),'text/markdown')],
 ['Markdown（全部循環）',()=>download(`${PFX}_資金循環_全部_${STAMP}.md`,`# ${M.entity} 資金循環架構（${STAMP}）\n\n`+LOOPS.map(loopMD).join('\n'),'text/markdown')],
 ['JSON（全部循環）',()=>download(`${PFX}_資金循環_${STAMP}.json`,JSON.stringify(LOOPS,null,2),'application/json')],
@@ -828,10 +831,15 @@ table:[['CSV（目前篩選）',()=>download(`${PFX}_投資明細_${STAMP}.csv`,
 ['Markdown 表格',()=>download(`${PFX}_投資明細_${STAMP}.md`,toMDTable(NODE_HEAD,(window.tableRows||N).map(nodeRow)),'text/markdown')],
 ['PNG 圖片',()=>elToPNG($('#tbl'),`${PFX}_投資明細_${STAMP}`)],['列印／PDF',()=>printBlock($('.tablewrap'))]],
 tl:[['CSV',()=>download(`${PFX}_時間軸_${STAMP}.csv`,toCSV([EV_HEAD,...evRows()]),'text/csv')],
+['Excel（.xlsx）',()=>download(`${PFX}_時間軸_${STAMP}.xlsx`,toXLS([{name:'時間軸',head:EV_HEAD,rows:evRows()}]),'application/vnd.ms-excel')],
 ['Markdown',()=>download(`${PFX}_時間軸_${STAMP}.md`,toMDTable(EV_HEAD,evRows()),'text/markdown')],
 ['JSON',()=>download(`${PFX}_時間軸_${STAMP}.json`,JSON.stringify(evRows().map(r=>Object.fromEntries(EV_HEAD.map((h,i)=>[h,r[i]]))),null,2),'application/json')],
 ['PNG 圖片',()=>elToPNG($('#tl'),`${PFX}_時間軸_${STAMP}`)],['列印／PDF',()=>printBlock($('#tl'))]],
-stress:[['CSV（受影響節點）',()=>download(`${PFX}_曝險試算_${STAMP}.csv`,toCSV([['節點','口徑','基準(US$十億)','情境(US$十億)'],...(window.stressRows||[])]),'text/csv')],['PNG 圖片',()=>elToPNG($('.stress'),`${PFX}_曝險試算_${STAMP}`)],['列印／PDF',()=>printBlock($('.stress'))]],
+stress:[['CSV',()=>{const s=ST_SUM();download(`${PFX}_曝險試算_${STAMP}.csv`,toCSV([['【情境設定】'],...stressSet(),[],['【試算結果】'],s.head,...s.rows,[],['【受影響節點】'],ST_HEAD,...(window.stressRows||[])]),'text/csv')}],
+['Excel（.xlsx）',()=>download(`${PFX}_曝險試算_${STAMP}.xlsx`,toXLS([{name:'試算結果',head:ST_SUM().head,rows:ST_SUM().rows},{name:'受影響節點',head:ST_HEAD,rows:window.stressRows||[]},{name:'情境設定',head:['項目','內容'],rows:stressSet()}]),'application/vnd.ms-excel')],
+['JSON',()=>download(`${PFX}_曝險試算_${STAMP}.json`,JSON.stringify({entity:M.entity,asOf:M.asOf,settings:Object.fromEntries(stressSet()),summary:(s=>s.rows.map(r=>Object.fromEntries(s.head.map((h,i)=>[h,r[i]]))))(ST_SUM()),rows:(window.stressRows||[]).map(r=>Object.fromEntries(ST_HEAD.map((h,i)=>[h,r[i]])))},null,2),'application/json')],
+['Markdown',()=>download(`${PFX}_曝險試算_${STAMP}.md`,`# ${M.entity} 曝險試算（${STAMP}）\n\n`+stressSet().map(r=>`- ${r[0]}：${r[1]}`).join('\n')+'\n\n## 試算結果\n\n'+toMDTable(ST_SUM().head,ST_SUM().rows)+'\n\n## 受影響節點\n\n'+toMDTable(ST_HEAD,window.stressRows||[])+'\n','text/markdown')],
+['PNG 圖片',()=>elToPNG($('.stress'),`${PFX}_曝險試算_${STAMP}`)],['列印／PDF',()=>printBlock($('.stress'))]],
 ic:[['Markdown',()=>download(`${PFX}_投委會摘要_${STAMP}.md`,'## 投資委員會摘要\n\n'+blockText($('#ic')),'text/markdown')],['PNG 圖片',()=>elToPNG($('#ic'),`${PFX}_投委會摘要_${STAMP}`)],['列印／PDF',()=>printBlock($('#ic'))]],
 verify:[['Markdown',()=>download(`${PFX}_資料校驗紀錄_${STAMP}.md`,'## 資料校驗紀錄\n\n'+[...document.querySelectorAll('#verify li')].map(li=>'- '+li.innerText).join('\n'),'text/markdown')],
 ['PNG 圖片',()=>elToPNG($('#verify'),`${PFX}_資料校驗紀錄_${STAMP}`)],['列印／PDF',()=>printBlock($('#verify'))]]
@@ -876,13 +884,17 @@ verify:[['Markdown',()=>download(`${PFX}_資料校驗紀錄_${STAMP}.md`,'## 資
  h+=`<h3>總體與治理面向</h3><table><thead><tr><th>面向</th><th>分數</th><th>依據</th><th>來源</th></tr></thead><tbody>${Object.keys(MN).map(k=>{const m=MA[k]||{},s=m.score,na=String(m.basis||'').startsWith('不適用');csv.push([MN[k],s==null?(na?'不適用':'待補'):s,m.basis||'']);return `<tr><td>${MN[k]}${k==='geo'&&m.cn!=null?`<br><span class="hint">中國營收占比 ${m.cn}%</span>`:''}</td><td>${s==null?`<span class="hint">${na?'不適用':'待補'}</span>`:`<span class="sc ${s>=60?'r':s>=40?'y':'g'}">${s}</span>`}</td><td style="line-height:1.6">${e(m.basis||'尚未建檔')}</td><td class="srcmini">${sl(m.src)}</td></tr>`}).join('')}</tbody></table><div class="hint" style="margin-top:6px">分數 0–100，越高風險越大；60 以上紅、40–59 黃。公式與跨公司排名見網路圖頁的風險總覽。</div>`;
  box.innerHTML=h; window.finCSV=csv;
 })();
-X.fin=[['CSV',()=>download(`${PFX}_財務快照_${STAMP}.csv`,toCSV(window.finCSV||[]),'text/csv')],['PNG 圖片',()=>elToPNG($('#finBody'),`${PFX}_財務快照_${STAMP}`)],['列印／PDF',()=>printBlock($('#finBody'))]];
+const FIN_HEAD=['項目','數值','說明'],finRows=()=>(window.finCSV||[]).filter(r=>r[0]!==FIN_HEAD[0]).map(r=>[r[0],r[1]==null?'':r[1],r[2]==null?'':r[2]]);
+X.fin=[['CSV',()=>download(`${PFX}_財務快照_${STAMP}.csv`,toCSV(window.finCSV||[]),'text/csv')],
+['Excel（.xlsx）',()=>download(`${PFX}_財務快照_${STAMP}.xlsx`,toXLS([{name:'財務快照',head:FIN_HEAD,rows:finRows()}]),'application/vnd.ms-excel')],
+['JSON',()=>download(`${PFX}_財務快照_${STAMP}.json`,JSON.stringify({entity:M.entity,asOf:M.asOf,rows:finRows().map(r=>Object.fromEntries(FIN_HEAD.map((h,i)=>[h,r[i]])))},null,2),'application/json')],
+['Markdown',()=>download(`${PFX}_財務快照_${STAMP}.md`,`# ${M.entity} 財務快照（${STAMP}）\n\n`+toMDTable(FIN_HEAD,finRows())+'\n','text/markdown')],['PNG 圖片',()=>elToPNG($('#finBody'),`${PFX}_財務快照_${STAMP}`)],['列印／PDF',()=>printBlock($('#finBody'))]];
 document.querySelectorAll('.xslot').forEach(slot=>{
 const items=X[slot.dataset.x]; if(!items) return;
 const w=document.createElement('span'); w.className='xwrap';
-w.innerHTML=`<button class="xbtn" type="button" title="輸出這個區塊" aria-label="輸出這個區塊">⬇<span class="xl"> 輸出 ▾</span></button><div class="xmenu">${items.map((it,i)=>`<button data-i="${i}">${it[0]}</button>`).join('')}</div>`;
+w.innerHTML=`<button class="xbtn" type="button" title="輸出這個區塊" aria-label="輸出這個區塊">⬇<span class="xl"> 資料輸出 ▾</span></button><div class="xmenu">${items.map((it,i)=>`<button data-i="${i}">${it[0]}</button>`).join('')}</div>`;
 const menu=w.querySelector('.xmenu');
-w.querySelector('.xbtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.xmenu.on').forEach(m=>m!==menu&&m.classList.remove('on'));menu.classList.toggle('on')};
+w.querySelector('.xbtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.xmenu.on').forEach(m=>m!==menu&&m.classList.remove('on'));menu.classList.toggle('on');if(menu.classList.contains('on')){menu.style.left='';menu.style.right='';const r=menu.getBoundingClientRect();if(r.left<4){menu.style.left='0';menu.style.right='auto'}}};
 menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();menu.classList.remove('on');items[+b.dataset.i][1]()});
 slot.appendChild(w);
 });
