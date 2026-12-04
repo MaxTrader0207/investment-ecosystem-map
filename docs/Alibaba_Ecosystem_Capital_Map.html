@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibaba 阿里巴巴｜投資族譜 Dashboard</title>
+<meta name="description" content="Alibaba 阿里巴巴 的投資族譜、資金循環與財務快照，資料截至 2026-12-04，每個節點都附來源。">
+<meta property="og:title" content="Alibaba 阿里巴巴｜投資族譜 Dashboard">
+<meta property="og:description" content="Alibaba 阿里巴巴 的投資族譜、資金循環與財務快照，資料截至 2026-12-04，每個節點都附來源。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maxtrader0207.github.io/investment-ecosystem-map/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%230a0e13%27/%3E%3Cg fill=%27none%27 stroke=%27%23facc15%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%272.3%27/%3E%3Ccircle cx=%2717%27 cy=%279%27 r=%272.3%27/%3E%3Ccircle cx=%2711%27 cy=%2717.5%27 r=%272.3%27/%3E%3Cpath d=%27m9.2 7.6 5.6 1M7.8 9.2l2.4 6.2M15.8 11l-3.6 4.6%27/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+--bg:#0a0e13; --panel:#11171f; --panel2:#161e28; --line:#243041; --text:#e6edf3; --muted:#8b9bb0;
+--nv:#76b900; --lab:#a78bfa; --cloud:#38bdf8; --supply:#fb923c; --semi:#f472b6; --mna:#2dd4bf; --fin:#facc15; --other:#94a3b8; --cp:#64748b;
+--warn:#f87171; --fs:1;
+--node:#0d131b; --rootbg:#0f1a06; --line2:#1c2633; --hover:#0f151d;
+--gov-bg:#1a160b; --gov-bd:#3b2f12; --ok-bg:#0c1510; --ok-bd:#1e3a2a; --edge-t:#d9f99d; --chord-t:#fecaca;
+}
+[data-theme="graphite"]{--bg:#18181b;--panel:#222226;--panel2:#2a2a2f;--line:#3a3a42;--text:#f4f4f5;--muted:#a1a1aa;--node:#1f1f23;--rootbg:#1a2410;--line2:#33333a;--hover:#26262b}
+[data-theme="navy"]{--bg:#0b1628;--panel:#10203a;--panel2:#152a4a;--line:#24406a;--text:#e8f0ff;--muted:#93a8c8;--node:#0e1c33;--rootbg:#10240f;--line2:#1d3456;--hover:#12243f}
+[data-theme="black"]{--bg:#000;--panel:#0a0a0a;--panel2:#121212;--line:#262626;--text:#fafafa;--muted:#a3a3a3;--node:#050505;--rootbg:#0a1400;--line2:#1a1a1a;--hover:#111}
+[data-theme="light"]{--bg:#f5f7fa;--panel:#ffffff;--panel2:#eef2f6;--line:#d5dde7;--text:#111827;--muted:#5b6b80;--node:#ffffff;--rootbg:#eef8dc;--line2:#e2e8f0;--hover:#f0f4f8;--gov-bg:#fff8e1;--gov-bd:#f3d48a;--ok-bg:#eefbea;--ok-bd:#b6e2a8;--edge-t:#3f6212;--chord-t:#b91c1c}
+[data-theme="light"] .lcard .la,[data-theme="light"] .ccard .cn,[data-theme="light"] .gov b{filter:brightness(.72) saturate(1.4)}
+[data-theme="light"] a{color:#0369a1}
+.settings{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.settings .lbl{color:var(--muted);font-size:calc(13px*var(--fs))}
+.settings input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+.fsval{min-width:44px;text-align:center;font-family:Consolas,monospace;font-size:calc(14px*var(--fs))}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.xwrap{position:relative;display:inline-block}
+.xbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:calc(13px*var(--fs));font-family:inherit;white-space:nowrap}
+.xbtn:hover{border-color:var(--nv)}
+.xmenu{display:none;position:absolute;right:0;top:calc(100% + 4px);z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:190px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.xmenu.on{display:block}
+.xmenu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:6px 10px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:calc(14px*var(--fs))}
+.xmenu button:hover{background:var(--panel2)}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--muted);font-size:calc(13px*var(--fs))}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 0;color:var(--muted);font-size:calc(14px*var(--fs))}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--nv);color:var(--text);padding:8px 14px;border-radius:8px;font-size:calc(14px*var(--fs));z-index:99;display:none}
+@media print{
+body.printing *{visibility:hidden}
+body.printing .print-target,body.printing .print-target *{visibility:visible}
+body.printing .print-target{position:absolute!important;left:0;top:0;width:100%;max-height:none!important;overflow:visible!important}
+.xwrap,.settings{display:none!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:calc(14px*var(--fs))}
+a{color:#7dd3fc;text-decoration:none} a:hover{text-decoration:underline}
+.mono{font-family:"JetBrains Mono","SF Mono",Consolas,monospace}
+header{padding:16px 22px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;justify-content:space-between}
+header h1{margin:0;font-size:calc(20px*var(--fs));letter-spacing:.5px}
+header h1 b{color:var(--nv)}
+header .sub{color:var(--muted);font-size:calc(13px*var(--fs));margin-top:4px}
+.gov{position:relative;margin:10px 22px 0;padding:9px 14px;border:1px solid var(--gov-bd);background:var(--gov-bg);border-radius:8px;font-size:calc(14px*var(--fs));line-height:1.6}
+.gov b{color:var(--fin)}
+.gov .gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.gov .gh b{font-size:calc(14px*var(--fs))}
+.gov .gh .rng{color:var(--muted);font-size:calc(12px*var(--fs))}
+.gov .gf{display:inline-flex;gap:4px;margin-left:auto;margin-right:8px}
+.gov .gf button{background:none;border:1px solid var(--gov-bd);color:var(--muted);border-radius:999px;padding:1px 9px;cursor:pointer;font-family:inherit;font-size:calc(12px*var(--fs))}
+.gov .gf button.on{color:var(--text);border-color:var(--fin)}
+.gov .glead{margin:0 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--gov-bd)}
+.gov ul.gl{list-style:none;margin:0;padding:0}
+.gov ul.gl li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--gov-bd)}
+.gov ul.gl li:first-child{border-top:none}
+.gov ul.gl .gd{font-family:Consolas,monospace;color:var(--muted);font-size:calc(13px*var(--fs))}
+.gov ul.gl .gd small{display:block;font-size:calc(12px*var(--fs))}
+.gov ul.gl .gt{font-weight:600}
+.gov ul.gl .gx{color:var(--muted);font-size:calc(13px*var(--fs))}
+.gov ul.gl .gtag{display:inline-block;font-size:calc(12px*var(--fs));padding:0 6px;border-radius:4px;margin-right:6px;border:1px solid var(--c);color:var(--c)}
+.gov ul.gl .gs a{font-size:calc(12px*var(--fs));margin-right:6px}
+.gov .gmore{margin-top:4px;background:none;border:none;color:var(--fin);cursor:pointer;font-family:inherit;font-size:calc(13px*var(--fs));padding:2px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:12px 22px}
+.finv{padding:0 22px 30px}.finv h3{margin:18px 0 8px;font-size:calc(16px*var(--fs))}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.fcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.fcard .v{font-size:calc(20px*var(--fs));font-weight:700;color:var(--nv)}.fcard .l{color:var(--muted);font-size:calc(13px*var(--fs))}.fcard .n{color:var(--muted);font-size:calc(12px*var(--fs));line-height:1.6;margin-top:4px}.finv table{margin-top:4px}.finv .sc{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;border:1px solid var(--line)}.finv .sc.r{color:#f87171;border-color:#f87171}.finv .sc.y{color:#facc15;border-color:#facc15}.finv .sc.g{color:#4ade80;border-color:#4ade80}.finv .bar{display:inline-block;height:9px;background:var(--nv);border-radius:2px;vertical-align:middle;margin-right:6px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.kpi .v{font-size:calc(20px*var(--fs));font-weight:700;color:var(--nv)}
+.kpi .l{color:var(--muted);font-size:calc(13px*var(--fs));margin-top:2px}
+.kpi .s{position:absolute;top:8px;right:10px;font-size:calc(12px*var(--fs))}
+nav.tabs{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;font-size:calc(14px*var(--fs));border-bottom:2px solid transparent;font-family:inherit}
+nav.tabs button.on{color:var(--text);border-bottom-color:var(--nv)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 22px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:4px 10px;font-size:calc(13px*var(--fs));cursor:pointer;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.35}
+input[type=search],select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 9px;font-family:inherit;font-size:calc(14px*var(--fs))}
+input[type=search]{width:200px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:calc(14px*var(--fs));font-family:inherit}
+.btn:hover{border-color:var(--nv)}
+label.tg{font-size:calc(14px*var(--fs));color:var(--muted);display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.view{display:none} .view.on{display:block}
+.graphwrap{display:grid;grid-template-columns:1fr 370px;gap:0;border-top:1px solid var(--line);align-items:start}
+.ftree{position:relative;display:grid;grid-template-columns:150px 1fr;gap:0 56px;padding:18px 22px 30px}
+.froot{align-self:center;position:relative;z-index:2;border:2px solid var(--nv);background:var(--rootbg);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer}
+.froot b{display:block;color:var(--nv);font-size:calc(20px*var(--fs));font-weight:800}
+.froot span{color:#a3c46b;font-size:calc(12px*var(--fs))}
+.rows{display:flex;flex-direction:column;gap:16px;position:relative;z-index:2}
+.crow{display:grid;grid-template-columns:190px 1fr;gap:0 44px;align-items:center}
+.ccard{border:1.5px solid var(--c);border-radius:10px;padding:9px 11px;background:var(--node)}
+.ccard .cn{color:var(--c);font-weight:700;font-size:calc(14px*var(--fs))}
+.ccard .cs{color:var(--muted);font-size:calc(12px*var(--fs));margin-top:3px;line-height:1.5}
+.leafgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lcard{position:relative;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:7px 9px 8px;background:var(--panel);cursor:pointer;transition:border-color .12s}
+.lcard:hover{border-color:var(--c)}
+.lcard .ln{font-weight:600;font-size:calc(14px*var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .ln small{color:var(--muted);font-weight:400;font-family:Consolas,monospace;font-size:calc(12px*var(--fs));margin-left:5px}
+.lcard .la{color:var(--c);font-family:Consolas,monospace;font-size:calc(14px*var(--fs));font-weight:700;margin-top:2px}
+.lcard .lm{color:var(--muted);font-size:calc(12px*var(--fs));margin-top:1px}
+.lcard .bar{height:3px;background:var(--line2);border-radius:2px;margin-top:6px}
+.lcard .bar i{display:block;height:100%;background:var(--c);border-radius:2px}
+.lcard .flag{position:absolute;top:6px;right:7px;font-size:calc(12px*var(--fs));padding:0 5px;border-radius:4px;border:1px solid #f87171;color:#fca5a5}
+.lcard.sel{box-shadow:0 0 0 2px var(--c);border-color:var(--c)}
+.lcard.rel{box-shadow:0 0 0 1px #e2e8f0}
+.lcard.rel::after{content:"循環關聯";position:absolute;bottom:6px;right:7px;font-size:calc(12px*var(--fs));color:#e2e8f0;background:#334155;padding:0 5px;border-radius:4px}
+.lcard.dim{opacity:.22}
+.lcard .badges{position:absolute;top:6px;right:7px;display:flex;gap:3px}
+.lcard .badges .flag{position:static}
+.gb{display:inline-block;min-width:15px;text-align:center;font-size:calc(12px*var(--fs));font-weight:700;padding:0 4px;border-radius:4px;color:#0a0e13;font-family:Consolas,monospace}
+.gA{background:#4ade80}.gB{background:#38bdf8}.gC{background:#fbbf24}.gD{background:#f87171}
+.at{display:inline-block;font-size:calc(12px*var(--fs));padding:0 5px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-right:4px;white-space:nowrap}
+.at.in{border-color:#4ade80;color:#86efac}
+.lcard.rumor{border-style:dashed;opacity:.72}
+.lcard .ln{padding-right:22px}
+.lcard.hasflag .ln{padding-right:60px}
+.lcard.rumor .la{text-decoration:underline dotted}
+.lcard.stale{filter:grayscale(.85)}
+.lcard .stl{font-size:calc(12px*var(--fs));color:#fbbf24;margin-left:4px}
+.amtbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 22px 8px}
+.amtbar .ab{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:calc(13px*var(--fs))}
+.amtbar .ab b{font-family:Consolas,monospace;color:var(--text);margin-left:6px}
+.amtbar .ab.on{border-color:var(--nv);box-shadow:0 0 0 1px var(--nv) inset}
+.amtbar .ab.in b{color:#86efac}
+.amtbar .lg{color:var(--muted);font-size:calc(12px*var(--fs));margin-left:auto}
+.freshw{color:#fbbf24}
+.rk{display:inline-block;font-size:calc(12px*var(--fs));padding:0 4px;border-radius:4px;border:1px solid #f97316;color:#fdba74;margin:0 3px 2px 0}
+.lcard .rks{margin-top:3px;line-height:1.3}
+.pos{display:inline-block;font-size:calc(12px*var(--fs));padding:0 5px;border-radius:4px;background:#1d4ed8;color:#fff;margin:0 4px 2px 0}
+.moic{font-size:calc(12px*var(--fs));color:var(--muted);margin-left:6px;font-weight:400}
+.ic{margin:10px 22px 0;padding:10px 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:calc(14px*var(--fs));line-height:1.65}
+.ic .ich{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ic .ich b{font-size:calc(14px*var(--fs))}
+.ic .ich .xslot{margin-left:auto}
+.ic .thesis{margin:0 0 8px;padding:6px 10px;border-left:3px solid var(--nv);background:var(--panel2);border-radius:4px}
+.ic .icg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.ic .icg>div{background:var(--panel2);border-radius:6px;padding:8px 10px}
+.ic .icg>div>b{display:block;margin-bottom:4px;color:var(--nv)}
+.ic ul{margin:0;padding-left:18px}
+.ic .auto{color:var(--muted);font-size:calc(12px*var(--fs));font-weight:400;margin-left:4px}
+.diffbar{margin:0 22px 8px;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;font-size:calc(14px*var(--fs));color:var(--muted)}
+.diffbar summary{cursor:pointer}
+.diffbar ul{margin:6px 0 0;padding-left:20px;max-height:260px;overflow:auto}
+.diffbar .add{color:#86efac}.diffbar .del{color:#fca5a5}.diffbar .chg{color:#fde68a}
+.stress{padding:4px 22px 30px;display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.stress .ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stress .ctl label{display:block;margin:12px 0 4px;font-size:calc(14px*var(--fs))}
+.stress input[type=range]{width:100%}
+.stress .rv{float:right;font-family:Consolas,monospace;color:var(--nv)}
+.terms{width:100%;font-size:calc(13px*var(--fs))}
+.terms td{padding:2px 6px;border-bottom:1px solid var(--line2)}
+@media (max-width:1000px){.stress{grid-template-columns:1fr}}
+svg.links{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+aside#detail{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px;position:sticky;top:0;max-height:100vh}
+aside h2{margin:0 0 4px;font-size:calc(20px*var(--fs))}
+.tag{display:inline-block;font-size:calc(12px*var(--fs));padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin:2px 4px 2px 0;color:var(--muted)}
+.kv{margin:10px 0;font-size:calc(14px*var(--fs));line-height:1.65}
+.kv dt{color:var(--muted);font-size:calc(12px*var(--fs));margin-top:8px}
+.kv dd{margin:2px 0 0}
+.srcs{margin:8px 0 0;padding-left:18px;font-size:calc(14px*var(--fs));line-height:1.6}
+.hint{color:var(--muted);font-size:calc(14px*var(--fs));line-height:1.7}
+.tooltip{position:fixed;pointer-events:none;background:#0d131b;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:calc(13px*var(--fs));display:none;z-index:50;max-width:280px}
+svg text{font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:calc(12px*var(--fs));color:var(--muted)}
+/* flow */
+.flowwrap{display:grid;grid-template-columns:260px 1fr 340px;min-height:calc(100vh - 120px);border-top:1px solid var(--line)}
+.looplist{border-right:1px solid var(--line);padding:12px;background:var(--panel)}
+.looplist button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:calc(14px*var(--fs));line-height:1.45}
+.looplist button.on{border-color:var(--nv);box-shadow:0 0 0 1px var(--nv) inset}
+.looplist small{color:var(--muted);display:block;font-size:calc(12px*var(--fs))}
+#flow{width:100%;height:calc(100vh - 120px);min-height:620px}
+.loopinfo{border-left:1px solid var(--line);padding:14px;background:var(--panel);overflow:auto}
+/* table */
+.tablewrap{padding:0 22px 30px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:calc(14px*var(--fs))}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel2);cursor:pointer;white-space:nowrap;font-weight:600}
+th:hover{color:var(--nv)}
+td.amt{font-family:"JetBrains Mono",Consolas,monospace;white-space:nowrap;text-align:right}
+td .srcmini a{display:inline-block;margin-right:6px;font-size:calc(12px*var(--fs))}
+tr:hover td{background:var(--hover)}
+/* timeline */
+.tl{padding:10px 22px 40px;max-width:1100px}
+.tl .yr{font-size:calc(16px*var(--fs));color:var(--nv);margin:18px 0 6px;font-weight:700}
+.ev{display:grid;grid-template-columns:110px 14px 1fr;gap:10px;align-items:start;padding:6px 0}
+.ev .d{color:var(--muted);font-family:Consolas,monospace;font-size:calc(14px*var(--fs));text-align:right;padding-top:1px}
+.ev .dot{width:11px;height:11px;border-radius:50%;margin-top:4px}
+.ev .t{font-weight:600}
+.ev .x{color:var(--muted);font-size:calc(14px*var(--fs));line-height:1.6}
+footer{padding:16px 22px 30px;color:var(--muted);font-size:calc(12px*var(--fs));line-height:1.7;border-top:1px solid var(--line)}
+@media (max-width:1000px){.graphwrap,.flowwrap{grid-template-columns:1fr;height:auto}.ftree,.crow{grid-template-columns:1fr;gap:10px}svg.links{display:none}aside#detail{position:static;max-height:none}aside#detail,.loopinfo,.looplist{border:none}}
+
+/* —— 操作舒適度：點擊範圍 —— */
+button,select,.btn,.chip,.xbtn,input[type=search]{min-height:32px}
+.btn,.chip,.xbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+a{padding-block:5px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:middle}
+:is(a,button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,var(--nv,#76b900));outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){button,select,.btn,.chip,.xbtn,input[type=search],.toc a,nav.tabs button{min-height:44px}.toc a,.btn,.chip,.xbtn{padding-left:14px;padding-right:14px}}
+
+/* —— 區塊的輸出鈕：固定顯示「資料輸出」 —— */
+.xslot .xbtn{white-space:nowrap}
+
+/* —— 顯示設定（各頁共用同一組，存在 ecomap_prefs_v1） —— */
+.pref{position:relative;display:inline-block}
+.prefp{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:96;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;font-weight:400;color:var(--text)}
+.prefp.on{display:block}.pref.l .prefp{right:auto;left:0}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;white-space:nowrap}
+.prow .lbl{color:var(--muted)}.prow input[type=color]{width:40px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+.fsval{display:inline-block;min-width:48px;text-align:center;font-family:Consolas,monospace}
+@media (max-width:640px){.prefp,.pref.l .prefp{position:fixed;left:12px;right:12px;top:auto;bottom:12px}}
+@media print{.pref{display:none}}
+
+/* —— 回頁首按鈕：上緣避開置頂導覽列；觸控裝置固定在右下角 —— */
+body #toTop{transform:translateY(max(64px,var(--ty,70vh)))}
+@media (hover:none){body #toTop{transform:none;top:auto;bottom:24px}}
+
+/* —— 資金循環頁：循環清單改成上方一排，不再佔一整欄留白 —— */
+@media (min-width:1001px){
+.flowwrap{grid-template-columns:1fr 340px}
+.looplist{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-right:none;border-bottom:1px solid var(--line);padding:10px 22px}
+.looplist button{width:auto;flex:1 1 200px;max-width:340px;margin-bottom:0}
+}
+
+/* —— 線條圖示（自繪，24×24，跟著文字顏色） —— */
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.3em}
+.looplist>:not(button){flex:1 1 100%}
+
+/* —— 中等寬度（約 1001–1100px）右側明細不再超出畫面 —— */
+.graphwrap{grid-template-columns:minmax(0,1fr) 370px}.ftree{min-width:0}
+
+/* —— 淺色背景的文字對比：代表色與彩色標籤自動加深 —— */
+:root{--nv:var(--nv0,#76b900)}
+[data-theme="light"]{--nv:color-mix(in srgb,var(--nv0,#76b900) 55%,#000)}
+[data-theme="light"] :is(.rk,.gtag,.gmore,.add,.del,.chg,.flag,.froot span){filter:brightness(.6) saturate(1.5)}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1><b id="hEnt"></b> 生態資本投資循環架構 · 投資族譜 Dashboard</h1>
+<div class="sub" id="hSub"></div>
+</div>
+<div class="legend" id="legend"></div>
+</header>
+<div class="settings">
+<span class="pref l"><button class="btn" id="prefBtn" type="button" aria-haspopup="true" aria-expanded="false" title="背景與字體大小">⚙ 顯示設定</button><div class="prefp" id="prefPanel"><div class="prow"><span class="lbl">背景</span><select id="themeSel"><option value="">深夜（預設）</option><option value="graphite">石墨灰</option><option value="navy">深海藍</option><option value="black">純黑</option><option value="light">淺色</option></select></div><div class="prow"><span class="lbl">自訂背景色</span><input type="color" id="bgPick" value="#0a0e13" title="自訂背景色"></div><div class="prow"><span class="lbl">字體大小</span><span><button class="btn" id="fsDown" type="button" aria-label="縮小字體">A−</button><span class="fsval" id="fsVal">100%</span><button class="btn" id="fsUp" type="button" aria-label="放大字體">A＋</button></span></div><div class="prow"><span class="hint">記在這台瀏覽器，各頁共用</span><button class="btn" id="prefReset" type="button">還原預設</button></div></div></span>
+<span style="flex:1"></span>
+<span id="siteNav" style="display:none"><a class="btn" href="Ecosystem_Network_Map.html" style="text-decoration:none">總網路圖</a> <a class="btn" id="guideLink" href="guide.html" style="text-decoration:none;background:#fbbf24;border-color:#fbbf24;color:#111;font-weight:700" title="操作方式、符號對照、每個功能在哪裡">使用指引</a></span>
+<span class="xslot" data-x="all"></span>
+</div>
+<div class="gov" id="gov"><div class="gh"><b id="govT"></b><span class="rng" id="govR"></span><span class="gf" id="govF"></span><span class="xslot" data-x="gov"></span></div><div class="glead" id="govH"></div><ul class="gl" id="govL"></ul><button class="gmore" id="govM"></button></div>
+<div class="ic" id="ic"></div>
+<div class="shead"><span>關鍵指標</span><span class="xslot" data-x="kpi"></span></div>
+<div class="kpis" id="kpis"></div>
+<div class="amtbar" id="amtbar"></div>
+<div class="diffbar" id="diffbar"></div>
+<nav class="tabs">
+<button data-v="v-tree" class="on">投資族譜圖</button>
+<button data-v="v-flow">資金循環架構</button>
+<button data-v="v-table">投資明細表</button>
+<button data-v="v-tl">時間軸</button>
+<button data-v="v-stress">曝險試算</button>
+<button data-v="v-fin">財務快照</button>
+</nav>
+<section class="view on" id="v-tree">
+<div class="toolbar">
+<span id="catchips"></span>
+<select id="typeSel"><option value="">全部交易型態</option></select>
+<select id="gradeSel"><option value="">全部可信度</option><option value="A">僅 A（公告／申報）</option><option value="B">A–B（含主流媒體）</option><option value="C">A–C</option></select>
+<label class="tg"><input type="checkbox" id="staleOnly"> 只看待更新</label>
+<select id="riskSel"><option value="">全部風險</option></select>
+<select id="posSel"><option value="">全部部位</option></select>
+<label class="tg"><input type="checkbox" id="noGov"> 只看無治理權</label>
+<input type="search" id="q" placeholder="搜尋公司 / 代號…">
+<span class="xslot" data-x="tree"></span>
+<span class="hint">點選卡片看明細；長條為金額相對規模（對數尺度）。卡片右上字母＝來源最高可信度（<span class="gb gA">A</span> 公告申報、<span class="gb gB">B</span> 主流媒體、<span class="gb gC">C</span> 其他媒體、<span class="gb gD">D</span> 傳聞）；紅框「擔保」；虛線框＝傳聞或未定案；灰階＝超過 90 天或未重新查證。</span>
+</div>
+<div class="graphwrap">
+<div class="ftree" id="ftree"></div>
+<aside id="detail"><div class="bhead"><span>節點明細</span><span class="xslot" data-x="detail"></span></div><div id="detailBody"></div></aside>
+</div>
+</section>
+<section class="view" id="v-flow">
+<div class="flowwrap">
+<div class="looplist" id="looplist"></div>
+<svg id="flow" viewBox="-520 -430 1040 860"></svg>
+<div class="loopinfo" id="loopinfo"><div class="bhead"><span>循環說明</span><span class="xslot" data-x="flow"></span></div><div id="loopBody"></div></div>
+</div>
+</section>
+<section class="view" id="v-table">
+<div class="toolbar">
+<input type="search" id="tq" placeholder="篩選明細…">
+<select id="tcat"><option value="">全部類別</option></select>
+<label class="tg"><input type="checkbox" id="tcp" checked> 含循環對手方</label>
+<span class="xslot" data-x="table"></span>
+<span class="hint" id="tcount"></span>
+</div>
+<div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</section>
+<section class="view" id="v-tl"><div class="toolbar"><span class="xslot" data-x="tl"></span></div><div class="tl" id="tl"></div></section>
+<section class="view" id="v-stress"><div class="toolbar"><span class="xslot" data-x="stress"></span><span class="hint">粗估工具：只用本頁已揭露金額做線性假設，不含稅、匯率、對沖與二階效應，不是預測。</span></div>
+<div class="stress"><div class="ctl" id="stCtl"></div><div id="stOut"></div></div></section>
+<section class="view" id="v-fin"><div class="toolbar"><span class="xslot" data-x="fin"></span><span class="hint">本頁實體自己的財務體質與到期壓力，數字都附來源；沒有公開資料的欄位會直接寫明。跨公司比較與風險分數在網路圖頁。</span></div><div class="finv" id="finBody"></div></section>
+<section id="verify" style="margin:0 22px 18px;padding:12px 16px;border:1px solid var(--ok-bd);background:var(--ok-bg);border-radius:8px;font-size:calc(14px*var(--fs));line-height:1.75">
+<span class="xslot" data-x="verify" style="float:right"></span><b style="color:var(--nv)" id="verifyT"></b>
+<ul style="margin:6px 0 0;padding-left:20px" id="verifyList"></ul>
+</section>
+<footer id="method"></footer>
+<div class="tooltip" id="tip"></div><div class="toast" id="toast"></div>
+<script>
+/* ===== 資料（由 build.py 注入） ===== */
+const DATA = {"meta": {"entity": "Alibaba 阿里巴巴", "ticker": "BABA／9988.HK", "asOf": "2026-12-04", "tz": "台北", "accent": "#ff6a00", "centerLabel": "AI＋雲與電商", "fileSlug": "Alibaba", "sec": false, "subtitle": "涵蓋 AI 新創與晶片持股、螞蟻集團往來、算力資本支出、港股配售與可轉債、平頭哥分拆、出口管制"}, "notice": {"title": "近期重大動態", "months": 6, "show": 6, "html": "11/19 公布 9 月季：營收 2,715 億元（年增 10%）、AI 雲與算力服務年增 53%，資本支出 505 億元、自由現金流 −345 億元；執行長表示 20GW 長期目標與整體資本支出可能下修，但會加碼國產晶片。11/16 美國 BIS 發布海外算力新規；11/10 公告分拆平頭哥赴港上市；8/26 完成 800 億港元配售，12/2 股價 86.70 港元，比配售價低約 23%（<a href=\"https://www.sec.gov/Archives/edgar/data/0001577552/000110465926130115/tm2630263d1_ex99-1.htm\" target=\"_blank\">財報<\/a>）。"}, "sources": {"er2q": ["SEC 6-K｜Alibaba 2026 年 9 月季財報：營收 2,715.19 億元、資本支出 504.77 億元、利息及投資收益淨額 733.05 億元（2026-11-19）", "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926130115/tm2630263d1_ex99-1.htm", "A"], "call2q": ["Alibaba｜2026 年 9 月季法說逐字稿：淨現金 $329 億、20GW 目標可能下修、FY2028 雲成長目標 30–45%（2026-11-19）", "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf", "A"], "ir_h1": ["SEC 6-K｜Alibaba 中期報告（截至 2026/9/30 六個月）：資本承諾 620.91 億元、螞蟻持股 33%、回購 $3.83 億（2026-12-01）", "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926133074/tm2630976d1_ex99-1.pdf", "A"], "ppc": ["PPC Land｜中期報告的關係人交易：螞蟻付雲端費 163.10 億元、其他被投資公司 89.82 億元；配售資金已用 678 億港元（2026-12-01）", "https://ppc.land/ant-group-nearly-doubles-its-alibaba-cloud-bill-to-rmb16-3bn/", "C"], "er1q": ["SEC 6-K｜Alibaba 2026 年 6 月季財報：雲外部營收年增 45%（2026-08-20）", "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm", "A"], "capq1": ["東方財富（科創板日報）｜阿里 6 月季資本支出 676.78 億元、年增 75%（2026-08-20）", "https://finance.eastmoney.com/a/202608203847876058.html", "B"], "ifeng": ["鳳凰網（IT之家）｜阿里 FY2027 上半年：營運現金流 386.35 億元、自由現金流 −791.42 億元（2026-11-19）", "https://tech.ifeng.com/c/8yBUjk0ITd8", "B"], "tmt": ["鈦媒體｜阿里 FY2027 Q2：非 GAAP 淨利 199.09 億元，低於預期的 266.1 億元（2026-11-19）", "https://www.tmtpost.com/8212798.html", "B"], "yicai": ["第一財經｜阿里最新財報：自由現金流流出 344.72 億元，主因雲基礎設施支出（2026-11-19）", "https://www.yicai.com/news/103446997.html", "B"], "fy26": ["新聞稿（National Law Review 轉載）｜Alibaba FY2026 全年財報：營收 1 兆 236.70 億元、3 月底現金及流動投資 5,208.24 億元（2026-05-13）", "https://natlawreview.com/press-releases/alibaba-group-announces-march-quarter-2026-and-fiscal-year-2026-results", "A"], "hk01": ["香港01｜阿里 FY2026：年度股利每 ADS $1.05、總額約 $25 億；成立 ATH 事業群（2026-05-13）", "https://global.hk01.com/财经快讯/60349140/阿里上季经调整纯利8600万人币远逊预期-几近跌100-收入增3", "B"], "cls513": ["財聯社｜阿里業績會：AI 基建投入會遠遠超過 3,800 億（2026-05-13）", "https://www.cls.cn/detail/2370588", "B"], "f20": ["SEC 20-F｜Alibaba FY2026 年報：回購授權 2024/2 增加 $250 億、有效至 2027/3；FY2026 回購 $10 億（2026-05-20）", "https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm", "A"], "bb25q": ["Alibaba｜Share Repurchase Update：2025/9 底剩餘授權 $191 億（2025-10-02）", "https://home.alibabagroup.com/en-US/document-1910550772471300096", "A"], "place": ["SEC 6-K｜Alibaba 完成 800 億港元配售：7.1 億股、每股 112.70 港元（2026-08-26）", "https://www.sec.gov/Archives/edgar/data/0001577552/000119312526365894/baba-ex99_1.htm", "A"], "placehk": ["HKEXnews｜Alibaba 配售定價公告：淨額約 797 億港元（2026-08-24）", "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400003.pdf", "A"], "rthk": ["RTHK｜阿里宣布配售後開盤跌 8% 至 113 港元，前一交易日收 123 港元（2026-08-24）", "https://news.rthk.hk/rthk/en/component/k2/1867253-20260824.htm", "B"], "cdhk": ["China Daily HK｜阿里 800 億港元配售為 2019 年港股上市後首次發新股（2026-08-25）", "https://www.chinadailyhk.com/hk/article/638453", "B"], "cb25": ["Alibaba 新聞稿｜完成約 $32 億零息可轉換優先票據發行，2032 年到期（2025-09-17）", "https://home.alibabagroup.com/document-1904804083030556672", "A"], "cb25bw": ["Business Wire｜Alibaba 可轉債：初始轉換價 $193.15／ADS，capped call 上限 $235.46（2025-09-16）", "https://www.businesswire.com/news/home/20250916644367/en", "A"], "cb24": ["Bloomberg｜Alibaba 發行 $45 億可轉債，2031 年到期、票面 0.5%（2024-05-23）", "https://www.bloomberg.com/news/articles/2024-05-23/alibaba-is-said-to-price-4-5-billion-convertible-bond-sale", "B"], "eb": ["Linklaters｜Alibaba $32 億可轉債案，並提及先前的 $15.3 億零息可交換債（2025-09-17）", "https://www.linklaters.com/en/about-us/news-and-deals/deals/2025/september/linklaters-advises-on-alibabas-approximately-us3-2bn-zero-coupon-convertible-bond-issuance", "B"], "notes27": ["SEC 424B2｜Alibaba 2017 年優先票據：3.400% 票據 $25.5 億，2027/12/6 到期", "https://www.sec.gov/Archives/edgar/data/1577552/000104746917007364/a2233928z424b2.htm", "A"], "notes24": ["SGX｜Alibaba 發行備忘錄：2030/5/26 到期 $10 億、2035/5/26 到期 $11.5 億、2054/11/26 到期 $5 億（2024-11-19）", "https://links.sgx.com/FileOpen/Alibaba%20Group%20Holding%20Limited%20%20-%20Offering%20Memorandum%20dated%2019%20November%202024.ashx?App=Prospectus&FileID=64434", "A"], "notes20f": ["StreetInsider（20-F 轉載）｜Alibaba 票據：2034/11/28 到期 $7 億、2037 到期 $10 億、2047 到期 $17.5 億；2.125% 票據 2031/2/9 到期", "https://www.streetinsider.com/SEC+Filings/Form+20-F+Alibaba+Group+Holding+For:+Mar+31/18723719.html", "C"], "plan380": ["Alibaba 新聞稿｜未來三年至少投入 3,800 億元於雲與 AI 基礎設施（2025-02-24）", "https://home.alibabagroup.com/document-1830678592242057216", "A"], "plan_bbg": ["Bloomberg｜吳泳銘：將在 3,800 億元計畫之上追加 AI 投資（2025-09-24）", "https://www.bloomberg.com/news/articles/2025-09-24/alibaba-to-raise-spending-on-ai-above-50-billion-plan", "B"], "plan_reu": ["Reuters（Yahoo 轉載）｜阿里稱 AI 支出將超過 3,800 億元目標，未給新數字（2026-05-13）", "https://finance.yahoo.com/news/alibaba-quarterly-revenue-rises-3-093424525.html", "B"], "zacks": ["Zacks｜阿里截至 2026/6 累計 AI 與雲資本支出約 1,900 億元；目標 2032 年資料中心容量逾 20GW", "https://www.zacks.com/stock/news/3005397/is-alibabas-ai-capex-push-a-catalyst-or-a-risk-for-the-stock", "C"], "thead_cls": ["財聯社｜阿里擬分拆平頭哥赴港上市，9/11 已保密遞表（2026-11-10）", "https://m.cls.cn/detail/2530651", "B"], "thead_tn": ["TechNews｜港交所確認阿里可分拆平頭哥；IFR 稱擬募資至少 $20–30 億（2026-11-11）", "https://finance.technews.tw/2026/11/11/alibaba-t-head-hong-kong-ipo-hkex-approval/", "B"], "thead_ms": ["TechNews（MoneyDJ）｜大摩：平頭哥目標到 2032 年貢獻 20GW 容量中 40–50% 的算力（2026-11-11）", "https://finance.technews.tw/2026/11/11/t-head-spin-off-ipo-could-unlock-alibaba-valuation-potential/", "B"], "thead_ss": ["證券之星（時代財經）｜平頭哥真武晶片截至 2026/4 累計出貨 56 萬片、服務逾 650 家客戶（2026-11-10）", "https://wap.stockstar.com/detail/IG2026111000046175", "C"], "thead_udn": ["經濟日報｜真武 M890 超節點上線阿里雲，Kimi K3、千問 3.8 Max 借助該實例提供推理（2026-11）", "https://money.udn.com/money/story/5604/9870273", "B"], "thead_jan": ["聯合新聞網｜阿里決定支持平頭哥獨立上市，先重組為部分員工持股（2026-01-22）", "https://udn.com/news/story/7333/9282666", "B"], "cac": ["TechCrunch｜中國網信辦要求阿里、字節等停止測試與訂購 NVIDIA RTX Pro 6000D（2025-09-17）", "https://techcrunch.com/2025/09/17/china-tells-its-tech-companies-they-cant-buy-ai-chips-from-nvidia/", "B"], "bis_kirk": ["Kirkland & Ellis｜BIS 暫行最終規則：海外資料中心向中國總部企業提供算力須在 2027/2/17 前取得許可（2026-11）", "https://www.kirkland.com/publications/kirkland-alert/2026/11/bis-closes-the-remote-access-gap", "B"], "bis_lw": ["Latham & Watkins｜美國商務部限制遠端使用先進 AI 晶片的規則（2026-11-19）", "https://www.lw.com/en/insights/us-commerce-department-adopts-rule-restricting-remote-access-to-advanced-ai-chips", "B"], "inv_note": ["Investing.com 香港｜阿里季報分析：真武 V900 性能為 M890 的 3 倍，計畫 2027 Q1 商業化（2026-11-20）", "https://hk.investing.com/analysis/article-121957", "C"], "dod_npr": ["NPR（AP）｜五角大廈把阿里、比亞迪、百度列入中國軍事企業清單，名單增至 188 家（2026-06-09）", "https://www.npr.org/2026/06/09/g-s1-126961/pentagon-labels-alibaba-and-byd-as-aiding-chinese-military", "B"], "dod_inq": ["Philadelphia Inquirer（AP）｜阿里聲明：不是中國軍事企業，也不屬於軍民融合戰略（2026-06-09）", "https://www.inquirer.com/news/nation-world/pentagon-alibaba-byd-chinese-military-20260609.html", "B"], "apple_scmp": ["SCMP｜Apple Intelligence 12 月在中國上線，整合阿里 Qwen（2026-10-31）", "https://scmp.com/tech/big-tech/article/3372831/apple-intelligence-roll-out-iphones-china-december-alibaba-backing", "B"], "apple_cw": ["Computerworld｜工信部 2026/10 核准 iPhone 使用阿里 AI 模型；隨 iOS 27.3 推出（2026-11）", "https://www.computerworld.com/?p=4243306", "B"], "ant_bbg": ["Bloomberg｜螞蟻集團獲利成長 27%，主因公允價值收益（2026-11-19）", "https://news.bgov.com/capital-markets/jack-ma-backed-ants-profit-rose-27-after-fair-value-gains", "B"], "moon_sohu": ["搜狐（獨角獸早知道）｜WSJ：月之暗面接近完成架構重組，擬 2027 年赴港上市、募資或達 $50 億（2026-11-16）", "https://www.sohu.com/a/1102238186_100157908", "C"], "moon_inv": ["Investing.com（智通財經）｜傳月之暗面保密遞表港交所；估值由 $43 億升到投前 $500 億洽談中（2026-09-03）", "https://cn.investing.com/news/stock-market-news/article-3549649", "C"], "ai_sohu": ["搜狐｜誰是中國最賺錢的 AI 投資人：阿里 FY2024 以約 $8 億取得月之暗面約 36% 優先股；MiniMax 上市後持股約 12.52%（2026-05-28）", "https://www.sohu.com/a/1028938663_122074763", "C"], "zhihu": ["知乎專欄｜AI 五虎 2026 年中數據：阿里持有月之暗面 25–32%（經稀釋）", "https://zhuanlan.zhihu.com/p/2040503903507173383", "C"], "cfh": ["東方財富財富號｜Kimi 參股公司梳理：稱阿里持股約 15%、以現金加算力抵扣出資（2026-07-18）", "https://caifuhao.eastmoney.com/news/20260718085415379584600", "C"], "ai_sina514": ["新浪財經（虎嗅）｜阿里終於看到回頭錢：MiniMax、智譜上市帶來投資收益，也是阿里雲客戶（2026-05-14）", "https://finance.sina.com.cn/wm/2026-05-14/doc-inhxvihr6995019.shtml", "B"], "ai_china": ["中華網｜MiniMax 2025 前三季向阿里雲採購算力約 $5,840 萬；阿里系持有智譜約 6%（2026-05-14）", "https://news.china.com/socialgd/10000169/20260514/49494252.html", "C"], "xq": ["雪球｜阿里對智譜、MiniMax 持股整理：智譜直接約 2.05%；MiniMax 投票權約 3.64%（2026-04）", "https://www.xueqiu.com/9216592857/385040341", "C"], "ai_zt": ["新浪財經（智通財經）｜阿里 AI 投資全紀錄：三年約 360 億元、浮盈約 2,100 億元；MiniMax 累計 29 億元；逐際動力 11.58%（2026-07-10）", "https://finance.sina.cn/hkstock/gsxw/2026-07-10/detail-inihhkum8375223.d.html?vt=4", "B"], "cxmt_cs": ["21 經濟網（中國證券報）｜長鑫科技招股書：阿里雲計算持股 3.85%、阿里網絡 1.12%，累計投入約 76 億元（2026-07-10）", "https://www.21jingji.com/article/20260710/herald/632b45ee2fdecbe4928fe1e4b3199b76.html", "B"], "cxmt_21": ["21 財經｜長鑫 7/27 登陸科創板，阿里持股對應近 1,700 億元；另投資瀾起、翱捷、曦智、瀚博等（2026-07-27）", "https://m.21jingji.com/article/20260727/herald/6fb3193b77083f8142ad60ab36aff730.html", "B"], "cxmt_sina": ["新浪新聞｜阿里 2021/12 首次入股長鑫約 1%，2025/6 追加約 61 億元（2026-07）", "https://k.sina.com.cn/article_7879848900_1d5acf3c40680399yc.html?from=finance", "B"], "cnyes_hao": ["鉅亨號｜76 億押注長鑫：阿里以 $5,500 萬參與瀾起港股基石；2024/5 入股逐際動力 18.78%；阿里雲領投自變量近 10 億元 A+ 輪（2026-07）", "https://hao.cnyes.com/post/259676", "C"], "uni_qq": ["騰訊新聞｜宇樹戰配與網路巨頭持股（2026-08-12）", "https://news.qq.com/rain/a/20260812A0CFSS00", "B"], "uni_sina": ["新浪財經｜宇樹股東持股解析", "https://cj.sina.com.cn/articles/view/5993531560/1653e08a802001nf8a", "B"], "sunart": ["SCMP（Yahoo 轉載）｜阿里以 131 億港元出售高鑫零售全部持股給德弘資本，預計認列約 130 億元虧損（2025-01-01）", "https://finance.yahoo.com/news/alibaba-sells-hypermarket-operator-sun-093000294.html", "B"], "intime": ["China Daily｜阿里 12 月宣布以 74 億元出售銀泰百貨給雅戈爾等（2025-01-01）", "https://www.chinadaily.com.cn/a/202501/01/WS6775402da310f1265a1d86d1.html", "B"], "fy26hk": ["HKEXnews｜Alibaba FY2026 年度業績公告：處分 Trendyol 本地生活業務等投資的淨收益（2026-05-13）", "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300653.pdf", "A"], "gov_ir": ["Alibaba｜領導團隊：吳泳銘為共同創辦人，2023/9 起任執行長兼董事", "https://home.alibabagroup.com/about-alibaba-leadership-1637927598568767488", "A"], "gov_6k": ["SEC 6-K｜Alibaba 董事長與執行長接班安排：蔡崇信任董事長、吳泳銘任執行長，2023/9/10 生效（2023-06-20）", "https://www.sec.gov/Archives/edgar/data/1577552/000110465923072478/tm2319146d1_ex99-1.htm", "A"], "gov_nbd": ["每日經濟新聞｜阿里合夥人調整：邵曉鋒退出，徐宏、周靖人加入；吳泳銘直管 Token Foundry 事業部（2026-06-20）", "https://www.nbd.com.cn/articles/2026-06-20/4431977.html", "B"], "gov_ith": ["IT之家｜阿里合夥委員會成員：馬雲、蔡崇信、吳泳銘、蔣凡、吳澤明（2026-06-21）", "https://www.ithome.com/0/966/730.htm", "C"], "lin": ["Reuters（VnExpress 轉載）｜Qwen 負責人林俊暘離職，阿里成立基礎模型專案組（2026-03-07）", "https://e.vnexpress.net/news/tech/enterprises/alibaba-forms-task-force-to-boost-ai-development-after-qwen-chief-s-exit-5047385.html", "B"], "px": ["Morningstar｜9988.HK 12/2 收 86.70 港元、市值 1.73 兆港元、股數 199.0 億；ADR 市值 $2,220 億", "https://www.morningstar.com/stocks/xhkg/09988/quote", "B"], "px_yh": ["Yahoo Finance｜9988.HK 報價頁：52 週區間 79.50–174.20 港元；下次財報日 2027-02-17（預估）", "https://finance.yahoo.com/quote/9988.HK/", "C"], "fy25": ["新浪財經（上觀新聞）｜阿里 FY2025 營收 9,963.47 億元（2025-06-27）", "https://finance.sina.cn/2025-06-27/detail-infcnfmq6347773.d.html", "B"], "decq": ["聯合新聞網｜阿里 2025 年 12 月季營收 2,848.4 億元、年增 2%（2026-03-19）", "https://udn.com/news/story/7333/9390961", "B"], "std": ["The Standard｜阿里 2024 年 12 月季營收 2,801.5 億元（2025-02）", "https://www.thestandard.com.hk/section-news/section/2/270432/Alibaba-to-invest-380b-yuan-in-Cloud,-AI", "B"]}, "categories": [{"id": "lab", "name": "AI 模型持股", "color": "#a78bfa", "sumNote": "金額多為媒體依年報與招股書整理；智譜未揭露"}, {"id": "supply", "name": "晶片、記憶體與具身智能持股", "color": "#fb923c", "sumNote": "兩家金額未揭露；宇樹以 IPO 價計"}, {"id": "fin", "name": "螞蟻集團與關係企業", "color": "#facc15", "sumNote": "螞蟻持股不填金額；雲端採購為半年數字，不加總"}, {"id": "cust", "name": "客戶與通路", "color": "#f472b6", "sumNote": "合作關係，金額未揭露"}, {"id": "cloud", "name": "AI 基礎設施投資", "color": "#38bdf8", "sumNote": "只加總三年計畫的承諾下限；實際支出與已簽約承諾不重複計"}, {"id": "mna", "name": "資產處分與分拆", "color": "#2dd4bf"}, {"id": "debt", "name": "籌資與負債", "color": "#fb7185", "sumNote": "阿里自身的募資與負債"}, {"id": "ret", "name": "股東回饋", "color": "#94a3b8"}, {"id": "cp", "name": "供應與監管對手方（非持股）", "color": "#64748b", "hidden": true, "counterparty": true, "sumNote": "非 Alibaba 持股，僅標示供應與管制關係"}], "nodes": [{"id": "moonshot", "name": "月之暗面 Moonshot AI（Kimi）", "tk": "未上市", "cat": "lab", "type": "股權（優先股）", "amt": 0.8, "short": "約 $8億（FY2024，約 36% 優先股）", "date": "2026-11-13", "amtText": "媒體引阿里 FY2024 年報：該年度共投資約 8 億美元，取得月之暗面約 36% 的優先股。之後經多輪稀釋，目前持股比例有三種說法並列：約 36%（原始取得）、25–32%（知乎專欄整理）、約 15%（東方財富財富號，並稱部分以阿里雲算力抵扣出資）；公司都沒有確認。", "status": "持有中。9/3 媒體報導已向港交所保密遞表；11/13 華爾街日報報導接近完成架構重組，目標 2027 年掛牌、募資最高約 $50 億（都未經公司證實）。估值：2025 年底約 $43 億 → 2026/5 逾 $200 億 → 7 月 $350 億 → 投前 $500 億洽談中", "flow": "Kimi 模型在阿里雲上提供推理服務（Kimi K3 使用真武 M890 超節點），月之暗面付的算力費用是阿里雲營收；上市後持股市價變動會進阿里損益", "src": ["ai_sohu", "zhihu", "cfh", "moon_sohu", "moon_inv", "thead_udn"], "amtType": "equity", "direction": "out", "verified": "2026-12-04", "risks": [{"k": "acct", "x": "持股比例有 36%、25–32%、15% 三種說法，公司未確認", "src": ["ai_sohu", "zhihu", "cfh"]}, {"k": "exec", "x": "上市時程與估值來自媒體報導，尚未定案", "src": ["moon_sohu"]}]}, {"id": "minimax", "name": "MiniMax 稀宇科技", "tk": "0100.HK", "cat": "lab", "type": "股權", "amt": 0.43, "short": "約 RMB 29億（持股約 12.5%）", "date": "2026-01-09", "amtText": "智通財經整理：2024 與 2026 年兩次入股，累計約 29 億元（以 6.67 元兌 1 美元約 $4.3 億）。招股書列 IPO 前持股 13.66%，為最大外部機構股東；上市後約 12.52%（透過 Alisoft China 持有），投票權約 3.64%。", "status": "持有中；2026/1/9 在港交所上市", "flow": "MiniMax 2025 年前三季向阿里雲採購算力約 $5,840 萬，是阿里雲客戶；持股市價變動進阿里損益", "src": ["ai_zt", "ai_sohu", "xq", "ai_china"], "amtType": "equity", "direction": "out", "verified": "2026-12-04"}, {"id": "zhipu", "name": "智譜 Zhipu AI", "tk": "2513.HK", "cat": "lab", "type": "股權", "amt": null, "short": "直接持股約 2%（金額未揭露）", "date": "2026-01-08", "amtText": "2023 年入股，投入金額未揭露。雪球整理：阿里直接持股約 2.05%、螞蟻集團約 3.99%，合計約 6%。智通財經稱以 7 月股價計算收益約 140 億元、約 70 倍（媒體估算）。", "status": "持有中；2026/1/8 在港交所上市", "flow": "媒體稱智譜也是阿里雲的客戶；持股市價變動進阿里損益", "src": ["ai_sina514", "xq", "ai_zt", "ai_china"], "amtType": "none", "direction": "out", "verified": "2026-12-04"}, {"id": "cxmt", "name": "長鑫科技 CXMT", "tk": "688825.SH", "cat": "supply", "type": "股權", "amt": 1.14, "short": "約 RMB 76億（持股近 5%）", "date": "2026-07-27", "amtText": "2021/12 首次入股約 1%；2025/6 追加約 61 億元，累計約 76 億元（約 $11.4 億）。招股書：浙江阿里巴巴雲計算持股 3.85%（第六大股東）、阿里巴巴（中國）網絡技術 1.12%。7/27 科創板上市首日，21 財經估阿里持股對應近 1,700 億元（媒體估算，隨股價變動）。", "status": "持有中；2026/7/27 科創板上市", "flow": "DRAM 是 AI 伺服器的關鍵零件。上市後持股按市價評價：阿里 9 月季「利息及投資收益淨額」733 億元，公司只說主因是股權投資的市價變動，沒有點名標的；時間上與長鑫上市同一季", "src": ["cxmt_cs", "cxmt_sina", "cxmt_21", "er2q"], "amtType": "equity", "direction": "out", "verified": "2026-12-04", "risks": [{"k": "acct", "x": "持股市價波動直接影響 GAAP 淨利，屬非現金", "src": ["er2q"]}, {"k": "reg", "x": "長鑫與阿里同在 2026/6 被列入美國國防部 1260H 清單", "src": ["dod_npr"]}]}, {"id": "montage", "name": "瀾起科技 Montage", "tk": "688008.SH", "cat": "supply", "type": "港股基石投資", "amt": 0.055, "short": "$5,500萬", "date": "2026", "amtText": "阿里旗下 Alisoft China 以 5,500 萬美元參與瀾起科技港股 IPO 的基石認購。瀾起產品包含記憶體介面晶片與 PCIe/CXL Retimer。確切認購日期未在本次來源查到。", "status": "持有中", "flow": "財務與產業鏈投資，無直接回流", "src": ["cnyes_hao", "cxmt_21"], "amtType": "equity", "direction": "out", "verified": "2026-12-04"}, {"id": "limx", "name": "逐際動力 LimX Dynamics", "tk": "未上市", "cat": "supply", "type": "股權", "amt": null, "short": "持股 11.58%（金額未揭露）", "date": "2024-05", "amtText": "2024/5 戰略投資，當時持股 18.78%，為創辦團隊以外最大股東；工商資料現為 11.58%。智通財經稱公司估值近 $20 億。投入金額未揭露。", "status": "持有中", "flow": "具身智能公司使用雲端算力與模型；無已揭露的回流金額", "src": ["ai_zt", "cnyes_hao"], "amtType": "none", "direction": "out", "verified": "2026-12-04"}, {"id": "xsquare", "name": "自變量機器人 X Square", "tk": "未上市", "cat": "supply", "type": "股權（阿里雲領投）", "amt": null, "short": "領投 A+ 輪（整輪近 RMB 10億）", "date": "2025-09", "amtText": "2025/9 阿里雲獨立領投自變量機器人近 10 億元的 A+ 輪，是阿里雲主體第一次直接投資具身智能公司。近 10 億元是整輪規模，阿里出資額未揭露。", "status": "持有中", "flow": "同上", "src": ["cnyes_hao", "ai_zt"], "amtType": "none", "direction": "out", "verified": "2026-12-04"}, {"id": "unitree", "name": "宇樹 Unitree", "tk": "688836.SH", "cat": "supply", "type": "股權", "amt": 0.0364, "short": "≈$3,640萬（以 IPO 價計）", "date": "2026-08-19", "amtText": "1,634,346 股 × IPO 價 ¥150.8 ≈ ¥2.46 億（與宇樹頁同一口徑）。這是以 IPO 價計算的持股價值，不是阿里的取得成本。", "status": "持有中", "flow": "財務投資，無已揭露的回流", "src": ["uni_qq", "uni_sina"], "amtType": "equity", "direction": "out", "verified": "2026-12-04"}, {"id": "ant", "name": "螞蟻集團 Ant Group", "tk": "未上市", "cat": "fin", "type": "權益法持股", "amt": null, "short": "持股 33%（權益法）", "date": "2026-09-30", "amtText": "完全稀釋基礎持股 33%。上半年認列應占螞蟻利潤 50.23 億元（去年同期 42.80 億元）、收到股利 32.86 億元；9 月季應占利潤 34.60 億元，主因公允價值收益。持股成本未單列，節點不填金額。", "status": "持有中", "flow": "雙向往來：螞蟻上半年付阿里雲端服務費 163.10 億元、付平台軟體技術費 26.94 億元；阿里付支付寶支付與擔保交易費 83.43 億元、其他 24.65 億元", "src": ["ir_h1", "ppc", "er2q", "ant_bbg"], "amtType": "none", "direction": "out", "verified": "2026-12-04", "risks": [{"k": "conc", "x": "關係企業同時是阿里雲的大客戶", "src": ["ppc"]}]}, {"id": "rpcloud", "name": "螞蟻與被投資公司的雲端採購", "tk": "", "cat": "fin", "type": "關係人雲端收入", "amt": 3.79, "short": "半年 RMB 253億（≈$37.9億）", "date": "2026-09-30", "amtText": "中期報告的關係人交易：上半年螞蟻及其關聯方付雲端服務費 163.10 億元（去年同期 89.28 億元，＋82.7%），其他被投資公司付 89.82 億元（38.54 億元，＋133.1%），合計 252.92 億元。PPC Land 依報告計算，約占同期雲服務收入 821.80 億元的 30.8%（去年 24.2%），並占雲服務收入增量的約 42.6%；這兩個比例是媒體計算的參考值。半年數字，不列入加總。", "status": "持續發生", "flow": "這是「阿里持股的公司回頭買阿里雲」的實際金額", "src": ["ppc", "ir_h1"], "amtType": "inflow", "direction": "in", "verified": "2026-12-04", "risks": [{"k": "conc", "x": "雲服務收入約三成來自自己持股的公司（媒體計算）", "src": ["ppc"]}], "excludeFromSum": true}, {"id": "apple", "name": "Apple（Apple Intelligence 中國版）", "tk": "AAPL", "cat": "cust", "type": "模型合作", "amt": null, "short": "金額未揭露", "date": "2026-10-31", "amtText": "Apple 10/31 宣布 Apple Intelligence 12 月隨 iOS 27.3 在中國上線，使用者可在 Siri、書寫工具與視覺智慧中使用阿里的 Qwen；工信部 10 月核准。雙方沒有公布任何金額或分潤。", "status": "預定 2026/12 上線", "flow": "Qwen 進入 iPhone 的入口；有無授權費或分潤未揭露", "src": ["apple_scmp", "apple_cw", "call2q"], "amtType": "none", "direction": "in", "verified": "2026-12-04"}, {"id": "plan", "name": "雲與 AI 基礎設施三年計畫", "tk": "", "cat": "cloud", "type": "自建投資", "amt": 56.97, "short": "至少 RMB 3,800億（≈$570億）", "date": "2025-02-24", "amtText": "2025/2/24 宣布未來三年至少投入 3,800 億元。之後口徑幾度變化，並列如下：2025/9 與 2026/5 管理層都說會超過（5 月用詞是「遠遠超過」，沒給新數字）；2026/11/19 法說執行長改口，20GW 的長期建設目標可能下修、整體資本支出計畫也會下降一些，但對國產晶片的投資會更積極，投入高峰在 2027 年與 2028 上半年。Zacks 整理截至 2026/6 累計約 1,900 億元。", "status": "執行中；目標在出口管制新規後可能調整", "flow": "支出對象是晶片、伺服器與資料中心營建商；回流來自雲營收（9 月季 609.73 億元、年增 53%）", "src": ["plan380", "plan_bbg", "plan_reu", "cls513", "zacks", "call2q"], "amtType": "capex", "direction": "out", "verified": "2026-12-04", "risks": [{"k": "exec", "x": "半年內口徑由「遠超 3,800 億」轉為「可能下修」", "src": ["cls513", "call2q"]}, {"k": "geo", "x": "海外算力新規影響明年產品與雲成長", "src": ["call2q", "bis_kirk"]}]}, {"id": "capexh1", "name": "FY2027 上半年資本支出", "tk": "", "cat": "cloud", "type": "自建投資（實際支出）", "amt": 17.71, "short": "RMB 1,182億（≈$177億）", "date": "2026-09-30", "amtText": "4–9 月資本支出 1,181.55 億元（去年同期 701.77 億元）：6 月季 676.78 億元、9 月季 504.77 億元。公司說明增加原因是加快擴充算力、多類晶片零組件漲價；9 月季較上季下降，財務長歸因於採購週期。屬三年計畫的一部分，不重複加總。", "status": "已支出", "flow": "同上", "src": ["ir_h1", "er2q", "capq1", "call2q"], "amtType": "capex", "direction": "out", "verified": "2026-12-04", "excludeFromSum": true}, {"id": "commit", "name": "已簽約的資本承諾", "tk": "", "cat": "cloud", "type": "資本承諾", "amt": 9.31, "short": "RMB 621億（≈$93億）", "date": "2026-09-30", "amtText": "9 月底已簽約但尚未入帳的資本承諾 620.91 億元（3 月底 541.36 億元）。屬三年計畫的一部分，不重複加總。", "status": "未來支付", "flow": "同上", "src": ["ir_h1", "ppc"], "amtType": "commitment", "direction": "out", "verified": "2026-12-04", "excludeFromSum": true}, {"id": "thead", "name": "平頭哥 T-Head（擬分拆上市）", "tk": "未上市", "cat": "mna", "type": "子公司分拆上市", "amt": null, "short": "募資規模未定", "date": "2026-11-10", "amtText": "9/11 以保密形式向港交所遞交上市申請；11/10 公告港交所已確認可分拆，分拆後預期仍是子公司，發行規模與阿里持股變動未定，還需上市委員會批准與中國證監會備案。IFR 報導擬募資至少 $20–30 億（未定案）。真武系列晶片截至 2026/4 累計出貨 56 萬片，透過阿里雲服務逾 650 家客戶（指用雲端算力的企業，不是直接買晶片的客戶）。法說表示平頭哥財務數字因上市申請不能揭露。大摩報告稱平頭哥的目標是到 2032 年貢獻 20GW 容量中 40–50% 的算力。", "status": "申請中", "flow": "分拆上市取得獨立融資管道，分擔集團的晶片研發與資本支出；自研晶片也讓阿里雲在進口受限下仍有算力可賣", "src": ["thead_cls", "thead_tn", "thead_ss", "call2q", "thead_jan", "thead_ms"], "amtType": "none", "direction": "in", "verified": "2026-12-04", "risks": [{"k": "exec", "x": "需港交所上市委員會批准與中國證監會備案", "src": ["thead_cls"]}]}, {"id": "sunart", "name": "高鑫零售 Sun Art（已出售）", "tk": "6808.HK", "cat": "mna", "type": "持股處分", "amt": 1.7, "short": "HK$131億（≈$17億）", "date": "2025-01-01", "amtText": "2024/12/31 簽約，以每股 1.75 港元、共約 131 億港元（約 $17 億）出售全部持股給德弘資本；預計認列約 130 億元歸屬股東的虧損。", "status": "已出售", "flow": "現金流入，退出實體零售", "src": ["sunart"], "amtType": "disposal", "direction": "in", "verified": "2026-12-04"}, {"id": "intime", "name": "銀泰百貨 Intime（已出售）", "tk": "", "cat": "mna", "type": "持股處分", "amt": 1.01, "short": "RMB 74億（≈$10億）", "date": "2024-12", "amtText": "2024/12 宣布以 74 億元（約 $10.1 億）出售銀泰百貨給雅戈爾與銀泰管理團隊。FY2026 另處分 Trendyol 的本地生活業務，金額未在本次來源查到。", "status": "已出售", "flow": "現金流入", "src": ["intime", "sunart", "fy26hk"], "amtType": "disposal", "direction": "in", "verified": "2026-12-04"}, {"id": "placing", "name": "港股配售新股", "tk": "9988.HK", "cat": "debt", "type": "股權融資", "amt": 10.2, "short": "HK$800億（≈$102億）", "date": "2026-08-26", "amtText": "8/23 宣布、8/26 完成：7.1 億股 × 112.70 港元＝約 800 億港元，淨額約 797.85 億港元，是 2019 年港股上市後第一次發新股，新股約占擴大後股本 3.6%。用途：約 60%（478.71 億港元）擴充全球算力，9 月底已全數用完；約 40%（319.14 億港元）建 AI 資料中心與採購，已用 199.29 億港元。合計一個多月用掉 678 億港元、約 85%。12/2 收盤 86.70 港元，比配售價低約 23%。", "status": "已完成，資金大多已投入", "flow": "投資人出資 → 算力與資料中心 → 雲營收", "src": ["place", "placehk", "ppc", "rthk", "cdhk", "px"], "amtType": "inflow", "direction": "in", "verified": "2026-12-04", "risks": [{"k": "fin", "x": "發新股稀釋約 3.6%；目前股價低於配售價約 23%", "src": ["place", "px"]}]}, {"id": "cb", "name": "可轉換優先票據（2031、2032 到期）", "tk": "", "cat": "debt", "type": "可轉換公司債", "amt": 8.14, "short": "帳面 RMB 543億（≈$81億）", "date": "2025-09-17", "amtText": "兩筆：（1）2024/5 發行、票面 0.5%、2031 年到期（定價時 $45 億）；（2）2025/9 發行零息 $31.68 億、2032/9/15 到期，初始轉換價 $193.15／ADS，另買 capped call 把有效轉換價上限拉到 $235.46。9 月底合計帳面 542.98 億元。", "status": "流通在外", "flow": "投資人出資；到期還本或轉成股票", "src": ["er2q", "cb25", "cb25bw", "cb24", "ir_h1"], "amtType": "liability", "direction": "in", "verified": "2026-12-04"}, {"id": "notes", "name": "無擔保優先票據", "tk": "", "cat": "debt", "type": "公司債", "amt": 17.18, "short": "帳面 RMB 1,146億（≈$172億）", "date": "2026-09-30", "amtText": "9 月底帳面 1,145.77 億元，全數列為非流動。已查到的各批：2027/12/6 到期 $25.5 億（3.4%）、2030/5/26 $10 億（4.875%）、2034/11/28 $7 億（4.5%）、2035/5/26 $11.5 億（5.25%）、2037/12/6 $10 億（4.0%）、2047/12/6 $17.5 億（4.2%）、2054/11/26 $5 億（5.625%）；另有 2021 年發行的 $50 億（含 2031/2/9 到期的 2.125% 票據），其餘各批明細未逐一取得。", "status": "流通在外", "flow": "債權人出資；按期付息、到期還本", "src": ["er2q", "f20", "notes27", "notes24", "notes20f"], "amtType": "liability", "direction": "in", "verified": "2026-12-04"}, {"id": "bank", "name": "銀行借款", "tk": "", "cat": "debt", "type": "銀行借款", "amt": 13.42, "short": "RMB 895億（≈$134億）", "date": "2026-09-30", "amtText": "9 月底流動 232.50 億元、非流動 662.41 億元，合計 894.91 億元；上半年銀行借款淨增 148.02 億元。作為擔保的資產帳面值 171.60 億元。", "status": "流通在外", "flow": "銀行出資；一年內到期 232.50 億元", "src": ["er2q", "ir_h1"], "amtType": "liability", "direction": "in", "verified": "2026-12-04"}, {"id": "eb", "name": "可交換債券", "tk": "", "cat": "debt", "type": "可交換公司債", "amt": 1.33, "short": "帳面 RMB 88億（≈$13億）", "date": "2026-09-30", "amtText": "9 月底帳面 88.43 億元。Linklaters 的交易紀錄提到阿里先前發行約 $15.3 億的零息可交換債；交換標的與到期日未在本次來源查到。", "status": "流通在外", "flow": "投資人出資；到期還本或換成標的股份", "src": ["er2q", "eb"], "amtType": "liability", "direction": "in", "verified": "2026-12-04"}, {"id": "div", "name": "FY2026 年度股利", "tk": "", "cat": "ret", "type": "現金股利", "amt": 2.5, "short": "約 $25億", "date": "2026-06-11", "amtText": "每股 $0.13125（每 ADS $1.05），股權登記日 6/11，總額約 $25 億；上半年實際支付 166.48 億元。中期不派息。", "status": "已發放", "flow": "現金流向股東", "src": ["hk01", "ir_h1"], "amtType": "return", "direction": "out", "verified": "2026-12-04"}, {"id": "bb", "name": "股票回購", "tk": "", "cat": "ret", "type": "庫藏股", "amt": 1.38, "short": "FY2026 $10億＋上半年 $3.83億", "date": "2026-09-30", "amtText": "FY2026 全年在紐約買回 7,300 萬股、$10 億；FY2027 上半年買回 $3.83 億（9 月季 $2.21 億），都已註銷。授權在 2024/2 增加 $250 億、有效到 2027/3；2025/9 底剩餘 $191 億，最新剩餘額度未取得。對照 8 月配售募得 $102 億，回購規模小得多。", "status": "執行中（授權至 2027/3）", "flow": "現金流向股東", "src": ["f20", "ir_h1", "er2q", "bb25q"], "amtType": "return", "direction": "out", "verified": "2026-12-04"}, {"id": "nvidia", "name": "NVIDIA（受限的晶片供應）", "tk": "NVDA", "cat": "cp", "type": "晶片供應", "amt": null, "short": "採購金額未揭露", "date": "2025-09-17", "amtText": "2025/9 中國網信辦要求阿里、字節等停止測試與訂購 NVIDIA 專為中國設計的 RTX Pro 6000D。阿里向 NVIDIA 的採購金額沒有公開數字；9 月季法說全程未提到 NVIDIA，執行長表示 2027 年起新增的 AI 晶片供應多數會來自平頭哥。", "status": "供應受中美兩邊限制", "flow": "阿里是買方；採購受限後資金轉向自研與國產晶片", "src": ["cac", "call2q"], "amtType": "none", "direction": "out", "verified": "2026-12-04"}, {"id": "usreg", "name": "美國商務部 BIS／國防部", "tk": "", "cat": "cp", "type": "監管", "amt": null, "short": "—", "date": "2026-11-16", "amtText": "（1）6/8 國防部把阿里列入 1260H「中國軍事企業」清單，直接效果是不能承接美國國防合約；阿里聲明否認。（2）11/16 BIS 發布暫行最終規則：全球任何資料中心若向中國總部企業提供大量先進算力，晶片出口需要許可；現有服務須在 2027/2/17 前取得許可。阿里執行長表示新規會影響明年的產品，許多細則尚未公布。", "status": "規則已生效，細則待定", "flow": "不是資金往來；決定阿里能取得多少海外先進算力", "src": ["dod_npr", "dod_inq", "bis_kirk", "bis_lw", "call2q"], "amtType": "none", "direction": "in", "verified": "2026-12-04"}], "flows": [["ant", "rpcloud", "雲端服務費 半年 RMB 163億"], ["minimax", "rpcloud", "採購阿里雲算力"], ["placing", "capexh1", "配售資金約 85% 已投入"], ["usreg", "nvidia", "出口管制"], ["nvidia", "thead", "進口受限 → 改用自研晶片"], ["thead", "capexh1", "真武晶片上架阿里雲"]], "kpis": [{"v": "RMB 2,715億", "l": "9 月季營收（年增 10%）", "src": ["er2q"]}, {"v": "＋53%", "l": "AI 雲與算力服務營收 610 億元；外部客戶年增 64%", "src": ["er2q", "call2q"]}, {"v": "RMB 505億", "l": "9 月季資本支出（上半年 1,182 億元）", "src": ["er2q", "ir_h1"]}, {"v": "−RMB 345億", "l": "9 月季自由現金流（上半年 −791 億元）", "src": ["er2q", "ifeng", "yicai"]}, {"v": "RMB 733億", "l": "9 月季利息及投資收益淨額；GAAP 淨利 645 億、非 GAAP 199 億", "src": ["er2q", "tmt"]}, {"v": "約 30.8%", "l": "上半年雲服務收入來自螞蟻與被投資公司（媒體計算）", "src": ["ppc"]}, {"v": "HK$800億", "l": "8 月配售新股；9 月底已用約 85%", "src": ["place", "ppc"]}, {"v": "$329億", "l": "9 月底淨現金（現金及流動投資 4,879 億元）", "src": ["call2q", "er2q"]}], "center": [{"title": "商業模式", "text": "阿里有兩條主線：電商（淘寶天貓、即時零售、國際電商與批發，9 月季合計 1,972 億元）與「AI＋雲」（AI 雲與算力服務 610 億元、AI 實驗室與應用 44 億元）。電商賺的錢與對外募資，正大量投向算力。", "src": ["er2q"]}, {"title": "在 AI 生態的位置", "text": "阿里同時扮演四個角色：自己設計晶片（平頭哥）、賣算力（阿里雲）、做模型（Qwen），以及入股別人的模型與晶片公司。被投資公司回頭買阿里雲，上半年螞蟻與其他被投資公司合計付了 253 億元雲端費用。", "src": ["ppc", "ai_zt", "thead_cls"]}, {"title": "錢怎麼來、怎麼用", "text": "上半年營運現金流 386 億元，資本支出 1,182 億元，缺口靠 800 億港元配售、銀行借款與手上現金補。股利與回購合計約 $29 億，規模小於配售。", "src": ["ifeng", "ir_h1", "place"]}], "loops": [{"id": "L1", "title": "① 入股 AI 新創 → 新創買阿里雲", "sub": "投資人、供應商、客戶三重關係", "nodes": [["Alibaba", "accent"], ["月之暗面・MiniMax\n智譜等被投資公司", "lab"], ["阿里雲算力", "cloud"], ["雲營收", "accent"]], "edges": [[0, 1, "股權投資\n三年約 RMB 360億"], [1, 2, "採購算力\n半年 RMB 90億"], [2, 3, "計入雲營收\n年增 53%"], [3, 0, "回流"], [1, 0, "上市後評價益", "chord"]], "text": "智通財經整理，阿里三年對外投資 AI 約 360 億元、至少 24 個標的。中期報告顯示，螞蟻以外的被投資公司上半年付給阿里 89.82 億元雲端費用，比去年同期的 38.54 億元多一倍以上；MiniMax 2025 年前三季就向阿里雲採購約 $5,840 萬。這些公司不只買阿里雲，持股比例也多在少數股權，所以不能說營收是用投資換來的，但兩者同步成長是事實。", "src": ["ai_zt", "ppc", "ai_china", "er2q"], "dep": "mid", "backNote": "無法算出單一比例：投資是三年累計，雲端採購是半年數字，且付款的被投資公司不只這幾家", "backSrc": ["ppc"]}, {"id": "L2", "title": "② 螞蟻集團：持股、雲端與支付互付", "sub": "持股 33% 的關係企業是最大的關係人客戶", "nodes": [["Alibaba", "accent"], ["螞蟻集團", "fin"], ["阿里雲", "cloud"], ["支付寶", "fin"]], "edges": [[0, 1, "持股 33%"], [1, 2, "雲端服務費\n半年 RMB 163億"], [2, 0, "計入雲營收"], [0, 3, "支付與擔保交易費\n半年 RMB 83億"], [3, 1, "螞蟻收入"], [1, 0, "股利 RMB 33億\n應占利潤 50億", "chord"]], "text": "螞蟻上半年付阿里的雲端費用由 89.28 億元增到 163.10 億元（＋82.7%）；反方向，阿里付支付寶的支付與擔保交易費 83.43 億元。阿里另外認列螞蟻利潤 50.23 億元、收到股利 32.86 億元。螞蟻的雲端用量成長，一部分來自它自己的 AI 投入。", "src": ["ppc", "ir_h1", "ant_bbg"], "dep": "mid", "backNote": "螞蟻付阿里的雲端與技術費約 190 億元，阿里付螞蟻約 108 億元（半年、自行加總）", "backSrc": ["ppc"]}, {"id": "L3", "title": "③ 募資 → 算力 → 雲營收", "sub": "資本支出是營運現金流的三倍", "nodes": [["股東與債權人", "debt"], ["Alibaba", "accent"], ["算力與資料中心", "cloud"], ["雲營收", "accent"]], "edges": [[0, 1, "配售 HK$800億\n借款淨增 RMB 148億"], [1, 2, "上半年資本支出\nRMB 1,182億"], [2, 3, "單季 RMB 610億\n年增 53%"], [3, 1, "營運現金流\n上半年 RMB 386億"], [1, 0, "股利與回購\n約 $29億", "chord"]], "text": "上半年資本支出 1,181.55 億元，營運現金流 386.35 億元，自由現金流 −791.42 億元。8 月配售的 800 億港元到 9 月底已用掉約 85%。公司的目標是 2028 下半年自由現金流轉正，投入高峰在 2027 年與 2028 上半年。", "src": ["ir_h1", "ifeng", "ppc", "call2q"], "dep": "high", "back": 5.79, "backNote": "以上半年營運現金流 386.35 億元（約 $57.9 億）作為回流；相當於同期資本支出 1,181.55 億元的 32.7%（自行計算）", "backSrc": ["ifeng", "ir_h1"]}, {"id": "L4", "title": "④ 出口管制 → 自研晶片 → 分拆上市", "sub": "進口受限，改用平頭哥", "nodes": [["美國出口管制\n中國限購 NVIDIA", "cp"], ["平頭哥 T-Head", "mna"], ["阿里雲超節點", "cloud"], ["外部客戶\n逾 650 家", "cust"]], "edges": [[0, 1, "進口晶片受限"], [1, 2, "真武 M890 上架\nV900 預計 2027 Q1"], [2, 3, "算力服務"], [3, 1, "營收支撐分拆上市"], [0, 2, "海外算力新規\n2027/2/17 前需許可", "chord"]], "text": "中國 2025/9 要求停止訂購 NVIDIA 的中國特供晶片，美國 2026/11 再限制中國企業透過海外資料中心取得先進算力。阿里的對策是自研：真武 M890 超節點 8 月上線，V900 預計 2027 年第一季量產，執行長表示 2027 年起新增的 AI 晶片供應多數來自平頭哥，並在 11/10 公告分拆平頭哥赴港上市。管理層也承認新規可能讓下一財年的雲成長落在 30–45%，低於目前的 53%。", "src": ["cac", "bis_kirk", "call2q", "thead_cls", "inv_note"], "dep": "high", "backNote": "平頭哥財務數字因上市申請未揭露，無法計算", "backSrc": ["call2q"]}, {"id": "L5", "title": "⑤ 持股上市 → 評價益 → 帳面淨利", "sub": "GAAP 淨利是非 GAAP 的三倍多", "nodes": [["Alibaba", "accent"], ["長鑫・MiniMax・智譜\n等上市持股", "supply"], ["公開市場股價", "fin"], ["GAAP 淨利", "accent"]], "edges": [[0, 1, "早期入股"], [1, 2, "2026 年陸續上市"], [2, 3, "利息及投資收益\n單季 RMB 733億"], [3, 0, "淨利 645億\n非 GAAP 199億"]], "text": "9 月季歸屬普通股股東淨利 645.35 億元，扣掉投資評價等項目的非 GAAP 淨利只有 199.09 億元（低於市場預期的 266.1 億元）。差距主要來自「利息及投資收益淨額」733.05 億元，公司說明是股權投資的市價變動，沒有點名標的；長鑫科技在同一季上市。這些是帳面數字，不是現金，股價下跌時會反向。", "src": ["er2q", "tmt", "cxmt_21"], "dep": "mid", "backNote": "評價益為非現金，不計回流", "backSrc": ["er2q"]}], "loopNote": {"text": "支持者認為阿里是中國少數從晶片、雲、模型到應用都自己做的公司，雲的外部營收連十季加速、AI 產品年化營收超過 $100 億，自研晶片讓它在出口管制下仍能供貨。質疑者指出三點：雲服務收入約三成來自自己持股的公司；淨利大幅成長主要靠持股的帳面評價；自由現金流連續為負，而 8 月以 112.70 港元配售後股價已跌到 86.70 港元。", "src": ["call2q", "ppc", "er2q", "px"]}, "events": [{"d": "2024-12", "t": "出售銀泰百貨", "x": "74 億元，買方為雅戈爾與管理團隊。", "cat": "mna", "src": ["intime"]}, {"d": "2025-01-01", "t": "出售高鑫零售", "x": "131 億港元賣給德弘資本，預計認列約 130 億元虧損。", "cat": "mna", "src": ["sunart"]}, {"d": "2025-02-24", "t": "宣布 3,800 億元三年計畫", "x": "投入雲與 AI 基礎設施，超過過去十年總和。", "cat": "cloud", "src": ["plan380"]}, {"d": "2025-09-17", "t": "完成 $32 億零息可轉債", "x": "2032 年到期，初始轉換價 $193.15／ADS。", "cat": "debt", "src": ["cb25", "cb25bw"]}, {"d": "2025-09-17", "t": "中國要求停購 NVIDIA 特供晶片", "x": "網信辦要求阿里、字節等停止測試與訂購 RTX Pro 6000D。", "cat": "cp", "src": ["cac"]}, {"d": "2025-09-24", "t": "執行長：將追加 AI 投資", "x": "在 3,800 億元之上再加碼。", "cat": "cloud", "src": ["plan_bbg"]}, {"d": "2026-01-08", "t": "智譜港股上市", "x": "阿里直接持股約 2%。", "cat": "lab", "src": ["ai_sina514", "xq"]}, {"d": "2026-01-09", "t": "MiniMax 港股上市", "x": "阿里上市後持股約 12.52%。", "cat": "lab", "src": ["ai_sohu"]}, {"d": "2026-01-22", "t": "傳出支持平頭哥獨立上市", "x": "先重組為部分員工持股的公司。", "cat": "mna", "src": ["thead_jan"]}, {"d": "2026-03-07", "t": "Qwen 負責人離職", "x": "林俊暘請辭；公司成立由執行長協調的基礎模型專案組。", "cat": "gov", "src": ["lin"]}, {"d": "2026-03-19", "t": "公布 2025 年 12 月季財報", "x": "營收 2,848 億元、年增 2%。", "cat": "gov", "src": ["decq"]}, {"d": "2026-05-13", "t": "公布 FY2026 全年財報", "x": "營收 1 兆 237 億元；年度股利約 $25 億；稱 AI 投入會遠超 3,800 億元。", "cat": "gov", "src": ["fy26", "hk01", "cls513"]}, {"d": "2026-06-08", "t": "被列入美國國防部 1260H 清單", "x": "名單增至 188 家；阿里聲明否認。", "cat": "cp", "src": ["dod_npr", "dod_inq"]}, {"d": "2026-06-18", "t": "年報顯示合夥人調整", "x": "邵曉鋒退出，財務長徐宏、周靖人加入；執行長直管 Token Foundry 事業部。", "cat": "gov", "src": ["gov_nbd"]}, {"d": "2026-07-27", "t": "長鑫科技科創板上市", "x": "阿里持股近 5%，累計投入約 76 億元。", "cat": "supply", "src": ["cxmt_21", "cxmt_cs"]}, {"d": "2026-08-20", "t": "公布 6 月季財報", "x": "資本支出 676.78 億元、年增 75%；雲外部營收年增 45%。", "cat": "gov", "src": ["er1q", "capq1"]}, {"d": "2026-08-26", "t": "完成 800 億港元配售", "x": "7.1 億股、每股 112.70 港元；宣布後開盤跌 8%。", "cat": "debt", "src": ["place", "rthk"]}, {"d": "2026-09-03", "t": "傳月之暗面保密遞表", "x": "媒體報導，公司不評論。", "cat": "lab", "src": ["moon_inv"]}, {"d": "2026-09-11", "t": "平頭哥保密遞交上市申請", "x": "11/10 才對外公告。", "cat": "mna", "src": ["thead_cls"]}, {"d": "2026-10-31", "t": "Apple 宣布中國版 AI 整合 Qwen", "x": "12 月隨 iOS 27.3 上線。", "cat": "cust", "src": ["apple_scmp"]}, {"d": "2026-11-10", "t": "公告分拆平頭哥赴港上市", "x": "港交所已確認可分拆；規模未定。", "cat": "mna", "src": ["thead_cls", "thead_tn"]}, {"d": "2026-11-16", "t": "美國 BIS 發布海外算力新規", "x": "現有服務須在 2027/2/17 前取得許可。", "cat": "cp", "src": ["bis_kirk", "bis_lw"]}, {"d": "2026-11-19", "t": "公布 9 月季財報", "x": "營收 2,715 億元；雲年增 53%；自由現金流 −345 億元；20GW 目標可能下修。", "cat": "gov", "src": ["er2q", "call2q"]}, {"d": "2026-12-01", "t": "提交中期報告", "x": "揭露關係人雲端收入與配售資金使用進度。", "cat": "gov", "src": ["ir_h1", "ppc"]}], "verify": [{"tag": "已驗算", "html": "最近四季營收（2025/10–2026/9）＝FY2026 全年 1 兆 236.70 億元 − FY2026 上半年 4,954.47 億元 ＋ FY2027 上半年 5,404.72 億元＝1 兆 686.95 億元。"}, {"tag": "已驗算", "html": "前一年同期四季約 1 兆 119 億元：2024 年 12 月季 2,801.5 億元 ＋ 2025 年 3 月季約 2,363 億元（由「年增 3%」回推：2,433.80 ÷ 1.03）＋ FY2026 上半年 4,954.47 億元；年增約 5.6%，屬估算。"}, {"tag": "已驗算", "html": "有息負債＝銀行借款 232.50＋662.41、優先票據 1,145.77、可轉債 542.98、可交換債 88.43，合計 2,672.09 億元。現金及流動投資 4,879.29 億元 − 2,672.09 億元＝2,207.20 億元，以財報匯率 6.7045 換算約 $329 億，與法說的淨現金 $329 億一致。"}, {"tag": "已驗算", "html": "配售：7.1 億股 × 112.70 港元＝800.2 億港元；新股 ÷ 9 月底股數 199.02 億股＝3.57%。12/2 收盤 86.70 ÷ 112.70 − 1＝−23.1%。"}, {"tag": "已驗算", "html": "9 月季資本支出 504.77 億元 ÷ 營收 2,715.19 億元＝18.6%，與媒體計算一致。可轉債帳面 542.98 億元 ÷ 6.7045≈$81 億，約等於 2032 年票據 $31.68 億加 2031 年票據約 $49 億；Bloomberg 報導 2031 年票據定價時為 $45 億，差額應是增額部分，未另外查證。"}, {"tag": "已補充", "html": "中期報告全文較長，本次只讀到前半（到「募集資金用途」一節）；關係人交易的金額取自 PPC Land 對同一份報告的整理，尚未逐項對照原文。"}, {"tag": "仍有分歧", "html": "月之暗面持股比例有三種說法：約 36%（FY2024 取得的優先股）、25–32%、約 15%；公司未確認，本頁並列。"}, {"tag": "仍有分歧", "html": "逐際動力持股：2024/5 入股時 18.78%，工商資料現為 11.58%，本頁採後者並註明前者。"}, {"tag": "仍有分歧", "html": "資本支出計畫：2026/5 管理層稱會遠超 3,800 億元，11 月法說稱 20GW 目標與整體資本支出可能下修；兩者都沒有新數字，節點金額仍用 3,800 億元。"}, {"tag": "未定案", "html": "9 月季 733 億元投資收益的標的公司未揭露，本頁沒有把它歸給任何單一持股。平頭哥的發行規模、月之暗面的上市時程都未定案。"}, {"tag": "未定案", "html": "2025 年 12 月季與 2026 年 3 月季的資本支出未取得，通膨與利率分數用「上半年 × 2」估算。債務的逐年到期表不完整：非流動銀行借款 662 億元與 2021 年發行的票據到期年未取得。回購剩餘授權的最新數字未取得。"}, {"tag": "未定案", "html": "下次財報日 2027/2/17 是 Yahoo Finance 的預估。阿里是外國發行人，在美國申報 6-K 與 20-F，不申報 8-K；人事資料依公司公告與年報，2023/9 之後未查到執行長或董事長異動。"}], "method": "<b>方法與注意事項：<\/b>（1）人民幣金額以 1 美元兌 6.67 元換算（全站統一匯率）；財報自己的換算匯率是 6.7045，所以美元數字與公司公布的略有出入。港元金額採來源所列的美元數。（2）持股節點的金額多為媒體依年報、招股書與工商資料整理，公司沒有逐筆公告；未揭露的不填。（3）螞蟻與被投資公司的雲端採購是半年數字，不列入加總。（4）三年計畫只加總 3,800 億元的承諾下限；上半年實際支出與已簽約承諾屬於同一計畫，不重複計。（5）負債用 9 月底帳面值。（6）投資評價益是帳面數字，不是現金。（7）阿里的會計年度到 3 月底：FY2027 指 2026/4–2027/3。（8）本 Dashboard 為資訊整理，非投資建議。", "ic": {"thesis": "阿里把電商的現金流與對外募資押在 AI 算力上，並靠自研晶片應付出口管制；雲的成長很快，但有約三成來自自己持股的公司，淨利又被持股評價撐高，自由現金流要到 2028 下半年才預期轉正。", "src": ["er2q", "ppc", "call2q"], "opps": [{"t": "雲外部營收年增 64%，連十季加速；AI 產品年化營收逾 $100 億", "src": ["call2q"]}, {"t": "雲的經調整 EBITA 利益率升到 14.5%", "src": ["er2q", "call2q"]}, {"t": "平頭哥分拆上市，取得獨立融資並讓晶片業務單獨定價", "src": ["thead_cls"]}, {"t": "Qwen 12 月進入中國版 Apple Intelligence", "src": ["apple_scmp"]}, {"t": "淨現金 $329 億；長鑫等持股有大額帳面增值", "src": ["call2q", "cxmt_21"]}], "risks": [{"t": "美國海外算力新規可能壓低下一財年雲成長到 30–45%", "src": ["call2q", "bis_kirk"]}, {"t": "雲服務收入約三成來自螞蟻與被投資公司", "src": ["ppc"]}, {"t": "上半年自由現金流 −791 億元，資本支出是營運現金流的三倍", "src": ["ifeng", "ir_h1"]}, {"t": "GAAP 淨利靠未點名的投資評價益，非 GAAP 淨利低於預期", "src": ["er2q", "tmt"]}, {"t": "8 月配售後股價跌約 23%；名列美國 1260H 清單", "src": ["px", "dod_npr"]}], "triggers": [{"t": "2027/2/17：BIS 新規的許可期限，也是預估的下次財報日", "src": ["bis_kirk", "px_yh"]}, {"t": "平頭哥與月之暗面的港股上市進度", "src": ["thead_cls", "moon_sohu"]}, {"t": "真武 V900 在 2027 年第一季是否如期量產", "src": ["call2q"]}, {"t": "資本支出計畫是否正式下修", "src": ["call2q"]}, {"t": "回購授權 2027/3 到期後是否延續", "src": ["f20"]}]}, "macro": {"geo": {"score": 59, "basis": "9 月季國際電商 257.23 億元＋全球批發 142.60 億元，占營收 14.7%（以事業別代替地區別，雲的海外營收未拆分）× 2＝29；美國海外算力新規與中國限購 NVIDIA 直接影響算力供應，管理層稱明年雲成長可能受影響（＋30）。另被列入美國國防部 1260H 清單", "src": ["er2q", "call2q", "bis_kirk", "dod_npr"]}, "fx": {"score": 15, "basis": "以國際電商與全球批發占營收 14.7% 估計境外收入比重；另有美元計價的票據與可轉債", "src": ["er2q"]}, "infl": {"score": 35, "basis": "資本支出以上半年 1,181.55 億元 × 2 估全年，÷ 最近四季營收 1 兆 687 億元＝22.1% × 2＝44（估算）；有息負債 2,672 億元 ÷ 營收＝25.0%；兩項平均 35。多數負債為固定利率", "src": ["ir_h1", "er2q"]}, "ceo": {"score": 25, "basis": "執行長吳泳銘是共同創辦人（＋25）；董事長由蔡崇信擔任，不兼任（＋0）；合夥委員會另有蔣凡、吳澤明等人，蔣凡任電商事業群執行長並出席法說，有公開的第二層主管（＋0）；2023/9 上任，任期未滿 15 年（＋0）", "src": ["gov_ir", "gov_6k", "gov_ith", "call2q"]}}, "fin": {"lc": {"cur": "CNY", "rev": 1068.695, "revRun": 1086.076, "cash": 487.929}, "noteTpl": "最近四季合計（2025/10–2026/9）人民幣 1 兆 687 億元：FY2026 全年 1 兆 236.70 億元，減上半年 4,954.47 億元，加 FY2027 上半年 5,404.72 億元；以 {fx:CNY} 元兌 1 美元換算。阿里的 FY2027 指 2026/4–2027/3", "src": ["er2q", "ir_h1", "fy26", "fy25", "std", "decq"], "period": "2026-09-30", "growth": {"ttm": 5.6, "q": 10, "qLabel": "FY2027 Q2（7–9 月）", "note": "前一年同期四季約 1 兆 119 億元（其中 2025 年 3 月季由年增率回推）；FY2025 已出售的高鑫零售與銀泰拉低了比較基期之後的成長", "est": true}, "cashSrc": ["er2q", "call2q"], "cashNoteTpl": "9 月底「現金及其他流動投資」人民幣 4,879.29 億元（公司口徑；其中現金及約當現金 1,921.43 億元、短期投資 1,680.17 億元），以 {fx:CNY} 元兌 1 美元換算；3 月底為 5,208.24 億元", "cashDate": "2026-09-30", "revRunLabel": "FY2027 Q2 × 4", "burnNote": "上半年營運現金流 386.35 億元、資本支出 1,181.55 億元、自由現金流 −791.42 億元；配售淨額約 797.85 億港元、銀行借款淨增 148.02 億元、股利支出 166.48 億元、回購 $3.83 億。公司預期 2028 下半年自由現金流轉正", "burnSrc": ["ifeng", "ir_h1", "ppc", "call2q"], "rep": {"last": "2026-11-19", "next": "2027-02-17", "conf": false, "src": ["px_yh"]}, "rev": 160.2, "revRun": 162.8, "cash": 73.2, "note": "最近四季合計（2025/10–2026/9）人民幣 1 兆 687 億元：FY2026 全年 1 兆 236.70 億元，減上半年 4,954.47 億元，加 FY2027 上半年 5,404.72 億元；以 6.67 元兌 1 美元換算。阿里的 FY2027 指 2026/4–2027/3", "cashNote": "9 月底「現金及其他流動投資」人民幣 4,879.29 億元（公司口徑；其中現金及約當現金 1,921.43 億元、短期投資 1,680.17 億元），以 6.67 元兌 1 美元換算；3 月底為 5,208.24 億元"}, "mkt": {"cap": 222.0, "date": "2026-12-02", "src": ["px", "px_yh"], "pxTk": "9988.HK", "note": "12/2 收盤 86.70 港元、市值約 1.73 兆港元；Morningstar 列 ADR 市值 $2,220 億。52 週區間 79.50–174.20 港元"}, "debt": {"lc": {"cur": "CNY", "total": 267.209}, "asOf": "2026-09-30", "float": null, "after": null, "afterY": null, "src": ["er2q", "ir_h1", "call2q"], "noteTpl": "9 月底有息負債人民幣 2,672 億元（{fx:CNY} 元兌 1 美元，約 {usd:CNY:267.209}）：銀行借款 895 億元、無擔保優先票據 1,146 億元、可轉債 543 億元、可交換債 88 億元。一年內到期的只有銀行借款 232.50 億元。現金及流動投資 4,879 億元，為淨現金（公司口徑 $329 億）；負債占總資本 17.83%，多數為固定利率。逐年到期表不完整：下方列出已查到到期日的部分，其餘約 {usd:CNY:144.8}（非流動銀行借款、2021 年發行的票據等）到期年未取得", "total": 40.1, "note": "9 月底有息負債人民幣 2,672 億元（6.67 元兌 1 美元，約 $401 億）：銀行借款 895 億元、無擔保優先票據 1,146 億元、可轉債 543 億元、可交換債 88 億元。一年內到期的只有銀行借款 232.50 億元。現金及流動投資 4,879 億元，為淨現金（公司口徑 $329 億）；負債占總資本 17.83%，多數為固定利率。逐年到期表不完整：下方列出已查到到期日的部分，其餘約 $217 億（非流動銀行借款、2021 年發行的票據等）到期年未取得"}, "dues": [{"y": 2027, "lc": {"cur": "CNY", "amt": 23.25}, "kind": "債務到期", "whatTpl": "一年內到期的銀行借款人民幣 232.50 億元（至 2027/9；約 {usd:CNY:23.25}）", "src": ["er2q"], "amt": 3.49, "what": "一年內到期的銀行借款人民幣 232.50 億元（至 2027/9；約 $34.9 億）"}, {"y": 2027, "amt": 2.55, "kind": "債務到期", "what": "3.400% 優先票據 $25.5 億，2027/12/6 到期", "src": ["notes27"]}, {"y": 2027, "lc": {"cur": "CNY", "amt": 62.091}, "kind": "承諾付款", "whatTpl": "已簽約的資本承諾人民幣 620.91 億元（約 {usd:CNY:62.091}）；付款年度未揭露，暫列最近一年", "src": ["ir_h1"], "amt": 9.31, "what": "已簽約的資本承諾人民幣 620.91 億元（約 $93.1 億）；付款年度未揭露，暫列最近一年"}, {"y": 2030, "amt": 1.0, "kind": "債務到期", "what": "4.875% 優先票據 $10 億，2030/5/26 到期", "src": ["notes24"]}, {"y": 2031, "amt": 4.9, "kind": "債務到期", "what": "0.5% 可轉債，2031 年到期；約 $49 億為帳面回推值（定價時 $45 億），轉成股票則不必還本", "src": ["cb24", "er2q"]}, {"y": 2032, "amt": 3.17, "kind": "債務到期", "what": "零息可轉債 $31.68 億，2032/9/15 到期；轉換價 $193.15／ADS", "src": ["cb25", "cb25bw"]}, {"y": 2034, "amt": 0.7, "kind": "債務到期", "what": "4.500% 優先票據 $7 億，2034/11/28 到期", "src": ["notes20f"]}, {"y": 2035, "amt": 1.15, "kind": "債務到期", "what": "5.250% 優先票據 $11.5 億，2035/5/26 到期", "src": ["notes24"]}], "pending": []};
+const M = DATA.meta;
+const S = DATA.sources;
+/* 來源可信度：A 公司公告／監管申報 B 主流財經媒體 C 其他媒體／彙整 D 傳聞／推估（S[key][2] 可手動指定） */
+const GRADE_TXT={A:'A 公司公告／監管申報',B:'B 主流財經媒體',C:'C 其他媒體／彙整',D:'D 傳聞／推估'};
+const autoGrade=(t,u)=>{t=String(t);u=String(u).toLowerCase();
+ if(/洽談|傳出|據傳|傳聞|消息人士|知情人士|reportedly|in talks|rumou?r|weighs|considers|擬參與/i.test(t)) return 'D';
+ if(/sec\.gov|hkexnews|\.gov\b|\.gov\.|newsroom|investor\.|\/\/ir\.|about\.fb\.com|nvidianews|businesswire|prnewswire|globenewswire|mops\.twse|cninfo|szse\.cn|sse\.com|dfcfw\.com\/pdf|intc\.com|media\.stellantis|pr\.tsmc|media-room/.test(u)) return 'A';
+ if(/caifuhao|hao\.cnyes|blog|medium\.com|substack|reddit|stocktwits|etoro|sacra\.com|dev\.to|towardsai|wikipedia|fourweekmba|fool\.com|247wallst|tradingview|uanalyze|stockfeel|statementdog|line\.me/.test(u)) return 'C';
+ if(/reuters|bloomberg|wsj\.com|ft\.com|cnbc|caixinglobal|nikkei|cna\.com\.tw|udn\.com|ctee\.com|technews|economist|theinformation|techcrunch|scmp\.com|aljazeera|fortune\.com|digitimes|trendforce|jiemian|cls\.cn|wallstreetcn|yicai|stheadline|apnews|anuenews|theregister|tomshardware|datacenterdynamics|36kr\.com|chinatimes|ltn\.com|barrons|axios|nytimes|washingtonpost|theverge|wired|businessinsider|insidermonkey|seekingalpha|thenextweb|siliconangle|finance\.yahoo|aol\.com|marketwatch|techrepublic|electrive|engadget|nownews|ifeng|sina\.c|eastmoney|mining\.com|world-nuclear-news|ans\.org|verdict\.co|energytrend|businesstoday|business-standard|livemint|heise\.de|calcalistech|timesofisrael|ynetnews/.test(u)||/Reuters|Bloomberg|路透|彭博|AP（|WSJ/.test(t)) return 'B';
+ if(/新聞稿|Newsroom|官方公告|重大訊息|10-Q|8-K|10-K|20-F|press release|Reports (First|Second|Third|Fourth)/i.test(t)) return 'A';
+ return 'C';};
+const gradeOf=x=>{const s=S[x];return (s[2]&&/^[ABCD]$/.test(s[2]))?s[2]:autoGrade(s[0],s[1])};
+const src = (...k)=>k.map(x=>{if(!S[x])throw new Error('未知來源 key：'+x);return {t:S[x][0],u:S[x][1],g:gradeOf(x)}});
+const gbadge=g=>`<span class="gb g${g}" title="${GRADE_TXT[g]}">${g}</span>`;
+/* 金額口徑 */
+const AMT_TYPES={equity:'股權成本',capex:'自建投資',commitment:'承諾上限',contract:'合約價值',project:'專案總額',inflow:'流入資金',disposal:'處分回收',return:'股東回饋',liability:'會計負債',none:'未揭露'};
+const IN_TYPES=new Set(['inflow','disposal']);
+const TODAY=new Date(); const STALE_DAYS=(M.staleDays||90);
+const daysSince=d=>d?Math.floor((TODAY-new Date(d+'T00:00:00'))/864e5):null;
+/* 風險旗標、我方部位、條款 */
+const RISK_TYPES={reg:'監管',geo:'地緣／出口管制',conc:'客戶集中',acct:'會計',exec:'執行／未定案',fin:'財務／擔保'};
+const POS_TYPES={held:'已持有',same:'同輪參與',coinv:'可共同投資',watch:'關注中'};
+const POS_KEY='ecomap_pos_'+(M.fileSlug||M.entity);
+let POS={}; try{POS=JSON.parse(localStorage.getItem(POS_KEY)||'{}')}catch(e){}
+const savePos=()=>{try{localStorage.setItem(POS_KEY,JSON.stringify(POS))}catch(e){}};
+const posOf=n=>(POS[n.id]&&POS[n.id].p!==undefined)?POS[n.id].p:(n.pos||'');
+const TERM_LBL={sec:'證券類型',price:'價格／轉換價／行使價',maturity:'到期日',lockup:'鎖定期',liqPref:'清算優先權',vote:'表決權',board:'董事席位',antiDilution:'反稀釋',vesting:'歸屬條件'};
+const termsHTML=n=>{const t=n.terms;const ks=Object.keys(TERM_LBL).filter(k=>t[k]!=null&&t[k]!=='');if(!ks.length)return '';
+ const f=v=>v===true?'有':v===false?'無':esc(v);
+ return `<dt>條款${t.auto?'<span class="hint">（依說明文字自動擷取，待確認）</span>':''}</dt><dd><table class="terms">${ks.map(k=>`<tr><td>${TERM_LBL[k]}</td><td>${f(t[k])}</td></tr>`).join('')}</table></dd>`};
+const srcLinks=ks=>' '+(ks||[]).filter(k=>S[k]).map((k,i)=>`<a href="${S[k][1]}" target="_blank" title="${esc(S[k][0])}">[${i+1}]</a>`).join(' ');
+const CATS = DATA.categories;
+const CAT = Object.fromEntries(CATS.map(c=>[c.id,c]));
+const colorOf = c => c==='accent'?M.accent:(CAT[c]?CAT[c].color:c);
+const N = DATA.nodes.map(n=>{const o={tk:'',status:'',flow:'',amtText:'',short:'',...n,src:src(...n.src)};
+ o.amtType=o.amtType||(o.amt==null?'none':'equity'); if(o.per==='year')o.excludeFromSum=true; o.direction=o.direction||(IN_TYPES.has(o.amtType)?'in':'out');
+ o.grade=o.src.map(s=>s.g).sort()[0]||'D';
+ o.rumor=o.unconfirmed===true||o.grade==='D'; o.weak=!o.rumor&&o.grade==='C';
+ o.verified=o.verified===undefined?M.asOf:o.verified; o.age=daysSince(o.verified); o.stale=o.verified===null||o.age>STALE_DAYS;
+ o.risks=(o.risks||[]).filter(r=>RISK_TYPES[r.k]); o.terms=o.terms||{};
+ o.val=(typeof o.val==='number')?o.val:null; o.costB=(o.amt&&!o.costUnknown)?(o.paid!=null&&o.paid>0&&o.amtType==='commitment'?o.paid:o.amt):null; o.moic=(o.val!=null&&o.costB)?(typeof o.realized==='number'?(o.val+o.realized)/o.costB:o.val/(o.costB*(o.soldPct>0&&o.soldPct<100?1-o.soldPct/100:1))):null;
+ o.noGov=(o.terms.board===false||o.terms.vote===false)&&o.terms.board!==true&&o.terms.vote!==true;
+ return o;});
+const NODE = Object.fromEntries(N.map(n=>[n.id,n]));
+const XL = DATA.flows||[];
+const KPI = (DATA.kpis||[]).map(k=>[k.v,k.l,k.src||[]]);
+const EV = (DATA.events||[]).map(e=>[e.d,e.t,e.x||'',e.cat,e.src||[]]);
+const LOOPS = (DATA.loops||[]).map(l=>({...l,nodes:l.nodes.map(([lab,c])=>[lab,colorOf(c)]),src:src(...(l.src||[]))}));
+document.title = `${M.entity} 生態資本投資循環架構｜投資族譜 Dashboard`;
+document.documentElement.style.setProperty('--nv0', M.accent||'#76b900');   // 代表色存在 --nv0；--nv 由樣式決定，淺色背景會自動加深
+document.getElementById('hEnt').textContent = M.entity;
+document.getElementById('hSub').textContent = `資料整理時間：${M.asOf}${M.tz?'（'+M.tz+'）':''}｜${M.subtitle||'涵蓋股權投資、認股權證、擔保、收購、技術授權與融資合作'}｜每個節點均附資訊來源`;
+(function(){
+ /* 近半年重大動態：notice.items（手動）＋ events 中落在 asOf 前 N 個月內者，依日期新到舊 */
+ const N0=DATA.notice||{}, MON=N0.months||6, SHOW=N0.show||6;
+ const asOf=new Date((M.asOf||new Date().toISOString().slice(0,10))+'T00:00:00');
+ const start=new Date(asOf); start.setMonth(start.getMonth()-MON);
+ const pd=d=>{const p=String(d||'').split('-');return p.length<2?null:new Date(+p[0],+p[1]-1,p[2]?+p[2]:1)};
+ const fmt=x=>x.toISOString().slice(0,10);
+ const seen=new Set(), list=[];
+ const add=(e,manual)=>{const dt=pd(e.d); if(!dt||dt<start||dt>new Date(asOf.getTime()+864e5)) return;
+   const k=e.d+'|'+e.t; if(seen.has(k)) return; seen.add(k); list.push({...e,dt,manual});};
+ (N0.items||[]).forEach(e=>add(e,true)); (DATA.events||[]).forEach(e=>add(e,false));
+ list.sort((a,b)=>b.dt-a.dt||(b.d.length-a.d.length));
+ const box=document.getElementById('gov');
+ if(!list.length&&!N0.html){box.style.display='none';return;}
+ document.getElementById('govT').textContent=''+(N0.title||'近半年重大動態');
+ document.getElementById('govR').textContent=`${fmt(start)} ～ ${M.asOf}｜共 ${list.length} 則`;
+ const lead=document.getElementById('govH'); if(N0.html) lead.innerHTML='<b>重點摘要</b>：'+N0.html; else lead.style.display='none';
+ const tagOf=e=>e.tag||(e.cat==='gov'?'公告／財報':(CAT[e.cat]?CAT[e.cat].name:'事件'));
+ const colOf=e=>e.cat==='gov'?'#f87171':(CAT[e.cat]?CAT[e.cat].color:'#94a3b8');
+ const ago=dt=>{const n=Math.round((asOf-dt)/864e5);return n<=0?'本日':n<31?n+' 天前':Math.round(n/30)+' 個月前'};
+ const srcA=ks=>{const c={};return (ks||[]).filter(k=>DATA.sources[k]).map(k=>{const s=DATA.sources[k],nm=String(s[0]).split('｜')[0];c[nm]=(c[nm]||0)+1;return `<a href="${s[1]}" target="_blank" title="${String(s[0]).replace(/"/g,'&quot;')}">↗${nm}${c[nm]>1?' '+c[nm]:''}</a>`}).join('')};
+ const hasX=x=>x&&!/^[—\-–\s]*$/.test(x);
+ let mode='all', expanded=false;
+ const F=document.getElementById('govF');
+ const hasGov=list.some(e=>e.cat==='gov'), hasInv=list.some(e=>e.cat!=='gov');
+ if(hasGov&&hasInv){F.innerHTML='<button data-m="all" class="on">全部</button><button data-m="gov">公告／財報</button><button data-m="inv">投資與合作</button>';
+   F.onclick=ev=>{const b=ev.target.closest('button'); if(!b) return; mode=b.dataset.m; F.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); render();};}
+ const L=document.getElementById('govL'), MB=document.getElementById('govM');
+ function render(){
+  const f=list.filter(e=>mode==='all'||(mode==='gov'?e.cat==='gov':e.cat!=='gov'));
+  const v=expanded?f:f.slice(0,SHOW);
+  L.innerHTML=v.map(e=>`<li><div class="gd">${e.d}<small>${ago(e.dt)}</small></div><div><span class="gtag" style="--c:${colOf(e)}">${tagOf(e)}</span><span class="gt">${e.t}</span>${hasX(e.x)?` <span class="gx">— ${e.x}</span>`:''} <span class="gs">${srcA(e.src)}</span></div></li>`).join('')||'<li><div></div><div class="gx">此分類近半年無紀錄</div></li>';
+  MB.style.display=f.length>SHOW?'':'none'; MB.textContent=expanded?'收合 ▲':`展開全部 ${f.length} 則 ▼`;
+ }
+ MB.onclick=()=>{expanded=!expanded;render();};
+ render();
+})();
+document.getElementById('verifyT').textContent = `資料校驗紀錄（${M.asOf}）`;
+document.getElementById('verifyList').innerHTML = (DATA.verify||[]).map(v=>`<li><b>${v.tag}</b>：${v.html}</li>`).join('') || '<li>無</li>';
+function listify(h){h=h||'';const p=h.split(/（\d+）/);if(p.length<3)return h;let tail='';const last=p[p.length-1],i=last.search(/<br\s*\/?>/i);if(i>=0){tail=last.slice(i).replace(/^(<br\s*\/?>)+/i,'');p[p.length-1]=last.slice(0,i);}
+ return `<div>${p[0].replace(/[：:]\s*(<\/b>)?\s*$/,'$1')}</div><ol style="margin:6px 0 8px;padding-left:1.6em;line-height:1.8">${p.slice(1).map(x=>`<li>${x.trim()}</li>`).join('')}</ol>${tail?`<div>${tail}</div>`:''}`;}
+document.getElementById('method').innerHTML = listify(DATA.method);
+/* 放在網站上（http/https）時才顯示回總網路圖與使用指引的連結；單檔離線開啟時隱藏，避免連到不存在的頁面 */
+if(/^https?:$/.test(location.protocol)) document.getElementById('siteNav').style.display='';
+(function(){const a=document.getElementById('guideLink');if(!a)return;try{if(localStorage.getItem('ecomap_guide_seen'))a.style.cssText='text-decoration:none'}catch(e){}a.addEventListener('click',()=>{try{localStorage.setItem('ecomap_guide_seen','1')}catch(e){}})})();
+/* ============================ 共用 ============================ */
+const $ = s=>document.querySelector(s);
+const tip = $('#tip');
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const srcHTML = arr => '<ol class="srcs">'+arr.map(s=>`<li>${s.g?gbadge(s.g)+' ':''}<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')+'</ol>';
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+// legend & kpis
+$('#legend').innerHTML = CATS.map(c=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c.color};margin-right:4px"></i>${c.name}</span>`).join('');
+$('#kpis').innerHTML = KPI.map(k=>`<div class="kpi"><div class="v mono">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2].map((x,i)=>`<a href="${S[x][1]}" target="_blank" title="${esc(S[x][0])}">[${i+1}]</a>`).join(' ')}</div></div>`).join('');
+// tabs
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+if(b.dataset.v==='v-tree') drawLinks();
+});
+/* ============================ 族譜圖（固定版面） ============================ */
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const activeCats = new Set(CATS.filter(c=>!c.hidden).map(c=>c.id));
+let selected=null;
+const TYPES=[...new Set(N.map(n=>n.type))];
+$('#typeSel').innerHTML += TYPES.map(t=>`<option>${t}</option>`).join('');
+$('#catchips').innerHTML = CATS.map(c=>`<span class="chip ${activeCats.has(c.id)?'':'off'}" data-c="${c.id}"><i style="background:${c.color}"></i>${c.name}</span>`).join(' ');
+document.querySelectorAll('#catchips .chip').forEach(ch=>ch.onclick=()=>{const c=ch.dataset.c;activeCats.has(c)?activeCats.delete(c):activeCats.add(c);ch.classList.toggle('off');drawTree()});
+$('#typeSel').onchange=drawTree; $('#q').oninput=applyHighlight; $('#gradeSel').onchange=drawTree; $('#staleOnly').onchange=drawTree; $('#riskSel').onchange=drawTree; $('#posSel').onchange=drawTree; $('#noGov').onchange=drawTree;
+$('#riskSel').innerHTML+=Object.entries(RISK_TYPES).filter(([k])=>N.some(n=>n.risks.some(r=>r.k===k))).map(([k,v])=>`<option value="${k}">⚑ ${v}（${N.filter(n=>n.risks.some(r=>r.k===k)).length}）</option>`).join('');
+$('#posSel').innerHTML+='<option value="any">任何我方部位</option>'+Object.entries(POS_TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let amtFilter='';
+function drawAmtBar(){const tot={};N.forEach(n=>{if(n.amt==null||n.excludeFromSum||CAT[n.cat].counterparty)return;tot[n.amtType]=(tot[n.amtType]||0)+n.amt;});
+ const cnt={};N.forEach(n=>cnt[n.amtType]=(cnt[n.amtType]||0)+1);
+ const st=N.filter(n=>n.stale).length, rm=N.filter(n=>n.rumor).length;
+ const order=Object.keys(AMT_TYPES).filter(k=>cnt[k]);
+ $('#amtbar').innerHTML='<span class="hint" style="margin-right:2px">金額口徑（只加總同口徑，不含對手方）</span>'+order.map(k=>`<span class="ab${IN_TYPES.has(k)?' in':''}" data-k="${k}">${IN_TYPES.has(k)?'↙':'↗'}${AMT_TYPES[k]}<b>${tot[k]?fmtB(tot[k]):'—'}</b> <small style="color:var(--muted)">${cnt[k]} 筆</small></span>`).join('')+
+ `<span class="lg">可信度（節點最高來源）${['A','B','C','D'].map(g=>gbadge(g)+' '+N.filter(n=>n.grade===g).length).join('　')}　｜　虛線＝傳聞／未定案 ${rm}　｜　<span class="${st?'freshw':''}">🕒 待更新 ${st}</span>（>${STALE_DAYS} 天或未重新查證）</span>`;
+ document.querySelectorAll('#amtbar .ab').forEach(b=>b.onclick=()=>{amtFilter=amtFilter===b.dataset.k?'':b.dataset.k;document.querySelectorAll('#amtbar .ab').forEach(x=>x.classList.toggle('on',x.dataset.k===amtFilter));drawTree();});
+}
+const barW = n => n.amt==null ? 0 : Math.max(4, Math.log10(n.amt*10+1)/Math.log10(301)*100);
+const fmtB = v => v>=1 ? '$'+(v*10).toLocaleString('zh-TW',{maximumFractionDigits:0})+'億' : '$'+(v*10).toFixed(1)+'億';
+drawAmtBar();
+function drawTree(){
+const ft=$('#typeSel').value;
+const fg=$('#gradeSel').value, so=$('#staleOnly').checked, fr=$('#riskSel').value, fp=$('#posSel').value, ng=$('#noGov').checked;
+const pass=n=>(!ft||n.type===ft)&&(!fg||n.grade<=fg)&&(!so||n.stale)&&(!amtFilter||n.amtType===amtFilter)&&(!fr||n.risks.some(r=>r.k===fr))&&(!fp||(fp==='any'?!!posOf(n):posOf(n)===fp))&&(!ng||n.noGov);
+const groups=CATS.filter(c=>activeCats.has(c.id)).map(c=>({c,items:N.filter(n=>n.cat===c.id&&pass(n)).sort((a,b)=>(b.amt??-1)-(a.amt??-1))})).filter(x=>x.items.length);
+const rows=groups.map(({c,items})=>{
+const by={}; items.forEach(n=>{if(n.excludeFromSum||n.amt==null)return; by[n.amtType]=(by[n.amtType]||0)+n.amt;});
+const disclosed=items.filter(n=>n.amt!=null).length;
+const brk=Object.entries(by).map(([k,v])=>`${AMT_TYPES[k]} ${fmtB(v)}`).join('｜')||'金額未揭露';
+const sub = `${brk}（${disclosed}/${items.length} 家揭露）${c.sumNote?'<br>'+esc(c.sumNote):''}`;
+return `<div class="crow" data-cat="${c.id}">
+<div class="ccard" style="--c:${c.color}"><div class="cn">${c.name}</div><div class="cs">${items.length} 個節點<br>${sub}</div></div>
+<div class="leafgrid">${items.map(n=>`<div class="lcard${n.rumor?' rumor':''}${n.stale?' stale':''}${(n.guarantee||n.type.includes('擔保'))?' hasflag':''}" data-id="${n.id}" tabindex="0" role="button" style="--c:${c.color}">
+<span class="badges">${(n.guarantee||n.type.includes('擔保'))?'<span class="flag">擔保</span>':''}${gbadge(n.grade)}</span>
+<div class="ln">${esc(n.name)}<small>${esc(n.tk&&n.tk!=='未上市'?n.tk:'')}</small></div>
+<div class="la">${esc(n.short||'—')}${n.per==='year'?'<span class="moic">年度金額，不計入加總</span>':''}${n.moic!=null?`<span class="moic">現值 ${fmtB(n.val)}・${n.moic.toFixed(2)}x</span>`:(n.val!=null&&n.costUnknown?`<span class="moic">現值 ${fmtB(n.val)}</span>`:'')}</div>
+<div class="lm"><span class="at${n.direction==='in'?' in':''}">${n.direction==='in'?'↙':'↗'}${AMT_TYPES[n.amtType]}</span>${esc(n.type)}・${esc(n.date.slice(0,7))}${n.stale?`<span class="stl">🕒${n.verified===null?'未重新查證':'待更新'}</span>`:''}</div>
+${n.risks.length||posOf(n)?`<div class="rks">${posOf(n)?`<span class="pos">${POS_TYPES[posOf(n)]}</span>`:''}${n.risks.map(r=>`<span class="rk" title="${esc(r.x||'')}">⚑${RISK_TYPES[r.k]}</span>`).join('')}</div>`:''}
+<div class="bar"><i style="width:${barW(n)}%"></i></div></div>`).join('')}</div></div>`}).join('');
+$('#ftree').innerHTML=`<svg class="links"></svg><div class="froot" id="froot"><b>${esc(M.entity)}</b><span>${esc(M.ticker||'')}・${esc(M.centerLabel||'資本中樞')}</span></div><div class="rows">${rows||'<p class="hint">無符合條件的節點</p>'}</div>`;
+$('#froot').onclick=showCenter;
+document.querySelectorAll('.lcard').forEach(card=>{card.onclick=()=>{selected=card.dataset.id;showDetail(NODE[selected]);applyHighlight()};card.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();card.onclick()}}});
+applyHighlight(); drawLinks();
+}
+function drawLinks(){
+const wrap=$('#ftree'); if(!wrap||!wrap.offsetParent) return;
+const svgL=wrap.querySelector('svg.links'); svgL.innerHTML='';
+svgL.setAttribute('width',wrap.scrollWidth); svgL.setAttribute('height',wrap.scrollHeight);
+const W=wrap.getBoundingClientRect(); const R=e=>{const r=e.getBoundingClientRect();return{l:r.left-W.left,r:r.right-W.left,t:r.top-W.top,b:r.bottom-W.top,m:(r.top+r.bottom)/2-W.top}};
+const root=R($('#froot')); const cards=[...wrap.querySelectorAll('.crow')];
+if(!cards.length) return;
+const trunkX=root.r+26;
+const mids=cards.map(r=>R(r.querySelector('.ccard')).m);
+el('path',{d:`M${root.r},${root.m} H${trunkX}`,stroke:M.accent,'stroke-width':2,fill:'none'},svgL);
+el('path',{d:`M${trunkX},${Math.min(...mids,root.m)} V${Math.max(...mids,root.m)}`,stroke:M.accent,'stroke-width':2,fill:'none',opacity:.7},svgL);
+cards.forEach(row=>{
+const c=CAT[row.dataset.cat].color; const cc=R(row.querySelector('.ccard')); const lg=R(row.querySelector('.leafgrid'));
+el('path',{d:`M${trunkX},${cc.m} H${cc.l}`,stroke:c,'stroke-width':2,fill:'none'},svgL);
+el('circle',{cx:trunkX,cy:cc.m,r:3.5,fill:c},svgL);
+const bx=lg.l-16;
+el('path',{d:`M${cc.r},${cc.m} H${bx}`,stroke:c,'stroke-width':1.6,fill:'none',opacity:.8},svgL);
+el('path',{d:`M${bx+8},${lg.t+4} H${bx} V${lg.b-4} H${bx+8}`,stroke:c,'stroke-width':1.6,fill:'none',opacity:.8},svgL);
+});
+}
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawLinks,120)});
+function applyHighlight(){
+const q=$('#q').value.trim().toLowerCase();
+const rel=new Set(); if(selected) XL.forEach(([a,b])=>{if(a===selected)rel.add(b);if(b===selected)rel.add(a)});
+document.querySelectorAll('.lcard').forEach(card=>{
+const n=NODE[card.dataset.id];
+card.classList.toggle('dim', !!q && !(n.name+n.tk+n.type).toLowerCase().includes(q));
+card.classList.toggle('sel', selected===n.id);
+card.classList.toggle('rel', rel.has(n.id));
+});
+}
+function showDetail(n){
+const c=CAT[n.cat];
+const rel=XL.filter(x=>x[0]===n.id||x[1]===n.id).map(x=>`<li>${esc(NODE[x[0]].name)} → ${esc(NODE[x[1]].name)}：${esc(x[2])}</li>`).join('');
+$('#detailBody').innerHTML=`
+<h2>${esc(n.name)}</h2>
+<span class="tag" style="border-color:${c.color};color:${c.color}">${c.name}</span><span class="tag">${esc(n.type)}</span>${n.tk?`<span class="tag mono">${esc(n.tk)}</span>`:''}
+<dl class="kv">
+<dt>投資／交易金額</dt><dd><b style="color:var(--nv)">${esc(n.short||'—')}</b>　${esc(n.amtText)}</dd>
+<dt>金額口徑／方向</dt><dd><span class="at${n.direction==='in'?' in':''}">${n.direction==='in'?'↙ 流入':'↗ 流出'}</span>${AMT_TYPES[n.amtType]}${n.per==='year'?'｜年度金額（每年），不與累計金額加總':''}${n.paid!=null?`｜已付 ${fmtB(n.paid)}${n.amt!=null?`、未付 ${fmtB(Math.max(0,n.amt-n.paid))}`:''}`:''}${n.excludeFromSum?'｜不計入加總':''}</dd>
+<dt>可信度／查證</dt><dd>${gbadge(n.grade)} ${GRADE_TXT[n.grade]}${n.rumor?'｜<span style="color:#fbbf24">僅傳聞、推估或未定案</span>':n.weak?'｜<span style="color:var(--muted)">僅次級來源，建議補官方出處</span>':''}<br>最後查證：<span class="mono">${n.verified||'未重新查證'}</span>${n.age!=null?`（${n.age} 天前）`:''}${n.stale?' <span class="freshw">🕒 待更新</span>':''}</dd>
+<dt>日期（最近關鍵事件）</dt><dd class="mono">${esc(n.date)}</dd>
+${n.val!=null||n.valNote?`<dt>成本 vs 現值</dt><dd>${n.costUnknown?'成本未揭露（金額欄為申報市值）':'成本 '+(n.paid!=null&&n.paid>0&&n.amtType==='commitment'?fmtB(n.paid)+'（已付）':(n.amt!=null?fmtB(n.amt):'—'))} → 現值 <b>${n.val!=null?fmtB(n.val):'—'}</b>${n.moic!=null?`（${n.moic.toFixed(2)}x）`:''}${typeof n.realized==='number'?`｜已回收 ${fmtB(n.realized)}（計入倍數）`:(n.soldPct>0?`｜已減持 ${n.soldPct}%（倍數以剩餘部位的成本計算）`:'')}${n.valDate?`｜估值日 ${esc(n.valDate)}`:''}${n.since?`｜持有自 ${esc(n.since)}`:''}${n.shares&&n.pxTk?`｜<span class="mono">${Number(n.shares).toLocaleString('en-US')} 股 × ${esc(n.pxTk)}</span>（每週自動更新）`:''}${n.valNote?`<br><span class="hint">${esc(n.valNote)}</span>`:''}${n.valSrc&&n.valSrc.length?srcHTML(src(...n.valSrc)):''}</dd>`:''}
+${termsHTML(n)}
+${n.risks.length?`<dt>風險旗標</dt><dd>${n.risks.map(r=>`<div><span class="rk">⚑${RISK_TYPES[r.k]}</span>${esc(r.x||'')}${r.auto?' <span class="hint">（依說明文字自動標記，待確認）</span>':''}</div>`).join('')}</dd>`:''}
+<dt>最新狀態</dt><dd>${esc(n.status)}</dd>
+<dt>資金循環／回流機制</dt><dd>${esc(n.flow)}</dd>
+${rel?`<dt>相關循環連線（已於左側標示「循環關聯」）</dt><dd><ul style="margin:4px 0;padding-left:18px">${rel}</ul></dd>`:''}
+<dt>資訊來源（${n.src.length}）</dt><dd>${srcHTML(n.src)}</dd>
+<dt>我方部位／備註（只存在這台電腦的瀏覽器）</dt><dd><select id="posEdit"><option value="">無</option>${Object.entries(POS_TYPES).map(([k,v])=>`<option value="${k}" ${posOf(n)===k?'selected':''}>${v}</option>`).join('')}</select> <input id="posNote" placeholder="備註" style="width:58%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 7px" value="${esc((POS[n.id]||{}).note||'')}"></dd>
+</dl>`;
+const pe=$('#posEdit'),pn=$('#posNote');
+const sv=()=>{POS[n.id]={p:pe.value,note:pn.value}; if(!pe.value&&!pn.value) delete POS[n.id]; savePos(); drawTree(); selected=n.id; applyHighlight();};
+pe.onchange=sv; pn.onchange=sv;
+}
+function showCenter(){
+selected=null;applyHighlight();
+$('#detailBody').innerHTML=`<h2 style="color:var(--nv)">${esc(M.entity)}（${esc(M.ticker||'')}）${esc(M.centerLabel||'資本中樞')}</h2>
+<p class="hint">版面固定不會隨滑鼠移動。點選任一公司卡片查看金額、日期、循環機制與資訊來源；與其有資金往來的公司會標示「循環關聯」。勾選上方灰色類別可顯示非持股的循環對手方。</p>
+<dl class="kv">${(DATA.center||[]).map(c=>`<dt>${esc(c.title)}</dt><dd>${esc(c.text)}</dd>${c.src&&c.src.length?`<dd>${srcHTML(src(...c.src))}</dd>`:''}`).join('')}</dl>`;
+}
+/* ============================ 資金循環圖 ============================ */
+const fsvg=$('#flow');
+const DEP={high:['高','#f87171'],mid:['中','#fbbf24'],low:['低','#4ade80']};
+const loopQ=l=>(l.back!=null||l.share!=null||l.dep)?`<small>回流 ${l.back!=null?fmtB(l.back):'—'}${l.share!=null?`｜占營收 ${l.share}%`:''}${l.dep&&DEP[l.dep]?`｜依存度 <span style="color:${DEP[l.dep][1]}">●${DEP[l.dep][0]}</span>`:''}</small>`:'<small style="opacity:.6">回流金額未量化</small>';
+$('#looplist').innerHTML=`<div class="hint" style="margin-bottom:10px">選擇一個循環，查看資金如何流出並回到 ${esc(M.entity)}。實線＝循環主路徑，虛線＝內部捷徑（擔保、反向承購等）。</div>`+
+LOOPS.map((l,i)=>`<button data-i="${i}" class="${i?'':'on'}">${l.title}<small>${l.sub}</small>${loopQ(l)}</button>`).join('');
+document.querySelectorAll('#looplist button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#looplist button').forEach(x=>x.classList.toggle('on',x===b));drawLoop(+b.dataset.i)});
+function multiText(parent,x,y,str,attrs,lh=15*FS()){
+const lines=str.split('\n'); const t=el('text',{x,y:y-(lines.length-1)*lh/2,'text-anchor':'middle','dominant-baseline':'middle',...attrs},parent);
+lines.forEach((ln,i)=>{const s=el('tspan',{x,dy:i?lh:0},t);s.textContent=ln});return t;
+}
+let curLoop=0;
+const FS=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1;
+function drawLoop(i){
+curLoop=i; const L=LOOPS[i]; fsvg.innerHTML='';
+const defs=el('defs',{},fsvg);
+const mk=(id,col)=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:col},m)};
+mk('fa',M.accent);mk('fb','#f87171');
+const R=270, n=L.nodes.length, P=L.nodes.map((_,k)=>{const a=-Math.PI/2+k*2*Math.PI/n;return{x:R*Math.cos(a)*1.25,y:R*Math.sin(a),a}});
+el('ellipse',{cx:0,cy:0,rx:R*1.25,ry:R,fill:'none',style:'stroke:var(--line2)','stroke-dasharray':'2 8'},fsvg);
+const NR=74*Math.max(1,FS());
+L.edges.forEach(([a,b,lab,kind],k)=>{
+const p=P[a],q=P[b]; const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
+const sx=p.x+dx/d*NR, sy=p.y+dy/d*NR, ex=q.x-dx/d*(NR+6), ey=q.y-dy/d*(NR+6);
+let path,lx,ly;
+if(kind==='chord'){
+const mx=(sx+ex)/2, my=(sy+ey)/2; const nx=-dy/d, ny=dx/d; const off=-40;
+path=`M${sx},${sy} Q${mx+nx*off},${my+ny*off} ${ex},${ey}`; lx=mx+nx*off*0.6; ly=my+ny*off*0.6;
+} else {
+const mx=(sx+ex)/2, my=(sy+ey)/2; const len=Math.hypot(mx,my)||1; const bow=70;
+const cx=mx+mx/len*bow, cy=my+my/len*bow; path=`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`; lx=mx+mx/len*(bow+38); ly=my+my/len*(bow+30);
+}
+const col=kind==='chord'?'#f87171':M.accent;
+const pe=el('path',{d:path,fill:'none',stroke:col,'stroke-width':kind==='chord'?1.8:2.6,'stroke-dasharray':kind==='chord'?'6 5':'','marker-end':`url(#${kind==='chord'?'fb':'fa'})`,opacity:.9},fsvg);
+const anim=el('circle',{r:4,fill:col},fsvg); const am=el('animateMotion',{dur:(3+k*0.4)+'s',repeatCount:'indefinite',path},anim);
+const bg=el('g',{},fsvg);
+const t=multiText(bg,lx,ly,lab,{style:kind==='chord'?'fill:var(--chord-t)':'fill:var(--edge-t)','font-size':12.5*FS()});
+try{const bb=t.getBBox();bg.insertBefore(el('rect',{x:bb.x-6,y:bb.y-4,width:bb.width+12,height:bb.height+8,rx:6,style:'fill:var(--node)',stroke:col,'stroke-opacity':.4}),t)}catch(e){}
+});
+L.nodes.forEach(([name,col],k)=>{
+const p=P[k]; const g=el('g',{},fsvg);
+el('circle',{cx:p.x,cy:p.y,r:NR,style:'fill:var(--node)',stroke:col,'stroke-width':3},g);
+multiText(g,p.x,p.y,name,{fill:col,'font-size':(name.includes('\n')?11:15)*FS(),'font-weight':700},13.5*FS());
+});
+$('#loopBody').innerHTML=`<h2>${L.title}</h2><p class="hint" style="color:var(--text)">${esc(L.text)}</p><div class="hint" style="margin:6px 0">${loopQ(L)}${L.backNote?`<br>${esc(L.backNote)}`:''}</div>${L.backSrc&&L.backSrc.length?srcHTML(src(...L.backSrc)):''}<dl class="kv"><dt>資訊來源（${L.src.length}）</dt><dd>${srcHTML(L.src)}</dd></dl>
+${DATA.loopNote?`<dl class="kv"><dt>判讀提醒</dt><dd class="hint">${esc(DATA.loopNote.text)}</dd>${DATA.loopNote.src&&DATA.loopNote.src.length?`<dd>${srcHTML(src(...DATA.loopNote.src))}</dd>`:''}</dl>`:''}`;
+}
+/* ============================ 明細表 ============================ */
+const COLS=[['name','公司'],['tk','代號'],['cat','類別'],['type','交易型態'],['amt','金額 (US$億)'],['amtType','口徑'],['grade','可信度'],['verified','最後查證'],['date','日期'],['status','最新狀態'],['flow','循環／回流機制'],['src','資訊來源']];
+let sortK='amt', sortD=-1;
+$('#tcat').innerHTML+=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+function drawTable(){
+const q=$('#tq').value.trim().toLowerCase(), fc=$('#tcat').value, cp=$('#tcp').checked;
+let rows=N.filter(n=>(!fc||n.cat===fc)&&(cp||!CAT[n.cat].counterparty)&&(!q||JSON.stringify(n).toLowerCase().includes(q)));
+rows.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK==='cat'){x=CAT[x].name;y=CAT[y].name}if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortD});
+$('#tbl thead').innerHTML='<tr>'+COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(sortD>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+$('#tbl tbody').innerHTML=rows.map(n=>`<tr>
+<td><b>${esc(n.name)}</b></td><td class="mono">${esc(n.tk)}</td>
+<td><span style="color:${CAT[n.cat].color}">●</span> ${CAT[n.cat].name}</td><td>${esc(n.type)}</td>
+<td class="amt">${n.amt==null?'—':(n.amt*10).toLocaleString('zh-TW',{maximumFractionDigits:1})}<div style="color:var(--muted);font-size:calc(12px*var(--fs));text-align:right">${esc(n.short)}</div></td>
+<td><span class="at${n.direction==='in'?' in':''}">${n.direction==='in'?'↙':'↗'}${AMT_TYPES[n.amtType]}</span></td><td>${gbadge(n.grade)}${n.rumor?' 傳聞':''}</td><td class="mono">${n.verified||'未查證'}${n.stale?' 🕒':''}</td>
+<td class="mono">${esc(n.date)}</td><td>${esc(n.status)}</td><td style="min-width:240px">${esc(n.amtText)}<br><span style="color:var(--muted)">${esc(n.flow)}</span></td>
+<td class="srcmini" style="min-width:150px">${n.src.map((s,i)=>`${gbadge(s.g)} <a href="${s.u}" target="_blank" title="${esc(s.t)}">[${i+1}] ${esc(s.t.split('｜')[0])}</a>`).join('<br>')}</td></tr>`).join('');
+window.tableRows=rows; $('#tcount').textContent=`共 ${rows.length} 筆`;
+document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='src'||k==='flow')return;sortD=sortK===k?-sortD:-1;sortK=k;drawTable()});
+}
+['#tq','#tcat','#tcp'].forEach(s=>$(s).addEventListener('input',drawTable));
+/* ============================ 時間軸 ============================ */
+function drawTL(){
+const col=c=>c==='gov'?'#f87171':(CAT[c]?CAT[c].color:'#94a3b8');
+let html='',yr='';
+EV.slice().sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0).forEach(([d,t,x,c,s])=>{
+const y=d.slice(0,4); if(y!==yr){html+=`<div class="yr">${y}</div>`;yr=y}
+html+=`<div class="ev"><div class="d">${d}</div><div class="dot" style="background:${col(c)}"></div><div><div class="t">${esc(t)}</div><div class="x">${esc(x)}　${s.map((k,i)=>`<a href="${S[k][1]}" target="_blank" title="${esc(S[k][0])}">[來源${s.length>1?i+1:''}]</a>`).join(' ')}</div></div></div>`;
+});
+$('#tl').innerHTML='<p class="hint">紅點＝公司治理／財報／監管事件；其餘顏色對應投資類別。</p>'+html;
+}
+function drawIC(){
+ const ic=DATA.ic||{}, box=$('#ic'), asOf=M.asOf;
+ const li=a=>a.map(x=>`<li>${typeof x==='string'?esc(x):esc(x.t)+(x.d?` <span class="mono hint">${esc(x.d)}</span>`:'')+srcLinks(x.src)}</li>`).join('');
+ const big=N.filter(n=>!CAT[n.cat].counterparty&&n.amt!=null&&!n.excludeFromSum).sort((a,b)=>b.amt-a.amt).slice(0,3)
+   .map(n=>({t:`${n.name}：${n.short}（${AMT_TYPES[n.amtType]}）`,src:[]}));
+ const rk={}; N.forEach(n=>n.risks.forEach(r=>{(rk[r.k]=rk[r.k]||[]).push(n.name)}));
+ const rkTop=Object.entries(rk).sort((a,b)=>b[1].length-a[1].length).slice(0,3).map(([k,v])=>`${RISK_TYPES[k]}：${v.length} 個節點（${v.slice(0,3).join('、')}${v.length>3?'…':''}）`);
+ const fut=[...(DATA.events||[]),...((DATA.notice||{}).items||[])].filter(e=>e.d>asOf).sort((a,b)=>a.d<b.d?-1:1).map(e=>({t:e.t,d:e.d,src:e.src}));
+ const pendN=N.filter(n=>n.unconfirmed).slice(0,4).map(n=>({t:`${n.name}：${n.status||'未定案'}`,src:[]}));
+ const auto='<span class="auto">自動整理，未含判斷</span>';
+ const cols=[
+  ['主要機會',ic.opps?li(ic.opps):'',ic.opps?'':`<b>金額最大的節點${auto}</b><ul>${li(big)}</ul>`],
+  ['主要風險',ic.risks?li(ic.risks):'',ic.risks?'':`<b>風險旗標最多${auto}</b><ul>${rkTop.length?li(rkTop):'<li>尚無風險旗標</li>'}</ul>`],
+  ['觀察觸發事件',ic.triggers?li(ic.triggers):'',ic.triggers?'':`<b>觀察觸發事件${auto}</b><ul>${(fut.length||pendN.length)?li([...fut,...pendN].slice(0,5)):'<li>無已排定事件</li>'}</ul>`]];
+ const pend=(DATA.pending||[]);
+ if(!ic.thesis&&!N.length){box.style.display='none';return;}
+ box.innerHTML=`<div class="ich"><b>投資委員會摘要</b><span class="hint">${ic.thesis?'「判斷」由分析師撰寫，與事實資料分開':'尚未撰寫判斷，以下為自動整理'}</span><span class="xslot" data-x="ic"></span></div>
+ ${ic.thesis?`<p class="thesis"><b>資本策略（判斷）</b>：${esc(ic.thesis)}${srcLinks(ic.src)}</p>`:''}
+ <div class="icg">${cols.map(([t,man,au])=>man?`<div><b>${t}（判斷）</b><ul>${man}</ul></div>`:`<div>${au}</div>`).join('')}
+ ${pend.length?`<div><b>🔔 待人工確認（${pend.length}）</b><ul>${pend.slice(0,6).map(p=>`<li class="pend">${p.d?`<span class="mono">${esc(p.d)}</span> `:''}${esc(p.t)}${p.url?` <a href="${p.url}" target="_blank">↗</a>`:''}</li>`).join('')}</ul></div>`:''}</div>`;
+}
+function drawDiff(){const d=DATA.diff, b=$('#diffbar'); if(!d){b.style.display='none';return;}
+ const A=d.added||[],D=d.removed||[],C=d.changed||[], n=A.length+D.length+C.length;
+ b.innerHTML=`<details><summary>🔄 與上一版（${esc(d.prevAsOf||'?')}）相比：<span class="add">新增 ${A.length}</span>・<span class="del">移除 ${D.length}</span>・<span class="chg">變動 ${C.length}</span>${n?'（點開看明細）':'，沒有變動'}</summary><ul>${A.map(x=>`<li class="add">＋ ${esc(x.name)}${x.short?'　'+esc(x.short):''}</li>`).join('')}${D.map(x=>`<li class="del">－ ${esc(x.name)}${x.short?'　'+esc(x.short):''}</li>`).join('')}${C.map(x=>`<li class="chg">△ ${esc(x.name)}｜${esc(x.field)}：${esc(x.old)} → ${esc(x.new)}</li>`).join('')}</ul></details>`;}
+function initStress(){
+ const used=Object.keys(RISK_TYPES).filter(k=>N.some(n=>n.risks.some(r=>r.k===k)));
+ $('#stCtl').innerHTML=`<b>情境假設</b>
+ <label>被投資部位估值折減 <span class="rv" id="v1">0%</span></label><input type="range" id="s1" min="0" max="90" step="5" value="0">
+ <label>AI／資本支出縮減（承諾、合約與循環回流） <span class="rv" id="v2">0%</span></label><input type="range" id="s2" min="0" max="90" step="5" value="0">
+ <label>外部流入資金取消 <span class="rv" id="v3">0%</span></label><input type="range" id="s3" min="0" max="100" step="10" value="0">
+ <label>下列風險成真（相關節點部位歸零、承諾取消）</label>${used.map(k=>`<label class="tg" style="display:flex;margin:4px 0"><input type="checkbox" class="sr" value="${k}"> ⚑${RISK_TYPES[k]}（${N.filter(n=>n.risks.some(r=>r.k===k)).length}）</label>`).join('')||'<span class="hint">本頁沒有風險旗標</span>'}
+ <p class="hint">部位價值優先用「現值」，沒有現值時用成本；承諾與合約以未付金額計算。不含循環對手方與不計入加總的節點。</p>`;
+ document.querySelectorAll('#stCtl input').forEach(i=>i.oninput=runStress); runStress();}
+function runStress(){
+ const h=+$('#s1').value/100, c=+$('#s2').value/100, f=+$('#s3').value/100;
+ ['1','2','3'].forEach(i=>$('#v'+i).textContent=$('#s'+i).value+'%');
+ const hit=new Set([...document.querySelectorAll('.sr:checked')].map(x=>x.value));
+ const B={hold:0,com:0,inf:0}, Sx={hold:0,com:0,inf:0}, imp=[];
+ N.filter(n=>!CAT[n.cat].counterparty&&!n.excludeFromSum&&n.amt!=null).forEach(n=>{
+  const killed=n.risks.some(r=>hit.has(r.k)); let k=null,b=0,s=0;
+  if(['equity','project'].includes(n.amtType)&&n.direction!=='in'){k='hold';b=n.val??n.amt;s=killed?0:b*(1-h);}
+  else if(['commitment','contract','capex'].includes(n.amtType)){k='com';b=n.paid!=null?Math.max(0,n.amt-n.paid):n.amt;s=killed?0:b*(1-c);}
+  else if(n.amtType==='inflow'){k='inf';b=n.amt;s=killed?0:b*(1-f);}
+  if(!k)return; B[k]+=b; Sx[k]+=s; if(b-s>1e-9) imp.push([n,k,b,s,killed]);});
+ const lb=LOOPS.filter(l=>l.back!=null), L0=lb.reduce((a,l)=>a+l.back,0), L1=L0*(1-c);
+ const LBL={hold:'被投資部位',com:'未付承諾／合約',inf:'外部流入資金'};
+ const row=(t,a,b,note)=>`<tr><td>${t}</td><td class="amt">${fmtB(a)}</td><td class="amt">${fmtB(b)}</td><td class="amt" style="color:${b<a?'#f87171':'inherit'}">${a?((b-a)/a*100).toFixed(0)+'%':'—'}</td><td class="hint">${note}</td></tr>`;
+ imp.sort((a,b)=>(b[2]-b[3])-(a[2]-a[3]));
+ $('#stOut').innerHTML=`<table><thead><tr><th>項目</th><th>基準</th><th>情境</th><th>變動</th><th>說明</th></tr></thead><tbody>
+ ${row('被投資部位價值',B.hold,Sx.hold,'股權成本或現值、專案總額')}
+ ${row('未付承諾與合約',B.com,Sx.com,'對手方縮減或取消的金額')}
+ ${row('外部流入資金',B.inf,Sx.inf,'入股、可轉債、發債等')}
+ ${lb.length?row('循環回流金額',L0,L1,`${lb.length} 條已量化的循環`):'<tr><td>循環回流金額</td><td colspan="4" class="hint">循環尚未量化回流金額</td></tr>'}
+ </tbody></table>
+ <h3 style="margin:16px 0 6px;font-size:calc(14px*var(--fs))">受影響最大的節點</h3>
+ <table><thead><tr><th>節點</th><th>口徑</th><th>基準</th><th>情境</th><th>減少</th></tr></thead><tbody>${imp.slice(0,12).map(([n,k,b,s,kd])=>`<tr><td>${esc(n.name)}${kd?' <span class="rk">風險成真</span>':''}</td><td>${LBL[k]}</td><td class="amt">${fmtB(b)}</td><td class="amt">${fmtB(s)}</td><td class="amt" style="color:#f87171">−${fmtB(b-s)}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">調整左側假設即可看到影響</td></tr>'}</tbody></table>`;
+ window.stressRows=imp.map(([n,k,b,s])=>[n.name,LBL[k],+b.toFixed(3),+s.toFixed(3)]);}
+drawIC(); drawDiff(); initStress();
+drawTree(); showCenter(); if(LOOPS.length) drawLoop(0); else document.querySelector('[data-v="v-flow"]').style.display='none'; drawTable(); drawTL();
+</script>
+<script>
+/* ============================ 外觀設定 ============================ */
+const ROOT=document.documentElement;
+const PREF_KEY='ecomap_prefs_v1';
+let prefs={theme:'',bg:'',fs:1};
+try{prefs={...prefs,...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}}catch(e){}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}}
+function redrawAll(){try{drawLinks()}catch(e){} try{if(LOOPS.length)drawLoop(curLoop)}catch(e){}}
+function applyPrefs(){
+if(prefs.theme) ROOT.dataset.theme=prefs.theme; else delete ROOT.dataset.theme;
+if(prefs.bg) ROOT.style.setProperty('--bg',prefs.bg); else ROOT.style.removeProperty('--bg');
+ROOT.style.setProperty('--fs',prefs.fs);
+$('#themeSel').value=prefs.theme;
+$('#bgPick').value=prefs.bg||getComputedStyle(ROOT).getPropertyValue('--bg').trim().slice(0,7)||'#0a0e13';
+$('#fsVal').textContent=Math.round(prefs.fs*100)+'%';
+savePrefs(); requestAnimationFrame(redrawAll);
+}
+$('#themeSel').onchange=e=>{prefs.theme=e.target.value;prefs.bg='';applyPrefs()};
+$('#bgPick').oninput=e=>{prefs.bg=e.target.value;applyPrefs()};
+$('#fsDown').onclick=()=>{prefs.fs=Math.max(0.8,Math.round((prefs.fs-0.1)*10)/10);applyPrefs()};
+$('#fsUp').onclick=()=>{prefs.fs=Math.min(1.6,Math.round((prefs.fs+0.1)*10)/10);applyPrefs()};
+$('#prefReset').onclick=()=>{prefs={theme:'',bg:'',fs:1};applyPrefs()};
+/* ============================ 輸出工具 ============================ */
+const STAMP=M.asOf; const PFX=(M.fileSlug||M.entity).replace(/[\\/:*?"<>| ]+/g,'_');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+function download(name,data,mime){const b=data instanceof Blob?data:new Blob([data],{type:mime});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('已輸出：'+name)}
+const csvCell=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+const toCSV=rows=>'\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+const mdEsc=v=>String(v??'').replace(/\|/g,'\\|').replace(/\n/g,' ');
+const toMDTable=(head,rows)=>`| ${head.join(' | ')} |\n| ${head.map(()=>'---').join(' | ')} |\n`+rows.map(r=>`| ${r.map(mdEsc).join(' | ')} |`).join('\n');
+const srcMD=arr=>arr.map((x,i)=>`${i+1}. [${x.t}](${x.u})`).join('\n');
+/* 產生真正的 .xlsx（零相依：inline 字串＋不壓縮的 zip），Excel 與 LibreOffice 都能直接開，不會跳匯入選項或亂碼 */
+function makeXLSX(sheets){ // sheets:[{name,head,rows,styleOf?}]；styleOf(row) 回傳 2（淺綠底）或 3（淺橘底）可為整列上色
+const te=new TextEncoder(),x=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const col=i=>{let s='';for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+const cell=(v,r,c,st)=>{const ref=col(c)+(r+1),s=r===0?' s="1"':(st?` s="${st}"`:'');if(typeof v==='number'&&isFinite(v))return `<c r="${ref}"${s}><v>${v}</v></c>`;if(v==null||v==='')return st&&r>0?`<c r="${ref}"${s}/>`:'';return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${x(v)}</t></is></c>`};
+const wid=(sh,i)=>Math.min(60,Math.max(8,...[sh.head,...sh.rows.slice(0,200)].map(r=>{const s=String(r[i]??'');let n=0;for(const ch of s)n+=ch.charCodeAt(0)>255?2:1;return n+2})));
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PK='http://schemas.openxmlformats.org/package/2006';
+const used=new Set(),names=sheets.map((sh,i)=>{let n=String(sh.name||('Sheet'+(i+1))).replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||('Sheet'+(i+1));while(used.has(n))n=n.slice(0,28)+'_'+(i+1);used.add(n);return n});
+const F={'[Content_Types].xml':XH+`<Types xmlns="${PK}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`,
+'_rels/.rels':XH+`<Relationships xmlns="${PK}/relationships"><Relationship Id="rId1" Type="${RL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+'xl/workbook.xml':XH+`<workbook xmlns="${NS}" xmlns:r="${RL}"><sheets>${names.map((n,i)=>`<sheet name="${x(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,
+'xl/_rels/workbook.xml.rels':XH+`<Relationships xmlns="${PK}/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RL}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${RL}/styles" Target="styles.xml"/></Relationships>`,
+'xl/styles.xml':XH+`<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2F0D9"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFCE4D6"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1"/></cellXfs></styleSheet>`};
+sheets.forEach((sh,i)=>{F[`xl/worksheets/sheet${i+1}.xml`]=XH+`<worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0"${i===0?' tabSelected="1"':''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${sh.head.map((_,c)=>`<col min="${c+1}" max="${c+1}" width="${wid(sh,c)}" customWidth="1"/>`).join('')}</cols><sheetData>${[sh.head,...sh.rows].map((r,ri)=>{const st=ri>0&&sh.styleOf?sh.styleOf(r):0;return `<row r="${ri+1}">${r.map((v,ci)=>cell(v,ri,ci,st)).join('')}</row>`}).join('')}</sheetData></worksheet>`});
+const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+const parts=[],cen=[];let off=0;const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];
+for(const [name,str] of Object.entries(F)){const nb=te.encode(name),db=te.encode(str),c=crc(db),meta=[...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)];
+ const lh=new Uint8Array([0x50,0x4b,3,4,...meta]);parts.push(lh,nb,db);
+ cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...meta,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=lh.length+nb.length+db.length}
+const cs=cen.reduce((a,b)=>a+b.length,0),n=Object.keys(F).length;
+return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(n),...u16(n),...u32(cs),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const toXLS=makeXLSX;
+const nodeRow=n=>[n.name,n.tk,CAT[n.cat].name,n.type,n.amt??'',n.short,AMT_TYPES[n.amtType],n.direction==='in'?'流入':'流出',n.val??'',n.moic!=null?n.moic.toFixed(2):'',n.risks.map(r=>RISK_TYPES[r.k]).join('、'),Object.keys(TERM_LBL).filter(k=>n.terms[k]!=null&&n.terms[k]!=='').map(k=>TERM_LBL[k]+'：'+(n.terms[k]===true?'有':n.terms[k]===false?'無':n.terms[k])).join('；'),POS_TYPES[posOf(n)]||'',n.grade,n.verified||'未查證',n.amtText,n.date,n.status,n.flow,n.src.map(x=>`[${x.g}] `+x.t+' '+x.u).join(' ; ')];
+const NODE_HEAD=['公司','代號','類別','交易型態','金額(US$十億)','金額(顯示)','金額口徑','方向','現值(US$十億)','MOIC','風險旗標','條款','我方部位','來源可信度','最後查證','金額說明','日期','最新狀態','循環/回流機制','資訊來源'];
+const nodeMD=n=>`### ${n.name}（${n.tk||'—'}）\n- 類別：${CAT[n.cat].name}\n- 交易型態：${n.type}\n- 金額：${n.short||'—'}｜${n.amtText}\n- 日期：${n.date}\n- 最新狀態：${n.status}\n- 循環／回流：${n.flow}\n- 來源：\n${srcMD(n.src).replace(/^/gm,'  ')}\n`;
+const kpiRows=()=>KPI.map(k=>[k[0],k[1],k[2].map(x=>S[x][0]+' '+S[x][1]).join(' ; ')]);
+const evRows=()=>EV.slice().sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0).map(e=>[e[0],e[1],e[2],e[3]==='gov'?'治理／財報':CAT[e[3]].name,e[4].map(k=>S[k][0]+' '+S[k][1]).join(' ; ')]);
+const EV_HEAD=['日期','事件','說明','類別','來源'];
+const loopMD=L=>`## ${L.title}\n${L.sub}\n\n${L.text}\n\n**資金流向**\n${L.edges.map(([a,b,lab,k])=>`- ${L.nodes[a][0].replace(/\n/g,' ')} → ${L.nodes[b][0].replace(/\n/g,' ')}：${lab.replace(/\n/g,' ')}${k==='chord'?'（內部捷徑）':''}`).join('\n')}\n\n**來源**\n${srcMD(L.src)}\n`;
+const visibleNodes=()=>[...document.querySelectorAll('#ftree .lcard')].map(c=>NODE[c.dataset.id]);
+const blockText=el=>el.innerText.replace(/⬇ 輸出 ▾/g,'').trim();
+/* 列印單一區塊 */
+function printBlock(el){
+document.body.classList.add('printing');el.classList.add('print-target');
+const done=()=>{document.body.classList.remove('printing');el.classList.remove('print-target');window.removeEventListener('afterprint',done)};
+window.addEventListener('afterprint',done);window.print();setTimeout(done,1500);
+}
+/* 區塊轉 PNG（foreignObject；失敗時改輸出 SVG） */
+async function elToPNG(el,name){
+const w=Math.ceil(Math.max(el.scrollWidth,el.getBoundingClientRect().width)), h=Math.ceil(el.scrollHeight);
+const clone=el.cloneNode(true);
+clone.querySelectorAll('.xwrap,.xslot').forEach(x=>x.remove());
+Object.assign(clone.style,{margin:'0',width:w+'px',maxHeight:'none',overflow:'visible'});
+if(getComputedStyle(el).position==='sticky') clone.style.position='static';
+const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/:root/g,':root,.xroot').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const vars=(ROOT.getAttribute('style')||'').replace(/"/g,"'");
+const theme=ROOT.dataset.theme||'';
+const body=new XMLSerializer().serializeToString(clone);
+const svgStr=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="xroot" ${theme?`data-theme="${theme}"`:''} style="${vars};width:${w}px;height:${h}px;background:var(--bg);color:var(--text);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;font-size:calc(14px*var(--fs))"><style>${css}</style>${body}</div></foreignObject></svg>`;
+const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgStr);
+try{
+const img=new Image(); img.src=url; await img.decode();
+const k=2, cv=document.createElement('canvas'); cv.width=w*k; cv.height=h*k;
+const ctx=cv.getContext('2d'); ctx.scale(k,k); ctx.drawImage(img,0,0);
+const blob=await new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')}catch(e){rej(e)}});
+download(name+'.png',blob);
+}catch(e){ download(name+'.svg',svgStr,'image/svg+xml'); toast('此瀏覽器限制 PNG 轉換，已改輸出 SVG（可用瀏覽器開啟）'); }
+}
+/* 循環圖 SVG（將 CSS 變數解析為實際色彩） */
+function flowSVGString(){
+const cs=getComputedStyle(ROOT); const vars=['--bg','--node','--line2','--edge-t','--chord-t','--text'].map(v=>`${v}:${cs.getPropertyValue(v).trim()}`).join(';');
+const c=$('#flow').cloneNode(true); const vb=c.getAttribute('viewBox').split(' ').map(Number);
+c.setAttribute('xmlns','http://www.w3.org/2000/svg'); c.setAttribute('width',vb[2]*1.4); c.setAttribute('height',vb[3]*1.4);
+c.setAttribute('style',vars+";font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif");
+c.querySelectorAll('animateMotion').forEach(a=>a.parentNode.remove());
+const bg=document.createElementNS(NS,'rect'); Object.entries({x:vb[0],y:vb[1],width:vb[2],height:vb[3],style:'fill:var(--bg)'}).forEach(([k,v])=>bg.setAttribute(k,v)); c.insertBefore(bg,c.firstChild);
+const t=document.createElementNS(NS,'text'); Object.entries({x:vb[0]+16,y:vb[1]+28,'font-size':18,'font-weight':700,style:'fill:var(--text)'}).forEach(([k,v])=>t.setAttribute(k,v)); t.textContent=M.entity+' 資金循環｜'+LOOPS[curLoop].title; c.appendChild(t);
+return {str:new XMLSerializer().serializeToString(c),w:vb[2]*1.4,h:vb[3]*1.4};
+}
+async function flowPNG(){
+const {str,w,h}=flowSVGString(); const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str); await img.decode();
+const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const ctx=cv.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0);
+cv.toBlob(b=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.png`,b),'image/png');
+}
+/* 各區塊輸出選單 */
+const LOOP_HEAD=['循環','標題','起點','終點','說明','類型'],loopRows=()=>LOOPS.flatMap(L=>L.edges.map(([a,b,lab,k])=>[L.id,L.title,L.nodes[a][0].replace(/\n/g,' '),L.nodes[b][0].replace(/\n/g,' '),String(lab||'').replace(/\n/g,' '),k==='chord'?'內部捷徑':'主線']));
+const ST_HEAD=['節點','口徑','基準(US$十億)','情境(US$十億)'],stressSet=()=>{const el=document.querySelector('.stress');if(!el)return [];return [...el.querySelectorAll('select,input')].map(x=>{const lb=x.closest('label'),nm=(lb?lb.textContent:(x.previousElementSibling?x.previousElementSibling.textContent:'')||x.id||x.name||'').replace(/\s+/g,' ').trim().slice(0,40);return [nm||x.id||'設定',x.tagName==='SELECT'?(x.selectedOptions[0]?x.selectedOptions[0].textContent:''):(x.type==='checkbox'?(x.checked?'是':'否'):x.value)]})};
+const ST_SUM=()=>{const tb=document.querySelector('.stress table');if(!tb)return {head:[],rows:[]};const c=x=>x.textContent.replace(/\s+/g,' ').trim();return {head:[...tb.querySelectorAll('thead th')].map(c),rows:[...tb.querySelectorAll('tbody tr')].map(r=>[...r.children].map(c))}};
+const X={
+all:[
+['全部資料 JSON',()=>download(`${PFX}_生態資本_全部資料_${STAMP}.json`,JSON.stringify({meta:M,categories:CATS,nodes:N,flows:XL,kpi:KPI.map(k=>({value:k[0],label:k[1],sources:k[2].map(x=>({t:S[x][0],u:S[x][1]}))})),loops:LOOPS,timeline:EV,sources:S},null,2),'application/json')],
+['全部資料 Excel（.xlsx 多表）',()=>download(`${PFX}_生態資本_全部資料_${STAMP}.xlsx`,toXLS([{name:'投資節點',head:NODE_HEAD,rows:N.map(nodeRow)},{name:'資金循環連線',head:['From','To','說明'],rows:XL.map(([a,b,l])=>[NODE[a].name,NODE[b].name,l])},{name:'關鍵指標',head:['數值','說明','來源'],rows:kpiRows()},{name:'時間軸',head:EV_HEAD,rows:evRows()}]),'application/vnd.ms-excel')],
+['完整報告 Markdown',()=>download(`${PFX}_生態資本_報告_${STAMP}.md`,`# ${M.entity} 生態資本投資循環架構（${STAMP}）\n\n## 關鍵指標\n${toMDTable(['數值','說明','來源'],kpiRows())}\n\n## 投資節點\n${CATS.map(c=>`\n### ${c.name}\n`+N.filter(n=>n.cat===c.id).map(nodeMD).join('\n')).join('')}\n\n## 資金循環\n${LOOPS.map(loopMD).join('\n')}\n\n## 時間軸\n${toMDTable(EV_HEAD,evRows())}\n`,'text/markdown')],
+['匯出我方部位 JSON',()=>download(`${PFX}_我方部位_${STAMP}.json`,JSON.stringify(POS,null,2),'application/json')],
+['匯入我方部位 JSON',()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{POS=JSON.parse(await i.files[0].text());savePos();drawTree();toast('已匯入我方部位')}catch(e){toast('匯入失敗：檔案格式不對')}};i.click()}],
+['清除我方部位',()=>{POS={};savePos();drawTree();toast('已清除我方部位')}],
+['列印／存成 PDF（整頁）',()=>window.print()]
+],
+gov:[['Markdown',()=>download(`${PFX}_重要動態_${STAMP}.md`,'## '+($('#govT').textContent||'重要動態')+'\n\n'+blockText($('#gov')),'text/markdown')],['PNG 圖片',()=>elToPNG($('#gov'),`${PFX}_重要動態_${STAMP}`)],['列印／PDF',()=>printBlock($('#gov'))]],
+kpi:[['CSV',()=>download(`${PFX}_關鍵指標_${STAMP}.csv`,toCSV([['數值','說明','來源'],...kpiRows()]),'text/csv')],
+['JSON',()=>download(`${PFX}_關鍵指標_${STAMP}.json`,JSON.stringify(KPI.map(k=>({value:k[0],label:k[1],sources:k[2].map(x=>({t:S[x][0],u:S[x][1]}))})),null,2),'application/json')],
+['Markdown',()=>download(`${PFX}_關鍵指標_${STAMP}.md`,toMDTable(['數值','說明','來源'],kpiRows()),'text/markdown')],
+['PNG 圖片',()=>elToPNG($('#kpis'),`${PFX}_關鍵指標_${STAMP}`)],['列印／PDF',()=>printBlock($('#kpis'))]],
+tree:[['PNG 圖片（族譜圖）',()=>elToPNG($('#ftree'),`${PFX}_投資族譜_${STAMP}`)],
+['CSV（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.csv`,toCSV([NODE_HEAD,...visibleNodes().map(nodeRow)]),'text/csv')],
+['Excel（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.xlsx`,toXLS([{name:'投資族譜',head:NODE_HEAD,rows:visibleNodes().map(nodeRow)}]),'application/vnd.ms-excel')],
+['JSON（目前顯示節點）',()=>download(`${PFX}_投資族譜_${STAMP}.json`,JSON.stringify(visibleNodes(),null,2),'application/json')],
+['Markdown（依類別分層）',()=>{const v=new Set(visibleNodes().map(n=>n.id));download(`${PFX}_投資族譜_${STAMP}.md`,`# ${M.entity} 投資族譜（${STAMP}）\n`+CATS.map(c=>{const it=N.filter(n=>n.cat===c.id&&v.has(n.id));return it.length?`\n## ${c.name}\n`+it.map(nodeMD).join('\n'):''}).join(''),'text/markdown')}],
+['列印／PDF',()=>printBlock($('#ftree'))]],
+detail:[['Markdown',()=>download(`${PFX}_節點_${selected||PFX}_${STAMP}.md`,selected?nodeMD(NODE[selected]):blockText($('#detailBody')),'text/markdown')],
+['JSON',()=>download(`${PFX}_節點_${selected||PFX}_${STAMP}.json`,JSON.stringify(selected?{...NODE[selected],relatedFlows:XL.filter(x=>x.includes(selected))}:{note:blockText($('#detailBody'))},null,2),'application/json')],
+['PNG 圖片',()=>elToPNG($('#detail'),`${PFX}_節點_${selected||PFX}_${STAMP}`)],['列印／PDF',()=>printBlock($('#detail'))]],
+flow:[['SVG 向量圖（本循環）',()=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.svg`,flowSVGString().str,'image/svg+xml')],
+['PNG 圖片（本循環）',()=>flowPNG()],
+['CSV（全部循環的資金流向）',()=>download(`${PFX}_資金循環_${STAMP}.csv`,toCSV([LOOP_HEAD,...loopRows()]),'text/csv')],
+['Excel（全部循環）',()=>download(`${PFX}_資金循環_${STAMP}.xlsx`,toXLS([{name:'資金流向',head:LOOP_HEAD,rows:loopRows()},{name:'循環說明',head:['循環','標題','副標','說明','來源'],rows:LOOPS.map(L=>[L.id,L.title,L.sub||'',L.text||'',(L.src||[]).map(k=>S[k]?S[k][0]+' '+S[k][1]:k).join(' ; ')])}]),'application/vnd.ms-excel')],
+['Markdown（本循環說明）',()=>download(`${PFX}_資金循環_${LOOPS[curLoop].id}_${STAMP}.md`,loopMD(LOOPS[curLoop]),'text/markdown')],
+['Markdown（全部循環）',()=>download(`${PFX}_資金循環_全部_${STAMP}.md`,`# ${M.entity} 資金循環架構（${STAMP}）\n\n`+LOOPS.map(loopMD).join('\n'),'text/markdown')],
+['JSON（全部循環）',()=>download(`${PFX}_資金循環_${STAMP}.json`,JSON.stringify(LOOPS,null,2),'application/json')],
+['列印／PDF',()=>printBlock(document.querySelector('.flowwrap'))]],
+table:[['CSV（目前篩選）',()=>download(`${PFX}_投資明細_${STAMP}.csv`,toCSV([NODE_HEAD,...(window.tableRows||N).map(nodeRow)]),'text/csv')],
+['Excel（.xlsx）',()=>download(`${PFX}_投資明細_${STAMP}.xlsx`,toXLS([{name:M.entity+' 投資明細（'+STAMP+'）',head:NODE_HEAD,rows:(window.tableRows||N).map(nodeRow)}]),'application/vnd.ms-excel')],
+['JSON',()=>download(`${PFX}_投資明細_${STAMP}.json`,JSON.stringify(window.tableRows||N,null,2),'application/json')],
+['Markdown 表格',()=>download(`${PFX}_投資明細_${STAMP}.md`,toMDTable(NODE_HEAD,(window.tableRows||N).map(nodeRow)),'text/markdown')],
+['PNG 圖片',()=>elToPNG($('#tbl'),`${PFX}_投資明細_${STAMP}`)],['列印／PDF',()=>printBlock($('.tablewrap'))]],
+tl:[['CSV',()=>download(`${PFX}_時間軸_${STAMP}.csv`,toCSV([EV_HEAD,...evRows()]),'text/csv')],
+['Excel（.xlsx）',()=>download(`${PFX}_時間軸_${STAMP}.xlsx`,toXLS([{name:'時間軸',head:EV_HEAD,rows:evRows()}]),'application/vnd.ms-excel')],
+['Markdown',()=>download(`${PFX}_時間軸_${STAMP}.md`,toMDTable(EV_HEAD,evRows()),'text/markdown')],
+['JSON',()=>download(`${PFX}_時間軸_${STAMP}.json`,JSON.stringify(evRows().map(r=>Object.fromEntries(EV_HEAD.map((h,i)=>[h,r[i]]))),null,2),'application/json')],
+['PNG 圖片',()=>elToPNG($('#tl'),`${PFX}_時間軸_${STAMP}`)],['列印／PDF',()=>printBlock($('#tl'))]],
+stress:[['CSV',()=>{const s=ST_SUM();download(`${PFX}_曝險試算_${STAMP}.csv`,toCSV([['【情境設定】'],...stressSet(),[],['【試算結果】'],s.head,...s.rows,[],['【受影響節點】'],ST_HEAD,...(window.stressRows||[])]),'text/csv')}],
+['Excel（.xlsx）',()=>download(`${PFX}_曝險試算_${STAMP}.xlsx`,toXLS([{name:'試算結果',head:ST_SUM().head,rows:ST_SUM().rows},{name:'受影響節點',head:ST_HEAD,rows:window.stressRows||[]},{name:'情境設定',head:['項目','內容'],rows:stressSet()}]),'application/vnd.ms-excel')],
+['JSON',()=>download(`${PFX}_曝險試算_${STAMP}.json`,JSON.stringify({entity:M.entity,asOf:M.asOf,settings:Object.fromEntries(stressSet()),summary:(s=>s.rows.map(r=>Object.fromEntries(s.head.map((h,i)=>[h,r[i]]))))(ST_SUM()),rows:(window.stressRows||[]).map(r=>Object.fromEntries(ST_HEAD.map((h,i)=>[h,r[i]])))},null,2),'application/json')],
+['Markdown',()=>download(`${PFX}_曝險試算_${STAMP}.md`,`# ${M.entity} 曝險試算（${STAMP}）\n\n`+stressSet().map(r=>`- ${r[0]}：${r[1]}`).join('\n')+'\n\n## 試算結果\n\n'+toMDTable(ST_SUM().head,ST_SUM().rows)+'\n\n## 受影響節點\n\n'+toMDTable(ST_HEAD,window.stressRows||[])+'\n','text/markdown')],
+['PNG 圖片',()=>elToPNG($('.stress'),`${PFX}_曝險試算_${STAMP}`)],['列印／PDF',()=>printBlock($('.stress'))]],
+ic:[['Markdown',()=>download(`${PFX}_投委會摘要_${STAMP}.md`,'## 投資委員會摘要\n\n'+blockText($('#ic')),'text/markdown')],['PNG 圖片',()=>elToPNG($('#ic'),`${PFX}_投委會摘要_${STAMP}`)],['列印／PDF',()=>printBlock($('#ic'))]],
+verify:[['Markdown',()=>download(`${PFX}_資料校驗紀錄_${STAMP}.md`,'## 資料校驗紀錄\n\n'+[...document.querySelectorAll('#verify li')].map(li=>'- '+li.innerText).join('\n'),'text/markdown')],
+['PNG 圖片',()=>elToPNG($('#verify'),`${PFX}_資料校驗紀錄_${STAMP}`)],['列印／PDF',()=>printBlock($('#verify'))]]
+};
+
+/* 財務快照：把 data.json 的 fin、mkt、dues、paySched、macro 與節點上的資本支出、票息整理成一頁 */
+(function(){
+ const F=DATA.fin||{},M=DATA.mkt||{},MA=DATA.macro||{},box=$('#finBody'); if(!box) return;
+ const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const sl=ks=>(ks||[]).filter(k=>DATA.sources[k]).map(k=>`<a href="${DATA.sources[k][1]}" target="_blank" rel="noopener" title="${e(DATA.sources[k][0])}">↗${e(String(DATA.sources[k][0]).split('｜')[0])}</a>`).join(' ');
+ const B=v=>v==null?'未取得':v>=1000?'$'+(v/1000).toFixed(2)+'兆':fmtB(v);
+ const card=(l,v,n,s)=>`<div class="fcard"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${e(n||'')} ${sl(s)}</div></div>`;
+ const cap=DATA.nodes.filter(n=>n.amtType==='capex'&&n.amt&&(n.per==='year'||n.id==='capex')).sort((a,b)=>b.amt-a.amt)[0];
+ const rows=[], csv=[['項目','數值','說明']];
+ const add=(l,v,n,s)=>{rows.push(card(l,v,n,s));csv.push([l,v,n||''])};
+ add('年營收',B(F.rev),F.rev==null?'沒有公開的營收數字':F.note,F.src);
+ if(F.growth){const g=F.growth,pp=v=>v==null?'未取得':(v>=0?'+':'')+(Math.abs(v)>=100?Math.round(v).toLocaleString():v.toFixed(1))+'%';add('營收年增率','最近四季 '+pp(g.ttm)+'｜'+(g.qLabel||'最新一期')+' '+pp(g.q),(g.est?'含估計；':'')+(g.note||''),F.src)}
+ add('帳上現金',B(F.cash),F.cash==null?'尚未建檔或未揭露':F.cashNote,F.cashSrc);
+ const DB=DATA.debt||{}, dLag=(DB.asOf&&(F.cashDate||F.period))?Math.round((new Date(F.cashDate||F.period)-new Date(DB.asOf))/864e5):null;
+ if(DB.total!=null){add('有息負債',DB.total===0?'零負債':B(DB.total),(DB.asOf?DB.asOf+(dLag>100?`（比現金的基準日舊 ${dLag} 天，可能已變動）`:'')+'；':'')+(DB.note||''),DB.src);
+  if(DB.total>0&&F.cash!=null) add(F.cash>=DB.total?'淨現金':'淨負債',B(Math.abs(F.cash-DB.total)),'帳上現金減有息負債；兩者基準日可能不同，'+(F.cash>=DB.total?'現金大於負債':'負債大於現金'));}
+ add('市值／估值',B(M.cap),M.cap==null?'未上市或尚未建檔':((M.date||'')+(M.note?'；'+M.note:'')+(M.hand?'；'+M.hand:'')),M.src);
+ if(M.cap&&F.rev) add('市值 ÷ 年營收',(M.cap/F.rev).toFixed(1)+' 倍','市值與營收的日期口徑不同，僅供比較');
+ if(cap) add('年度資本支出',B(cap.amt),cap.short+(F.rev?'；約為年營收的 '+Math.round(cap.amt/F.rev*100)+'%':''),(cap.src||[]).map(s=>s.k||s));
+ if(F.burnNote) add('現金消耗','見說明',F.burnNote,F.burnSrc);
+ let h=`<h3>體質一覽</h3><div class="fgrid">${rows.join('')}</div>`;
+ const du=(DATA.dues||[]).slice().sort((a,b)=>a.y-b.y);
+ // 到期表涵蓋率：逐年到期（性質＝債務到期）加「之後到期」占有息負債總額的比例，算法與網路圖「資料新鮮度」表相同
+ const dSum=du.filter(d=>d.kind==='債務到期'&&d.amt).reduce((a,d)=>a+d.amt,0), cov=DB.total>0?Math.round((dSum+(DB.after||0))/DB.total*100):null;
+ const covLine=cov==null?'':`<div class="hint" style="margin-top:6px">到期表涵蓋有息負債的 <b style="color:${cov>=90?'var(--nv)':cov>=50?'#facc15':'#f87171'}">${Math.min(cov,100)}%</b>（逐年 ${B(dSum)}${DB.after?'＋之後到期 '+B(DB.after):''}，總額 ${B(DB.total)}）。${cov>=90?'':'低於 90% 代表表上的到期金額不是全部債務：常見原因是五年後到期的部分沒填、缺新發行的債，或公司沒有公布逐年資料，看到期高峰時是下限。'}</div>`;
+ if(cov!=null) csv.push(['到期表涵蓋有息負債',Math.min(cov,100)+'%','逐年到期加之後到期，占有息負債總額的比例']);
+ h+=`<h3>債務到期與已知付款</h3>`+(du.length?`<table><thead><tr><th>年度</th><th>金額</th><th>性質</th><th>內容</th><th>來源</th></tr></thead><tbody>${du.map(d=>`<tr><td class="mono">${d.y}</td><td class="amt">${d.amt==null?'未取得':B(d.amt)}</td><td>${e(d.kind)}</td><td>${e(d.what)}</td><td class="srcmini">${sl(d.src)}</td></tr>`).join('')}${DB.after?`<tr><td class="mono">${DB.afterY?DB.afterY+' 之後':'之後'}</td><td class="amt">${B(DB.after)}</td><td>債務到期</td><td>${DB.afterY?DB.afterY+' 年之後':'表列年度之後'}到期的本金合計</td><td class="srcmini">${sl(DB.src)}</td></tr>`:''}</tbody></table>${covLine}${F.cash!=null&&du.some(d=>d.amt)?`<div class="hint" style="margin-top:6px">未來三年（至 ${new Date(DATA.meta.asOf).getFullYear()+3} 年）已建檔的到期金額合計 ${B(du.filter(d=>d.amt&&d.y<=new Date(DATA.meta.asOf).getFullYear()+3).reduce((a,d)=>a+d.amt,0))}，帳上現金 ${B(F.cash)}。</div>`:''}`:`<div class="hint">尚未建檔逐年到期表。${DB.total>0?(DB.after?`已知 ${DB.afterY||''} 年之後到期 ${B(DB.after)}。`:'')+`有息負債 ${B(DB.total)}，到期表涵蓋 ${Math.min(cov,100)}%。`:''}</div>`);
+ du.forEach(d=>csv.push(['到期 '+d.y,d.amt==null?'未取得':d.amt,d.what]));
+ if(DB.after) csv.push(['到期 '+(DB.afterY?DB.afterY+' 之後':'之後'),DB.after,'表列年度之後到期的本金合計']);
+ const rt=DATA.nodes.filter(n=>n.rate!=null).sort((a,b)=>b.rate-a.rate);
+ if(rt.length){h+=`<h3>新債票息</h3><table><thead><tr><th>債務</th><th>票息（最高一檔）</th><th>金額</th><th>日期</th><th>來源</th></tr></thead><tbody>${rt.map(n=>`<tr><td>${e(n.name)}</td><td class="amt">${n.rate}%</td><td class="amt">${e(n.short)}</td><td class="mono">${e(n.date)}</td><td class="srcmini">${sl((n.src||[]).map(s=>s.k||s))}</td></tr>`).join('')}</tbody></table>`;rt.forEach(n=>csv.push(['票息 '+n.name,n.rate+'%',n.short]))}
+ const ps=DATA.paySched;
+ if(ps&&ps.y){const ys=Object.keys(ps.y).sort(),mx=Math.max(...ys.map(y=>ps.y[y]),1);h+=`<h3>公司揭露的逐年付款義務</h3><table><tbody>${ys.map(y=>`<tr><td class="mono" style="width:70px">${y}</td><td><span class="bar" style="width:${Math.round(ps.y[y]/mx*240)}px"></span>${B(ps.y[y])}</td></tr>`).join('')}${ps.after?`<tr><td class="mono">之後</td><td>${B(ps.after[0])}</td></tr>`:''}</tbody></table><div class="hint" style="margin-top:6px">${e(ps.note||'')} ${sl(ps.src)}</div>`;ys.forEach(y=>csv.push(['付款義務 '+y,ps.y[y],'']))}
+ const C=F.circEst;
+ if(C){h+=`<h3>來自被投資公司的營收（估計）</h3><div class="fgrid">${card('估計區間',B(C.lo)+' – '+B(C.hi),F.rev?'約占年營收 '+Math.round(C.lo/F.rev*100)+'%–'+Math.round(C.hi/F.rev*100)+'%':'',C.src)}${(C.parts||[]).map(p=>card(e(p.k),B(p.lo)+' – '+B(p.hi),p.basis)).join('')}</div><div class="hint" style="margin-top:6px">${e(C.note||'')}</div>`}
+ const MN={geo:'地緣政治（中國營收與出口管制）',fx:'匯率（本國以外營收占比）',infl:'通膨／利率（資本支出與負債相對營收）',ceo:'接班與關鍵人物'};
+ h+=`<h3>總體與治理面向</h3><table><thead><tr><th>面向</th><th>分數</th><th>依據</th><th>來源</th></tr></thead><tbody>${Object.keys(MN).map(k=>{const m=MA[k]||{},s=m.score,na=String(m.basis||'').startsWith('不適用');csv.push([MN[k],s==null?(na?'不適用':'待補'):s,m.basis||'']);return `<tr><td>${MN[k]}${k==='geo'&&m.cn!=null?`<br><span class="hint">中國營收占比 ${m.cn}%</span>`:''}</td><td>${s==null?`<span class="hint">${na?'不適用':'待補'}</span>`:`<span class="sc ${s>=60?'r':s>=40?'y':'g'}">${s}</span>`}</td><td style="line-height:1.6">${e(m.basis||'尚未建檔')}</td><td class="srcmini">${sl(m.src)}</td></tr>`}).join('')}</tbody></table><div class="hint" style="margin-top:6px">分數 0–100，越高風險越大；60 以上紅、40–59 黃。公式與跨公司排名見網路圖頁的風險總覽。</div>`;
+ box.innerHTML=h; window.finCSV=csv;
+})();
+const FIN_HEAD=['項目','數值','說明'],finRows=()=>(window.finCSV||[]).filter(r=>r[0]!==FIN_HEAD[0]).map(r=>[r[0],r[1]==null?'':r[1],r[2]==null?'':r[2]]);
+X.fin=[['CSV',()=>download(`${PFX}_財務快照_${STAMP}.csv`,toCSV(window.finCSV||[]),'text/csv')],
+['Excel（.xlsx）',()=>download(`${PFX}_財務快照_${STAMP}.xlsx`,toXLS([{name:'財務快照',head:FIN_HEAD,rows:finRows()}]),'application/vnd.ms-excel')],
+['JSON',()=>download(`${PFX}_財務快照_${STAMP}.json`,JSON.stringify({entity:M.entity,asOf:M.asOf,rows:finRows().map(r=>Object.fromEntries(FIN_HEAD.map((h,i)=>[h,r[i]])))},null,2),'application/json')],
+['Markdown',()=>download(`${PFX}_財務快照_${STAMP}.md`,`# ${M.entity} 財務快照（${STAMP}）\n\n`+toMDTable(FIN_HEAD,finRows())+'\n','text/markdown')],['PNG 圖片',()=>elToPNG($('#finBody'),`${PFX}_財務快照_${STAMP}`)],['列印／PDF',()=>printBlock($('#finBody'))]];
+document.querySelectorAll('.xslot').forEach(slot=>{
+const items=X[slot.dataset.x]; if(!items) return;
+const w=document.createElement('span'); w.className='xwrap';
+w.innerHTML=`<button class="xbtn" type="button" title="輸出這個區塊" aria-label="輸出這個區塊">⬇<span class="xl"> 資料輸出 ▾</span></button><div class="xmenu">${items.map((it,i)=>`<button data-i="${i}">${it[0]}</button>`).join('')}</div>`;
+const menu=w.querySelector('.xmenu');
+w.querySelector('.xbtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.xmenu.on').forEach(m=>m!==menu&&m.classList.remove('on'));menu.classList.toggle('on');if(menu.classList.contains('on')){menu.style.left='';menu.style.right='';const r=menu.getBoundingClientRect();if(r.left<4){menu.style.left='0';menu.style.right='auto'}}};
+menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();menu.classList.remove('on');items[+b.dataset.i][1]()});
+slot.appendChild(w);
+});
+document.addEventListener('click',()=>document.querySelectorAll('.xmenu.on').forEach(m=>m.classList.remove('on')));
+if(!LOOPS.length){const f=document.querySelector('[data-x="flow"]');if(f)f.innerHTML='';}
+applyPrefs();
+</script>
+<script id="ico-js">
+(function(){
+ const IC={'top': '<path d="M6 3h12v18l-6-4-6 4z"/>', 'watch': '<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.5v.4"/>', 'hist': '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>', 'net': '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="11" cy="18" r="2.5"/><path d="m8.4 6.6 7.2 1M7 8.3l3 7.4M16.6 10l-4.2 6"/>', 'brief': '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>', 'risk': '<path d="M4 17a8 8 0 0 1 16 0"/><path d="m12 17 4-6"/>', 'cash': '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>', 'wall': '<path d="M3 20h18M5 20V11h4v9M10 20V5h4v15M15 20v-7h4v7"/>', 'scen': '<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19L14 9V3"/><path d="M7.5 15h9"/>', 'mine': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>', 'val': '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>', 'fs': '<path d="m3 10 9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>', 'phy': '<path d="M3 20V10l6 4v-4l6 4V5h6v15z"/>', 'pol': '<path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', 'his': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'fresh': '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4m-7 8 2 2 4-4"/>', 'grow': '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>', 'cal': '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', 'chg': '<path d="M4 6h12M4 12h8M4 18h5"/><path d="m14 20 6-6-2-2-6 6v2z"/>', 'cmp': '<rect x="4" y="4" width="6" height="16" rx="1"/><rect x="14" y="4" width="6" height="16" rx="1"/>', 'chk': '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8.5 11l2 2 3-3.5"/>', 'cyc': '<path d="M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4"/>', 'hub': '<path d="M4 20v-6h5v6M9.5 20V8h5v12M15 20v-9h5v9M3 20h18"/>', 'tree': '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>', 'table': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/>', 'kpi': '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>', 'pin': '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'ic': '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'};
+ const ico=k=>IC[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`:'';
+ const T={'v-tree':'tree','v-flow':'cyc','v-table':'table','v-tl':'his','v-stress':'scen','v-fin':'val'};
+ document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>{const k=T[b.dataset.v];if(k)b.insertAdjacentHTML('afterbegin',ico(k))});
+ const H={'關鍵指標':'kpi','節點明細':'pin','循環說明':'cyc','投資委員會摘要':'ic'};
+ document.querySelectorAll('.shead>span:first-child,.bhead>span:first-child,.ich>b').forEach(e=>{const k=H[e.textContent.trim()];if(k)e.insertAdjacentHTML('afterbegin',ico(k))});
+ // 「近半年重大動態」的標題切換篩選時會重畫，所以每次重畫後補回圖示
+ const gov=document.getElementById('gov'),addGov=()=>{const t=document.getElementById('govT');if(t&&t.textContent.trim()&&!t.querySelector('.ico'))t.insertAdjacentHTML('afterbegin',ico('his'))};
+ if(gov){addGov();new MutationObserver(addGov).observe(gov,{childList:true,subtree:true,characterData:true})}
+})();
+</script>
+<script id="pref-toggle">
+(function(){const b=document.getElementById('prefBtn'),p=document.getElementById('prefPanel');if(!b||!p)return;
+ const set=o=>{p.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('on'))});p.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
+</script>
+<style id="totop-css">
+#toTop{position:fixed;right:14px;top:0;z-index:95;width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(var(--ty,70vh));transition:transform .22s ease-out,opacity .2s,border-color .15s}
+#toTop.show{opacity:.92;pointer-events:auto}
+#toTop:hover,#toTop:focus-visible{opacity:1;border-color:var(--acc,var(--nv,#76b900));outline:none}
+#toTop b{font-size:24px;line-height:1}
+@media (prefers-reduced-motion:reduce){#toTop{transition:opacity .2s}}
+@media print{#toTop{display:none}}
+</style>
+<button id="toTop" type="button" aria-label="回到頁首" title="回到頁首"><b>↑</b>頁首</button>
+<script id="totop-js">
+(function(){
+ const b=document.getElementById('toTop'),H=64,PAD=12;let y=null;
+ const clamp=v=>Math.max(PAD,Math.min(innerHeight-H-PAD,v));
+ const place=()=>b.style.setProperty('--ty',clamp(y==null?innerHeight-H-28:y)+'px');
+ const vis=()=>b.classList.toggle('show',scrollY>300);
+ addEventListener('mousemove',e=>{
+  if(e.clientX>innerWidth-110)return;   // 滑鼠靠近按鈕時停止移動，避免按鈕在指標下亂跑
+  y=e.clientY-H/2;place();
+ },{passive:true});
+ addEventListener('resize',place);addEventListener('scroll',vis,{passive:true});
+ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ place();vis();
+})();
+</script>
+</body>
+</html>

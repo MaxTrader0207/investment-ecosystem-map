@@ -1,0 +1,2135 @@
+{
+ "meta": {
+  "entity": "Alibaba 阿里巴巴",
+  "ticker": "BABA／9988.HK",
+  "asOf": "2026-12-04",
+  "tz": "台北",
+  "accent": "#ff6a00",
+  "centerLabel": "AI＋雲與電商",
+  "fileSlug": "Alibaba",
+  "sec": false,
+  "subtitle": "涵蓋 AI 新創與晶片持股、螞蟻集團往來、算力資本支出、港股配售與可轉債、平頭哥分拆、出口管制"
+ },
+ "notice": {
+  "title": "近期重大動態",
+  "months": 6,
+  "show": 6,
+  "html": "11/19 公布 9 月季：營收 2,715 億元（年增 10%）、AI 雲與算力服務年增 53%，資本支出 505 億元、自由現金流 −345 億元；執行長表示 20GW 長期目標與整體資本支出可能下修，但會加碼國產晶片。11/16 美國 BIS 發布海外算力新規；11/10 公告分拆平頭哥赴港上市；8/26 完成 800 億港元配售，12/2 股價 86.70 港元，比配售價低約 23%（<a href=\"https://www.sec.gov/Archives/edgar/data/0001577552/000110465926130115/tm2630263d1_ex99-1.htm\" target=\"_blank\">財報</a>）。"
+ },
+ "sources": {
+  "er2q": [
+   "SEC 6-K｜Alibaba 2026 年 9 月季財報：營收 2,715.19 億元、資本支出 504.77 億元、利息及投資收益淨額 733.05 億元（2026-11-19）",
+   "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926130115/tm2630263d1_ex99-1.htm",
+   "A"
+  ],
+  "call2q": [
+   "Alibaba｜2026 年 9 月季法說逐字稿：淨現金 $329 億、20GW 目標可能下修、FY2028 雲成長目標 30–45%（2026-11-19）",
+   "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+   "A"
+  ],
+  "ir_h1": [
+   "SEC 6-K｜Alibaba 中期報告（截至 2026/9/30 六個月）：資本承諾 620.91 億元、螞蟻持股 33%、回購 $3.83 億（2026-12-01）",
+   "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926133074/tm2630976d1_ex99-1.pdf",
+   "A"
+  ],
+  "ppc": [
+   "PPC Land｜中期報告的關係人交易：螞蟻付雲端費 163.10 億元、其他被投資公司 89.82 億元；配售資金已用 678 億港元（2026-12-01）",
+   "https://ppc.land/ant-group-nearly-doubles-its-alibaba-cloud-bill-to-rmb16-3bn/",
+   "C"
+  ],
+  "er1q": [
+   "SEC 6-K｜Alibaba 2026 年 6 月季財報：雲外部營收年增 45%（2026-08-20）",
+   "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+   "A"
+  ],
+  "capq1": [
+   "東方財富（科創板日報）｜阿里 6 月季資本支出 676.78 億元、年增 75%（2026-08-20）",
+   "https://finance.eastmoney.com/a/202608203847876058.html",
+   "B"
+  ],
+  "ifeng": [
+   "鳳凰網（IT之家）｜阿里 FY2027 上半年：營運現金流 386.35 億元、自由現金流 −791.42 億元（2026-11-19）",
+   "https://tech.ifeng.com/c/8yBUjk0ITd8",
+   "B"
+  ],
+  "tmt": [
+   "鈦媒體｜阿里 FY2027 Q2：非 GAAP 淨利 199.09 億元，低於預期的 266.1 億元（2026-11-19）",
+   "https://www.tmtpost.com/8212798.html",
+   "B"
+  ],
+  "yicai": [
+   "第一財經｜阿里最新財報：自由現金流流出 344.72 億元，主因雲基礎設施支出（2026-11-19）",
+   "https://www.yicai.com/news/103446997.html",
+   "B"
+  ],
+  "fy26": [
+   "新聞稿（National Law Review 轉載）｜Alibaba FY2026 全年財報：營收 1 兆 236.70 億元、3 月底現金及流動投資 5,208.24 億元（2026-05-13）",
+   "https://natlawreview.com/press-releases/alibaba-group-announces-march-quarter-2026-and-fiscal-year-2026-results",
+   "A"
+  ],
+  "hk01": [
+   "香港01｜阿里 FY2026：年度股利每 ADS $1.05、總額約 $25 億；成立 ATH 事業群（2026-05-13）",
+   "https://global.hk01.com/财经快讯/60349140/阿里上季经调整纯利8600万人币远逊预期-几近跌100-收入增3",
+   "B"
+  ],
+  "cls513": [
+   "財聯社｜阿里業績會：AI 基建投入會遠遠超過 3,800 億（2026-05-13）",
+   "https://www.cls.cn/detail/2370588",
+   "B"
+  ],
+  "f20": [
+   "SEC 20-F｜Alibaba FY2026 年報：回購授權 2024/2 增加 $250 億、有效至 2027/3；FY2026 回購 $10 億（2026-05-20）",
+   "https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm",
+   "A"
+  ],
+  "bb25q": [
+   "Alibaba｜Share Repurchase Update：2025/9 底剩餘授權 $191 億（2025-10-02）",
+   "https://home.alibabagroup.com/en-US/document-1910550772471300096",
+   "A"
+  ],
+  "place": [
+   "SEC 6-K｜Alibaba 完成 800 億港元配售：7.1 億股、每股 112.70 港元（2026-08-26）",
+   "https://www.sec.gov/Archives/edgar/data/0001577552/000119312526365894/baba-ex99_1.htm",
+   "A"
+  ],
+  "placehk": [
+   "HKEXnews｜Alibaba 配售定價公告：淨額約 797 億港元（2026-08-24）",
+   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400003.pdf",
+   "A"
+  ],
+  "rthk": [
+   "RTHK｜阿里宣布配售後開盤跌 8% 至 113 港元，前一交易日收 123 港元（2026-08-24）",
+   "https://news.rthk.hk/rthk/en/component/k2/1867253-20260824.htm",
+   "B"
+  ],
+  "cdhk": [
+   "China Daily HK｜阿里 800 億港元配售為 2019 年港股上市後首次發新股（2026-08-25）",
+   "https://www.chinadailyhk.com/hk/article/638453",
+   "B"
+  ],
+  "cb25": [
+   "Alibaba 新聞稿｜完成約 $32 億零息可轉換優先票據發行，2032 年到期（2025-09-17）",
+   "https://home.alibabagroup.com/document-1904804083030556672",
+   "A"
+  ],
+  "cb25bw": [
+   "Business Wire｜Alibaba 可轉債：初始轉換價 $193.15／ADS，capped call 上限 $235.46（2025-09-16）",
+   "https://www.businesswire.com/news/home/20250916644367/en",
+   "A"
+  ],
+  "cb24": [
+   "Bloomberg｜Alibaba 發行 $45 億可轉債，2031 年到期、票面 0.5%（2024-05-23）",
+   "https://www.bloomberg.com/news/articles/2024-05-23/alibaba-is-said-to-price-4-5-billion-convertible-bond-sale",
+   "B"
+  ],
+  "eb": [
+   "Linklaters｜Alibaba $32 億可轉債案，並提及先前的 $15.3 億零息可交換債（2025-09-17）",
+   "https://www.linklaters.com/en/about-us/news-and-deals/deals/2025/september/linklaters-advises-on-alibabas-approximately-us3-2bn-zero-coupon-convertible-bond-issuance",
+   "B"
+  ],
+  "notes27": [
+   "SEC 424B2｜Alibaba 2017 年優先票據：3.400% 票據 $25.5 億，2027/12/6 到期",
+   "https://www.sec.gov/Archives/edgar/data/1577552/000104746917007364/a2233928z424b2.htm",
+   "A"
+  ],
+  "notes24": [
+   "SGX｜Alibaba 發行備忘錄：2030/5/26 到期 $10 億、2035/5/26 到期 $11.5 億、2054/11/26 到期 $5 億（2024-11-19）",
+   "https://links.sgx.com/FileOpen/Alibaba%20Group%20Holding%20Limited%20%20-%20Offering%20Memorandum%20dated%2019%20November%202024.ashx?App=Prospectus&FileID=64434",
+   "A"
+  ],
+  "notes20f": [
+   "StreetInsider（20-F 轉載）｜Alibaba 票據：2034/11/28 到期 $7 億、2037 到期 $10 億、2047 到期 $17.5 億；2.125% 票據 2031/2/9 到期",
+   "https://www.streetinsider.com/SEC+Filings/Form+20-F+Alibaba+Group+Holding+For:+Mar+31/18723719.html",
+   "C"
+  ],
+  "plan380": [
+   "Alibaba 新聞稿｜未來三年至少投入 3,800 億元於雲與 AI 基礎設施（2025-02-24）",
+   "https://home.alibabagroup.com/document-1830678592242057216",
+   "A"
+  ],
+  "plan_bbg": [
+   "Bloomberg｜吳泳銘：將在 3,800 億元計畫之上追加 AI 投資（2025-09-24）",
+   "https://www.bloomberg.com/news/articles/2025-09-24/alibaba-to-raise-spending-on-ai-above-50-billion-plan",
+   "B"
+  ],
+  "plan_reu": [
+   "Reuters（Yahoo 轉載）｜阿里稱 AI 支出將超過 3,800 億元目標，未給新數字（2026-05-13）",
+   "https://finance.yahoo.com/news/alibaba-quarterly-revenue-rises-3-093424525.html",
+   "B"
+  ],
+  "zacks": [
+   "Zacks｜阿里截至 2026/6 累計 AI 與雲資本支出約 1,900 億元；目標 2032 年資料中心容量逾 20GW",
+   "https://www.zacks.com/stock/news/3005397/is-alibabas-ai-capex-push-a-catalyst-or-a-risk-for-the-stock",
+   "C"
+  ],
+  "thead_cls": [
+   "財聯社｜阿里擬分拆平頭哥赴港上市，9/11 已保密遞表（2026-11-10）",
+   "https://m.cls.cn/detail/2530651",
+   "B"
+  ],
+  "thead_tn": [
+   "TechNews｜港交所確認阿里可分拆平頭哥；IFR 稱擬募資至少 $20–30 億（2026-11-11）",
+   "https://finance.technews.tw/2026/11/11/alibaba-t-head-hong-kong-ipo-hkex-approval/",
+   "B"
+  ],
+  "thead_ms": [
+   "TechNews（MoneyDJ）｜大摩：平頭哥目標到 2032 年貢獻 20GW 容量中 40–50% 的算力（2026-11-11）",
+   "https://finance.technews.tw/2026/11/11/t-head-spin-off-ipo-could-unlock-alibaba-valuation-potential/",
+   "B"
+  ],
+  "thead_ss": [
+   "證券之星（時代財經）｜平頭哥真武晶片截至 2026/4 累計出貨 56 萬片、服務逾 650 家客戶（2026-11-10）",
+   "https://wap.stockstar.com/detail/IG2026111000046175",
+   "C"
+  ],
+  "thead_udn": [
+   "經濟日報｜真武 M890 超節點上線阿里雲，Kimi K3、千問 3.8 Max 借助該實例提供推理（2026-11）",
+   "https://money.udn.com/money/story/5604/9870273",
+   "B"
+  ],
+  "thead_jan": [
+   "聯合新聞網｜阿里決定支持平頭哥獨立上市，先重組為部分員工持股（2026-01-22）",
+   "https://udn.com/news/story/7333/9282666",
+   "B"
+  ],
+  "cac": [
+   "TechCrunch｜中國網信辦要求阿里、字節等停止測試與訂購 NVIDIA RTX Pro 6000D（2025-09-17）",
+   "https://techcrunch.com/2025/09/17/china-tells-its-tech-companies-they-cant-buy-ai-chips-from-nvidia/",
+   "B"
+  ],
+  "bis_kirk": [
+   "Kirkland & Ellis｜BIS 暫行最終規則：海外資料中心向中國總部企業提供算力須在 2027/2/17 前取得許可（2026-11）",
+   "https://www.kirkland.com/publications/kirkland-alert/2026/11/bis-closes-the-remote-access-gap",
+   "B"
+  ],
+  "bis_lw": [
+   "Latham & Watkins｜美國商務部限制遠端使用先進 AI 晶片的規則（2026-11-19）",
+   "https://www.lw.com/en/insights/us-commerce-department-adopts-rule-restricting-remote-access-to-advanced-ai-chips",
+   "B"
+  ],
+  "inv_note": [
+   "Investing.com 香港｜阿里季報分析：真武 V900 性能為 M890 的 3 倍，計畫 2027 Q1 商業化（2026-11-20）",
+   "https://hk.investing.com/analysis/article-121957",
+   "C"
+  ],
+  "dod_npr": [
+   "NPR（AP）｜五角大廈把阿里、比亞迪、百度列入中國軍事企業清單，名單增至 188 家（2026-06-09）",
+   "https://www.npr.org/2026/06/09/g-s1-126961/pentagon-labels-alibaba-and-byd-as-aiding-chinese-military",
+   "B"
+  ],
+  "dod_inq": [
+   "Philadelphia Inquirer（AP）｜阿里聲明：不是中國軍事企業，也不屬於軍民融合戰略（2026-06-09）",
+   "https://www.inquirer.com/news/nation-world/pentagon-alibaba-byd-chinese-military-20260609.html",
+   "B"
+  ],
+  "apple_scmp": [
+   "SCMP｜Apple Intelligence 12 月在中國上線，整合阿里 Qwen（2026-10-31）",
+   "https://scmp.com/tech/big-tech/article/3372831/apple-intelligence-roll-out-iphones-china-december-alibaba-backing",
+   "B"
+  ],
+  "apple_cw": [
+   "Computerworld｜工信部 2026/10 核准 iPhone 使用阿里 AI 模型；隨 iOS 27.3 推出（2026-11）",
+   "https://www.computerworld.com/?p=4243306",
+   "B"
+  ],
+  "ant_bbg": [
+   "Bloomberg｜螞蟻集團獲利成長 27%，主因公允價值收益（2026-11-19）",
+   "https://news.bgov.com/capital-markets/jack-ma-backed-ants-profit-rose-27-after-fair-value-gains",
+   "B"
+  ],
+  "moon_sohu": [
+   "搜狐（獨角獸早知道）｜WSJ：月之暗面接近完成架構重組，擬 2027 年赴港上市、募資或達 $50 億（2026-11-16）",
+   "https://www.sohu.com/a/1102238186_100157908",
+   "C"
+  ],
+  "moon_inv": [
+   "Investing.com（智通財經）｜傳月之暗面保密遞表港交所；估值由 $43 億升到投前 $500 億洽談中（2026-09-03）",
+   "https://cn.investing.com/news/stock-market-news/article-3549649",
+   "C"
+  ],
+  "ai_sohu": [
+   "搜狐｜誰是中國最賺錢的 AI 投資人：阿里 FY2024 以約 $8 億取得月之暗面約 36% 優先股；MiniMax 上市後持股約 12.52%（2026-05-28）",
+   "https://www.sohu.com/a/1028938663_122074763",
+   "C"
+  ],
+  "zhihu": [
+   "知乎專欄｜AI 五虎 2026 年中數據：阿里持有月之暗面 25–32%（經稀釋）",
+   "https://zhuanlan.zhihu.com/p/2040503903507173383",
+   "C"
+  ],
+  "cfh": [
+   "東方財富財富號｜Kimi 參股公司梳理：稱阿里持股約 15%、以現金加算力抵扣出資（2026-07-18）",
+   "https://caifuhao.eastmoney.com/news/20260718085415379584600",
+   "C"
+  ],
+  "ai_sina514": [
+   "新浪財經（虎嗅）｜阿里終於看到回頭錢：MiniMax、智譜上市帶來投資收益，也是阿里雲客戶（2026-05-14）",
+   "https://finance.sina.com.cn/wm/2026-05-14/doc-inhxvihr6995019.shtml",
+   "B"
+  ],
+  "ai_china": [
+   "中華網｜MiniMax 2025 前三季向阿里雲採購算力約 $5,840 萬；阿里系持有智譜約 6%（2026-05-14）",
+   "https://news.china.com/socialgd/10000169/20260514/49494252.html",
+   "C"
+  ],
+  "xq": [
+   "雪球｜阿里對智譜、MiniMax 持股整理：智譜直接約 2.05%；MiniMax 投票權約 3.64%（2026-04）",
+   "https://www.xueqiu.com/9216592857/385040341",
+   "C"
+  ],
+  "ai_zt": [
+   "新浪財經（智通財經）｜阿里 AI 投資全紀錄：三年約 360 億元、浮盈約 2,100 億元；MiniMax 累計 29 億元；逐際動力 11.58%（2026-07-10）",
+   "https://finance.sina.cn/hkstock/gsxw/2026-07-10/detail-inihhkum8375223.d.html?vt=4",
+   "B"
+  ],
+  "cxmt_cs": [
+   "21 經濟網（中國證券報）｜長鑫科技招股書：阿里雲計算持股 3.85%、阿里網絡 1.12%，累計投入約 76 億元（2026-07-10）",
+   "https://www.21jingji.com/article/20260710/herald/632b45ee2fdecbe4928fe1e4b3199b76.html",
+   "B"
+  ],
+  "cxmt_21": [
+   "21 財經｜長鑫 7/27 登陸科創板，阿里持股對應近 1,700 億元；另投資瀾起、翱捷、曦智、瀚博等（2026-07-27）",
+   "https://m.21jingji.com/article/20260727/herald/6fb3193b77083f8142ad60ab36aff730.html",
+   "B"
+  ],
+  "cxmt_sina": [
+   "新浪新聞｜阿里 2021/12 首次入股長鑫約 1%，2025/6 追加約 61 億元（2026-07）",
+   "https://k.sina.com.cn/article_7879848900_1d5acf3c40680399yc.html?from=finance",
+   "B"
+  ],
+  "cnyes_hao": [
+   "鉅亨號｜76 億押注長鑫：阿里以 $5,500 萬參與瀾起港股基石；2024/5 入股逐際動力 18.78%；阿里雲領投自變量近 10 億元 A+ 輪（2026-07）",
+   "https://hao.cnyes.com/post/259676",
+   "C"
+  ],
+  "uni_qq": [
+   "騰訊新聞｜宇樹戰配與網路巨頭持股（2026-08-12）",
+   "https://news.qq.com/rain/a/20260812A0CFSS00",
+   "B"
+  ],
+  "uni_sina": [
+   "新浪財經｜宇樹股東持股解析",
+   "https://cj.sina.com.cn/articles/view/5993531560/1653e08a802001nf8a",
+   "B"
+  ],
+  "sunart": [
+   "SCMP（Yahoo 轉載）｜阿里以 131 億港元出售高鑫零售全部持股給德弘資本，預計認列約 130 億元虧損（2025-01-01）",
+   "https://finance.yahoo.com/news/alibaba-sells-hypermarket-operator-sun-093000294.html",
+   "B"
+  ],
+  "intime": [
+   "China Daily｜阿里 12 月宣布以 74 億元出售銀泰百貨給雅戈爾等（2025-01-01）",
+   "https://www.chinadaily.com.cn/a/202501/01/WS6775402da310f1265a1d86d1.html",
+   "B"
+  ],
+  "fy26hk": [
+   "HKEXnews｜Alibaba FY2026 年度業績公告：處分 Trendyol 本地生活業務等投資的淨收益（2026-05-13）",
+   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300653.pdf",
+   "A"
+  ],
+  "gov_ir": [
+   "Alibaba｜領導團隊：吳泳銘為共同創辦人，2023/9 起任執行長兼董事",
+   "https://home.alibabagroup.com/about-alibaba-leadership-1637927598568767488",
+   "A"
+  ],
+  "gov_6k": [
+   "SEC 6-K｜Alibaba 董事長與執行長接班安排：蔡崇信任董事長、吳泳銘任執行長，2023/9/10 生效（2023-06-20）",
+   "https://www.sec.gov/Archives/edgar/data/1577552/000110465923072478/tm2319146d1_ex99-1.htm",
+   "A"
+  ],
+  "gov_nbd": [
+   "每日經濟新聞｜阿里合夥人調整：邵曉鋒退出，徐宏、周靖人加入；吳泳銘直管 Token Foundry 事業部（2026-06-20）",
+   "https://www.nbd.com.cn/articles/2026-06-20/4431977.html",
+   "B"
+  ],
+  "gov_ith": [
+   "IT之家｜阿里合夥委員會成員：馬雲、蔡崇信、吳泳銘、蔣凡、吳澤明（2026-06-21）",
+   "https://www.ithome.com/0/966/730.htm",
+   "C"
+  ],
+  "lin": [
+   "Reuters（VnExpress 轉載）｜Qwen 負責人林俊暘離職，阿里成立基礎模型專案組（2026-03-07）",
+   "https://e.vnexpress.net/news/tech/enterprises/alibaba-forms-task-force-to-boost-ai-development-after-qwen-chief-s-exit-5047385.html",
+   "B"
+  ],
+  "px": [
+   "Morningstar｜9988.HK 12/2 收 86.70 港元、市值 1.73 兆港元、股數 199.0 億；ADR 市值 $2,220 億",
+   "https://www.morningstar.com/stocks/xhkg/09988/quote",
+   "B"
+  ],
+  "px_yh": [
+   "Yahoo Finance｜9988.HK 報價頁：52 週區間 79.50–174.20 港元；下次財報日 2027-02-17（預估）",
+   "https://finance.yahoo.com/quote/9988.HK/",
+   "C"
+  ],
+  "fy25": [
+   "新浪財經（上觀新聞）｜阿里 FY2025 營收 9,963.47 億元（2025-06-27）",
+   "https://finance.sina.cn/2025-06-27/detail-infcnfmq6347773.d.html",
+   "B"
+  ],
+  "decq": [
+   "聯合新聞網｜阿里 2025 年 12 月季營收 2,848.4 億元、年增 2%（2026-03-19）",
+   "https://udn.com/news/story/7333/9390961",
+   "B"
+  ],
+  "std": [
+   "The Standard｜阿里 2024 年 12 月季營收 2,801.5 億元（2025-02）",
+   "https://www.thestandard.com.hk/section-news/section/2/270432/Alibaba-to-invest-380b-yuan-in-Cloud,-AI",
+   "B"
+  ]
+ },
+ "categories": [
+  {
+   "id": "lab",
+   "name": "AI 模型持股",
+   "color": "#a78bfa",
+   "sumNote": "金額多為媒體依年報與招股書整理；智譜未揭露"
+  },
+  {
+   "id": "supply",
+   "name": "晶片、記憶體與具身智能持股",
+   "color": "#fb923c",
+   "sumNote": "兩家金額未揭露；宇樹以 IPO 價計"
+  },
+  {
+   "id": "fin",
+   "name": "螞蟻集團與關係企業",
+   "color": "#facc15",
+   "sumNote": "螞蟻持股不填金額；雲端採購為半年數字，不加總"
+  },
+  {
+   "id": "cust",
+   "name": "客戶與通路",
+   "color": "#f472b6",
+   "sumNote": "合作關係，金額未揭露"
+  },
+  {
+   "id": "cloud",
+   "name": "AI 基礎設施投資",
+   "color": "#38bdf8",
+   "sumNote": "只加總三年計畫的承諾下限；實際支出與已簽約承諾不重複計"
+  },
+  {
+   "id": "mna",
+   "name": "資產處分與分拆",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "debt",
+   "name": "籌資與負債",
+   "color": "#fb7185",
+   "sumNote": "阿里自身的募資與負債"
+  },
+  {
+   "id": "ret",
+   "name": "股東回饋",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "cp",
+   "name": "供應與監管對手方（非持股）",
+   "color": "#64748b",
+   "hidden": true,
+   "counterparty": true,
+   "sumNote": "非 Alibaba 持股，僅標示供應與管制關係"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "moonshot",
+   "name": "月之暗面 Moonshot AI（Kimi）",
+   "tk": "未上市",
+   "cat": "lab",
+   "type": "股權（優先股）",
+   "amt": 0.8,
+   "short": "約 $8億（FY2024，約 36% 優先股）",
+   "date": "2026-11-13",
+   "amtText": "媒體引阿里 FY2024 年報：該年度共投資約 8 億美元，取得月之暗面約 36% 的優先股。之後經多輪稀釋，目前持股比例有三種說法並列：約 36%（原始取得）、25–32%（知乎專欄整理）、約 15%（東方財富財富號，並稱部分以阿里雲算力抵扣出資）；公司都沒有確認。",
+   "status": "持有中。9/3 媒體報導已向港交所保密遞表；11/13 華爾街日報報導接近完成架構重組，目標 2027 年掛牌、募資最高約 $50 億（都未經公司證實）。估值：2025 年底約 $43 億 → 2026/5 逾 $200 億 → 7 月 $350 億 → 投前 $500 億洽談中",
+   "flow": "Kimi 模型在阿里雲上提供推理服務（Kimi K3 使用真武 M890 超節點），月之暗面付的算力費用是阿里雲營收；上市後持股市價變動會進阿里損益",
+   "src": [
+    "ai_sohu",
+    "zhihu",
+    "cfh",
+    "moon_sohu",
+    "moon_inv",
+    "thead_udn"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "acct",
+     "x": "持股比例有 36%、25–32%、15% 三種說法，公司未確認",
+     "src": [
+      "ai_sohu",
+      "zhihu",
+      "cfh"
+     ]
+    },
+    {
+     "k": "exec",
+     "x": "上市時程與估值來自媒體報導，尚未定案",
+     "src": [
+      "moon_sohu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minimax",
+   "name": "MiniMax 稀宇科技",
+   "tk": "0100.HK",
+   "cat": "lab",
+   "type": "股權",
+   "amt": 0.43,
+   "short": "約 RMB 29億（持股約 12.5%）",
+   "date": "2026-01-09",
+   "amtText": "智通財經整理：2024 與 2026 年兩次入股，累計約 29 億元（以 6.67 元兌 1 美元約 $4.3 億）。招股書列 IPO 前持股 13.66%，為最大外部機構股東；上市後約 12.52%（透過 Alisoft China 持有），投票權約 3.64%。",
+   "status": "持有中；2026/1/9 在港交所上市",
+   "flow": "MiniMax 2025 年前三季向阿里雲採購算力約 $5,840 萬，是阿里雲客戶；持股市價變動進阿里損益",
+   "src": [
+    "ai_zt",
+    "ai_sohu",
+    "xq",
+    "ai_china"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "zhipu",
+   "name": "智譜 Zhipu AI",
+   "tk": "2513.HK",
+   "cat": "lab",
+   "type": "股權",
+   "amt": null,
+   "short": "直接持股約 2%（金額未揭露）",
+   "date": "2026-01-08",
+   "amtText": "2023 年入股，投入金額未揭露。雪球整理：阿里直接持股約 2.05%、螞蟻集團約 3.99%，合計約 6%。智通財經稱以 7 月股價計算收益約 140 億元、約 70 倍（媒體估算）。",
+   "status": "持有中；2026/1/8 在港交所上市",
+   "flow": "媒體稱智譜也是阿里雲的客戶；持股市價變動進阿里損益",
+   "src": [
+    "ai_sina514",
+    "xq",
+    "ai_zt",
+    "ai_china"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "cxmt",
+   "name": "長鑫科技 CXMT",
+   "tk": "688825.SH",
+   "cat": "supply",
+   "type": "股權",
+   "amt": 1.14,
+   "short": "約 RMB 76億（持股近 5%）",
+   "date": "2026-07-27",
+   "amtText": "2021/12 首次入股約 1%；2025/6 追加約 61 億元，累計約 76 億元（約 $11.4 億）。招股書：浙江阿里巴巴雲計算持股 3.85%（第六大股東）、阿里巴巴（中國）網絡技術 1.12%。7/27 科創板上市首日，21 財經估阿里持股對應近 1,700 億元（媒體估算，隨股價變動）。",
+   "status": "持有中；2026/7/27 科創板上市",
+   "flow": "DRAM 是 AI 伺服器的關鍵零件。上市後持股按市價評價：阿里 9 月季「利息及投資收益淨額」733 億元，公司只說主因是股權投資的市價變動，沒有點名標的；時間上與長鑫上市同一季",
+   "src": [
+    "cxmt_cs",
+    "cxmt_sina",
+    "cxmt_21",
+    "er2q"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "acct",
+     "x": "持股市價波動直接影響 GAAP 淨利，屬非現金",
+     "src": [
+      "er2q"
+     ]
+    },
+    {
+     "k": "reg",
+     "x": "長鑫與阿里同在 2026/6 被列入美國國防部 1260H 清單",
+     "src": [
+      "dod_npr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "montage",
+   "name": "瀾起科技 Montage",
+   "tk": "688008.SH",
+   "cat": "supply",
+   "type": "港股基石投資",
+   "amt": 0.055,
+   "short": "$5,500萬",
+   "date": "2026",
+   "amtText": "阿里旗下 Alisoft China 以 5,500 萬美元參與瀾起科技港股 IPO 的基石認購。瀾起產品包含記憶體介面晶片與 PCIe/CXL Retimer。確切認購日期未在本次來源查到。",
+   "status": "持有中",
+   "flow": "財務與產業鏈投資，無直接回流",
+   "src": [
+    "cnyes_hao",
+    "cxmt_21"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "limx",
+   "name": "逐際動力 LimX Dynamics",
+   "tk": "未上市",
+   "cat": "supply",
+   "type": "股權",
+   "amt": null,
+   "short": "持股 11.58%（金額未揭露）",
+   "date": "2024-05",
+   "amtText": "2024/5 戰略投資，當時持股 18.78%，為創辦團隊以外最大股東；工商資料現為 11.58%。智通財經稱公司估值近 $20 億。投入金額未揭露。",
+   "status": "持有中",
+   "flow": "具身智能公司使用雲端算力與模型；無已揭露的回流金額",
+   "src": [
+    "ai_zt",
+    "cnyes_hao"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "xsquare",
+   "name": "自變量機器人 X Square",
+   "tk": "未上市",
+   "cat": "supply",
+   "type": "股權（阿里雲領投）",
+   "amt": null,
+   "short": "領投 A+ 輪（整輪近 RMB 10億）",
+   "date": "2025-09",
+   "amtText": "2025/9 阿里雲獨立領投自變量機器人近 10 億元的 A+ 輪，是阿里雲主體第一次直接投資具身智能公司。近 10 億元是整輪規模，阿里出資額未揭露。",
+   "status": "持有中",
+   "flow": "同上",
+   "src": [
+    "cnyes_hao",
+    "ai_zt"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "unitree",
+   "name": "宇樹 Unitree",
+   "tk": "688836.SH",
+   "cat": "supply",
+   "type": "股權",
+   "amt": 0.0364,
+   "short": "≈$3,640萬（以 IPO 價計）",
+   "date": "2026-08-19",
+   "amtText": "1,634,346 股 × IPO 價 ¥150.8 ≈ ¥2.46 億（與宇樹頁同一口徑）。這是以 IPO 價計算的持股價值，不是阿里的取得成本。",
+   "status": "持有中",
+   "flow": "財務投資，無已揭露的回流",
+   "src": [
+    "uni_qq",
+    "uni_sina"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "ant",
+   "name": "螞蟻集團 Ant Group",
+   "tk": "未上市",
+   "cat": "fin",
+   "type": "權益法持股",
+   "amt": null,
+   "short": "持股 33%（權益法）",
+   "date": "2026-09-30",
+   "amtText": "完全稀釋基礎持股 33%。上半年認列應占螞蟻利潤 50.23 億元（去年同期 42.80 億元）、收到股利 32.86 億元；9 月季應占利潤 34.60 億元，主因公允價值收益。持股成本未單列，節點不填金額。",
+   "status": "持有中",
+   "flow": "雙向往來：螞蟻上半年付阿里雲端服務費 163.10 億元、付平台軟體技術費 26.94 億元；阿里付支付寶支付與擔保交易費 83.43 億元、其他 24.65 億元",
+   "src": [
+    "ir_h1",
+    "ppc",
+    "er2q",
+    "ant_bbg"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "關係企業同時是阿里雲的大客戶",
+     "src": [
+      "ppc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rpcloud",
+   "name": "螞蟻與被投資公司的雲端採購",
+   "tk": "",
+   "cat": "fin",
+   "type": "關係人雲端收入",
+   "amt": 3.79,
+   "short": "半年 RMB 253億（≈$37.9億）",
+   "date": "2026-09-30",
+   "amtText": "中期報告的關係人交易：上半年螞蟻及其關聯方付雲端服務費 163.10 億元（去年同期 89.28 億元，＋82.7%），其他被投資公司付 89.82 億元（38.54 億元，＋133.1%），合計 252.92 億元。PPC Land 依報告計算，約占同期雲服務收入 821.80 億元的 30.8%（去年 24.2%），並占雲服務收入增量的約 42.6%；這兩個比例是媒體計算的參考值。半年數字，不列入加總。",
+   "status": "持續發生",
+   "flow": "這是「阿里持股的公司回頭買阿里雲」的實際金額",
+   "src": [
+    "ppc",
+    "ir_h1"
+   ],
+   "amtType": "inflow",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "雲服務收入約三成來自自己持股的公司（媒體計算）",
+     "src": [
+      "ppc"
+     ]
+    }
+   ],
+   "excludeFromSum": true
+  },
+  {
+   "id": "apple",
+   "name": "Apple（Apple Intelligence 中國版）",
+   "tk": "AAPL",
+   "cat": "cust",
+   "type": "模型合作",
+   "amt": null,
+   "short": "金額未揭露",
+   "date": "2026-10-31",
+   "amtText": "Apple 10/31 宣布 Apple Intelligence 12 月隨 iOS 27.3 在中國上線，使用者可在 Siri、書寫工具與視覺智慧中使用阿里的 Qwen；工信部 10 月核准。雙方沒有公布任何金額或分潤。",
+   "status": "預定 2026/12 上線",
+   "flow": "Qwen 進入 iPhone 的入口；有無授權費或分潤未揭露",
+   "src": [
+    "apple_scmp",
+    "apple_cw",
+    "call2q"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "plan",
+   "name": "雲與 AI 基礎設施三年計畫",
+   "tk": "",
+   "cat": "cloud",
+   "type": "自建投資",
+   "amt": 56.97,
+   "short": "至少 RMB 3,800億（≈$570億）",
+   "date": "2025-02-24",
+   "amtText": "2025/2/24 宣布未來三年至少投入 3,800 億元。之後口徑幾度變化，並列如下：2025/9 與 2026/5 管理層都說會超過（5 月用詞是「遠遠超過」，沒給新數字）；2026/11/19 法說執行長改口，20GW 的長期建設目標可能下修、整體資本支出計畫也會下降一些，但對國產晶片的投資會更積極，投入高峰在 2027 年與 2028 上半年。Zacks 整理截至 2026/6 累計約 1,900 億元。",
+   "status": "執行中；目標在出口管制新規後可能調整",
+   "flow": "支出對象是晶片、伺服器與資料中心營建商；回流來自雲營收（9 月季 609.73 億元、年增 53%）",
+   "src": [
+    "plan380",
+    "plan_bbg",
+    "plan_reu",
+    "cls513",
+    "zacks",
+    "call2q"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "exec",
+     "x": "半年內口徑由「遠超 3,800 億」轉為「可能下修」",
+     "src": [
+      "cls513",
+      "call2q"
+     ]
+    },
+    {
+     "k": "geo",
+     "x": "海外算力新規影響明年產品與雲成長",
+     "src": [
+      "call2q",
+      "bis_kirk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capexh1",
+   "name": "FY2027 上半年資本支出",
+   "tk": "",
+   "cat": "cloud",
+   "type": "自建投資（實際支出）",
+   "amt": 17.71,
+   "short": "RMB 1,182億（≈$177億）",
+   "date": "2026-09-30",
+   "amtText": "4–9 月資本支出 1,181.55 億元（去年同期 701.77 億元）：6 月季 676.78 億元、9 月季 504.77 億元。公司說明增加原因是加快擴充算力、多類晶片零組件漲價；9 月季較上季下降，財務長歸因於採購週期。屬三年計畫的一部分，不重複加總。",
+   "status": "已支出",
+   "flow": "同上",
+   "src": [
+    "ir_h1",
+    "er2q",
+    "capq1",
+    "call2q"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "commit",
+   "name": "已簽約的資本承諾",
+   "tk": "",
+   "cat": "cloud",
+   "type": "資本承諾",
+   "amt": 9.31,
+   "short": "RMB 621億（≈$93億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底已簽約但尚未入帳的資本承諾 620.91 億元（3 月底 541.36 億元）。屬三年計畫的一部分，不重複加總。",
+   "status": "未來支付",
+   "flow": "同上",
+   "src": [
+    "ir_h1",
+    "ppc"
+   ],
+   "amtType": "commitment",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "thead",
+   "name": "平頭哥 T-Head（擬分拆上市）",
+   "tk": "未上市",
+   "cat": "mna",
+   "type": "子公司分拆上市",
+   "amt": null,
+   "short": "募資規模未定",
+   "date": "2026-11-10",
+   "amtText": "9/11 以保密形式向港交所遞交上市申請；11/10 公告港交所已確認可分拆，分拆後預期仍是子公司，發行規模與阿里持股變動未定，還需上市委員會批准與中國證監會備案。IFR 報導擬募資至少 $20–30 億（未定案）。真武系列晶片截至 2026/4 累計出貨 56 萬片，透過阿里雲服務逾 650 家客戶（指用雲端算力的企業，不是直接買晶片的客戶）。法說表示平頭哥財務數字因上市申請不能揭露。大摩報告稱平頭哥的目標是到 2032 年貢獻 20GW 容量中 40–50% 的算力。",
+   "status": "申請中",
+   "flow": "分拆上市取得獨立融資管道，分擔集團的晶片研發與資本支出；自研晶片也讓阿里雲在進口受限下仍有算力可賣",
+   "src": [
+    "thead_cls",
+    "thead_tn",
+    "thead_ss",
+    "call2q",
+    "thead_jan",
+    "thead_ms"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "exec",
+     "x": "需港交所上市委員會批准與中國證監會備案",
+     "src": [
+      "thead_cls"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sunart",
+   "name": "高鑫零售 Sun Art（已出售）",
+   "tk": "6808.HK",
+   "cat": "mna",
+   "type": "持股處分",
+   "amt": 1.7,
+   "short": "HK$131億（≈$17億）",
+   "date": "2025-01-01",
+   "amtText": "2024/12/31 簽約，以每股 1.75 港元、共約 131 億港元（約 $17 億）出售全部持股給德弘資本；預計認列約 130 億元歸屬股東的虧損。",
+   "status": "已出售",
+   "flow": "現金流入，退出實體零售",
+   "src": [
+    "sunart"
+   ],
+   "amtType": "disposal",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "intime",
+   "name": "銀泰百貨 Intime（已出售）",
+   "tk": "",
+   "cat": "mna",
+   "type": "持股處分",
+   "amt": 1.01,
+   "short": "RMB 74億（≈$10億）",
+   "date": "2024-12",
+   "amtText": "2024/12 宣布以 74 億元（約 $10.1 億）出售銀泰百貨給雅戈爾與銀泰管理團隊。FY2026 另處分 Trendyol 的本地生活業務，金額未在本次來源查到。",
+   "status": "已出售",
+   "flow": "現金流入",
+   "src": [
+    "intime",
+    "sunart",
+    "fy26hk"
+   ],
+   "amtType": "disposal",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "placing",
+   "name": "港股配售新股",
+   "tk": "9988.HK",
+   "cat": "debt",
+   "type": "股權融資",
+   "amt": 10.2,
+   "short": "HK$800億（≈$102億）",
+   "date": "2026-08-26",
+   "amtText": "8/23 宣布、8/26 完成：7.1 億股 × 112.70 港元＝約 800 億港元，淨額約 797.85 億港元，是 2019 年港股上市後第一次發新股，新股約占擴大後股本 3.6%。用途：約 60%（478.71 億港元）擴充全球算力，9 月底已全數用完；約 40%（319.14 億港元）建 AI 資料中心與採購，已用 199.29 億港元。合計一個多月用掉 678 億港元、約 85%。12/2 收盤 86.70 港元，比配售價低約 23%。",
+   "status": "已完成，資金大多已投入",
+   "flow": "投資人出資 → 算力與資料中心 → 雲營收",
+   "src": [
+    "place",
+    "placehk",
+    "ppc",
+    "rthk",
+    "cdhk",
+    "px"
+   ],
+   "amtType": "inflow",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "fin",
+     "x": "發新股稀釋約 3.6%；目前股價低於配售價約 23%",
+     "src": [
+      "place",
+      "px"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb",
+   "name": "可轉換優先票據（2031、2032 到期）",
+   "tk": "",
+   "cat": "debt",
+   "type": "可轉換公司債",
+   "amt": 8.14,
+   "short": "帳面 RMB 543億（≈$81億）",
+   "date": "2025-09-17",
+   "amtText": "兩筆：（1）2024/5 發行、票面 0.5%、2031 年到期（定價時 $45 億）；（2）2025/9 發行零息 $31.68 億、2032/9/15 到期，初始轉換價 $193.15／ADS，另買 capped call 把有效轉換價上限拉到 $235.46。9 月底合計帳面 542.98 億元。",
+   "status": "流通在外",
+   "flow": "投資人出資；到期還本或轉成股票",
+   "src": [
+    "er2q",
+    "cb25",
+    "cb25bw",
+    "cb24",
+    "ir_h1"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "notes",
+   "name": "無擔保優先票據",
+   "tk": "",
+   "cat": "debt",
+   "type": "公司債",
+   "amt": 17.18,
+   "short": "帳面 RMB 1,146億（≈$172億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底帳面 1,145.77 億元，全數列為非流動。已查到的各批：2027/12/6 到期 $25.5 億（3.4%）、2030/5/26 $10 億（4.875%）、2034/11/28 $7 億（4.5%）、2035/5/26 $11.5 億（5.25%）、2037/12/6 $10 億（4.0%）、2047/12/6 $17.5 億（4.2%）、2054/11/26 $5 億（5.625%）；另有 2021 年發行的 $50 億（含 2031/2/9 到期的 2.125% 票據），其餘各批明細未逐一取得。",
+   "status": "流通在外",
+   "flow": "債權人出資；按期付息、到期還本",
+   "src": [
+    "er2q",
+    "f20",
+    "notes27",
+    "notes24",
+    "notes20f"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bank",
+   "name": "銀行借款",
+   "tk": "",
+   "cat": "debt",
+   "type": "銀行借款",
+   "amt": 13.42,
+   "short": "RMB 895億（≈$134億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底流動 232.50 億元、非流動 662.41 億元，合計 894.91 億元；上半年銀行借款淨增 148.02 億元。作為擔保的資產帳面值 171.60 億元。",
+   "status": "流通在外",
+   "flow": "銀行出資；一年內到期 232.50 億元",
+   "src": [
+    "er2q",
+    "ir_h1"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "eb",
+   "name": "可交換債券",
+   "tk": "",
+   "cat": "debt",
+   "type": "可交換公司債",
+   "amt": 1.33,
+   "short": "帳面 RMB 88億（≈$13億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底帳面 88.43 億元。Linklaters 的交易紀錄提到阿里先前發行約 $15.3 億的零息可交換債；交換標的與到期日未在本次來源查到。",
+   "status": "流通在外",
+   "flow": "投資人出資；到期還本或換成標的股份",
+   "src": [
+    "er2q",
+    "eb"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "div",
+   "name": "FY2026 年度股利",
+   "tk": "",
+   "cat": "ret",
+   "type": "現金股利",
+   "amt": 2.5,
+   "short": "約 $25億",
+   "date": "2026-06-11",
+   "amtText": "每股 $0.13125（每 ADS $1.05），股權登記日 6/11，總額約 $25 億；上半年實際支付 166.48 億元。中期不派息。",
+   "status": "已發放",
+   "flow": "現金流向股東",
+   "src": [
+    "hk01",
+    "ir_h1"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bb",
+   "name": "股票回購",
+   "tk": "",
+   "cat": "ret",
+   "type": "庫藏股",
+   "amt": 1.38,
+   "short": "FY2026 $10億＋上半年 $3.83億",
+   "date": "2026-09-30",
+   "amtText": "FY2026 全年在紐約買回 7,300 萬股、$10 億；FY2027 上半年買回 $3.83 億（9 月季 $2.21 億），都已註銷。授權在 2024/2 增加 $250 億、有效到 2027/3；2025/9 底剩餘 $191 億，最新剩餘額度未取得。對照 8 月配售募得 $102 億，回購規模小得多。",
+   "status": "執行中（授權至 2027/3）",
+   "flow": "現金流向股東",
+   "src": [
+    "f20",
+    "ir_h1",
+    "er2q",
+    "bb25q"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA（受限的晶片供應）",
+   "tk": "NVDA",
+   "cat": "cp",
+   "type": "晶片供應",
+   "amt": null,
+   "short": "採購金額未揭露",
+   "date": "2025-09-17",
+   "amtText": "2025/9 中國網信辦要求阿里、字節等停止測試與訂購 NVIDIA 專為中國設計的 RTX Pro 6000D。阿里向 NVIDIA 的採購金額沒有公開數字；9 月季法說全程未提到 NVIDIA，執行長表示 2027 年起新增的 AI 晶片供應多數會來自平頭哥。",
+   "status": "供應受中美兩邊限制",
+   "flow": "阿里是買方；採購受限後資金轉向自研與國產晶片",
+   "src": [
+    "cac",
+    "call2q"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "usreg",
+   "name": "美國商務部 BIS／國防部",
+   "tk": "",
+   "cat": "cp",
+   "type": "監管",
+   "amt": null,
+   "short": "—",
+   "date": "2026-11-16",
+   "amtText": "（1）6/8 國防部把阿里列入 1260H「中國軍事企業」清單，直接效果是不能承接美國國防合約；阿里聲明否認。（2）11/16 BIS 發布暫行最終規則：全球任何資料中心若向中國總部企業提供大量先進算力，晶片出口需要許可；現有服務須在 2027/2/17 前取得許可。阿里執行長表示新規會影響明年的產品，許多細則尚未公布。",
+   "status": "規則已生效，細則待定",
+   "flow": "不是資金往來；決定阿里能取得多少海外先進算力",
+   "src": [
+    "dod_npr",
+    "dod_inq",
+    "bis_kirk",
+    "bis_lw",
+    "call2q"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04"
+  }
+ ],
+ "flows": [
+  [
+   "ant",
+   "rpcloud",
+   "雲端服務費 半年 RMB 163億"
+  ],
+  [
+   "minimax",
+   "rpcloud",
+   "採購阿里雲算力"
+  ],
+  [
+   "placing",
+   "capexh1",
+   "配售資金約 85% 已投入"
+  ],
+  [
+   "usreg",
+   "nvidia",
+   "出口管制"
+  ],
+  [
+   "nvidia",
+   "thead",
+   "進口受限 → 改用自研晶片"
+  ],
+  [
+   "thead",
+   "capexh1",
+   "真武晶片上架阿里雲"
+  ]
+ ],
+ "kpis": [
+  {
+   "v": "RMB 2,715億",
+   "l": "9 月季營收（年增 10%）",
+   "src": [
+    "er2q"
+   ]
+  },
+  {
+   "v": "＋53%",
+   "l": "AI 雲與算力服務營收 610 億元；外部客戶年增 64%",
+   "src": [
+    "er2q",
+    "call2q"
+   ]
+  },
+  {
+   "v": "RMB 505億",
+   "l": "9 月季資本支出（上半年 1,182 億元）",
+   "src": [
+    "er2q",
+    "ir_h1"
+   ]
+  },
+  {
+   "v": "−RMB 345億",
+   "l": "9 月季自由現金流（上半年 −791 億元）",
+   "src": [
+    "er2q",
+    "ifeng",
+    "yicai"
+   ]
+  },
+  {
+   "v": "RMB 733億",
+   "l": "9 月季利息及投資收益淨額；GAAP 淨利 645 億、非 GAAP 199 億",
+   "src": [
+    "er2q",
+    "tmt"
+   ]
+  },
+  {
+   "v": "約 30.8%",
+   "l": "上半年雲服務收入來自螞蟻與被投資公司（媒體計算）",
+   "src": [
+    "ppc"
+   ]
+  },
+  {
+   "v": "HK$800億",
+   "l": "8 月配售新股；9 月底已用約 85%",
+   "src": [
+    "place",
+    "ppc"
+   ]
+  },
+  {
+   "v": "$329億",
+   "l": "9 月底淨現金（現金及流動投資 4,879 億元）",
+   "src": [
+    "call2q",
+    "er2q"
+   ]
+  }
+ ],
+ "center": [
+  {
+   "title": "商業模式",
+   "text": "阿里有兩條主線：電商（淘寶天貓、即時零售、國際電商與批發，9 月季合計 1,972 億元）與「AI＋雲」（AI 雲與算力服務 610 億元、AI 實驗室與應用 44 億元）。電商賺的錢與對外募資，正大量投向算力。",
+   "src": [
+    "er2q"
+   ]
+  },
+  {
+   "title": "在 AI 生態的位置",
+   "text": "阿里同時扮演四個角色：自己設計晶片（平頭哥）、賣算力（阿里雲）、做模型（Qwen），以及入股別人的模型與晶片公司。被投資公司回頭買阿里雲，上半年螞蟻與其他被投資公司合計付了 253 億元雲端費用。",
+   "src": [
+    "ppc",
+    "ai_zt",
+    "thead_cls"
+   ]
+  },
+  {
+   "title": "錢怎麼來、怎麼用",
+   "text": "上半年營運現金流 386 億元，資本支出 1,182 億元，缺口靠 800 億港元配售、銀行借款與手上現金補。股利與回購合計約 $29 億，規模小於配售。",
+   "src": [
+    "ifeng",
+    "ir_h1",
+    "place"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "title": "① 入股 AI 新創 → 新創買阿里雲",
+   "sub": "投資人、供應商、客戶三重關係",
+   "nodes": [
+    [
+     "Alibaba",
+     "accent"
+    ],
+    [
+     "月之暗面・MiniMax\n智譜等被投資公司",
+     "lab"
+    ],
+    [
+     "阿里雲算力",
+     "cloud"
+    ],
+    [
+     "雲營收",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "股權投資\n三年約 RMB 360億"
+    ],
+    [
+     1,
+     2,
+     "採購算力\n半年 RMB 90億"
+    ],
+    [
+     2,
+     3,
+     "計入雲營收\n年增 53%"
+    ],
+    [
+     3,
+     0,
+     "回流"
+    ],
+    [
+     1,
+     0,
+     "上市後評價益",
+     "chord"
+    ]
+   ],
+   "text": "智通財經整理，阿里三年對外投資 AI 約 360 億元、至少 24 個標的。中期報告顯示，螞蟻以外的被投資公司上半年付給阿里 89.82 億元雲端費用，比去年同期的 38.54 億元多一倍以上；MiniMax 2025 年前三季就向阿里雲採購約 $5,840 萬。這些公司不只買阿里雲，持股比例也多在少數股權，所以不能說營收是用投資換來的，但兩者同步成長是事實。",
+   "src": [
+    "ai_zt",
+    "ppc",
+    "ai_china",
+    "er2q"
+   ],
+   "dep": "mid",
+   "backNote": "無法算出單一比例：投資是三年累計，雲端採購是半年數字，且付款的被投資公司不只這幾家",
+   "backSrc": [
+    "ppc"
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "② 螞蟻集團：持股、雲端與支付互付",
+   "sub": "持股 33% 的關係企業是最大的關係人客戶",
+   "nodes": [
+    [
+     "Alibaba",
+     "accent"
+    ],
+    [
+     "螞蟻集團",
+     "fin"
+    ],
+    [
+     "阿里雲",
+     "cloud"
+    ],
+    [
+     "支付寶",
+     "fin"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "持股 33%"
+    ],
+    [
+     1,
+     2,
+     "雲端服務費\n半年 RMB 163億"
+    ],
+    [
+     2,
+     0,
+     "計入雲營收"
+    ],
+    [
+     0,
+     3,
+     "支付與擔保交易費\n半年 RMB 83億"
+    ],
+    [
+     3,
+     1,
+     "螞蟻收入"
+    ],
+    [
+     1,
+     0,
+     "股利 RMB 33億\n應占利潤 50億",
+     "chord"
+    ]
+   ],
+   "text": "螞蟻上半年付阿里的雲端費用由 89.28 億元增到 163.10 億元（＋82.7%）；反方向，阿里付支付寶的支付與擔保交易費 83.43 億元。阿里另外認列螞蟻利潤 50.23 億元、收到股利 32.86 億元。螞蟻的雲端用量成長，一部分來自它自己的 AI 投入。",
+   "src": [
+    "ppc",
+    "ir_h1",
+    "ant_bbg"
+   ],
+   "dep": "mid",
+   "backNote": "螞蟻付阿里的雲端與技術費約 190 億元，阿里付螞蟻約 108 億元（半年、自行加總）",
+   "backSrc": [
+    "ppc"
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "③ 募資 → 算力 → 雲營收",
+   "sub": "資本支出是營運現金流的三倍",
+   "nodes": [
+    [
+     "股東與債權人",
+     "debt"
+    ],
+    [
+     "Alibaba",
+     "accent"
+    ],
+    [
+     "算力與資料中心",
+     "cloud"
+    ],
+    [
+     "雲營收",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "配售 HK$800億\n借款淨增 RMB 148億"
+    ],
+    [
+     1,
+     2,
+     "上半年資本支出\nRMB 1,182億"
+    ],
+    [
+     2,
+     3,
+     "單季 RMB 610億\n年增 53%"
+    ],
+    [
+     3,
+     1,
+     "營運現金流\n上半年 RMB 386億"
+    ],
+    [
+     1,
+     0,
+     "股利與回購\n約 $29億",
+     "chord"
+    ]
+   ],
+   "text": "上半年資本支出 1,181.55 億元，營運現金流 386.35 億元，自由現金流 −791.42 億元。8 月配售的 800 億港元到 9 月底已用掉約 85%。公司的目標是 2028 下半年自由現金流轉正，投入高峰在 2027 年與 2028 上半年。",
+   "src": [
+    "ir_h1",
+    "ifeng",
+    "ppc",
+    "call2q"
+   ],
+   "dep": "high",
+   "back": 5.79,
+   "backNote": "以上半年營運現金流 386.35 億元（約 $57.9 億）作為回流；相當於同期資本支出 1,181.55 億元的 32.7%（自行計算）",
+   "backSrc": [
+    "ifeng",
+    "ir_h1"
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "④ 出口管制 → 自研晶片 → 分拆上市",
+   "sub": "進口受限，改用平頭哥",
+   "nodes": [
+    [
+     "美國出口管制\n中國限購 NVIDIA",
+     "cp"
+    ],
+    [
+     "平頭哥 T-Head",
+     "mna"
+    ],
+    [
+     "阿里雲超節點",
+     "cloud"
+    ],
+    [
+     "外部客戶\n逾 650 家",
+     "cust"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "進口晶片受限"
+    ],
+    [
+     1,
+     2,
+     "真武 M890 上架\nV900 預計 2027 Q1"
+    ],
+    [
+     2,
+     3,
+     "算力服務"
+    ],
+    [
+     3,
+     1,
+     "營收支撐分拆上市"
+    ],
+    [
+     0,
+     2,
+     "海外算力新規\n2027/2/17 前需許可",
+     "chord"
+    ]
+   ],
+   "text": "中國 2025/9 要求停止訂購 NVIDIA 的中國特供晶片，美國 2026/11 再限制中國企業透過海外資料中心取得先進算力。阿里的對策是自研：真武 M890 超節點 8 月上線，V900 預計 2027 年第一季量產，執行長表示 2027 年起新增的 AI 晶片供應多數來自平頭哥，並在 11/10 公告分拆平頭哥赴港上市。管理層也承認新規可能讓下一財年的雲成長落在 30–45%，低於目前的 53%。",
+   "src": [
+    "cac",
+    "bis_kirk",
+    "call2q",
+    "thead_cls",
+    "inv_note"
+   ],
+   "dep": "high",
+   "backNote": "平頭哥財務數字因上市申請未揭露，無法計算",
+   "backSrc": [
+    "call2q"
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "⑤ 持股上市 → 評價益 → 帳面淨利",
+   "sub": "GAAP 淨利是非 GAAP 的三倍多",
+   "nodes": [
+    [
+     "Alibaba",
+     "accent"
+    ],
+    [
+     "長鑫・MiniMax・智譜\n等上市持股",
+     "supply"
+    ],
+    [
+     "公開市場股價",
+     "fin"
+    ],
+    [
+     "GAAP 淨利",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "早期入股"
+    ],
+    [
+     1,
+     2,
+     "2026 年陸續上市"
+    ],
+    [
+     2,
+     3,
+     "利息及投資收益\n單季 RMB 733億"
+    ],
+    [
+     3,
+     0,
+     "淨利 645億\n非 GAAP 199億"
+    ]
+   ],
+   "text": "9 月季歸屬普通股股東淨利 645.35 億元，扣掉投資評價等項目的非 GAAP 淨利只有 199.09 億元（低於市場預期的 266.1 億元）。差距主要來自「利息及投資收益淨額」733.05 億元，公司說明是股權投資的市價變動，沒有點名標的；長鑫科技在同一季上市。這些是帳面數字，不是現金，股價下跌時會反向。",
+   "src": [
+    "er2q",
+    "tmt",
+    "cxmt_21"
+   ],
+   "dep": "mid",
+   "backNote": "評價益為非現金，不計回流",
+   "backSrc": [
+    "er2q"
+   ]
+  }
+ ],
+ "loopNote": {
+  "text": "支持者認為阿里是中國少數從晶片、雲、模型到應用都自己做的公司，雲的外部營收連十季加速、AI 產品年化營收超過 $100 億，自研晶片讓它在出口管制下仍能供貨。質疑者指出三點：雲服務收入約三成來自自己持股的公司；淨利大幅成長主要靠持股的帳面評價；自由現金流連續為負，而 8 月以 112.70 港元配售後股價已跌到 86.70 港元。",
+  "src": [
+   "call2q",
+   "ppc",
+   "er2q",
+   "px"
+  ]
+ },
+ "events": [
+  {
+   "d": "2024-12",
+   "t": "出售銀泰百貨",
+   "x": "74 億元，買方為雅戈爾與管理團隊。",
+   "cat": "mna",
+   "src": [
+    "intime"
+   ]
+  },
+  {
+   "d": "2025-01-01",
+   "t": "出售高鑫零售",
+   "x": "131 億港元賣給德弘資本，預計認列約 130 億元虧損。",
+   "cat": "mna",
+   "src": [
+    "sunart"
+   ]
+  },
+  {
+   "d": "2025-02-24",
+   "t": "宣布 3,800 億元三年計畫",
+   "x": "投入雲與 AI 基礎設施，超過過去十年總和。",
+   "cat": "cloud",
+   "src": [
+    "plan380"
+   ]
+  },
+  {
+   "d": "2025-09-17",
+   "t": "完成 $32 億零息可轉債",
+   "x": "2032 年到期，初始轉換價 $193.15／ADS。",
+   "cat": "debt",
+   "src": [
+    "cb25",
+    "cb25bw"
+   ]
+  },
+  {
+   "d": "2025-09-17",
+   "t": "中國要求停購 NVIDIA 特供晶片",
+   "x": "網信辦要求阿里、字節等停止測試與訂購 RTX Pro 6000D。",
+   "cat": "cp",
+   "src": [
+    "cac"
+   ]
+  },
+  {
+   "d": "2025-09-24",
+   "t": "執行長：將追加 AI 投資",
+   "x": "在 3,800 億元之上再加碼。",
+   "cat": "cloud",
+   "src": [
+    "plan_bbg"
+   ]
+  },
+  {
+   "d": "2026-01-08",
+   "t": "智譜港股上市",
+   "x": "阿里直接持股約 2%。",
+   "cat": "lab",
+   "src": [
+    "ai_sina514",
+    "xq"
+   ]
+  },
+  {
+   "d": "2026-01-09",
+   "t": "MiniMax 港股上市",
+   "x": "阿里上市後持股約 12.52%。",
+   "cat": "lab",
+   "src": [
+    "ai_sohu"
+   ]
+  },
+  {
+   "d": "2026-01-22",
+   "t": "傳出支持平頭哥獨立上市",
+   "x": "先重組為部分員工持股的公司。",
+   "cat": "mna",
+   "src": [
+    "thead_jan"
+   ]
+  },
+  {
+   "d": "2026-03-07",
+   "t": "Qwen 負責人離職",
+   "x": "林俊暘請辭；公司成立由執行長協調的基礎模型專案組。",
+   "cat": "gov",
+   "src": [
+    "lin"
+   ]
+  },
+  {
+   "d": "2026-03-19",
+   "t": "公布 2025 年 12 月季財報",
+   "x": "營收 2,848 億元、年增 2%。",
+   "cat": "gov",
+   "src": [
+    "decq"
+   ]
+  },
+  {
+   "d": "2026-05-13",
+   "t": "公布 FY2026 全年財報",
+   "x": "營收 1 兆 237 億元；年度股利約 $25 億；稱 AI 投入會遠超 3,800 億元。",
+   "cat": "gov",
+   "src": [
+    "fy26",
+    "hk01",
+    "cls513"
+   ]
+  },
+  {
+   "d": "2026-06-08",
+   "t": "被列入美國國防部 1260H 清單",
+   "x": "名單增至 188 家；阿里聲明否認。",
+   "cat": "cp",
+   "src": [
+    "dod_npr",
+    "dod_inq"
+   ]
+  },
+  {
+   "d": "2026-06-18",
+   "t": "年報顯示合夥人調整",
+   "x": "邵曉鋒退出，財務長徐宏、周靖人加入；執行長直管 Token Foundry 事業部。",
+   "cat": "gov",
+   "src": [
+    "gov_nbd"
+   ]
+  },
+  {
+   "d": "2026-07-27",
+   "t": "長鑫科技科創板上市",
+   "x": "阿里持股近 5%，累計投入約 76 億元。",
+   "cat": "supply",
+   "src": [
+    "cxmt_21",
+    "cxmt_cs"
+   ]
+  },
+  {
+   "d": "2026-08-20",
+   "t": "公布 6 月季財報",
+   "x": "資本支出 676.78 億元、年增 75%；雲外部營收年增 45%。",
+   "cat": "gov",
+   "src": [
+    "er1q",
+    "capq1"
+   ]
+  },
+  {
+   "d": "2026-08-26",
+   "t": "完成 800 億港元配售",
+   "x": "7.1 億股、每股 112.70 港元；宣布後開盤跌 8%。",
+   "cat": "debt",
+   "src": [
+    "place",
+    "rthk"
+   ]
+  },
+  {
+   "d": "2026-09-03",
+   "t": "傳月之暗面保密遞表",
+   "x": "媒體報導，公司不評論。",
+   "cat": "lab",
+   "src": [
+    "moon_inv"
+   ]
+  },
+  {
+   "d": "2026-09-11",
+   "t": "平頭哥保密遞交上市申請",
+   "x": "11/10 才對外公告。",
+   "cat": "mna",
+   "src": [
+    "thead_cls"
+   ]
+  },
+  {
+   "d": "2026-10-31",
+   "t": "Apple 宣布中國版 AI 整合 Qwen",
+   "x": "12 月隨 iOS 27.3 上線。",
+   "cat": "cust",
+   "src": [
+    "apple_scmp"
+   ]
+  },
+  {
+   "d": "2026-11-10",
+   "t": "公告分拆平頭哥赴港上市",
+   "x": "港交所已確認可分拆；規模未定。",
+   "cat": "mna",
+   "src": [
+    "thead_cls",
+    "thead_tn"
+   ]
+  },
+  {
+   "d": "2026-11-16",
+   "t": "美國 BIS 發布海外算力新規",
+   "x": "現有服務須在 2027/2/17 前取得許可。",
+   "cat": "cp",
+   "src": [
+    "bis_kirk",
+    "bis_lw"
+   ]
+  },
+  {
+   "d": "2026-11-19",
+   "t": "公布 9 月季財報",
+   "x": "營收 2,715 億元；雲年增 53%；自由現金流 −345 億元；20GW 目標可能下修。",
+   "cat": "gov",
+   "src": [
+    "er2q",
+    "call2q"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "提交中期報告",
+   "x": "揭露關係人雲端收入與配售資金使用進度。",
+   "cat": "gov",
+   "src": [
+    "ir_h1",
+    "ppc"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "tag": "已驗算",
+   "html": "最近四季營收（2025/10–2026/9）＝FY2026 全年 1 兆 236.70 億元 − FY2026 上半年 4,954.47 億元 ＋ FY2027 上半年 5,404.72 億元＝1 兆 686.95 億元。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "前一年同期四季約 1 兆 119 億元：2024 年 12 月季 2,801.5 億元 ＋ 2025 年 3 月季約 2,363 億元（由「年增 3%」回推：2,433.80 ÷ 1.03）＋ FY2026 上半年 4,954.47 億元；年增約 5.6%，屬估算。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "有息負債＝銀行借款 232.50＋662.41、優先票據 1,145.77、可轉債 542.98、可交換債 88.43，合計 2,672.09 億元。現金及流動投資 4,879.29 億元 − 2,672.09 億元＝2,207.20 億元，以財報匯率 6.7045 換算約 $329 億，與法說的淨現金 $329 億一致。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "配售：7.1 億股 × 112.70 港元＝800.2 億港元；新股 ÷ 9 月底股數 199.02 億股＝3.57%。12/2 收盤 86.70 ÷ 112.70 − 1＝−23.1%。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "9 月季資本支出 504.77 億元 ÷ 營收 2,715.19 億元＝18.6%，與媒體計算一致。可轉債帳面 542.98 億元 ÷ 6.7045≈$81 億，約等於 2032 年票據 $31.68 億加 2031 年票據約 $49 億；Bloomberg 報導 2031 年票據定價時為 $45 億，差額應是增額部分，未另外查證。"
+  },
+  {
+   "tag": "已補充",
+   "html": "中期報告全文較長，本次只讀到前半（到「募集資金用途」一節）；關係人交易的金額取自 PPC Land 對同一份報告的整理，尚未逐項對照原文。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "月之暗面持股比例有三種說法：約 36%（FY2024 取得的優先股）、25–32%、約 15%；公司未確認，本頁並列。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "逐際動力持股：2024/5 入股時 18.78%，工商資料現為 11.58%，本頁採後者並註明前者。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "資本支出計畫：2026/5 管理層稱會遠超 3,800 億元，11 月法說稱 20GW 目標與整體資本支出可能下修；兩者都沒有新數字，節點金額仍用 3,800 億元。"
+  },
+  {
+   "tag": "未定案",
+   "html": "9 月季 733 億元投資收益的標的公司未揭露，本頁沒有把它歸給任何單一持股。平頭哥的發行規模、月之暗面的上市時程都未定案。"
+  },
+  {
+   "tag": "未定案",
+   "html": "2025 年 12 月季與 2026 年 3 月季的資本支出未取得，通膨與利率分數用「上半年 × 2」估算。債務的逐年到期表不完整：非流動銀行借款 662 億元與 2021 年發行的票據到期年未取得。回購剩餘授權的最新數字未取得。"
+  },
+  {
+   "tag": "未定案",
+   "html": "下次財報日 2027/2/17 是 Yahoo Finance 的預估。阿里是外國發行人，在美國申報 6-K 與 20-F，不申報 8-K；人事資料依公司公告與年報，2023/9 之後未查到執行長或董事長異動。"
+  }
+ ],
+ "method": "<b>方法與注意事項：</b>（1）人民幣金額以 1 美元兌 6.67 元換算（全站統一匯率）；財報自己的換算匯率是 6.7045，所以美元數字與公司公布的略有出入。港元金額採來源所列的美元數。（2）持股節點的金額多為媒體依年報、招股書與工商資料整理，公司沒有逐筆公告；未揭露的不填。（3）螞蟻與被投資公司的雲端採購是半年數字，不列入加總。（4）三年計畫只加總 3,800 億元的承諾下限；上半年實際支出與已簽約承諾屬於同一計畫，不重複計。（5）負債用 9 月底帳面值。（6）投資評價益是帳面數字，不是現金。（7）阿里的會計年度到 3 月底：FY2027 指 2026/4–2027/3。（8）本 Dashboard 為資訊整理，非投資建議。",
+ "ic": {
+  "thesis": "阿里把電商的現金流與對外募資押在 AI 算力上，並靠自研晶片應付出口管制；雲的成長很快，但有約三成來自自己持股的公司，淨利又被持股評價撐高，自由現金流要到 2028 下半年才預期轉正。",
+  "src": [
+   "er2q",
+   "ppc",
+   "call2q"
+  ],
+  "opps": [
+   {
+    "t": "雲外部營收年增 64%，連十季加速；AI 產品年化營收逾 $100 億",
+    "src": [
+     "call2q"
+    ]
+   },
+   {
+    "t": "雲的經調整 EBITA 利益率升到 14.5%",
+    "src": [
+     "er2q",
+     "call2q"
+    ]
+   },
+   {
+    "t": "平頭哥分拆上市，取得獨立融資並讓晶片業務單獨定價",
+    "src": [
+     "thead_cls"
+    ]
+   },
+   {
+    "t": "Qwen 12 月進入中國版 Apple Intelligence",
+    "src": [
+     "apple_scmp"
+    ]
+   },
+   {
+    "t": "淨現金 $329 億；長鑫等持股有大額帳面增值",
+    "src": [
+     "call2q",
+     "cxmt_21"
+    ]
+   }
+  ],
+  "risks": [
+   {
+    "t": "美國海外算力新規可能壓低下一財年雲成長到 30–45%",
+    "src": [
+     "call2q",
+     "bis_kirk"
+    ]
+   },
+   {
+    "t": "雲服務收入約三成來自螞蟻與被投資公司",
+    "src": [
+     "ppc"
+    ]
+   },
+   {
+    "t": "上半年自由現金流 −791 億元，資本支出是營運現金流的三倍",
+    "src": [
+     "ifeng",
+     "ir_h1"
+    ]
+   },
+   {
+    "t": "GAAP 淨利靠未點名的投資評價益，非 GAAP 淨利低於預期",
+    "src": [
+     "er2q",
+     "tmt"
+    ]
+   },
+   {
+    "t": "8 月配售後股價跌約 23%；名列美國 1260H 清單",
+    "src": [
+     "px",
+     "dod_npr"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "t": "2027/2/17：BIS 新規的許可期限，也是預估的下次財報日",
+    "src": [
+     "bis_kirk",
+     "px_yh"
+    ]
+   },
+   {
+    "t": "平頭哥與月之暗面的港股上市進度",
+    "src": [
+     "thead_cls",
+     "moon_sohu"
+    ]
+   },
+   {
+    "t": "真武 V900 在 2027 年第一季是否如期量產",
+    "src": [
+     "call2q"
+    ]
+   },
+   {
+    "t": "資本支出計畫是否正式下修",
+    "src": [
+     "call2q"
+    ]
+   },
+   {
+    "t": "回購授權 2027/3 到期後是否延續",
+    "src": [
+     "f20"
+    ]
+   }
+  ]
+ },
+ "macro": {
+  "geo": {
+   "score": 59,
+   "basis": "9 月季國際電商 257.23 億元＋全球批發 142.60 億元，占營收 14.7%（以事業別代替地區別，雲的海外營收未拆分）× 2＝29；美國海外算力新規與中國限購 NVIDIA 直接影響算力供應，管理層稱明年雲成長可能受影響（＋30）。另被列入美國國防部 1260H 清單",
+   "src": [
+    "er2q",
+    "call2q",
+    "bis_kirk",
+    "dod_npr"
+   ]
+  },
+  "fx": {
+   "score": 15,
+   "basis": "以國際電商與全球批發占營收 14.7% 估計境外收入比重；另有美元計價的票據與可轉債",
+   "src": [
+    "er2q"
+   ]
+  },
+  "infl": {
+   "score": 35,
+   "basis": "資本支出以上半年 1,181.55 億元 × 2 估全年，÷ 最近四季營收 1 兆 687 億元＝22.1% × 2＝44（估算）；有息負債 2,672 億元 ÷ 營收＝25.0%；兩項平均 35。多數負債為固定利率",
+   "src": [
+    "ir_h1",
+    "er2q"
+   ]
+  },
+  "ceo": {
+   "score": 25,
+   "basis": "執行長吳泳銘是共同創辦人（＋25）；董事長由蔡崇信擔任，不兼任（＋0）；合夥委員會另有蔣凡、吳澤明等人，蔣凡任電商事業群執行長並出席法說，有公開的第二層主管（＋0）；2023/9 上任，任期未滿 15 年（＋0）",
+   "src": [
+    "gov_ir",
+    "gov_6k",
+    "gov_ith",
+    "call2q"
+   ]
+  }
+ },
+ "fin": {
+  "lc": {
+   "cur": "CNY",
+   "rev": 1068.695,
+   "revRun": 1086.076,
+   "cash": 487.929
+  },
+  "noteTpl": "最近四季合計（2025/10–2026/9）人民幣 1 兆 687 億元：FY2026 全年 1 兆 236.70 億元，減上半年 4,954.47 億元，加 FY2027 上半年 5,404.72 億元；以 {fx:CNY} 元兌 1 美元換算。阿里的 FY2027 指 2026/4–2027/3",
+  "src": [
+   "er2q",
+   "ir_h1",
+   "fy26",
+   "fy25",
+   "std",
+   "decq"
+  ],
+  "period": "2026-09-30",
+  "growth": {
+   "ttm": 5.6,
+   "q": 10,
+   "qLabel": "FY2027 Q2（7–9 月）",
+   "note": "前一年同期四季約 1 兆 119 億元（其中 2025 年 3 月季由年增率回推）；FY2025 已出售的高鑫零售與銀泰拉低了比較基期之後的成長",
+   "est": true
+  },
+  "cashSrc": [
+   "er2q",
+   "call2q"
+  ],
+  "cashNoteTpl": "9 月底「現金及其他流動投資」人民幣 4,879.29 億元（公司口徑；其中現金及約當現金 1,921.43 億元、短期投資 1,680.17 億元），以 {fx:CNY} 元兌 1 美元換算；3 月底為 5,208.24 億元",
+  "cashDate": "2026-09-30",
+  "revRunLabel": "FY2027 Q2 × 4",
+  "burnNote": "上半年營運現金流 386.35 億元、資本支出 1,181.55 億元、自由現金流 −791.42 億元；配售淨額約 797.85 億港元、銀行借款淨增 148.02 億元、股利支出 166.48 億元、回購 $3.83 億。公司預期 2028 下半年自由現金流轉正",
+  "burnSrc": [
+   "ifeng",
+   "ir_h1",
+   "ppc",
+   "call2q"
+  ],
+  "rep": {
+   "last": "2026-11-19",
+   "next": "2027-02-17",
+   "conf": false,
+   "src": [
+    "px_yh"
+   ]
+  },
+  "rev": 160.2,
+  "revRun": 162.8,
+  "cash": 73.2,
+  "note": "最近四季合計（2025/10–2026/9）人民幣 1 兆 687 億元：FY2026 全年 1 兆 236.70 億元，減上半年 4,954.47 億元，加 FY2027 上半年 5,404.72 億元；以 6.67 元兌 1 美元換算。阿里的 FY2027 指 2026/4–2027/3",
+  "cashNote": "9 月底「現金及其他流動投資」人民幣 4,879.29 億元（公司口徑；其中現金及約當現金 1,921.43 億元、短期投資 1,680.17 億元），以 6.67 元兌 1 美元換算；3 月底為 5,208.24 億元"
+ },
+ "mkt": {
+  "cap": 222.0,
+  "date": "2026-12-02",
+  "src": [
+   "px",
+   "px_yh"
+  ],
+  "pxTk": "9988.HK",
+  "note": "12/2 收盤 86.70 港元、市值約 1.73 兆港元；Morningstar 列 ADR 市值 $2,220 億。52 週區間 79.50–174.20 港元"
+ },
+ "debt": {
+  "lc": {
+   "cur": "CNY",
+   "total": 267.209
+  },
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "src": [
+   "er2q",
+   "ir_h1",
+   "call2q"
+  ],
+  "noteTpl": "9 月底有息負債人民幣 2,672 億元（{fx:CNY} 元兌 1 美元，約 {usd:CNY:267.209}）：銀行借款 895 億元、無擔保優先票據 1,146 億元、可轉債 543 億元、可交換債 88 億元。一年內到期的只有銀行借款 232.50 億元。現金及流動投資 4,879 億元，為淨現金（公司口徑 $329 億）；負債占總資本 17.83%，多數為固定利率。逐年到期表不完整：下方列出已查到到期日的部分，其餘約 {usd:CNY:144.8}（非流動銀行借款、2021 年發行的票據等）到期年未取得",
+  "total": 40.1,
+  "note": "9 月底有息負債人民幣 2,672 億元（6.67 元兌 1 美元，約 $401 億）：銀行借款 895 億元、無擔保優先票據 1,146 億元、可轉債 543 億元、可交換債 88 億元。一年內到期的只有銀行借款 232.50 億元。現金及流動投資 4,879 億元，為淨現金（公司口徑 $329 億）；負債占總資本 17.83%，多數為固定利率。逐年到期表不完整：下方列出已查到到期日的部分，其餘約 $217 億（非流動銀行借款、2021 年發行的票據等）到期年未取得"
+ },
+ "dues": [
+  {
+   "y": 2027,
+   "lc": {
+    "cur": "CNY",
+    "amt": 23.25
+   },
+   "kind": "債務到期",
+   "whatTpl": "一年內到期的銀行借款人民幣 232.50 億元（至 2027/9；約 {usd:CNY:23.25}）",
+   "src": [
+    "er2q"
+   ],
+   "amt": 3.49,
+   "what": "一年內到期的銀行借款人民幣 232.50 億元（至 2027/9；約 $34.9 億）"
+  },
+  {
+   "y": 2027,
+   "amt": 2.55,
+   "kind": "債務到期",
+   "what": "3.400% 優先票據 $25.5 億，2027/12/6 到期",
+   "src": [
+    "notes27"
+   ]
+  },
+  {
+   "y": 2027,
+   "lc": {
+    "cur": "CNY",
+    "amt": 62.091
+   },
+   "kind": "承諾付款",
+   "whatTpl": "已簽約的資本承諾人民幣 620.91 億元（約 {usd:CNY:62.091}）；付款年度未揭露，暫列最近一年",
+   "src": [
+    "ir_h1"
+   ],
+   "amt": 9.31,
+   "what": "已簽約的資本承諾人民幣 620.91 億元（約 $93.1 億）；付款年度未揭露，暫列最近一年"
+  },
+  {
+   "y": 2030,
+   "amt": 1.0,
+   "kind": "債務到期",
+   "what": "4.875% 優先票據 $10 億，2030/5/26 到期",
+   "src": [
+    "notes24"
+   ]
+  },
+  {
+   "y": 2031,
+   "amt": 4.9,
+   "kind": "債務到期",
+   "what": "0.5% 可轉債，2031 年到期；約 $49 億為帳面回推值（定價時 $45 億），轉成股票則不必還本",
+   "src": [
+    "cb24",
+    "er2q"
+   ]
+  },
+  {
+   "y": 2032,
+   "amt": 3.17,
+   "kind": "債務到期",
+   "what": "零息可轉債 $31.68 億，2032/9/15 到期；轉換價 $193.15／ADS",
+   "src": [
+    "cb25",
+    "cb25bw"
+   ]
+  },
+  {
+   "y": 2034,
+   "amt": 0.7,
+   "kind": "債務到期",
+   "what": "4.500% 優先票據 $7 億，2034/11/28 到期",
+   "src": [
+    "notes20f"
+   ]
+  },
+  {
+   "y": 2035,
+   "amt": 1.15,
+   "kind": "債務到期",
+   "what": "5.250% 優先票據 $11.5 億，2035/5/26 到期",
+   "src": [
+    "notes24"
+   ]
+  }
+ ]
+}
