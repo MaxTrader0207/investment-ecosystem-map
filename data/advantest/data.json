@@ -1,0 +1,1283 @@
+{
+ "meta": {
+  "entity": "Advantest 愛德萬測試",
+  "ticker": "6857.T",
+  "asOf": "2026-12-04",
+  "tz": "台北",
+  "accent": "#e6002d",
+  "centerLabel": "半導體測試設備",
+  "fileSlug": "Advantest",
+  "subtitle": "涵蓋主要客戶、台灣出貨集中度、探針卡廠入股、策略投資評價益、可轉債與股東回饋"
+ },
+ "notice": {
+  "title": "近期重大動態",
+  "months": 6,
+  "show": 6,
+  "html": "10/28 公布 7–9 月營收 ¥4,777 億（年增 81.7%）、營業利益率 55.9%，並把全年營收預估由 ¥1 兆 7,140 億上修到 ¥1 兆 8,630 億；同日核准最高 ¥2,800 億買回。8/19 完成前一筆 ¥1,500 億買回；4 月發行 ¥1,000 億零息可轉債用於擴產（<a href=\"https://www.advantest.com/en/news/2026/mpd9kn0000000gii-att/E_FR_FY2026_2Q.pdf\" target=\"_blank\">決算短信</a>）。"
+ },
+ "sources": {
+  "fr2q": [
+   "Advantest｜FY2026 第 2 季決算短信（英文）：上半年營收 ¥8,452 億、全年預估 ¥1 兆 8,630 億（2026-10-28）",
+   "https://www.advantest.com/en/news/2026/mpd9kn0000000gii-att/E_FR_FY2026_2Q.pdf",
+   "A"
+  ],
+  "fr2qj": [
+   "Advantest｜2027/3 期第 2 季決算短信（日文）：期中股利 ¥49（2026-10-28）",
+   "https://www.advantest.com/ja/news/2026/mpd9kn0000000ger-att/J_FR_FY2026_2Q.pdf",
+   "A"
+  ],
+  "note2q": [
+   "Advantest｜FY2026 Q2 法說講稿：營業利益 ¥2,668 億、利益率 55.9%，金融收益主要是投資有價證券評價益（2026-10-28）",
+   "https://www.advantest.com/document/en/investors/ir-library/result/JE_BIZ_261028_note.pdf",
+   "A"
+  ],
+  "fc": [
+   "Advantest｜Earnings Forecast：研發費 ¥1,140 億、設備投資 ¥600 億（2026-10 修正）",
+   "https://www.advantest.com/en/investors/financial-highlights/forecast/",
+   "A"
+  ],
+  "q2inv": [
+   "Investing.com｜Advantest Q2 FY26 簡報：單季營收 ¥4,777 億、年增 81.7%；SoC 測試機年產能超過 5,000 台、目標 10,000 台（2026-10-28）",
+   "https://www.investing.com/news/company-news/advantest-q2-fy26-slides-ai-demand-drives-record-results-outlook-raised-93CH-4979809",
+   "C"
+  ],
+  "cf2q": [
+   "MarketScreener｜Advantest FY2026 2Q 決算：9 月底現金 ¥4,018 億、投資有價證券增加 ¥3,647 億",
+   "https://www.marketscreener.com/news/advantest-financial-results-e-fr-fy2026-2q-ce785cd2d88ff122",
+   "B"
+  ],
+  "mp": [
+   "マネーポストWEB｜Advantest 上半年金融收益 ¥570 億，其中 ¥542 億為策略投資評價益；投資有價證券由 ¥679 億增至 ¥4,326 億，取得債券等 ¥1,844 億（2026-11）",
+   "https://www.moneypost.jp/1460780",
+   "B"
+  ],
+  "bw": [
+   "note（すぐりふひと）｜Advantest 2Q 決算整理：投資現金流 −¥2,108 億、發 CB ＋¥1,000 億、買回 −¥1,058 億、股利 −¥217 億",
+   "https://note.com/bitwalk/n/ne3232d9ef0ee",
+   "C"
+  ],
+  "yn": [
+   "Yahoo!ニュース（ビジネス＋IT）｜Advantest 上修全年預估，買回上限 1,100 萬股、¥2,800 億（2026-10-28）",
+   "https://news.yahoo.co.jp/articles/c21e6f5fde9280c2b81979f8e3915a1c562fb9ab",
+   "B"
+  ],
+  "fr1qj": [
+   "Advantest｜2027/3 期第 1 季決算短信：策略投資相關金融商品評價益 ¥410.75 億（2026-07-29）",
+   "https://www.advantest.com/ja/news/2026/qnpuno0000000cnr-att/J_FR_FY2026_1Q.pdf",
+   "A"
+  ],
+  "rev1q": [
+   "Advantest｜Financial Review（FY2026 Q1）：公司債增加 ¥889 億（2026-07-29）",
+   "https://www.advantest.com/en/investors/financial-highlights/review/",
+   "A"
+  ],
+  "frfy25": [
+   "Advantest｜FY2025 決算短信（英文）：營收 ¥1 兆 1,286 億；期後事項：2031 年到期零息可轉債 ¥1,000 億（2026-04-27）",
+   "https://www.advantest.com/en/news/2026/a81o6o0000000hgw-att/E_FR_FY2025_FN.pdf",
+   "A"
+  ],
+  "notefy25": [
+   "Advantest｜FY2025 法說講稿：短期借款約 ¥757 億已於 Q4 償還；台灣營收擴大（2026-04-27）",
+   "https://www.advantest.com/document/en/investors/ir-library/result/JE_BIZ_260427_note.pdf",
+   "A"
+  ],
+  "fy25inv": [
+   "Investing.com｜Advantest FY25 簡報：地區別營收 ¥5,695 億／¥2,133 億／¥1,803 億；研發 ¥781 億、設備投資 ¥343 億（2026-04-27）",
+   "https://www.investing.com/news/company-news/advantest-fy25-slides-record-margins-as-ai-testing-demand-surges-93CH-4639589",
+   "C"
+  ],
+  "iar25": [
+   "Advantest｜Integrated Annual Report 2025：FY2024 台灣 ¥3,265 億（42%）、中國 ¥1,751 億（22%）、韓國 ¥1,570 億（20%）",
+   "https://www.advantest.com/document/en/investors/ir-library/annual/E_all_IAR2025.pdf",
+   "A"
+  ],
+  "iar26": [
+   "Advantest｜Integrated Annual Report 2026：可轉債資金中 ¥700 億用於擴產",
+   "https://www.advantest.com/document/en/investors/ir-library/annual/E_all_IAR2026.pdf",
+   "A"
+  ],
+  "cbq": [
+   "note｜Advantest Q1 整理：可轉債 ¥1,000 億、零息、轉換價 ¥36,000，2026/4/20 繳款",
+   "https://note.com/tasty_yeti5399/n/n09c9b7fb2f91?hl=en",
+   "C"
+  ],
+  "cbnk": [
+   "Nikkei Asia｜日本可轉債發行創 22 年新高；Advantest 4 月以可轉債募得 ¥1,000 億（2026-07-22）",
+   "https://asia.nikkei.com/business/markets/bonds/japan-convertible-bond-issuance-at-22-year-high-on-overseas-inflows",
+   "B"
+  ],
+  "cust": [
+   "envalith｜Advantest 概要：NVIDIA 占營收 20.2%、TSMC 11.1%，海外營收 97.8%",
+   "https://envalith.com/en/companies/6857/overview",
+   "C"
+  ],
+  "cust2": [
+   "note（ウマキ）｜有價證券報告書整理：對 NVIDIA 子公司銷售 ¥2,283 億（20.2%）、TSMC ¥1,249 億（11.1%）（2026-11）",
+   "https://note.com/umaki11/n/nf66dd19a4e51?hl=en",
+   "C"
+  ],
+  "cust3": [
+   "note（よし投資家）｜Advantest 分析：前五大客戶約占 50%；設計公司指定測試機、台灣工廠採購",
+   "https://note.com/eight4413/n/na02c1d7400e3?hl=en",
+   "C"
+  ],
+  "tp": [
+   "GlobeNewswire（Yahoo 轉載）｜Advantest 與 FormFactor、Technoprobe 建立策略夥伴關係，取得 Technoprobe 2.5%（2025-01-08）",
+   "https://finance.yahoo.com/news/advantest-forms-strategic-partnerships-formfactor-010000108.html",
+   "A"
+  ],
+  "tp2": [
+   "Technoprobe｜公司簡報：股東結構 Advantest 2.5%、Teradyne 10.0%（2026-03）",
+   "https://www.technoprobe.com/wp-content/uploads/2026/03/Company-Presentation-March-2026.pdf",
+   "A"
+  ],
+  "edinet": [
+   "EDINET DB｜Advantest 有價證券報告書：策略投資取得之股份買權評價益 ¥173.12 億（2026-06-26）",
+   "https://edinetdb.jp/company/E01950/text",
+   "B"
+  ],
+  "pdfs": [
+   "SEC 8-K｜PDF Solutions 公開發行：Advantest America 為賣方，5/15 完成（2026-05-15）",
+   "https://www.sec.gov/Archives/edgar/data/1120914/000119312526226898/d121225d8k.htm",
+   "A"
+  ],
+  "pdfs2": [
+   "TipRanks｜PDF Solutions 發行：賣方股東出售 3,306,924 股、每股 $44（2026-05）",
+   "https://www.tipranks.com/news/company-announcements/pdf-solutions-completes-public-stock-offering-to-raise-capital",
+   "C"
+  ],
+  "pdfs3": [
+   "SEC 10-Q｜PDF Solutions：Advantest 自 2026/5/15 起不再是關係人",
+   "https://www.sec.gov/Archives/edgar/data/0001120914/000143774926026294/pdfs20260630_10q.htm",
+   "A"
+  ],
+  "bb25": [
+   "Advantest｜買回完成公告：2025/10/28 決議之 ¥1,500 億計畫於 2026/8/19 完成（2026-08-20）",
+   "https://www.advantest.com/en/news/2026/qnpuno0000000dx4-att/E_Info_20260820.pdf",
+   "A"
+  ],
+  "bb25g": [
+   "Gyokai Digest｜Advantest 完成 ¥1,500 億買回：累計 575.9 萬股、¥1,499.97 億（2026-08-20）",
+   "https://www.gyokaidigest.com/en/disclosures/6857-tdnet-20260820-140120260818522588",
+   "C"
+  ],
+  "bb25r": [
+   "Advantest｜買回決議公告：累計總回饋率 50% 以上的政策（2025-10-28）",
+   "https://www.advantest.com/en/news/2025/g2l53r0000000oda-att/E_Info_20251028_04.pdf",
+   "A"
+  ],
+  "capq1": [
+   "Investing.com｜Advantest Q1 FY26：研發費預估 ¥1,100 億、設備投資 ¥500 億（2026-07-29）",
+   "https://www.investing.com/news/company-news/advantest-q1-fy26-slides-record-profit-raised-forecast-on-ai-demand-93CH-4821153",
+   "C"
+  ],
+  "match": [
+   "TIMEWELL｜半導體出口管制全貌：Advantest 名列受影響的主要日本設備商（2026-07）",
+   "https://timewell.jp/en/columns/semiconductor-export-regulation-2026",
+   "C"
+  ],
+  "ceo": [
+   "Simply Wall St｜Advantest 經營團隊：Douglas Lefever 2024/4 起任執行長",
+   "https://simplywall.st/stocks/jp/semiconductors/tse-6857/advantest-shares/management",
+   "C"
+  ],
+  "coo": [
+   "Advantest｜公告署名：代表董事兼社長 Group COO 津久井幸一（2026-05-29）",
+   "https://www.advantest.com/news/2026/a81o6o0000000ld5-att/E_Info_20260529.pdf",
+   "A"
+  ],
+  "px": [
+   "Morningstar｜Advantest 11/30 收 ¥28,180、12/1 ¥28,060；市值 ¥20.26 兆、股數 7.221 億",
+   "https://www.morningstar.com/stocks/xtks/6857/quote",
+   "B"
+  ],
+  "rep_next": [
+   "Yahoo Finance｜Advantest 報價頁：下次財報日 2027-01-27（預估）",
+   "https://finance.yahoo.com/quote/6857.T/",
+   "C"
+  ],
+  "q2fy25": [
+   "樂天證券｜Advantest 2026/3 期 2Q：營收年增 38.0%（2025-11）",
+   "https://media.rakuten-sec.net/articles/-/50556",
+   "B"
+  ],
+  "q1fy25": [
+   "Advantest｜FY2025 第 1 季決算短信：前一年同季營收 ¥1,387 億",
+   "https://www.advantest.com/en/news/2025/c9kqiu0000000wt9-att/E_FR_FY2025_1Q.pdf",
+   "A"
+  ],
+  "mats": [
+   "松井證券｜Advantest 各季業績：FY2025 全年 ¥1 兆 1,286 億、上半年 ¥5,267 億",
+   "https://finance.matsui.co.jp/stock/6857/settlement/index",
+   "B"
+  ]
+ },
+ "categories": [
+  {
+   "id": "cust",
+   "name": "主要客戶",
+   "color": "#a78bfa",
+   "sumNote": "都是營收，不是投資，不填金額"
+  },
+  {
+   "id": "inv",
+   "name": "策略投資與資金運用",
+   "color": "#2dd4bf",
+   "sumNote": "入股金額未揭露；債券為資金運用，不加總"
+  },
+  {
+   "id": "cap",
+   "name": "設備投資與研發",
+   "color": "#fb923c",
+   "sumNote": "研發為費用，不加總"
+  },
+  {
+   "id": "debt",
+   "name": "負債",
+   "color": "#f472b6",
+   "sumNote": "Advantest 自身負債"
+  },
+  {
+   "id": "ret",
+   "name": "股東回饋",
+   "color": "#facc15"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "nvidia",
+   "name": "NVIDIA（最大客戶）",
+   "tk": "NVDA",
+   "cat": "cust",
+   "type": "測試設備銷售",
+   "amt": null,
+   "short": "¥2,283億（FY2025，占 20.2%）",
+   "date": "2026-03-31",
+   "amtText": "有價證券報告書列示 FY2025 對 NVIDIA 子公司銷售 ¥2,283 億、占營收 20.2%（前一年度未達 10%）。這是營收不是投資，節點不填金額。",
+   "status": "持續出貨",
+   "flow": "NVIDIA 的測試設備採購款是 Advantest 的營收；另外 NVIDIA 指定的測試機也由台灣的代工與封測廠採購",
+   "src": [
+    "cust",
+    "cust2"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "單一客戶占年營收兩成，一年內由不到一成升上來",
+     "src": [
+      "cust2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "name": "TSMC 台積電",
+   "tk": "2330.TW",
+   "cat": "cust",
+   "type": "測試設備銷售",
+   "amt": null,
+   "short": "¥1,249億（FY2025，占 11.1%）",
+   "date": "2026-03-31",
+   "amtText": "FY2025 對 TSMC 銷售 ¥1,249 億、占 11.1%（前一年度 12.3%）。",
+   "status": "持續出貨",
+   "flow": "TSMC 的採購款是營收；兩家沒有互相持股",
+   "src": [
+    "cust2",
+    "cust"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "tw",
+   "name": "台灣出貨地（代工與封測廠）",
+   "tk": "",
+   "cat": "cust",
+   "type": "測試設備銷售",
+   "amt": null,
+   "short": "¥5,695億（FY2025，約占 50%）",
+   "date": "2026-03-31",
+   "amtText": "依出貨地，FY2025 台灣 ¥5,695 億，約占營收 50%（FY2024 為 ¥3,265 億、42%）。公司說明主因是美國數家無晶圓廠公司提高高階 SoC 的品質要求，帶動相關代工廠與封測廠採購。前五大客戶合計約占五成。",
+   "status": "持續出貨",
+   "flow": "由晶片設計公司指定測試機、台灣工廠付款採購，款項流向 Advantest",
+   "src": [
+    "fy25inv",
+    "iar25",
+    "notefy25",
+    "cust3"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "geo",
+     "x": "一半營收的出貨地在台灣",
+     "src": [
+      "fy25inv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technoprobe",
+   "name": "Technoprobe",
+   "tk": "TPRO.MI",
+   "cat": "inv",
+   "type": "策略入股",
+   "amt": null,
+   "short": "持股 2.5%（金額未揭露）",
+   "date": "2025-01-08",
+   "amtText": "2025/1 向 Technoprobe 控股股東 T-Plus 場外取得 2.5% 股份，並簽訂探針卡用電路板的開發與供應合作；交易金額沒有公布。Technoprobe 2026/3 簡報的股東結構仍列 Advantest 2.5%。",
+   "status": "持有中",
+   "flow": "探針卡是晶圓測試的關鍵耗材，入股換取技術與供應合作；持股價值變動會進 Advantest 的損益或權益",
+   "src": [
+    "tp",
+    "tp2"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "formfactor",
+   "name": "FormFactor",
+   "tk": "FORM",
+   "cat": "inv",
+   "type": "策略入股",
+   "amt": null,
+   "short": "少數股權（金額未揭露）",
+   "date": "2025-01-08",
+   "amtText": "同時宣布直接向 FormFactor 認購少數股權並建立合作，金額沒有公布。公司表示會繼續評估對其他探針卡廠與供應鏈公司的投資。",
+   "status": "持有中",
+   "flow": "同上，換取探針卡技術合作",
+   "src": [
+    "tp"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "strat",
+   "name": "策略投資的評價益",
+   "tk": "",
+   "cat": "inv",
+   "type": "金融商品評價",
+   "amt": 0.34,
+   "short": "上半年評價益 ¥542億（約 $3.4億）",
+   "date": "2026-09-30",
+   "amtText": "FY2026 上半年金融收益 ¥570 億，其中 ¥542 億是策略投資相關金融商品的評價益（Q1 為 ¥411 億）；FY2025 另認列「策略投資取得之股份買權」評價益 ¥173 億。投資有價證券由 3 月底 ¥679 億增至 9 月底 ¥4,326 億。公司沒有逐項說明是哪些標的，這是帳面評價，不是現金。",
+   "status": "帳面評價，隨市價變動",
+   "flow": "沒有現金流入；讓淨利成長高於營業利益，行情反轉時會變成評價損",
+   "src": [
+    "mp",
+    "fr1qj",
+    "edinet",
+    "note2q"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "acct",
+     "x": "上半年約一成獲利來自評價益，標的未逐項揭露",
+     "src": [
+      "mp",
+      "bw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bondinv",
+   "name": "取得債券等金融商品",
+   "tk": "",
+   "cat": "inv",
+   "type": "資金運用",
+   "amt": null,
+   "short": "¥1,844億（約 $11.6億）",
+   "date": "2026-09-30",
+   "amtText": "上半年取得負債性金融商品（債券等）支出 ¥1,844 億，是投資現金流 −¥2,108 億的主因。這是閒置資金的運用，不是對特定公司的策略投資。",
+   "status": "持有中",
+   "flow": "到期或出售時收回本息",
+   "src": [
+    "mp",
+    "bw"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "pdfs",
+   "name": "PDF Solutions（已出售）",
+   "tk": "PDFS",
+   "cat": "inv",
+   "type": "持股處分",
+   "amt": 0.15,
+   "short": "約 $1.46億",
+   "date": "2026-05-15",
+   "amtText": "2020 年建立策略夥伴關係並入股。2026/5 PDF Solutions 公開發行中，Advantest America 出售 3,306,924 股、每股 $44，約 $1.455 億（自行計算，未扣承銷費）；之後不再是關係人。",
+   "status": "已出售",
+   "flow": "現金流入",
+   "src": [
+    "pdfs",
+    "pdfs2",
+    "pdfs3"
+   ],
+   "amtType": "disposal",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "capex",
+   "name": "FY2026 設備投資",
+   "tk": "",
+   "cat": "cap",
+   "type": "設備投資",
+   "amt": 0.38,
+   "short": "¥600億（約 $3.8億）",
+   "date": "2026-10-28",
+   "amtText": "FY2026 設備投資預估三度上修：4 月 ¥450 億、7 月 ¥500 億、10 月 ¥600 億（FY2025 實績 ¥343 億）。SoC 測試機年產能已超過 5,000 台，目標提前達到 10,000 台。",
+   "status": "執行中",
+   "flow": "支出對象是設備與營建商；產能擴充後支援下半年起的出貨",
+   "src": [
+    "fc",
+    "capq1",
+    "q2inv",
+    "fy25inv"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "rd",
+   "name": "FY2026 研發費",
+   "tk": "",
+   "cat": "cap",
+   "type": "研發",
+   "amt": 0.71,
+   "short": "¥1,140億（約 $7.1億）",
+   "date": "2026-10-28",
+   "amtText": "FY2026 研發費預估 ¥1,140 億（FY2025 實績 ¥781 億，年增 46%）。",
+   "status": "執行中",
+   "flow": "費用支出，無直接回流",
+   "src": [
+    "fc",
+    "fy25inv"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "cb",
+   "name": "2031 年到期零息可轉債",
+   "tk": "",
+   "cat": "debt",
+   "type": "可轉換公司債",
+   "amt": 0.63,
+   "short": "¥1,000億（約 $6.3億）",
+   "date": "2026-04-20",
+   "amtText": "2026/4/1 決議、4/20 繳款：歐元日圓計價零息可轉債 ¥1,000 億，2031/3/28 到期，轉換價 ¥36,000，發行價為面額的 102.5%。資金中 ¥700 億用於擴充產能。6 月底帳上公司債增加 ¥889 億（負債部分）。",
+   "status": "流通在外",
+   "flow": "投資人出資；到期還本或轉換成股票",
+   "src": [
+    "frfy25",
+    "cbq",
+    "iar26",
+    "rev1q",
+    "cbnk"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "fin",
+     "x": "股價高於轉換價時會轉換成股票，稀釋既有股東",
+     "src": [
+      "cbq"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bb25",
+   "name": "買回：2025/10 計畫",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 0.94,
+   "short": "¥1,500億（約 $9.4億）",
+   "date": "2026-08-19",
+   "amtText": "2025/10/28 決議上限 1,800 萬股、¥1,500 億；2026/8/19 完成，累計 575.9 萬股、¥1,499.97 億。金額用完但股數只用到上限的 32%，因為股價上漲。",
+   "status": "已完成",
+   "flow": "現金流向賣出股票的股東",
+   "src": [
+    "bb25",
+    "bb25g",
+    "bb25r"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bb26",
+   "name": "買回：2026/10 計畫",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 1.75,
+   "short": "上限 ¥2,800億（約 $17.5億）",
+   "date": "2026-10-28",
+   "amtText": "10/28 決議上限 1,100 萬股（1.5%）、¥2,800 億，期間 10/29–2027/3/24。政策是中期計畫三年累計總回饋率 50% 以上。",
+   "status": "執行中",
+   "flow": "現金流向賣出股票的股東",
+   "src": [
+    "yn",
+    "note2q"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "div",
+   "name": "股利",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 0.14,
+   "short": "上半年支付 ¥217億",
+   "date": "2026-10-28",
+   "amtText": "FY2026 期中股利每股 ¥49（前一年 ¥29），期末未定；FY2025 全年 ¥59。上半年現金流量表的股利支出為 ¥217 億。",
+   "status": "期中已定",
+   "flow": "現金流向股東",
+   "src": [
+    "fr2qj",
+    "bw"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  }
+ ],
+ "flows": [
+  [
+   "nvidia",
+   "tw",
+   "NVIDIA 指定測試機，台灣代工與封測廠採購"
+  ],
+  [
+   "tsmc",
+   "tw",
+   "TSMC 是台灣出貨地的主要客戶之一"
+  ],
+  [
+   "cb",
+   "capex",
+   "可轉債資金 ¥700 億用於擴產"
+  ],
+  [
+   "capex",
+   "tw",
+   "產能擴充支援對台灣的出貨"
+  ],
+  [
+   "technoprobe",
+   "strat",
+   "策略持股可能是評價益來源之一（公司未逐項揭露）"
+  ],
+  [
+   "pdfs",
+   "bb25",
+   "處分持股回收現金，同期實施買回"
+  ],
+  [
+   "cb",
+   "bb26",
+   "一邊舉債一邊買回"
+  ]
+ ],
+ "kpis": [
+  {
+   "v": "¥4,777億",
+   "l": "7–9 月營收（年增 81.7%，單季新高）",
+   "src": [
+    "q2inv",
+    "note2q"
+   ]
+  },
+  {
+   "v": "55.9%",
+   "l": "7–9 月營業利益率（營業利益 ¥2,668 億）",
+   "src": [
+    "note2q"
+   ]
+  },
+  {
+   "v": "¥1.86兆",
+   "l": "FY2026 全年營收預估（年增 65.1%）",
+   "src": [
+    "fr2q"
+   ]
+  },
+  {
+   "v": "20.2%",
+   "l": "NVIDIA 占 FY2025 營收（TSMC 11.1%）",
+   "src": [
+    "cust",
+    "cust2"
+   ]
+  },
+  {
+   "v": "約 50%",
+   "l": "FY2025 營收的出貨地在台灣",
+   "src": [
+    "fy25inv",
+    "cust3"
+   ]
+  },
+  {
+   "v": "¥542億",
+   "l": "上半年策略投資評價益（非現金）",
+   "src": [
+    "mp"
+   ]
+  },
+  {
+   "v": "¥4,018億",
+   "l": "9 月底現金；可轉債 ¥1,000 億",
+   "src": [
+    "cf2q",
+    "frfy25"
+   ]
+  },
+  {
+   "v": "¥2,800億",
+   "l": "10/28 核准的買回上限",
+   "src": [
+    "yn"
+   ]
+  }
+ ],
+ "center": [
+  {
+   "title": "商業模式",
+   "text": "Advantest 賣半導體測試設備：晶片出廠前逐顆檢查功能的 SoC 測試機與記憶體測試機，另有約一成營收來自維修與耗材。海外營收占 97.8%。特別的是「選測試機的人」和「付錢的人」不同：NVIDIA 等設計公司指定機型，台灣的代工與封測廠採購。",
+   "src": [
+    "cust",
+    "cust3"
+   ]
+  },
+  {
+   "title": "在 AI 生態的位置",
+   "text": "它在資金鏈的下游收款端，不投資客戶、也沒有客戶入股。AI 晶片越複雜、測試時間越長，需要的測試機越多，所以營收跟著 NVIDIA 與自研晶片的出貨量走。",
+   "src": [
+    "cust2",
+    "q2inv"
+   ]
+  },
+  {
+   "title": "錢怎麼用",
+   "text": "上半年同時做了四件事：發 ¥1,000 億可轉債擴產、買回 ¥1,058 億自家股票、買進 ¥1,844 億債券，並持有探針卡廠等策略持股（上半年帳面評價益 ¥542 億）。",
+   "src": [
+    "bw",
+    "mp",
+    "frfy25"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "title": "① 設計公司指定 → 台灣工廠採購",
+   "sub": "選機的人和付錢的人不同",
+   "nodes": [
+    [
+     "NVIDIA 等\n晶片設計公司",
+     "cust"
+    ],
+    [
+     "台灣代工與封測廠",
+     "cust"
+    ],
+    [
+     "Advantest",
+     "accent"
+    ],
+    [
+     "測試產能",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "指定測試機型\n與品質要求"
+    ],
+    [
+     1,
+     2,
+     "採購測試機\n約占營收 50%"
+    ],
+    [
+     2,
+     3,
+     "出貨與裝機"
+    ],
+    [
+     3,
+     0,
+     "晶片通過測試出貨"
+    ],
+    [
+     0,
+     2,
+     "直接採購\n占 20.2%",
+     "chord"
+    ]
+   ],
+   "text": "這是一條單向鏈：AI 晶片的出貨量與複雜度決定測試機需求。NVIDIA 一家直接占營收 20.2%，再加上它指定、由台灣工廠採購的部分，實際影響力高於這個數字；前五大客戶合計約占五成。",
+   "src": [
+    "cust2",
+    "cust3",
+    "fy25inv",
+    "notefy25"
+   ],
+   "dep": "high"
+  },
+  {
+   "id": "L2",
+   "title": "② 入股探針卡廠 → 技術合作",
+   "sub": "用少數股權綁住關鍵耗材",
+   "nodes": [
+    [
+     "Advantest",
+     "accent"
+    ],
+    [
+     "Technoprobe\nFormFactor",
+     "inv"
+    ],
+    [
+     "探針卡與電路板",
+     "inv"
+    ],
+    [
+     "整套測試方案",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "少數股權\nTechnoprobe 2.5%"
+    ],
+    [
+     1,
+     2,
+     "共同開發"
+    ],
+    [
+     2,
+     3,
+     "搭配測試機銷售"
+    ],
+    [
+     3,
+     0,
+     "營收"
+    ],
+    [
+     1,
+     0,
+     "持股評價損益",
+     "chord"
+    ]
+   ],
+   "text": "晶圓階段的測試越來越重要，探針卡成了瓶頸。Advantest 在 2025/1 入股兩家探針卡廠換取合作，金額都沒有公布。這類策略持股的市價變動會反映在財報上：上半年策略投資評價益 ¥542 億，但公司沒有說明各標的貢獻多少。",
+   "src": [
+    "tp",
+    "tp2",
+    "mp"
+   ],
+   "dep": "mid"
+  },
+  {
+   "id": "L3",
+   "title": "③ 可轉債 → 擴產 → 買回",
+   "sub": "一邊舉債一邊買回自家股票",
+   "nodes": [
+    [
+     "可轉債投資人",
+     "debt"
+    ],
+    [
+     "Advantest",
+     "accent"
+    ],
+    [
+     "產能擴充\n5,000 → 10,000 台",
+     "cap"
+    ],
+    [
+     "股東",
+     "ret"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "¥1,000 億\n零息、2031 到期"
+    ],
+    [
+     1,
+     2,
+     "其中 ¥700 億"
+    ],
+    [
+     2,
+     1,
+     "出貨增加",
+     "chord"
+    ],
+    [
+     1,
+     3,
+     "買回 ¥1,500 億\n＋上限 ¥2,800 億"
+    ]
+   ],
+   "text": "公司說明發可轉債是為了善用舉債能力。零息代表沒有利息負擔，代價是股價高於 ¥36,000 時會轉換成股票。同一期間公司買回的金額遠大於發債金額，等於用低成本資金支應擴產、把營業現金流還給股東。",
+   "src": [
+    "frfy25",
+    "cbq",
+    "iar26",
+    "bb25",
+    "yn"
+   ],
+   "dep": "low"
+  },
+  {
+   "id": "L4",
+   "title": "④ 現金去向：債券、買回、股利",
+   "sub": "上半年的資金配置",
+   "nodes": [
+    [
+     "營業現金流",
+     "accent"
+    ],
+    [
+     "債券等金融商品\n¥1,844 億",
+     "inv"
+    ],
+    [
+     "庫藏股買回\n¥1,058 億",
+     "ret"
+    ],
+    [
+     "股利\n¥217 億",
+     "ret"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "資金運用"
+    ],
+    [
+     0,
+     2,
+     "股東回饋"
+    ],
+    [
+     0,
+     3,
+     "期中 ¥49／股"
+    ],
+    [
+     1,
+     0,
+     "到期收回",
+     "chord"
+    ]
+   ],
+   "text": "上半年現金仍增加 ¥618 億到 ¥4,018 億。投資有價證券餘額由 ¥679 億膨脹到 ¥4,326 億，公司的淨利因此比過去更容易受金融市場影響。",
+   "src": [
+    "bw",
+    "mp",
+    "cf2q"
+   ],
+   "dep": "low"
+  }
+ ],
+ "loopNote": {
+  "text": "支持者認為 AI 晶片的測試時間與複雜度持續上升，Advantest 在高階 SoC 測試機市占過半，營業利益率超過五成且產能還在翻倍；質疑者指出營收高度集中在 NVIDIA 與台灣，淨利約一成來自未逐項揭露的評價益，而且產能與庫存（9 月底 ¥3,524 億）是照目前的需求在擴。",
+  "src": [
+   "q2inv",
+   "cust2",
+   "mp",
+   "bw"
+  ]
+ },
+ "events": [
+  {
+   "d": "2025-01-08",
+   "t": "入股 Technoprobe 與 FormFactor",
+   "x": "取得 Technoprobe 2.5%；金額未揭露。",
+   "cat": "inv",
+   "src": [
+    "tp"
+   ]
+  },
+  {
+   "d": "2025-10-28",
+   "t": "決議買回 ¥1,500 億",
+   "x": "上限 1,800 萬股。",
+   "cat": "ret",
+   "src": [
+    "bb25r"
+   ]
+  },
+  {
+   "d": "2026-04-20",
+   "t": "發行 ¥1,000 億零息可轉債",
+   "x": "2031/3/28 到期、轉換價 ¥36,000；¥700 億用於擴產。",
+   "cat": "debt",
+   "src": [
+    "frfy25",
+    "iar26"
+   ]
+  },
+  {
+   "d": "2026-04-27",
+   "t": "公布 FY2025 全年財報",
+   "x": "營收 ¥1 兆 1,286 億、年增 44.7%；短期借款約 ¥757 億已還清。",
+   "cat": "gov",
+   "src": [
+    "frfy25",
+    "notefy25"
+   ]
+  },
+  {
+   "d": "2026-05-15",
+   "t": "出售 PDF Solutions 持股",
+   "x": "3,306,924 股、每股 $44。",
+   "cat": "inv",
+   "src": [
+    "pdfs",
+    "pdfs2"
+   ]
+  },
+  {
+   "d": "2026-07-29",
+   "t": "公布 FY2026 Q1 財報",
+   "x": "營收 ¥3,675 億；策略投資評價益 ¥411 億；上修全年預估。",
+   "cat": "gov",
+   "src": [
+    "fr1qj",
+    "capq1"
+   ]
+  },
+  {
+   "d": "2026-08-19",
+   "t": "完成 ¥1,500 億買回",
+   "x": "累計 575.9 萬股。",
+   "cat": "ret",
+   "src": [
+    "bb25",
+    "bb25g"
+   ]
+  },
+  {
+   "d": "2026-10-28",
+   "t": "公布 FY2026 Q2 財報並再次上修",
+   "x": "單季營收 ¥4,777 億；全年預估 ¥1 兆 8,630 億；期中股利 ¥49。",
+   "cat": "gov",
+   "src": [
+    "fr2q",
+    "note2q"
+   ]
+  },
+  {
+   "d": "2026-10-28",
+   "t": "決議買回上限 ¥2,800 億",
+   "x": "10/29–2027/3/24。",
+   "cat": "ret",
+   "src": [
+    "yn"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "tag": "已驗算",
+   "html": "最近四季營收（2025/10–2026/9）＝FY2025 全年 ¥1 兆 1,286 億 − FY2025 上半年 ¥5,267 億 ＋ FY2026 上半年 ¥8,452 億＝¥1 兆 4,471 億。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "前一年同期四季約 ¥9,772 億：FY2024 全年 ¥7,797 億，減 FY2024 上半年約 ¥3,292 億（Q1 ¥1,387 億＋Q2 約 ¥1,905 億，後者由「年增 38.0%」回推），加 FY2025 上半年 ¥5,267 億。成長率 48.1%，因含回推值標為估算。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "PDF Solutions 出售金額＝3,306,924 股 × $44＝$1.455 億（未扣承銷費）。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "市值＝¥28,060 × 7.221 億股＝¥20.26 兆，與 Morningstar 列示一致；以 159.6 日圓兌 1 美元換算約 $1,269 億。"
+  },
+  {
+   "tag": "已修正",
+   "html": "Investing.com 的簡報摘要把地區標錯（寫成中國 ¥5,695 億、台灣 ¥2,133 億、美洲 ¥1,803 億）。對照整合報告書的前一年數字（台灣 ¥3,265 億、中國 ¥1,751 億、韓國 ¥1,570 億），正確順序應為台灣 ¥5,695 億、中國 ¥2,133 億、韓國 ¥1,803 億；本頁採修正後的對應，原始簡報未逐頁核對。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "NVIDIA 占比：有價證券報告書整理為 20.2%，另一篇分析寫 21.6%；本頁採 20.2%。"
+  },
+  {
+   "tag": "未定案",
+   "html": "策略投資評價益的標的公司未逐項揭露，無法確認 Technoprobe、FormFactor 各占多少，也無法確認「股份買權」的對象。入股兩家探針卡廠的金額都沒有公布。"
+  },
+  {
+   "tag": "未定案",
+   "html": "可轉債以面額 ¥1,000 億列為有息負債；帳上的負債部分在 6 月底約 ¥889 億，9 月底數字未取得。是否另有銀行借款，9 月底的資料沒有查到。"
+  },
+  {
+   "tag": "未定案",
+   "html": "下次財報日 2027/1/27 是 Yahoo Finance 的預估，公司尚未公告。出口管制對 Advantest 營收的直接影響沒有查到數字，地緣分數未加計該項。"
+  }
+ ],
+ "method": "<b>方法與注意事項：</b>（1）日圓金額以 1 美元兌 159.6 日圓換算（全站統一匯率）。（2）客戶節點都是營收關係，不是投資，不填金額。（3）策略投資評價益是帳面數字，不是現金。（4）取得債券屬資金運用，研發為費用，都不列入加總。（5）公司的會計年度命名比日曆早一年：FY2026 指 2026/4–2027/3。（6）部分數字取自搜尋摘要而非全文，已在校驗紀錄標明。（7）本 Dashboard 為資訊整理，非投資建議。",
+ "ic": {
+  "thesis": "Advantest 是 AI 晶片出貨量的下游受益者，不靠投資客戶換訂單；風險在客戶與地區高度集中（NVIDIA 兩成、台灣五成），以及淨利開始受策略持股與債券投資的市價影響。",
+  "src": [
+   "cust2",
+   "fy25inv",
+   "mp"
+  ],
+  "opps": [
+   {
+    "t": "FY2026 營收預估年增 65%，單季營業利益率 55.9%",
+    "src": [
+     "fr2q",
+     "note2q"
+    ]
+   },
+   {
+    "t": "SoC 測試機年產能由 5,000 台擴到 10,000 台",
+    "src": [
+     "q2inv"
+    ]
+   },
+   {
+    "t": "累計總回饋率 50% 以上，新核准買回上限 ¥2,800 億",
+    "src": [
+     "note2q",
+     "yn"
+    ]
+   },
+   {
+    "t": "入股探針卡廠，掌握晶圓測試的關鍵耗材",
+    "src": [
+     "tp"
+    ]
+   }
+  ],
+  "risks": [
+   {
+    "t": "NVIDIA 占營收 20.2%、前五大約五成",
+    "src": [
+     "cust2",
+     "cust3"
+    ]
+   },
+   {
+    "t": "一半營收的出貨地在台灣",
+    "src": [
+     "fy25inv"
+    ]
+   },
+   {
+    "t": "上半年 ¥542 億獲利為未逐項揭露的評價益",
+    "src": [
+     "mp"
+    ]
+   },
+   {
+    "t": "可轉債 ¥1,000 億在股價高於 ¥36,000 時會稀釋",
+    "src": [
+     "cbq"
+    ]
+   },
+   {
+    "t": "庫存 ¥3,524 億，需求減速時有跌價風險",
+    "src": [
+     "bw"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "t": "2027/1 下旬的 10–12 月財報",
+    "src": [
+     "rep_next"
+    ]
+   },
+   {
+    "t": "NVIDIA 與自研晶片客戶的出貨節奏",
+    "src": [
+     "cust2"
+    ]
+   },
+   {
+    "t": "¥2,800 億買回的執行進度（至 2027/3/24）",
+    "src": [
+     "yn"
+    ]
+   },
+   {
+    "t": "策略持股市價變動對下半年淨利的影響",
+    "src": [
+     "mp"
+    ]
+   }
+  ]
+ },
+ "macro": {
+  "geo": {
+   "score": 38,
+   "basis": "FY2025 中國營收 ¥2,133 億 ÷ ¥1 兆 1,286 億＝18.9% × 2＝38；出口管制的直接營收影響未查到數字（＋0）。另外台灣出貨地占約 50%，屬地區集中風險",
+   "src": [
+    "fy25inv",
+    "match"
+   ]
+  },
+  "fx": {
+   "score": 98,
+   "basis": "海外營收占 97.8%；法說提到日圓貶值同時推高營收與費用",
+   "src": [
+    "cust",
+    "note2q"
+   ]
+  },
+  "infl": {
+   "score": 8,
+   "basis": "FY2026 設備投資 ¥600 億 ÷ 最近四季營收 ¥1 兆 4,471 億＝4.1% × 2＝8；可轉債 ¥1,000 億 ÷ 營收＝6.9%；兩項平均 8。可轉債為零息，沒有利息負擔",
+   "src": [
+    "fc",
+    "frfy25"
+   ]
+  },
+  "ceo": {
+   "score": 0,
+   "basis": "執行長 Douglas Lefever 不是創辦人（＋0）；另設代表董事兼社長 Group COO 津久井幸一，有公開的二號人物（＋0）；是否兼任董事長未查到兼任資訊（＋0）；2024/4 上任，任期未滿 15 年（＋0）",
+   "src": [
+    "ceo",
+    "coo"
+   ]
+  }
+ },
+ "fin": {
+  "lc": {
+   "cur": "JPY",
+   "rev": 1447.1,
+   "revRun": 1910.9,
+   "cash": 401.8
+  },
+  "noteTpl": "最近四季合計（2025/10–2026/9）¥1 兆 4,471 億：FY2025 全年 ¥1 兆 1,286 億，減上半年 ¥5,267 億，加 FY2026 上半年 ¥8,452 億；以 {fx:JPY} 日圓兌 1 美元換算。公司的 FY2026 指 2026/4–2027/3",
+  "src": [
+   "fr2q",
+   "frfy25",
+   "mats",
+   "q1fy25",
+   "q2fy25",
+   "iar25"
+  ],
+  "period": "2026-09-30",
+  "growth": {
+   "ttm": 48.1,
+   "q": 81.7,
+   "qLabel": "FY2026 Q2（7–9 月）",
+   "note": "前一年同期四季約 ¥9,772 億（FY2024 上半年含回推值）；公司預估 FY2026 全年年增 65.1%",
+   "est": true
+  },
+  "cashSrc": [
+   "cf2q"
+  ],
+  "cashNoteTpl": "9 月底現金及約當現金 ¥4,018 億（3 月底 ¥3,400 億），以 {fx:JPY} 日圓兌 1 美元換算；另有投資有價證券 ¥4,326 億",
+  "cashDate": "2026-09-30",
+  "revRunLabel": "FY2026 Q2 × 4",
+  "burnNote": "上半年投資現金流 −¥2,108 億（取得債券等 ¥1,844 億）；財務現金流 −¥304 億（可轉債 ＋¥1,000 億、買回 −¥1,058 億、股利 −¥217 億）；現金淨增 ¥618 億",
+  "burnSrc": [
+   "bw",
+   "cf2q"
+  ],
+  "rep": {
+   "last": "2026-10-28",
+   "next": "2027-01-27",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
+  },
+  "rev": 9.07,
+  "revRun": 12.0,
+  "cash": 2.52,
+  "note": "最近四季合計（2025/10–2026/9）¥1 兆 4,471 億：FY2025 全年 ¥1 兆 1,286 億，減上半年 ¥5,267 億，加 FY2026 上半年 ¥8,452 億；以 159.6 日圓兌 1 美元換算。公司的 FY2026 指 2026/4–2027/3",
+  "cashNote": "9 月底現金及約當現金 ¥4,018 億（3 月底 ¥3,400 億），以 159.6 日圓兌 1 美元換算；另有投資有價證券 ¥4,326 億"
+ },
+ "mkt": {
+  "cap": 126.9,
+  "date": "2026-12-01",
+  "src": [
+   "px"
+  ],
+  "pxTk": "6857.T",
+  "note": "12/1 收盤 ¥28,060、市值 ¥20.26 兆，以 159.6 日圓兌 1 美元換算；52 週區間 ¥18,460–¥41,990"
+ },
+ "debt": {
+  "lc": {
+   "cur": "JPY",
+   "total": 100.0
+  },
+  "asOf": "2026-06-30",
+  "float": 0,
+  "after": null,
+  "afterY": null,
+  "src": [
+   "frfy25",
+   "rev1q",
+   "notefy25"
+  ],
+  "noteTpl": "有息負債以可轉債面額 ¥1,000 億計（{fx:JPY} 日圓兌 1 美元，約 {usd:JPY:100}）：零息、2031/3/28 到期、轉換價 ¥36,000；6 月底帳上負債部分約 ¥889 億。短期借款約 ¥757 億已在 2026/1–3 月還清；9 月底是否另有借款未查到。現金 ¥4,018 億，為淨現金",
+  "total": 0.63,
+  "note": "有息負債以可轉債面額 ¥1,000 億計（159.6 日圓兌 1 美元，約 $6.3 億）：零息、2031/3/28 到期、轉換價 ¥36,000；6 月底帳上負債部分約 ¥889 億。短期借款約 ¥757 億已在 2026/1–3 月還清；9 月底是否另有借款未查到。現金 ¥4,018 億，為淨現金"
+ },
+ "dues": [
+  {
+   "y": 2031,
+   "amt": 0.63,
+   "kind": "債務到期",
+   "what": "零息可轉債 ¥1,000 億，2031/3/28 到期；若股價高於轉換價 ¥36,000，可能轉成股票而不必還本",
+   "src": [
+    "frfy25",
+    "cbq"
+   ]
+  }
+ ]
+}
