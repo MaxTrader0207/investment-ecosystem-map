@@ -1,0 +1,1353 @@
+{
+ "meta": {
+  "entity": "Tokyo Electron 東京威力科創",
+  "ticker": "8035.T",
+  "asOf": "2026-12-04",
+  "tz": "台北",
+  "accent": "#00a9e0",
+  "centerLabel": "半導體前段設備",
+  "fileSlug": "TokyoElectron",
+  "subtitle": "涵蓋主要客戶、中國曝險、研發與設備投資、企業創投、策略持股處分與股東回饋"
+ },
+ "notice": {
+  "title": "近期重大動態",
+  "months": 6,
+  "show": 6,
+  "html": "10/30 公布 7–9 月營收 ¥9,350 億（年增 48.4%）創單季新高，並首次給出全年預估：營收 ¥3.7 兆、營業利益 ¥1 兆 1,690 億；同日核准最高 ¥1,500 億買回，11 月已買回 ¥597 億。10/1 起股票 1 拆 5（<a href=\"https://www.tel.co.jp/ir/library/report/kuoaek00000000iu-att/fy27q2tanshin-j.pdf\" target=\"_blank\">決算短信</a>）。"
+ },
+ "sources": {
+  "tanshin": [
+   "Tokyo Electron｜2027/3 期第 2 季決算短信：上半年營收 ¥1 兆 6,675 億、全年預估 ¥3.7 兆、股利預估（2026-10-30）",
+   "https://www.tel.co.jp/ir/library/report/kuoaek00000000iu-att/fy27q2tanshin-j.pdf",
+   "A"
+  ],
+  "q2call": [
+   "StockAnalysis｜Tokyo Electron FY2027 Q2 法說逐字稿：單季營收 ¥9,350 億、研發 ¥3,350 億、設備投資 ¥1,900 億（2026-10-30）",
+   "https://stockanalysis.com/quote/tyo/8035/transcripts/719106-q2-2027/",
+   "B"
+  ],
+  "q2bg": [
+   "BigGo Finance｜FY2027 Q2 法說整理：年增 48.4%、下半年營收預估 ¥2 兆 325 億、配息率 50%（2026-10-30）",
+   "https://finance.biggo.com/quote/8035.T/earnings-call/JP_8035.T_2026-10-30",
+   "C"
+  ],
+  "q2yj": [
+   "Yahoo! ファイナンス｜東京エレクトロン決算情報：9 月底現金 ¥5,786 億、財務現金流 −¥3,181 億、自己資本比率 68.2%",
+   "https://finance.yahoo.co.jp/quote/8035.T/financials",
+   "B"
+  ],
+  "q2inv": [
+   "Investing.com 日本｜東京エレクトロン公布全年預估與最高 ¥1,500 億買回（2026-10-30）",
+   "https://jp.investing.com/news/earnings/article-1734001",
+   "B"
+  ],
+  "q2vlsi": [
+   "VLSI.kr｜Tokyo Electron FY2027 Q2 的 15 個事實：單季營收 ¥9,351 億、營業利益率 31.6%（2026-10-31）",
+   "https://www.vlsi.kr/en/stocks-tokyo-electron-q2-fy2027-earnings-15-facts-en/",
+   "C"
+  ],
+  "q1call": [
+   "Tokyo Electron｜FY2027 Q1 法說逐字稿：中國占 30.4%、台灣 25.4%，全年中國占比預期三成出頭（2026-07-30）",
+   "https://www.tel.com/ir/irta3a00000006g5-att/fy27q1transcript-e.pdf",
+   "A"
+  ],
+  "q1bg": [
+   "BigGo Finance｜FY2027 Q1：營收 ¥7,323 億、韓國占 20.8%（2026-07-30）",
+   "https://finance.biggo.com/news/2d60aaf6-c7b1-4ef1-a03e-2e8307b8db6e",
+   "C"
+  ],
+  "q4call": [
+   "Tokyo Electron｜FY2026 Q4 法說逐字稿：全年營收 ¥2 兆 4,435 億、研發 ¥2,778 億、FY2027 設備投資計畫 ¥1,900 億（2026-04-30）",
+   "https://www.tel.com/ir/library/report/pjuomj00000000tf-att/fy26q4transcript-e.pdf",
+   "A"
+  ],
+  "q4yf": [
+   "Yahoo Finance｜Tokyo Electron FY2026 Q4 法說逐字稿：出售策略持股利益 ¥1,154 億、買回 ¥1,499 億、全年中國占 34.1%",
+   "https://finance.yahoo.com/quote/TOELF/earnings/TOELF-Q4-2026-earnings_call-552866.html",
+   "B"
+  ],
+  "q4inv": [
+   "Investing.com｜Tokyo Electron FY2026 簡報：Q4 營收 ¥7,118 億、中國占比降至 26.8%（2026-04-30）",
+   "https://www.investing.com/news/company-news/tokyo-electron-fy2026-slides-q4-beats-fuel-40-growth-outlook-93CH-4654520",
+   "C"
+  ],
+  "q4as": [
+   "Alpha Spread｜FY2026 Q4 法說摘要：全年股東回饋 ¥4,374 億、註銷 360 萬股",
+   "https://www.alphaspread.com/security/tse/8035/investor-relations/earnings-call/q4-2026",
+   "C"
+  ],
+  "q4qr": [
+   "Quartr｜Tokyo Electron FY2026 Q4 摘要：設備投資 ¥2,160 億、折舊 ¥809 億",
+   "https://quartr.com/events/tokyo-electron-8035-q4-2026_oja5MRVh",
+   "C"
+  ],
+  "q3call": [
+   "Tokyo Electron｜FY2026 Q3 法說逐字稿：出售部分策略持股利益 ¥372 億（2026-02-06）",
+   "https://www.tel.com/ir/library/report/qemr4i00000000dj-att/fy26q3transcript-e.pdf",
+   "A"
+  ],
+  "bb0206": [
+   "Tokyo Electron｜買回自家股份公告：上限 750 萬股、¥1,500 億（2026-02-06）",
+   "https://www.tel.com/news/ir/2026/i85lab00000000nn-att/02062026_002_e.pdf",
+   "A"
+  ],
+  "bbmay": [
+   "Akros｜Tokyo Electron 5/29 公告：買回上限 ¥1,500 億，並宣布 1 拆 5（2026-05-29）",
+   "https://www.akrostec.com/indices/KPLTRVC/events/2026-05-29t00-00-00z-tokyo-electron-ltd-8035-other-a26bb034",
+   "C"
+  ],
+  "bbnov": [
+   "Futurum｜TEL 11 月買回 694 萬股、¥597 億，為 10/30 核准 ¥1,500 億計畫的第一個月（2026-12）",
+   "https://futurumgroup.com/?p=99393",
+   "B"
+  ],
+  "split": [
+   "Tokyo Electron｜股票分割公告：2026/10/1 起 1 拆 5",
+   "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260629/20260629583495.pdf",
+   "A"
+  ],
+  "fy26sum": [
+   "MarketScreener｜Tokyo Electron FY2026 決算摘要：全年股利 ¥628、股利總額 ¥2,874 億、配息率 50.1%",
+   "https://www.marketscreener.com/news/tokyo-electron-summary-of-consolidated-financial-results-for-the-year-ended-march-31-2026-japane-ce7f58dbda8afe22",
+   "B"
+  ],
+  "ir25": [
+   "Tokyo Electron｜Integrated Report 2025：五年研發 ¥1.5 兆以上、設備投資 ¥7,000 億以上、招募一萬人",
+   "https://www.tel.com/ir/library/ar/pjsoh100000000rc-att/ir2025_all_en.pdf",
+   "A"
+  ],
+  "miyagi": [
+   "日本經濟新聞｜東京エレクトロン宮城生產新棟動工：建設費約 ¥1,040 億，2027 年夏完工（2025-06-02）",
+   "https://www.nikkei.com/article/DGXZQOCC021ID0S5A600C2000000/",
+   "B"
+  ],
+  "miyagi2": [
+   "coki｜宮城新棟：產能 2029/3 期為現在的 1.8 倍（2025-02）",
+   "https://coki.jp/article/news/45998/",
+   "C"
+  ],
+  "miyagidev": [
+   "Global Net｜宮城新開發棟完工，建設費約 ¥520 億（2025-04-24）",
+   "https://global-net.co.jp/archives/10982",
+   "C"
+  ],
+  "oshu": [
+   "オートメーション新聞｜岩手縣奧州市「東北生產・物流中心」完工，總建設費約 ¥240 億（2026-02）",
+   "https://www.automation-news.jp/2026/02/100965/",
+   "B"
+  ],
+  "kuma": [
+   "TrendForce｜Tokyo Electron 在熊本 TSMC 據點旁啟用大型研發中心，開發能力為原來四倍（2025-10-16）",
+   "https://www.trendforce.com/news/2025/10/16/news-tokyo-electron-builds-major-kumamoto-rd-hub-near-tsmc-to-advance-1nm-chip-equipment/",
+   "B"
+  ],
+  "cust": [
+   "vwrp｜Tokyo Electron 股票評析：Samsung 占上年度營收 15.1%、TSMC 12.9%（引用整合報告書）（2026-11）",
+   "https://vwrp.co.uk/tokyo-electron-stock-review/",
+   "C"
+  ],
+  "cust2": [
+   "note｜有價證券報告書整理：對 Samsung Electronics 銷售 ¥3,680 億、占 15.1%",
+   "https://note.com/jolly_canna9548/n/nbdcddc19fc6c?hl=en",
+   "C"
+  ],
+  "cust5": [
+   "Investing.com（Yahoo 轉載）｜TSMC、Samsung、Intel、SK hynix、Micron 合計約占 Tokyo Electron 營收 55%（2026-05-01）",
+   "https://uk.finance.yahoo.com/news/tokyo-electron-shares-surge-bumper-062010637.html",
+   "B"
+  ],
+  "oversea": [
+   "note｜有價證券報告書整理：營收九成來自海外，Samsung 與 TSMC 合計 28.0%",
+   "https://note.com/irshukatsu/n/n30991e5bcd16?hl=en",
+   "C"
+  ],
+  "tsmccase": [
+   "Japan Times／Bloomberg｜前 Tokyo Electron 員工因 TSMC 洩密案判刑十年；台灣子公司罰 NT$1.5 億並賠 TSMC NT$1 億（2026-04-27）",
+   "https://www.japantimes.co.jp/business/2026/04/27/companies/tokyo-electron-worker-tsmc-trade-secret/",
+   "B"
+  ],
+  "tsmccase2": [
+   "Taipei Times｜檢方追加起訴 Tokyo Electron Taiwan，另求處 NT$2,500 萬罰金（2026-01-06）",
+   "https://www.taipeitimes.com/News/biz/archives/2026/01/06/2003850100",
+   "B"
+  ],
+  "cnsales": [
+   "Crypto Briefing（引 Nikkei Asia）｜日本設備商對中銷售降 10%；Tokyo Electron 中國營收由 ¥2,794 億降到 ¥1,755 億（2026-06-20）",
+   "https://cryptobriefing.com/japan-chip-equipment-china-sales-drop/",
+   "C"
+  ],
+  "cnlocal": [
+   "Vesper（引 Nikkei Asia）｜SMIC、YMTC 降低對日本設備的依賴；美方要求日本擴大管制（2026-06）",
+   "https://www.vespernews.com/en/news/8123cc42-9b45-4ca2-990a-d29705f61647",
+   "C"
+  ],
+  "match": [
+   "TIMEWELL｜MATCH Act 與美國出口管制：2026/4/3 提出，涵蓋 CXMT、SMIC、YMTC 等設施（2026-07）",
+   "https://timewell.jp/en/columns/match-act-us-china-semiconductor-export-japan-impact-2026",
+   "C"
+  ],
+  "telvc": [
+   "Tokyo Electron｜TEL Venture Capital 消息：2026/5 投資 Phosio、8 月投資 Advance Composite",
+   "https://www.tel.com/rd/telvc/index.html",
+   "A"
+  ],
+  "telvcpb": [
+   "PitchBook｜TEL Venture Capital：2006 年成立，累計 54 筆投資",
+   "https://pitchbook.com/profiles/investor/51281-47",
+   "B"
+  ],
+  "ceo": [
+   "Simply Wall St｜Tokyo Electron 經營團隊：河合利樹 2016/1 起任執行長",
+   "https://simplywall.st/stocks/jp/semiconductors/tse-8035/tokyo-electron-shares/management",
+   "C"
+  ],
+  "ceo2": [
+   "TipRanks｜代表董事佐佐木貞夫 2026/6 任滿退任，河合利樹續任社長（2026-04）",
+   "https://www.tipranks.com/news/company-announcements/tokyo-electron-to-change-representative-director-as-sadao-sasaki-retires",
+   "C"
+  ],
+  "wiki": [
+   "Wikipedia｜Tokyo Electron：董事長布川好一、社長兼 CEO 河合利樹",
+   "https://en.wikipedia.org/wiki/Tokyo_Electron",
+   "C"
+  ],
+  "px": [
+   "Morningstar｜Tokyo Electron 12/3 收 ¥9,170、市值 ¥20.76 兆",
+   "https://global.morningstar.com/en-ca/investments/stocks/0P0000AEZ3/quote",
+   "B"
+  ],
+  "rep_next": [
+   "Yahoo Finance｜Tokyo Electron 報價頁：下次財報日 2027-02-05（預估）",
+   "https://finance.yahoo.com/quote/8035.T/",
+   "C"
+  ],
+  "debt0": [
+   "Simply Wall St｜Tokyo Electron 財務體質：總負債性借款為零",
+   "https://simplywall.st/stocks/th/semiconductors/set-tel80/tokyo-electron-shares/health",
+   "C"
+  ]
+ },
+ "categories": [
+  {
+   "id": "cust",
+   "name": "主要客戶",
+   "color": "#a78bfa",
+   "sumNote": "都是營收，不是投資，不填金額"
+  },
+  {
+   "id": "rd",
+   "name": "研發與設備投資",
+   "color": "#fb923c",
+   "sumNote": "五年計畫與個別建廠包含在年度數字內，不重複加總"
+  },
+  {
+   "id": "inv",
+   "name": "創投與持股處分",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "ret",
+   "name": "股東回饋",
+   "color": "#facc15"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "samsung",
+   "name": "Samsung Electronics（最大客戶）",
+   "tk": "005930.KS",
+   "cat": "cust",
+   "type": "設備銷售",
+   "amt": null,
+   "short": "¥3,680億（FY2026，占 15.1%）",
+   "date": "2026-03-31",
+   "amtText": "有價證券報告書列示 FY2026 對 Samsung Electronics 銷售 ¥3,680 億、占營收 15.1%。這是營收不是投資，節點不填金額。",
+   "status": "持續出貨",
+   "flow": "Samsung 的設備採購款是 Tokyo Electron 的營收；兩家沒有互相持股",
+   "src": [
+    "cust",
+    "cust2"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "單一客戶占年營收 15%",
+     "src": [
+      "cust"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "name": "TSMC 台積電",
+   "tk": "2330.TW",
+   "cat": "cust",
+   "type": "設備銷售",
+   "amt": null,
+   "short": "占 12.9%（FY2026）",
+   "date": "2026-04-27",
+   "amtText": "整合報告書列示 TSMC 占 FY2026 營收 12.9%；Tokyo Electron 在熊本 TSMC 廠旁設研發中心。2026/4/27 台灣智慧財產及商業法院一審判決：前員工因取得 TSMC 2 奈米機密判刑十年，台灣子公司罰 NT$1.5 億、另須支付 TSMC NT$1 億。公司表示對業績沒有影響。",
+   "status": "持續出貨；洩密案一審已判",
+   "flow": "TSMC 的設備採購款是營收；洩密案的罰金與賠償為流出",
+   "src": [
+    "cust",
+    "kuma",
+    "tsmccase",
+    "tsmccase2"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "reg",
+     "x": "台灣子公司因 TSMC 洩密案被判罰金，客戶可能加強稽核",
+     "src": [
+      "tsmccase"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "top5",
+   "name": "前五大客戶合計",
+   "tk": "",
+   "cat": "cust",
+   "type": "設備銷售",
+   "amt": null,
+   "short": "約占營收 55%",
+   "date": "2026-05-01",
+   "amtText": "TSMC、Samsung、Intel、SK hynix、Micron 五家合計約占營收 55%（媒體報導的估計；公司只揭露占比 10% 以上的兩家）。",
+   "status": "持續出貨",
+   "flow": "這五家的資本支出來自 AI 伺服器需求，設備款流向 Tokyo Electron",
+   "src": [
+    "cust5"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "五家客戶占營收過半",
+     "src": [
+      "cust5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "name": "中國客戶",
+   "tk": "",
+   "cat": "cust",
+   "type": "設備銷售",
+   "amt": null,
+   "short": "占 34.1%（FY2026）",
+   "date": "2026-07-30",
+   "amtText": "中國占營收比重：FY2024 為 44.4%、FY2026 全年 34.1%、FY2026 Q4 降到 26.8%、FY2027 Q1 回到 30.4%；公司預期 FY2027 全年在三成出頭。報導指出 SMIC、YMTC 正降低對日本設備的依賴，美國 2026/4 提出的 MATCH Act 擬把管制擴及 CXMT、SMIC、YMTC 等設施。 Nikkei Asia 報導 FY2026 Q3 中國營收由 ¥2,794 億降到 ¥1,755 億。",
+   "status": "占比下降中",
+   "flow": "中國成熟製程客戶的設備款是營收；受出口管制與本土替代影響",
+   "src": [
+    "q4yf",
+    "q4inv",
+    "q1call",
+    "cnlocal",
+    "match",
+    "cnsales"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "geo",
+     "x": "營收三成以上來自中國，受出口管制直接影響",
+     "src": [
+      "q1call",
+      "match"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rd5",
+   "name": "五年研發投資 ¥1.5 兆",
+   "tk": "",
+   "cat": "rd",
+   "type": "研發計畫",
+   "amt": 9.4,
+   "short": "¥1.5兆以上（約 $94億，FY2025–2029）",
+   "date": "2025",
+   "amtText": "五年計畫（FY2025–2029）：研發投資 ¥1.5 兆以上、設備投資 ¥7,000 億以上、全球招募一萬人。研發費實績：FY2026 ¥2,778 億；FY2027 計畫 ¥3,350 億（4 月時為 ¥3,300 億）。",
+   "status": "執行中",
+   "flow": "無直接回流；目標是在客戶下一代製程取得採用，換成之後的設備訂單",
+   "src": [
+    "ir25",
+    "q4call",
+    "q2call"
+   ],
+   "amtType": "commitment",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "capex5",
+   "name": "五年設備投資 ¥7,000 億",
+   "tk": "",
+   "cat": "rd",
+   "type": "設備投資計畫",
+   "amt": 4.39,
+   "short": "¥7,000億以上（約 $44億，FY2025–2029）",
+   "date": "2025",
+   "amtText": "五年計畫的設備投資部分。FY2026 實績 ¥2,160 億（宮城與熊本開發棟、岩手生產物流中心完工，以及自用評估機台）；FY2027 計畫 ¥1,900 億。",
+   "status": "執行中",
+   "flow": "支出對象是營建商與設備商",
+   "src": [
+    "ir25",
+    "q4qr",
+    "q2call"
+   ],
+   "amtType": "commitment",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "capex",
+   "name": "FY2027 設備投資",
+   "tk": "",
+   "cat": "rd",
+   "type": "設備投資",
+   "amt": 1.19,
+   "short": "¥1,900億（約 $12億）",
+   "date": "2026-10-30",
+   "amtText": "FY2027 全年設備投資計畫 ¥1,900 億，10/30 法說維持不變；折舊約 ¥1,000 億。",
+   "status": "執行中",
+   "flow": "同上；產能擴充後支援 FY2027 下半年起的出貨",
+   "src": [
+    "q2call",
+    "q4call"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "miyagi",
+   "name": "宮城生產新棟",
+   "tk": "",
+   "cat": "rd",
+   "type": "建廠",
+   "amt": 0.65,
+   "short": "約 ¥1,040億（約 $6.5億）",
+   "date": "2025-06-02",
+   "amtText": "東京エレクトロン宮城的生產新棟（電漿蝕刻設備），建設費約 ¥1,040 億，2025/6 動工、預計 2027 年夏完工；產能目標 2029/3 期為現在的 1.8 倍。同據點的新開發棟（約 ¥520 億）已於 2025/4 完工。",
+   "status": "興建中",
+   "flow": "包含在五年設備投資內，不另加總",
+   "src": [
+    "miyagi",
+    "miyagi2",
+    "miyagidev"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "oshu",
+   "name": "岩手東北生產・物流中心",
+   "tk": "",
+   "cat": "rd",
+   "type": "建廠",
+   "amt": 0.15,
+   "short": "約 ¥240億（約 $1.5億）",
+   "date": "2026-02",
+   "amtText": "岩手縣奧州市的東北生產・物流中心完工，總建設費約 ¥240 億。",
+   "status": "已完工",
+   "flow": "包含在五年設備投資內，不另加總",
+   "src": [
+    "oshu"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "telvc",
+   "name": "TEL Venture Capital",
+   "tk": "",
+   "cat": "inv",
+   "type": "企業創投",
+   "amt": null,
+   "short": "金額未揭露",
+   "date": "2026-08",
+   "amtText": "2006 年成立的企業創投，據點在美國 Fremont 與東京，PitchBook 列累計 54 筆投資。2026 年公開的新投資：5 月 Phosio（鏡片鍍膜）、7 月一家歐洲公司、8 月 Advance Composite（金屬基複合材料）；金額都沒有揭露。",
+   "status": "投資中",
+   "flow": "策略投資為主：被投資公司的材料與製程技術回到 Tokyo Electron 的設備開發",
+   "src": [
+    "telvc",
+    "telvcpb"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "stake",
+   "name": "出售策略持股",
+   "tk": "",
+   "cat": "inv",
+   "type": "持股處分",
+   "amt": 0.96,
+   "short": "處分利益 ¥1,526億（約 $9.6億）",
+   "date": "2026-03-31",
+   "amtText": "FY2026 出售策略持股：Q3 認列特別利益 ¥372 億、Q4 ¥1,154 億，合計 ¥1,526 億。這是處分利益，不是出售價款；出售的標的與價款本次未取得。",
+   "status": "已完成",
+   "flow": "現金流入，用於提高資本效率與股東回饋",
+   "src": [
+    "q3call",
+    "q4yf"
+   ],
+   "amtType": "disposal",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "div",
+   "name": "FY2027 股利（預估）",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 2.71,
+   "short": "約 ¥4,325億（約 $27億）",
+   "date": "2026-10-30",
+   "amtText": "配息率 50%。FY2027 預估每股 ¥191（分割前相當於 ¥955）：期中 ¥415（分割前）已定、期末 ¥108（分割後）。總額是以預估淨利 ¥8,650 億 × 50% 推算，公司沒有公布總額。FY2026 實績為每股 ¥628、總額 ¥2,874 億。",
+   "status": "期中已定，期末為預估",
+   "flow": "現金流向股東",
+   "src": [
+    "tanshin",
+    "q2bg",
+    "fy26sum"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bb1",
+   "name": "買回：2026/2 計畫",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 0.94,
+   "short": "¥1,499億（約 $9.4億）",
+   "date": "2026-03-31",
+   "amtText": "2/6 決議買回上限 750 萬股、¥1,500 億（2/9–3/31），實際買回 ¥1,499 億並於 4/30 註銷 360 萬股。FY2026 股東回饋合計 ¥4,374 億，創新高。",
+   "status": "已完成",
+   "flow": "現金流向賣出股票的股東",
+   "src": [
+    "bb0206",
+    "q4yf",
+    "q4as"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bb2",
+   "name": "買回：2026/5 計畫",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 0.94,
+   "short": "上限 ¥1,500億（約 $9.4億）",
+   "date": "2026-05-29",
+   "amtText": "5/29 決議買回上限 ¥1,500 億，同日宣布 10/1 起 1 拆 5。上半年財務現金流為 −¥3,181 億，主要是配息與買回；這一筆的實際買回金額本次沒有取得公告原文。",
+   "status": "應已執行（金額未核對）",
+   "flow": "現金流向賣出股票的股東",
+   "src": [
+    "bbmay",
+    "q2yj",
+    "split"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bb3",
+   "name": "買回：2026/10 計畫",
+   "tk": "",
+   "cat": "ret",
+   "type": "股東回饋",
+   "amt": 0.94,
+   "short": "上限 ¥1,500億（約 $9.4億）",
+   "date": "2026-12-01",
+   "amtText": "10/30 決議買回上限 2,500 萬股、¥1,500 億（11/1–2027/3/31）。11 月已買回 694 萬股、¥597 億。",
+   "status": "執行中（已買 ¥597 億）",
+   "flow": "現金流向賣出股票的股東",
+   "src": [
+    "q2inv",
+    "bbnov"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  }
+ ],
+ "flows": [
+  [
+   "top5",
+   "capex",
+   "客戶擴產帶動 Tokyo Electron 擴充產能"
+  ],
+  [
+   "capex",
+   "miyagi",
+   "年度投資的主要項目"
+  ],
+  [
+   "capex5",
+   "capex",
+   "五年計畫的年度執行"
+  ],
+  [
+   "rd5",
+   "tsmc",
+   "在客戶據點旁共同開發下一代製程"
+  ],
+  [
+   "stake",
+   "bb1",
+   "處分持股提高資本效率，同期實施買回"
+  ],
+  [
+   "telvc",
+   "rd5",
+   "被投資公司的技術支援設備開發"
+  ],
+  [
+   "china",
+   "top5",
+   "中國占比下降，由台灣與韓國客戶補上"
+  ]
+ ],
+ "kpis": [
+  {
+   "v": "¥9,350億",
+   "l": "7–9 月營收（年增 48.4%，單季新高）",
+   "src": [
+    "q2call",
+    "q2bg",
+    "q2vlsi"
+   ]
+  },
+  {
+   "v": "31.6%",
+   "l": "7–9 月營業利益率（營業利益 ¥2,953 億）",
+   "src": [
+    "q2call"
+   ]
+  },
+  {
+   "v": "¥3.7兆",
+   "l": "FY2027 全年營收預估（年增 51.4%）",
+   "src": [
+    "tanshin"
+   ]
+  },
+  {
+   "v": "¥1.17兆",
+   "l": "FY2027 營業利益預估，首次超過 ¥1 兆",
+   "src": [
+    "tanshin"
+   ]
+  },
+  {
+   "v": "34.1%",
+   "l": "FY2026 中國占營收（FY2024 為 44.4%）",
+   "src": [
+    "q4yf"
+   ]
+  },
+  {
+   "v": "¥5,786億",
+   "l": "9 月底現金；沒有有息負債",
+   "src": [
+    "q2yj",
+    "debt0"
+   ]
+  },
+  {
+   "v": "¥3,350億",
+   "l": "FY2027 研發費計畫（設備投資 ¥1,900 億）",
+   "src": [
+    "q2call"
+   ]
+  },
+  {
+   "v": "50%",
+   "l": "配息率；另有三次各 ¥1,500 億上限的買回",
+   "src": [
+    "q2bg",
+    "bb0206",
+    "bbmay",
+    "q2inv"
+   ]
+  }
+ ],
+ "center": [
+  {
+   "title": "商業模式",
+   "text": "Tokyo Electron 賣晶圓廠前段製程設備：塗佈顯影、蝕刻、成膜、洗淨，另有約兩成營收來自售後的零件與服務。客戶是晶圓代工與記憶體廠，營收約九成在海外，但出口以日圓計價。",
+   "src": [
+    "q2call",
+    "oversea",
+    "q1call"
+   ]
+  },
+  {
+   "title": "在 AI 生態的位置",
+   "text": "它在資金鏈的下游收款端：雲端大廠的資本支出先變成 TSMC、Samsung、SK hynix 等廠的擴產，再變成設備訂單。Tokyo Electron 不投資客戶，也沒有客戶入股，所以不存在循環融資。",
+   "src": [
+    "cust5",
+    "q2bg"
+   ]
+  },
+  {
+   "title": "錢怎麼用",
+   "text": "沒有有息負債。賺到的現金先投研發（FY2027 ¥3,350 億）與產能（¥1,900 億），再以 50% 配息率發股利，並在 2026 年三度核准各 ¥1,500 億上限的買回。",
+   "src": [
+    "q2call",
+    "debt0",
+    "q2bg",
+    "q2inv"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "title": "① AI 資本支出 → 設備訂單",
+   "sub": "資金鏈的下游收款端",
+   "nodes": [
+    [
+     "雲端大廠\nAI 伺服器投資",
+     "cust"
+    ],
+    [
+     "晶圓與記憶體廠\nTSMC・Samsung・SK hynix",
+     "cust"
+    ],
+    [
+     "Tokyo Electron",
+     "accent"
+    ],
+    [
+     "股東",
+     "ret"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "晶片訂單"
+    ],
+    [
+     1,
+     2,
+     "設備採購\n前五大約 55%"
+    ],
+    [
+     2,
+     3,
+     "股利與買回"
+    ],
+    [
+     2,
+     1,
+     "零件與服務\n約占營收兩成",
+     "chord"
+    ]
+   ],
+   "text": "這是一條單向鏈，不是循環：資金由雲端大廠流到晶片廠，再流到設備商，最後以股利與買回流向股東。Tokyo Electron 的營收因此直接跟著少數幾家客戶的資本支出起伏，前五大客戶約占營收 55%。",
+   "src": [
+    "cust5",
+    "q2bg",
+    "q2call"
+   ],
+   "dep": "mid"
+  },
+  {
+   "id": "L2",
+   "title": "② 研發 → 製程採用 → 訂單",
+   "sub": "先花錢進客戶的下一代製程",
+   "nodes": [
+    [
+     "Tokyo Electron\n研發 ¥3,350 億／年",
+     "accent"
+    ],
+    [
+     "客戶旁的研發據點\n熊本・宮城",
+     "rd"
+    ],
+    [
+     "客戶下一代製程",
+     "cust"
+    ],
+    [
+     "量產設備訂單",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "五年 ¥1.5 兆"
+    ],
+    [
+     1,
+     2,
+     "共同開發"
+    ],
+    [
+     2,
+     3,
+     "取得採用"
+    ],
+    [
+     3,
+     0,
+     "營收回流"
+    ]
+   ],
+   "text": "設備商要在客戶定案製程之前就把機台放進去評估，所以研發支出領先營收數年。Tokyo Electron 在熊本 TSMC 廠旁設研發中心，五年研發預算 ¥1.5 兆以上；與客戶走得近也帶來風險，台灣子公司就因 TSMC 洩密案被判罰金。",
+   "src": [
+    "ir25",
+    "kuma",
+    "q2call",
+    "tsmccase"
+   ],
+   "dep": "mid"
+  },
+  {
+   "id": "L3",
+   "title": "③ 現金分配：投資 → 配息 → 買回",
+   "sub": "無負債，現金多數回到股東",
+   "nodes": [
+    [
+     "營業現金流",
+     "accent"
+    ],
+    [
+     "研發與設備投資",
+     "rd"
+    ],
+    [
+     "股利\n配息率 50%",
+     "ret"
+    ],
+    [
+     "庫藏股買回",
+     "ret"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "先投資"
+    ],
+    [
+     0,
+     2,
+     "淨利的一半"
+    ],
+    [
+     0,
+     3,
+     "2026 年三次\n各上限 ¥1,500 億"
+    ],
+    [
+     1,
+     0,
+     "支撐下一輪營收",
+     "chord"
+    ]
+   ],
+   "text": "7–9 月單季營業現金流 ¥3,511 億。FY2026 股東回饋合計 ¥4,374 億，另出售策略持股認列利益 ¥1,526 億。公司沒有借款，所以沒有再融資風險，回饋規模隨獲利起伏。",
+   "src": [
+    "q2call",
+    "q4as",
+    "q3call",
+    "q4yf"
+   ],
+   "dep": "low"
+  },
+  {
+   "id": "L4",
+   "title": "④ 中國：管制與本土替代",
+   "sub": "占比由四成四降到三成出頭",
+   "nodes": [
+    [
+     "中國成熟製程客戶",
+     "cust"
+    ],
+    [
+     "Tokyo Electron",
+     "accent"
+    ],
+    [
+     "出口管制\n日本・美國",
+     "cust"
+    ],
+    [
+     "中國本土設備商",
+     "cust"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "FY2026 占 34.1%"
+    ],
+    [
+     2,
+     1,
+     "限制可出貨品項"
+    ],
+    [
+     0,
+     3,
+     "轉向本土設備"
+    ],
+    [
+     3,
+     1,
+     "替代壓力",
+     "chord"
+    ]
+   ],
+   "text": "中國仍是最大單一市場，但占比已由 FY2024 的 44.4% 降到 FY2026 的 34.1%，公司預期 FY2027 在三成出頭。減少的部分由台灣與韓國的先進製程需求補上；若美國把管制擴及更多中國廠，或中國廠加速改用本土設備，這塊營收還會再降。",
+   "src": [
+    "q4yf",
+    "q1call",
+    "cnlocal",
+    "match"
+   ],
+   "dep": "high"
+  }
+ ],
+ "loopNote": {
+  "text": "支持者認為 Tokyo Electron 在塗佈顯影等環節幾乎沒有替代者，AI 需求已由 GPU 擴散到 HBM 與先進封裝，且公司沒有負債；質疑者指出營收集中在少數客戶與中國，半導體設備是景氣循環產業，目前的獲利預估建立在 2026–2027 年設備市場連續成長兩成以上的假設上。",
+  "src": [
+   "q2bg",
+   "cust5",
+   "q4yf",
+   "q4qr"
+  ]
+ },
+ "events": [
+  {
+   "d": "2025-04-24",
+   "t": "宮城新開發棟完工",
+   "x": "建設費約 ¥520 億。",
+   "cat": "rd",
+   "src": [
+    "miyagidev"
+   ]
+  },
+  {
+   "d": "2025-06-02",
+   "t": "宮城生產新棟動工",
+   "x": "約 ¥1,040 億，預計 2027 年夏完工。",
+   "cat": "rd",
+   "src": [
+    "miyagi"
+   ]
+  },
+  {
+   "d": "2025-10-15",
+   "t": "熊本研發中心啟用",
+   "x": "位於 TSMC 據點旁，開發能力為原來四倍。",
+   "cat": "rd",
+   "src": [
+    "kuma"
+   ]
+  },
+  {
+   "d": "2026-01-05",
+   "t": "台灣檢方追加起訴 Tokyo Electron Taiwan",
+   "x": "TSMC 洩密案，另求處 NT$2,500 萬罰金。",
+   "cat": "gov",
+   "src": [
+    "tsmccase2"
+   ]
+  },
+  {
+   "d": "2026-02-06",
+   "t": "決議買回 ¥1,500 億；出售策略持股",
+   "x": "Q3 認列處分利益 ¥372 億。",
+   "cat": "ret",
+   "src": [
+    "bb0206",
+    "q3call"
+   ]
+  },
+  {
+   "d": "2026-02",
+   "t": "岩手東北生產・物流中心完工",
+   "x": "總建設費約 ¥240 億。",
+   "cat": "rd",
+   "src": [
+    "oshu"
+   ]
+  },
+  {
+   "d": "2026-04-03",
+   "t": "美國提出 MATCH Act",
+   "x": "擬把設備管制擴及 CXMT、SMIC、YMTC 等設施。",
+   "cat": "gov",
+   "src": [
+    "match"
+   ]
+  },
+  {
+   "d": "2026-04-27",
+   "t": "TSMC 洩密案一審判決",
+   "x": "台灣子公司罰 NT$1.5 億、支付 TSMC NT$1 億；前員工判刑十年。",
+   "cat": "gov",
+   "src": [
+    "tsmccase"
+   ]
+  },
+  {
+   "d": "2026-04-30",
+   "t": "公布 FY2026 全年財報",
+   "x": "營收 ¥2 兆 4,435 億、淨利 ¥5,744 億，股東回饋 ¥4,374 億。",
+   "cat": "gov",
+   "src": [
+    "q4call",
+    "q4as"
+   ]
+  },
+  {
+   "d": "2026-05-29",
+   "t": "決議買回 ¥1,500 億並宣布 1 拆 5",
+   "x": "分割自 10/1 生效。",
+   "cat": "ret",
+   "src": [
+    "bbmay",
+    "split"
+   ]
+  },
+  {
+   "d": "2026-06",
+   "t": "代表董事佐佐木貞夫退任",
+   "x": "河合利樹續任社長兼 CEO。",
+   "cat": "gov",
+   "src": [
+    "ceo2"
+   ]
+  },
+  {
+   "d": "2026-07-30",
+   "t": "公布 FY2027 Q1 財報",
+   "x": "營收 ¥7,323 億；中國占 30.4%、台灣 25.4%。",
+   "cat": "gov",
+   "src": [
+    "q1call",
+    "q1bg"
+   ]
+  },
+  {
+   "d": "2026-08",
+   "t": "TEL Venture Capital 投資 Advance Composite",
+   "x": "5 月另投資 Phosio；金額未揭露。",
+   "cat": "inv",
+   "src": [
+    "telvc"
+   ]
+  },
+  {
+   "d": "2026-10-01",
+   "t": "股票 1 拆 5 生效",
+   "x": "每 1 股分成 5 股，降低投資單位。",
+   "cat": "gov",
+   "src": [
+    "split"
+   ]
+  },
+  {
+   "d": "2026-10-30",
+   "t": "公布 FY2027 Q2 財報與首次全年預估",
+   "x": "單季營收 ¥9,350 億；全年營收預估 ¥3.7 兆；核准買回 ¥1,500 億。",
+   "cat": "gov",
+   "src": [
+    "tanshin",
+    "q2call",
+    "q2inv"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "公告 11 月買回 ¥597 億",
+   "x": "694 萬股，為 10/30 計畫的第一個月。",
+   "cat": "ret",
+   "src": [
+    "bbnov"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "tag": "已驗算",
+   "html": "最近四季營收（2025/10–2026/9）＝FY2026 全年 ¥2 兆 4,435 億 − FY2026 上半年約 ¥1 兆 1,801 億 ＋ FY2027 上半年 ¥1 兆 6,675 億＝¥2 兆 9,309 億。FY2026 上半年是由「FY2027 上半年年增 41.3%」回推（1,667,455 ÷ 1.413）。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "7–9 月單季＝上半年 ¥1 兆 6,675 億 − Q1 ¥7,323 億＝¥9,351 億，與法說的 ¥9,350 億一致。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "FY2026 出售策略持股利益＝Q3 ¥372 億＋Q4 ¥1,154 億＝¥1,526 億；另有文章提到預計合計 ¥1,944 億，與實際認列數不同，本頁採法說逐字稿的實際數。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "市值＝12/3 收盤 ¥9,170 × 約 22.6 億股≈¥20.7 兆，與 Morningstar 列示的 ¥20.76 兆相符；以 159.6 日圓兌 1 美元換算約 $1,301 億。"
+  },
+  {
+   "tag": "已修正",
+   "html": "部分英文報導把「7–9 月營收」寫成 ¥5,885 億、年增 20.9%，那是去年同季或換算錯誤的數字；決算短信與法說為 ¥9,350 億、年增 48.4%，本頁採後者。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "9 月底現金：Yahoo! ファイナンス引決算短信的現金及現金同等物為 ¥5,786 億，StockAnalysis 列 ¥5,298 億（口徑不同，前者含約當現金）；本頁採前者。"
+  },
+  {
+   "tag": "未定案",
+   "html": "前一年同期四季營收約 ¥2 兆 4,900 億是估算：其中 FY2025 上半年的數字本次沒有取得原文，所以最近四季成長率約 18% 標為估算。"
+  },
+  {
+   "tag": "未定案",
+   "html": "2026/5 核准的 ¥1,500 億買回，實際買回金額沒有取得公告原文，只能從上半年財務現金流 −¥3,181 億間接判斷已執行。FY2027 股利總額是「預估淨利 × 50%」的推算。"
+  },
+  {
+   "tag": "未定案",
+   "html": "前五大客戶合計約 55% 是媒體報導的估計，公司只揭露 Samsung 與 TSMC 兩家；Intel、SK hynix、Micron 個別占比未揭露。"
+  },
+  {
+   "tag": "已補充",
+   "html": "是否入股 Rapidus、與 IBM 的共同開發，本次沒有找到可引用的原始公告，未建節點。下次財報日 2027/2/5 是 Yahoo Finance 的預估，公司尚未公告。"
+  }
+ ],
+ "method": "<b>方法與注意事項：</b>（1）日圓金額以 1 美元兌 159.6 日圓換算（全站統一匯率）。（2）客戶節點都是營收關係，不是投資，不填金額。（3）五年計畫、個別建廠與年度設備投資互相包含，只加總年度數字。（4）會計年度結束於 3 月底，文中 FY2027 指 2026/4–2027/3；2026/10/1 起股票 1 拆 5，每股數字已註明分割前後。（5）部分數字取自搜尋摘要而非全文，已在校驗紀錄標明。（6）本 Dashboard 為資訊整理，非投資建議。",
+ "ic": {
+  "thesis": "Tokyo Electron 是 AI 資本支出鏈下游的收款端：不投資客戶、沒有負債，風險不在資金循環，而在營收高度依賴少數客戶的資本支出週期，以及三成以上營收來自受出口管制影響的中國。",
+  "src": [
+   "cust5",
+   "q4yf",
+   "debt0"
+  ],
+  "opps": [
+   {
+    "t": "FY2027 營收預估年增 51%，營業利益首次超過 ¥1 兆",
+    "src": [
+     "tanshin"
+    ]
+   },
+   {
+    "t": "單季營業利益率 31.6%，沒有有息負債",
+    "src": [
+     "q2call",
+     "debt0"
+    ]
+   },
+   {
+    "t": "配息率 50%，2026 年三度核准各 ¥1,500 億上限的買回",
+    "src": [
+     "q2bg",
+     "q2inv"
+    ]
+   },
+   {
+    "t": "五年研發 ¥1.5 兆，並在客戶據點旁設研發中心",
+    "src": [
+     "ir25",
+     "kuma"
+    ]
+   }
+  ],
+  "risks": [
+   {
+    "t": "中國占 FY2026 營收 34.1%，面臨管制擴大與本土替代",
+    "src": [
+     "q4yf",
+     "cnlocal",
+     "match"
+    ]
+   },
+   {
+    "t": "前五大客戶約占營收 55%",
+    "src": [
+     "cust5"
+    ]
+   },
+   {
+    "t": "TSMC 洩密案一審判罰，可能影響與最大客戶之一的關係",
+    "src": [
+     "tsmccase"
+    ]
+   },
+   {
+    "t": "設備業為景氣循環產業，研發費年年提高",
+    "src": [
+     "q4call",
+     "q2call"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "t": "2027/2 初的 10–12 月財報",
+    "src": [
+     "rep_next"
+    ]
+   },
+   {
+    "t": "MATCH Act 的立法進度與日本是否跟進",
+    "src": [
+     "match"
+    ]
+   },
+   {
+    "t": "宮城生產新棟 2027 年夏完工",
+    "src": [
+     "miyagi"
+    ]
+   },
+   {
+    "t": "TSMC 洩密案的上訴結果",
+    "src": [
+     "tsmccase"
+    ]
+   }
+  ]
+ },
+ "macro": {
+  "geo": {
+   "score": 98,
+   "basis": "FY2026 中國占營收 34.1% × 2＝68；設備出口受日本 2023 年起的 23 品項管制與美國管制直接影響（＋30）。FY2027 Q1 為 30.4%，公司預期全年三成出頭",
+   "src": [
+    "q4yf",
+    "q1call",
+    "match"
+   ]
+  },
+  "fx": {
+   "score": 90,
+   "basis": "營收約九成來自日本以外。但公司表示出口原則上以日圓計價，匯率變動對獲利的影響可忽略，所以實際敏感度低於這個分數",
+   "src": [
+    "oversea",
+    "q1call"
+   ]
+  },
+  "infl": {
+   "score": 7,
+   "basis": "FY2027 設備投資 ¥1,900 億 ÷ 最近四季營收 ¥2 兆 9,309 億＝6.5% × 2＝13；有息負債為零（0%）；兩項平均 7",
+   "src": [
+    "q2call",
+    "debt0"
+   ]
+  },
+  "ceo": {
+   "score": 25,
+   "basis": "執行長河合利樹不是創辦人（＋0）；董事長另有其人（＋0）；另一位代表董事佐佐木貞夫已於 2026/6 退任，未查到公開的接班人選（＋25）；2016/1 上任，任期約 11 年（＋0）",
+   "src": [
+    "ceo",
+    "ceo2",
+    "wiki"
+   ]
+  }
+ },
+ "fin": {
+  "lc": {
+   "cur": "JPY",
+   "rev": 2930.9,
+   "revRun": 3740.4,
+   "cash": 578.6
+  },
+  "noteTpl": "最近四季合計（2025/10–2026/9）約 ¥2 兆 9,309 億：FY2026 全年 ¥2 兆 4,435 億，減 FY2026 上半年約 ¥1 兆 1,801 億，加 FY2027 上半年 ¥1 兆 6,675 億；以 {fx:JPY} 日圓兌 1 美元換算。會計年度結束於 3 月底",
+  "src": [
+   "tanshin",
+   "q4call",
+   "q2call"
+  ],
+  "period": "2026-09-30",
+  "growth": {
+   "ttm": 17.7,
+   "q": 48.4,
+   "qLabel": "FY2027 Q2（7–9 月）",
+   "note": "前一年同期四季約 ¥2 兆 4,900 億（估算，FY2025 上半年數字未取得原文）；公司預估 FY2027 全年年增 51.4%",
+   "est": true
+  },
+  "cashSrc": [
+   "q2yj"
+  ],
+  "cashNoteTpl": "9 月底現金及現金同等物 ¥5,786 億，以 {fx:JPY} 日圓兌 1 美元換算；沒有有息負債",
+  "cashDate": "2026-09-30",
+  "revRunLabel": "FY2027 Q2 × 4",
+  "burnNote": "7–9 月單季營業現金流 ¥3,511 億；上半年投資現金流 −¥792 億、財務現金流 −¥3,181 億（配息與買回）",
+  "burnSrc": [
+   "q2call",
+   "q2yj"
+  ],
+  "rep": {
+   "last": "2026-10-30",
+   "next": "2027-02-05",
+   "conf": false,
+   "src": [
+    "rep_next"
+   ]
+  },
+  "rev": 18.4,
+  "revRun": 23.4,
+  "cash": 3.63,
+  "note": "最近四季合計（2025/10–2026/9）約 ¥2 兆 9,309 億：FY2026 全年 ¥2 兆 4,435 億，減 FY2026 上半年約 ¥1 兆 1,801 億，加 FY2027 上半年 ¥1 兆 6,675 億；以 159.6 日圓兌 1 美元換算。會計年度結束於 3 月底",
+  "cashNote": "9 月底現金及現金同等物 ¥5,786 億，以 159.6 日圓兌 1 美元換算；沒有有息負債"
+ },
+ "mkt": {
+  "cap": 130.1,
+  "date": "2026-12-03",
+  "src": [
+   "px"
+  ],
+  "pxTk": "8035.T",
+  "note": "12/3 收盤 ¥9,170、市值 ¥20.76 兆，以 159.6 日圓兌 1 美元換算；2026/10/1 已 1 拆 5"
+ },
+ "debt": {
+  "total": 0,
+  "asOf": "2026-06-30",
+  "float": 0,
+  "after": 0,
+  "afterY": 2031,
+  "src": [
+   "debt0",
+   "q2yj"
+  ],
+  "note": "沒有有息負債；9 月底自己資本比率 68.2%。負債性借款為零的來源基準日是 6 月底，9 月底的決算短信未見借款相關異動"
+ },
+ "dues": []
+}
