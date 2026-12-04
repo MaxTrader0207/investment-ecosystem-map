@@ -67,6 +67,8 @@ th{background:var(--panel2);font-weight:600;white-space:nowrap}
 .ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
 .ent{display:block;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 11px;color:var(--text)}
 .ent:hover{border-color:var(--c);text-decoration:none}
+.ent[hidden],[hidden]{display:none!important}
+.entnone{color:var(--muted);padding:14px 2px;font-size:calc(13.5px*var(--fs,1))}
 .ent small{display:block;color:var(--muted);font-size:calc(12px*var(--fs,1))}
 .note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:calc(13.5px*var(--fs,1))}
 footer{padding:16px 28px 30px;color:var(--muted);font-size:calc(12.5px*var(--fs,1));border-top:1px solid var(--line);text-align:center}
@@ -623,8 +625,9 @@ table{display:table}
 
 <h2 id="pages">全部頁面清單</h2>
 <p class="hint">點任一家公司會在新分頁開啟它的 Dashboard，本頁保留不動。</p>
-<div class="tfilter"><input type="search" id="eq" placeholder="輸入公司名稱或代號篩選…" aria-label="篩選公司"><a class="btn" href="Ecosystem_Network_Map.html" target="_blank" rel="noopener">跨實體總網路圖 ↗</a></div>
+<div class="tfilter"><input type="search" id="eq" placeholder="輸入公司名稱或代號篩選…" aria-label="篩選公司"><span class="hint" id="ecount"></span><a class="btn" href="Ecosystem_Network_Map.html" target="_blank" rel="noopener" style="margin-left:auto">跨實體總網路圖 ↗</a></div>
 <div class="ents" id="ents"></div>
+<p class="entnone" id="enone" hidden>沒有符合的公司。可以試試英文名、中文名或股票代號（例如 2317、鴻海、Hon Hai）；清單以外的公司請到總網路圖用「搜尋公司」找。</p>
 
 </main>
 </div>
@@ -641,7 +644,7 @@ if(G){
  if(G.stress){put('stF',G.stress.flows);put('stD',G.stress.debt);put('stP',G.stress.pw);put('stG',G.stress.gw)}
  if(G.geo){put('geoNA',(G.geo.na||[]).join('、'));put('geoTB',(G.geo.tb||[]).join('、'));put('geoUB',(G.geo.ub||[]).join('、'))}
  document.getElementById('asOf').textContent=G.asOf;
- document.getElementById('ents').innerHTML=G.ents.map(e=>`<a class="ent" style="--c:${esc(e.accent)}" href="${esc(e.file)}" target="_blank" rel="noopener" title="在新分頁開啟 ${esc(e.entity)} 的 Dashboard"><b>${esc(e.entity)}</b><small>${esc(e.ticker||'')}・${e.nodes} 個節點・截至 ${esc(e.asOf)} ↗</small></a>`).join('');
+ document.getElementById('ents').innerHTML=G.ents.map(e=>`<a class="ent" data-k="${esc((e.entity+' '+(e.ticker||'')+' '+e.file.replace('_Ecosystem_Capital_Map.html','').replace(/_/g,' ')).toLowerCase())}" style="--c:${esc(e.accent)}" href="${esc(e.file)}" target="_blank" rel="noopener" title="在新分頁開啟 ${esc(e.entity)} 的 Dashboard"><b>${esc(e.entity)}</b><small>${esc(e.ticker||'')}・${e.nodes} 個節點・截至 ${esc(e.asOf)} ↗</small></a>`).join('');
 }
 </script>
 <script id="guide-js">
@@ -694,7 +697,14 @@ if(G){
  const ft=()=>{const q=tq.value.trim().toLowerCase();let n=0;rows.forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.hidden=!ok;if(ok)n++});tc.textContent=q?`符合 ${n}／${rows.length} 題`:`共 ${rows.length} 題`;tn.hidden=n>0};
  if(tq){tq.addEventListener('input',ft);ft()}
  const eq=document.getElementById('eq');
- if(eq)eq.addEventListener('input',()=>{const q=eq.value.trim().toLowerCase();document.querySelectorAll('#ents .ent').forEach(a=>{a.hidden=!!q&&!a.textContent.toLowerCase().includes(q)})});
+ if(eq){const ea=[...document.querySelectorAll('#ents .ent')],ec=document.getElementById('ecount'),en=document.getElementById('enone');
+  // 全形轉半形、去掉空白與標點後比對；多個關鍵字以空白分隔，全部符合才顯示
+  const nz=s=>s.normalize('NFKC').toLowerCase().replace(/[\s.・／\/()（）\-_]/g,'');
+  const fe=()=>{const ks=eq.value.normalize('NFKC').toLowerCase().split(/\s+/).map(nz).filter(Boolean);let n=0;
+   ea.forEach(a=>{const h=nz(a.dataset.k||a.textContent);const ok=ks.every(k=>h.includes(k));a.hidden=!ok;if(ok)n++});
+   if(ec)ec.textContent=ks.length?`符合 ${n}／${ea.length} 家`:`共 ${ea.length} 家`;if(en)en.hidden=n>0};
+  eq.addEventListener('input',fe);eq.addEventListener('search',fe);
+  eq.addEventListener('keydown',e=>{if(e.key==='Escape'){eq.value='';fe()}else if(e.key==='Enter'){const v=ea.filter(a=>!a.hidden);if(v.length===1)v[0].click()}});fe()}
  // 目錄：標示目前所在的章節
  const links=[...document.querySelectorAll('#gtoc a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));let cur=-1,tk=0;const nav=document.getElementById('gtoc');
  const spy=()=>{tk=0;let k=0;for(let i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<=110)k=i}
