@@ -2,7 +2,7 @@
  "meta": {
   "entity": "NVIDIA",
   "ticker": "NVDA",
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-04",
   "tz": "台北",
   "accent": "#76b900",
   "centerLabel": "資本中樞",
@@ -13,7 +13,7 @@
   "title": "近半年重大動態",
   "months": 6,
   "show": 6,
-  "html": "2026/11/12 黃仁勳辭去總裁、執行長及董事職務，CFO Colette Kress 代理執行長、Harvey C. Jones 出任首位董事長 （<a href=\"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm\" target=\"_blank\">SEC 8-K</a>）→ 11/17 財報電話會上董事會表示「不打算讓其復職」（<a href=\"https://www.scmp.com/tech/article/3374812/nvidia-board-says-it-has-no-plans-reinstate-jensen-huang-ceo\" target=\"_blank\">SCMP</a>）→ <b>11/23 董事會恢復黃仁勳總裁、執行長及董事職務</b>，Jones 續任董事長（<a href=\"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm\" target=\"_blank\">SEC 8-K</a>）。 Kress 代理期間市場曾預期新創投資將收斂（<a href=\"https://techcrunch.com/2026/11/17/nvidias-startup-stakes-ballooned-to-65b-but-huangs-exit-puts-future-deals-in-doubt/\" target=\"_blank\">TechCrunch</a>），此預期需隨黃仁勳回任重新評估。"
+  "html": "11/8 董事會就「黃仁勳曾是外國情報行動目標」的報導啟動獨立調查（<a href=\"https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors\" target=\"_blank\">董事會聲明</a>）→ 11/11 董事會接受黃仁勳辭去總裁、執行長及董事，CFO Colette Kress 任臨時執行長、Harvey C. Jones 出任首位董事長（<a href=\"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm\" target=\"_blank\">SEC 8-K</a>）→ <b>11/22 董事會一致決議恢復其職務</b>，並稱已徵詢美國政府高層意見、獨立調查會進行到底，另成立國安與出口管制監督委員會（<a href=\"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm\" target=\"_blank\">SEC 8-K</a>）→ 11/30 新設合規長等三個職位，改為向執行長與董事會報告（<a href=\"https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx\" target=\"_blank\">NVIDIA</a>）→ 12/3 黃仁勳出席參議院銀行委員會聽證，就晶片轉運中國與 Megaspeed 接受質詢（<a href=\"https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html\" target=\"_blank\">CNBC</a>）。<b>截至 12/4，執行長仍是黃仁勳，11/23 之後沒有查到新的執行長異動申報。</b>"
  },
  "sources": {
   "tc_openai110": [
@@ -501,6 +501,51 @@
   "debt_q3pr": [
    "NVIDIA｜FY27 Q3 財報新聞稿資產負債表（2026-10-25）",
    "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+  ],
+  "sec_resign_8k": [
+   "SEC 8-K 本文｜Item 5.02：11/11 董事會接受黃仁勳辭任，Kress 任臨時執行長、Jones 任董事長（2026-11-12 申報）",
+   "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm",
+   "A"
+  ],
+  "sec_reinstate_8k": [
+   "SEC 8-K 本文｜Item 5.02：11/22 董事會恢復黃仁勳總裁、執行長及董事職務，Kress 續任財務長（2026-11-23 申報）",
+   "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nvda-20261122.htm",
+   "A"
+  ],
+  "board_inv": [
+   "NVIDIA Newsroom｜董事會聲明：就「黃仁勳曾是外國情報行動目標」的報導啟動獨立調查（2026-11-08）",
+   "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors",
+   "A"
+  ],
+  "nv_1130": [
+   "NVIDIA IR｜擴大國安與出口管制合規計畫：新設合規長等三個職位、要求美國以外的新雲業者使用 Fleet Intelligence（2026-11-30）",
+   "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx",
+   "A"
+  ],
+  "cco_reuters": [
+   "Reuters（bdnews24 轉載）｜NVIDIA 新任合規長改向執行長與董事會報告，引發治理疑慮（2026-12-01）",
+   "https://bdnews24.com/business/29lp3pj4vq",
+   "B"
+  ],
+  "cco_247": [
+   "24/7 Wall St｜合規長原定向提名與公司治理委員會報告，11/30 改為向執行長與董事會報告；11 月股價跌 25.45%（2026-12-01）",
+   "https://247wallst.com/investing/2026/12/01/nvidias-new-compliance-chief-will-report-to-jensen-huang/",
+   "C"
+  ],
+  "senate_ap": [
+   "AP（U.S. News 轉載）｜參議院銀行委員會聽證：黃仁勳承認晶片遭走私到中國，並表示未向董事會或政府揭露婚外情（2026-12-03）",
+   "https://www.usnews.com/news/us/articles/2026-12-03/the-latest-jensen-huang-will-testify-publicly-following-a-closed-door-interview-earlier-in-the-week",
+   "B"
+  ],
+  "senate_cnbc": [
+   "CNBC｜黃仁勳書面證詞：不認為 Megaspeed 把晶片轉運到中國（2026-12-03）",
+   "https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html",
+   "B"
+  ],
+  "senate_sr": [
+   "Spokesman-Review｜參議院聽證前兩天，黃仁勳已接受眾議院外交委員會與中國問題特別委員會的閉門約談（2026-12-03）",
+   "https://www.spokesman.com/stories/2026/dec/03/lawmakers-incensed-with-huangs-testimony-at-senate/",
+   "B"
   ]
  },
  "categories": [
@@ -2421,10 +2466,11 @@
   {
    "d": "2026-11-12",
    "t": "黃仁勳辭任 CEO",
-   "x": "Kress 代理、Jones 任董事長。",
+   "x": "8-K Item 5.02：董事會 11/11 接受辭呈、即時生效，未說明原因；Kress 任臨時執行長並續任財務長，Jones 出任首位董事長，董事會啟動執行長遴選。",
    "cat": "gov",
    "src": [
-    "sec_resign"
+    "sec_resign",
+    "sec_resign_8k"
    ]
   },
   {
@@ -2460,10 +2506,11 @@
   {
    "d": "2026-11-23",
    "t": "董事會恢復黃仁勳 CEO 職務",
-   "x": "Jones 續任董事長。",
+   "x": "8-K Item 5.02：董事會 11/22 一致決議恢復總裁、執行長及董事職務，即時生效。新聞稿稱董事會對其坦誠與領導能力感到滿意、已徵詢美國政府高層意見；獨立調查繼續，另成立國安與出口管制監督委員會並招聘合規長。Jones 續任董事長、Kress 續任財務長。",
    "cat": "gov",
    "src": [
-    "sec_reinstate"
+    "sec_reinstate",
+    "sec_reinstate_8k"
    ]
   },
   {
@@ -2492,6 +2539,46 @@
    "cat": "other",
    "src": [
     "sea_sina"
+   ]
+  },
+  {
+   "d": "2026-11-08",
+   "t": "董事會啟動獨立調查",
+   "x": "起因是有報導指黃仁勳曾是外國情報行動的目標；由獨立董事組成的委員會主導、外部律師協助。董事會稱沒有理由認為國安或公司機密受損。",
+   "cat": "gov",
+   "src": [
+    "board_inv"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "擴大國安與出口管制合規計畫",
+   "x": "新設合規長、安全長直屬執行長、全球情報／國安副總裁三個職位；合規長由原定向提名與治理委員會報告，改為向執行長與董事會報告，外界質疑獨立性。另要求美國以外的新雲業者使用 Fleet Intelligence 驗證晶片位置。",
+   "cat": "gov",
+   "src": [
+    "nv_1130",
+    "cco_reuters",
+    "cco_247"
+   ]
+  },
+  {
+   "d": "2026-12-03",
+   "t": "黃仁勳出席參議院銀行委員會聽證",
+   "x": "就晶片轉運中國與新加坡雲端業者 Megaspeed 接受兩黨質詢。他承認有搭載 NVIDIA 晶片的設備被走私到中國，但表示不認為 Megaspeed 轉運晶片；並表示未曾向董事會或政府揭露與一名 Megaspeed 前主管的婚外情。兩天前已接受眾議院兩個委員會閉門約談。",
+   "cat": "gov",
+   "src": [
+    "senate_ap",
+    "senate_cnbc",
+    "senate_sr"
+   ]
+  },
+  {
+   "d": "2026-11-17",
+   "t": "董事會稱不打算讓黃仁勳復職",
+   "x": "財報電話會上的說法；五天後董事會改變決定。",
+   "cat": "gov",
+   "src": [
+    "scmp_no"
    ]
   }
  ],
@@ -2543,6 +2630,10 @@
   {
    "tag": "已修正",
    "html": "Intel、Synopsys、Nokia 已部分減持：報酬倍數改以剩餘部位的成本計算（例如 Intel 成本 $50 億 × 75%），不再被低估。NVIDIA 對 SB Energy 的 $15 億已補上官方新聞稿。"
+  },
+  {
+   "tag": "已補充",
+   "html": "2026-12-04 依使用者要求查核 SEC 8-K：執行長相關的 Item 5.02 共兩份，11/12 申報（11/11 辭任）與 11/23 申報（11/22 回任），兩份本文與 11/23 新聞稿都已讀過原文。8-K 本文沒有說明辭任原因，也沒有揭露回任的薪酬條件。EDGAR 的申報清單頁無法直接開啟，「11/23 之後沒有新的異動」是依搜尋結果判斷，不是逐筆核對清單。日期修正：辭任與回任的決議日是 11/11 與 11/22，申報日才是 11/12 與 11/23。"
   }
  ],
  "ic": {
@@ -2580,9 +2671,23 @@
     ]
    },
    {
-    "t": "11 月執行長異動又回任，投資節奏的不確定性升高",
+    "t": "11 月執行長辭任又回任；董事會的獨立調查尚未結束",
     "src": [
-     "tc_1117"
+     "sec_reinstate",
+     "board_inv"
+    ]
+   },
+   {
+    "t": "國會調查晶片轉運中國（Megaspeed），出口合規可能再收緊",
+    "src": [
+     "senate_ap",
+     "senate_cnbc"
+    ]
+   },
+   {
+    "t": "新任合規長向執行長報告，獨立性受質疑",
+    "src": [
+     "cco_reuters"
     ]
    }
   ],
@@ -2597,6 +2702,19 @@
     "t": "Reflection AI、Firmus 洽談是否定案",
     "src": [
      "sa_refl"
+    ]
+   },
+   {
+    "t": "獨立委員會調查結果與是否公布",
+    "src": [
+     "sec_reinstate"
+    ]
+   },
+   {
+    "t": "合規長人選與國會後續調查",
+    "src": [
+     "nv_1130",
+     "senate_sr"
     ]
    }
   ]
@@ -2632,10 +2750,12 @@
   },
   "ceo": {
    "score": 85,
-   "basis": "創辦人黃仁勳擔任執行長（＋25）；董事長由 Harvey C. Jones 擔任，未兼任（＋0）；11/12 辭任時由財務長代理，沒有公開的接班人（＋25）；自 1993 年創立起任職逾 15 年（＋15）；2026/11/12 辭任、11/23 回任（＋20）",
+   "basis": "創辦人黃仁勳擔任執行長（＋25）；董事長由 Harvey C. Jones 擔任，未兼任（＋0）；11/11 辭任時由財務長代理，沒有公開的接班人（＋25）；自 1993 年創立起任職逾 15 年（＋15）；2026/11/11 辭任、11/22 回任（＋20）。12/4 查核：回任後沒有新的異動申報，但董事會的獨立調查尚未結束，國會仍在調查晶片轉運",
    "src": [
-    "sec_resign",
-    "sec_reinstate"
+    "sec_resign_8k",
+    "sec_reinstate_8k",
+    "board_inv",
+    "senate_ap"
    ]
   }
  },
