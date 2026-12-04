@@ -62,14 +62,14 @@ def dedupe(items, existing, seen_urls):
         else: keep.append(i)
     return keep, drop
 
-def ask(entity, ticker, since, known, skip=(), rep_hint=""):
+def ask(entity, ticker, since, known, skip=(), rep_hint="", uses=6):
     prompt = f"""請用網路搜尋，找出「{entity}（{ticker}）」在 {since} 之後新公布的：投資、入股、收購、處分、合資、大型採購或算力合約、融資發債，以及財報、監管裁定等重大公告。
 已收錄的交易對象（若只是既有交易的進展，也要列出並在 t 開頭標「更新：」）：{', '.join(known[:60])}
 {("以下事項已經收錄、已在待確認，或查證後已排除，不要再列，除非有新的金額、日期或狀態：" + "；".join(skip[:40]) + chr(10)) if skip else ""}同一件事只列一筆，選最原始的來源（公司公告、申報文件優先於轉載）。
 只回傳 JSON 陣列，不要其他文字。每筆格式：{{"d":"YYYY-MM-DD","t":"一句標題","x":"一句說明（含金額）","url":"原始來源網址","counterparty":"對象名稱或空字串"}}。
 {rep_hint}沒有就回傳 []。最多 {MAX_ITEMS} 筆，日期必須晚於 {since}，網址必須是你實際搜尋到的頁面。"""
     body = {"model": MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}],
-            "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 6}]}
+            "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": uses}]}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
     res = None
@@ -104,6 +104,19 @@ def rep_hint(d, today=None):
     if nxt and not (0 <= _days(today, nxt) <= 60 and str(nxt) >= today): return ""
     return (f"另外請查：公司是否已正式公告下一次財報（或法說會）的發布日期？" + (f"目前只有推估日 {nxt}。" if nxt else "目前沒有日期。") +
             "若已公告，加一筆，t 以「財報日確認：」開頭並寫明日期，d 填公告日，url 填公司投資人關係頁或公告；還沒公告就不要列。\n")
+
+# —— 人事與治理：美股公司一律以 SEC Form 8-K 為準 ——
+def is_sec_filer(M):
+    """會向 SEC 申報 8-K 的公司：代號是純英文字母（NVDA、MSFT…）。外國發行人（如 TSM 申報 6-K）與未上市公司不算；
+    需要例外時在 data.json 的 meta 寫 "sec": true 或 false。"""
+    if isinstance(M.get("sec"), bool): return M["sec"]
+    return bool(re.fullmatch(r"[A-Z]{1,5}", str(M.get("ticker", "")).strip()))
+def gov_hint(M, since):
+    if not is_sec_filer(M): return ""
+    return (f"另外請查人事與治理異動，以 SEC EDGAR 的 Form 8-K 為準：找 {since} 之後申報、含 Item 5.02（董事或高階主管離任、任命、薪酬安排）、"
+            "5.03（章程修訂）、5.07（股東會表決）、4.01／4.02（更換會計師、財報不可信賴）的 8-K。有就各列一筆："
+            "t 以「治理異動（8-K）：」開頭並寫明 Item 編號、人名與職稱；d 填 8-K 的事件日（Date of earliest event reported），申報日寫在 x；"
+            "url 必須是 sec.gov 上該份 8-K 或其附件。媒體有報導但查不到對應 8-K 的，t 改以「治理傳聞（未見 8-K）：」開頭。沒有就不要列。\n")
 
 # —— 查詢頻率：每家隔週查一次；剛公布財報的公司（財報日在過去 8 天內）當週一定查。每次約可省一半 API 費用 ——
 EVERY_DAYS = int(os.environ.get("CHECK_EVERY_DAYS", "12"))      # 距上次查詢滿幾天才再查（每週一執行時，12 天＝隔週）
@@ -157,7 +170,7 @@ def main(root="."):
             failed.append((M["entity"], "未查詢（" + stop + "）"))
         elif has_key:
             try:
-                items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip, rep_hint(d)) if i.get("t") not in seen]
+                items = [i for i in ask(M["entity"], M.get("ticker", ""), M["asOf"], known, skip, rep_hint(d) + gov_hint(M, M["asOf"]), 8 if is_sec_filer(M) else 6) if i.get("t") not in seen]
                 items, dup = dedupe(items, existing, seen_urls); dups += dup
                 state[slug] = today
             except Exception as e:

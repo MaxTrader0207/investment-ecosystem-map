@@ -30,6 +30,7 @@
 | `test_all.py` | 開啟每一頁做瀏覽器測試，有錯就不發布 |
 | `.github/workflows/ecomap-weekly.yml` | 每週一早上由 Claude 的排程任務觸發（GitHub 自己的排程曾漏跑，已停用）；手動執行時可勾選「全部查詢」 |
 | `data/check_state.json` | 每家公司上次成功查詢新動態的日期（自動維護）。每家隔週查一次、兩批輪流，剛公布財報（`fin.rep` 的日期在過去 8 天內）的公司當週必查；查詢失敗的不記錄，下週會重試。可用環境變數 `CHECK_EVERY_DAYS`、`CHECK_EARN_DAYS`、`CHECK_ALL=1` 調整 |
+| 人事與治理的查證基準 | 美股公司（`meta.ticker` 為純英文字母，或 `meta.sec: true`）的人事與治理異動一律以 SEC Form 8-K 為準：每週檢查會要求找 Item 5.02／5.03／5.07／4.01／4.02 的 8-K，標題以「治理異動（8-K）：」開頭、日期用事件日、網址須為 sec.gov；查不到 8-K 的媒體報導標為「治理傳聞（未見 8-K）」。外國發行人與未上市公司可用 `meta.sec: false` 排除。 |
 
 ## 常用指令
 ```bash
