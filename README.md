@@ -1,4 +1,4 @@
-# 投資生態圈族譜 Dashboard（32 家＋跨實體總網路圖）
+# 投資生態圈族譜 Dashboard（33 家＋跨實體總網路圖）
 
 ## 網址
 - 總網路圖（主頁）：https://maxtrader0207.github.io/investment-ecosystem-map/Ecosystem_Network_Map.html

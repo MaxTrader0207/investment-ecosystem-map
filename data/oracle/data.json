@@ -179,6 +179,16 @@
    "Zacks｜Oracle 亞太區營收約占 11%（單季 $18.7–21 億）",
    "https://www.zacks.com/stock/news/2884375/deciphering-oracle-orcl-international-revenue-trends",
    "C"
+  ],
+  "or_tencent": [
+   "BigGo Finance（引 Financial Times）｜騰訊與 Oracle 簽五年約 $70 億租約，取得東南亞約 10 萬顆先進 AI 晶片的算力，預付約 30%；雙方未證實（2026-10-01）",
+   "https://finance.biggo.com/news/d760f401-8bde-41c5-aca6-97de15e96dd5",
+   "C"
+  ],
+  "or_bis": [
+   "Kirkland & Ellis｜BIS 暫行最終規則：海外資料中心向中國總部企業提供算力須在 2027/2/17 前取得許可（2026-11）",
+   "https://www.kirkland.com/publications/kirkland-alert/2026/11/bis-closes-the-remote-access-gap",
+   "B"
   ]
  },
  "categories": [
@@ -559,6 +569,36 @@
    "amtType": "capex",
    "direction": "out",
    "verified": "2026-11-27"
+  },
+  {
+   "id": "tencent",
+   "name": "騰訊 Tencent（東南亞算力租約，報導）",
+   "tk": "0700.HK",
+   "cat": "lab",
+   "type": "雲端承諾",
+   "amt": 7.0,
+   "short": "約 $70億／五年（未證實）",
+   "date": "2026-09-30",
+   "amtText": "Financial Times 9 月底報導：騰訊與 Oracle 簽下五年、約 $70 億的租約，使用 Oracle 東南亞多個資料中心約 10 萬顆 NVIDIA 先進晶片的算力，預付約 30%。兩家公司都沒有證實。11/16 美國 BIS 新規要求向中國總部企業提供算力的資料中心在 2027/2/17 前取得許可，這筆合約能否履行未定。",
+   "status": "報導階段；受 BIS 新規影響",
+   "flow": "雲端營收（若履行）",
+   "src": [
+    "or_tencent",
+    "or_bis"
+   ],
+   "amtType": "contract",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "reg",
+     "x": "向中國總部企業提供先進算力須取得美國許可",
+     "src": [
+      "or_bis"
+     ]
+    }
+   ],
+   "unconfirmed": true
   }
  ],
  "flows": [

@@ -1,0 +1,1809 @@
+{
+ "meta": {
+  "entity": "Tencent 騰訊控股",
+  "ticker": "0700.HK",
+  "asOf": "2026-12-04",
+  "tz": "台北",
+  "accent": "#0052d9",
+  "centerLabel": "社交、遊戲與 AI",
+  "fileSlug": "Tencent",
+  "subtitle": "涵蓋 AI 模型與晶片持股、算力資本開支與預付、海外算力租約、發債與借款、投資組合減持、回購與股利"
+ },
+ "notice": {
+  "title": "近期重大動態",
+  "months": 6,
+  "show": 6,
+  "html": "11/18 公布第三季：營收 2,073 億元（年增 8%），資本開支 814 億元（年增 527%）、自由現金流 −691 億元，由 6 月底淨現金 582 億元轉為淨債務 137 億元；當季回購縮到 70 億港元。10 月再發 $18 億與人民幣 260 億元票據。12/2 Reuters 報導騰訊考慮把最多一半的 NVIDIA 預算轉給國產晶片；12/2 收盤 345 港元，接近 52 週低點 333 港元（<a href=\"https://www.prnewswire.com/apac/news-releases/tencent-announces-2026-third-quarter-results-302943839.html\" target=\"_blank\">業績新聞稿</a>）。"
+ },
+ "sources": {
+  "pr3q": [
+   "PR Newswire｜Tencent 2026 年第三季業績新聞稿：營收 2,073 億元、資本開支付款 651 億元、淨債務 137 億元（2026-11-18）",
+   "https://www.prnewswire.com/apac/news-releases/tencent-announces-2026-third-quarter-results-302943839.html",
+   "A"
+  ],
+  "hk3q": [
+   "Tencent｜截至 2026/9/30 止三個月及九個月業績公告：由淨現金 582 億元轉為淨債務 137 億元，主因大額算力採購（2026-11-18）",
+   "https://www.tencent.com/wp-content/uploads/2026/11/E700_3Qresults.pdf",
+   "A"
+  ],
+  "call3q": [
+   "Investing.com｜Tencent 2026 Q3 法說逐字稿：現金資本開支處於高峰、2026–2027 在高峰附近波動；雲服務年增 35%（2026-11-18）",
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-tencent-q3-2026-profit-slips-as-ai-spending-surges-93CH-5036117",
+   "B"
+  ],
+  "bjn": [
+   "新京報｜騰訊三季度資本開支升至 814 億元，大額算力預付款拖累自由現金流（2026-11-18）",
+   "https://m.bjnews.com.cn/detail/1795003873129662.html",
+   "B"
+  ],
+  "stcn": [
+   "證券之星（證券時報網）｜騰訊三季度資本開支 814.33 億元、年增 527%，市場預估 554 億元；剔除新 AI 產品的經營盈利 833 億元（2026-11-18）",
+   "https://wap.stockstar.com/detail/IG2026111800037417",
+   "B"
+  ],
+  "cnyes3q": [
+   "鉅亨號｜騰訊 Q3：剔除算力採購預付款，自由現金流為正 169 億元（2026-11-18）",
+   "https://hao.cnyes.com/post/278713",
+   "C"
+  ],
+  "chnfund": [
+   "中國基金報｜騰訊前三季營收 6,085.79 億元、歸母淨利 1,777.27 億元（2026-11-18）",
+   "https://www.chnfund.com/article/AR368a9240-42b3-55d5-a9f8-3a250034a16c",
+   "B"
+  ],
+  "tbag": [
+   "TechBag｜騰訊各季資本開支、淨現金與借款整理：前三季資本開支 1,662 億元，借款由 2,510 億升到 3,801 億元（2026-11-19）",
+   "https://www.thetechbag.com/blog/tencent-capex-527-percent-net-debt-ai-products",
+   "C"
+  ],
+  "q2as": [
+   "AlphaSense｜Tencent 2026 Q2：6 月底淨現金 582 億元（3 月底 1,469 億元），當季付股利 416 億元",
+   "https://www.alpha-sense.com/earnings/700.ky",
+   "C"
+  ],
+  "fy25": [
+   "HKEXnews｜Tencent 2025 年度業績公告：末期股利每股 5.30 港元（2026-03-18）",
+   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf",
+   "A"
+  ],
+  "ar25": [
+   "Tencent｜2025 年報：五年財務摘要，2025 年營收 7,517.66 億元",
+   "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf",
+   "A"
+  ],
+  "q4reu": [
+   "BusinessDay（Reuters）｜騰訊 2025 年第四季營收 1,944 億元、年增 13%（2026-03-18）",
+   "https://www.businessday.co.za/world/international-companies/2026-03-18-tencent-to-ramp-up-ai-investment-after-chip-curbs-slowed-spending/",
+   "B"
+  ],
+  "star320": [
+   "The Star（Bloomberg）｜騰訊將縮減 2026 年回購規模以支應 AI 新產品支出（2026-03-20）",
+   "https://www.thestar.com.my/business/business-news/2026/03/20/tencent-to-double-ai-spending-after-13-growth",
+   "B"
+  ],
+  "lb": [
+   "Longbridge｜騰訊 2025 年回購約 1.534 億股、約 800 億港元；股利每股 5.30 港元、總額約 486 億港元",
+   "https://longbridge.com/news/279580682",
+   "C"
+  ],
+  "kr36": [
+   "36Kr｜騰訊單日回購降到 1 億港元：2024 年 1,120 億、2025 年 800 億港元（2026-09-02）",
+   "https://eu.36kr.com/en/p/3965937491648001",
+   "B"
+  ],
+  "notes_jun": [
+   "Tencent 新聞稿｜定價 $24.5 億與人民幣 150 億元票據：2036 年到期 $17.5 億（5.0%）、2046 年到期 $7 億（5.6%）（2026-06-10）",
+   "https://static.www.tencent.com/uploads/2026/06/10/cf0d756a74c7a3de33bf29592da39fc5.pdf",
+   "A"
+  ],
+  "notes_oct": [
+   "Tencent 新聞稿｜定價 $18 億與人民幣 260 億元票據，全球中期票據計畫上限 $300 億（2026-10-14）",
+   "https://www.tencent.com/wp-content/uploads/2026/10/Notes-pricing-press-release-EN_1014.pdf",
+   "A"
+  ],
+  "notes_fr": [
+   "FilingReader｜騰訊 10 月票據四個券種：2036 年 $13 億（6.10%）、2046 年 $5 億（6.75%）、2036 年人民幣 200 億（2.40%）、2056 年人民幣 60 億（3.00%）",
+   "https://filingreader.com/news-wire/hongkong/2026-10-13/tencent-prices-us18bn-and-cny26bn-notes-offering",
+   "C"
+  ],
+  "notes_reu": [
+   "MarketScreener（Reuters）｜騰訊擬發債至少 $45 億；6 月發行 $46.6 億；上半年資本開支 963 億元（2026-10-12）",
+   "https://sa.marketscreener.com/news/tencent-plans-dollar-offshore-yuan-bond-sale-under-note-programme-ce785ddcdc8ef523",
+   "B"
+  ],
+  "ds_bbg": [
+   "Bloomberg｜DeepSeek 將募得至少 800 億元，騰訊與寧德時代承諾金額居前（2026-10-06）",
+   "https://www.bloomberg.com/news/articles/2026-10-06/deepseek-to-raise-at-least-12-billion-in-tencent-backed-funding",
+   "B"
+  ],
+  "ds_jun": [
+   "Investing.com（Bloomberg）｜DeepSeek 接近完成 500 億元融資，騰訊與寧德時代為最大兩家投資人（2026-06-03）",
+   "https://www.investing.com/news/stock-market-news/deepseek-nears-74-billion-funding-led-by-tencent-93CH-4723930",
+   "B"
+  ],
+  "ds_cd": [
+   "China Daily（Reuters）｜DeepSeek 接近完成約 1,000 億元融資，騰訊與寧德時代為最大投資人之一（2026-10-22）",
+   "https://www.chinadaily.com.cn/a/202610/22/WS6ad9b00ee4b06d4aa0564374.html",
+   "B"
+  ],
+  "ds_aft": [
+   "AI Funding Tracker｜DeepSeek 股權結構：稱騰訊 2026/6 投入 100 億元，但未取得營運公司股份、投票權或董事席次",
+   "https://aifundingtracker.com/who-owns-deepseek/",
+   "C"
+  ],
+  "scmp_ai": [
+   "The Star（SCMP）｜騰訊的 AI 持股：DeepSeek 據報 100 億元、智譜 1.58%、MiniMax 2.58%、燧原 20.26%、曦智 3.56%（2026-08-02）",
+   "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/02/from-moonshot-to-enflame-how-tencent-is-betting-big-on-chinas-ai-champions",
+   "B"
+  ],
+  "kr36ai": [
+   "36Kr｜騰訊以 2 億元取得智譜約 2%；約 2023 年以約 $5,000 萬入股 MiniMax、持股 2.58%（2026-06）",
+   "https://eu.36kr.com/en/p/3865519682802948",
+   "B"
+  ],
+  "huxiu": [
+   "虎嗅｜騰訊最近一年投資了什麼：2025 年底參投月之暗面 $5 億 C 輪、參與曦智科技 C 輪、加碼階躍星辰（2026-02-06）",
+   "https://www.huxiu.com/article/4833290.html",
+   "C"
+  ],
+  "ks_cls": [
+   "財聯社｜騰訊減持快手 2.729 億股，持股由 15.68% 降到 9.37%，套現約 118–122 億港元；另出資 13.63 億元入股可靈 AI（2026-07-07）",
+   "https://www.cls.cn/detail/2418836",
+   "B"
+  ],
+  "ks_paper": [
+   "澎湃新聞｜快手公告確認騰訊場外大宗交易出售 2.7295 億股 B 類股（2026-07-07）",
+   "https://www.thepaper.cn/newsDetail_forward_33531510",
+   "B"
+  ],
+  "ks_163": [
+   "網易號（財通社）｜騰訊取得北京可靈約 1.12% 股權，可靈投後估值 $180 億（2026-07）",
+   "https://163.com/dy/article/L17SRQ8N0552LIRB.html",
+   "C"
+  ],
+  "fin_hk": [
+   "華盛通（財華社）｜騰訊的加減法：拼多多持倉約 $165.63 億、富途約 $27.31 億；減持嗶哩嗶哩、BOSS 直聘等（2026-07-15）",
+   "https://www.hstong.com/news/hk/detail/26071518180536308",
+   "C"
+  ],
+  "pe": [
+   "投資界｜騰訊，最牛 IPO 捕手：馬化騰稱已退出對京東與美團的投資（2026-02-02）",
+   "https://news.pedaily.cn/202602/560668.shtml",
+   "C"
+  ],
+  "ubi": [
+   "Euronext（Ubisoft 公告）｜Tencent 完成對 Vantage Studios 的 €11.6 億現金投資（2025-11-21）",
+   "https://live.euronext.com/en/products/equities/company-news/2025-11-21-ubisoft-announces-completion-tencents-strategic",
+   "A"
+  ],
+  "ubi_reu": [
+   "The Star（Reuters）｜Tencent 取得 Vantage Studios 26.32% 經濟權益，須持有五年（2025-11-22）",
+   "https://www.thestar.com.my/tech/tech-news/2025/11/22/ubisoft-tencent-agree-4-billion-euro-vantage-studios-tie-up",
+   "B"
+  ],
+  "ubi_gb": [
+   "GamesBeat｜Tencent 對 Vantage Studios 的 €11.6 億約合 $12.5 億（2025-11-21）",
+   "https://gamesbeat.com/tencent-completes-investment-in-ubisofts-vantage-studios/",
+   "B"
+  ],
+  "or_ft": [
+   "BigGo Finance（引 Financial Times）｜騰訊與 Oracle 簽五年約 $70 億租約，取得東南亞約 10 萬顆先進 AI 晶片的算力，預付約 30%；雙方未證實（2026-10-01）",
+   "https://finance.biggo.com/news/d760f401-8bde-41c5-aca6-97de15e96dd5",
+   "C"
+  ],
+  "nv_reu": [
+   "explainX（引 Reuters）｜騰訊、阿里、字節把 2027 年 NVIDIA 預算轉向國產晶片；騰訊可能轉移最多一半（2026-12-02）",
+   "https://explainx.ai/blog/tencent-alibaba-bytedance-2027-nvidia-budget-domestic-chips-december-2026",
+   "C"
+  ],
+  "nv_scmp": [
+   "SCMP（Reuters）｜騰訊考慮把最多一半的 NVIDIA 晶片租用與採購預算轉給國產供應商（2026-12-02）",
+   "https://www.scmp.com/tech/big-tech/article/3376564/tencent-alibaba-bytedance-shift-nvidia-budgets-domestic-chips-after-us-curbs-sources",
+   "B"
+  ],
+  "nv_aib": [
+   "AIBase｜騰訊 2027 年原訂約 300 億元的 NVIDIA 預算可能有一半轉向國產，華為可能占最大（2026-12）",
+   "https://news.aibase.com/news/681488977331179844",
+   "C"
+  ],
+  "bis_kirk": [
+   "Kirkland & Ellis｜BIS 暫行最終規則：海外資料中心向中國總部企業提供算力須在 2027/2/17 前取得許可（2026-11）",
+   "https://www.kirkland.com/publications/kirkland-alert/2026/11/bis-closes-the-remote-access-gap",
+   "B"
+  ],
+  "dod_aa": [
+   "Anadolu｜美國國防部 1260H 清單：騰訊 2025 年已被列入（2026-06-09）",
+   "https://www.aa.com.tr/en/americas/pentagon-adds-alibaba-baidu-byd-to-list-of-firms-allegedly-aiding-chinese-military/3960869",
+   "B"
+  ],
+  "prosus25": [
+   "Investing.com｜Prosus 出售 37.1 萬股騰訊，持股降到 22.996%（2025-07-17）",
+   "https://ng.investing.com/news/company-news/prosus-sells-371000-tencent-shares-reduces-stake-to-22996-93CH-2012491",
+   "B"
+  ],
+  "prosus26": [
+   "VZ（Alliance News）｜Prosus 持續出售部分騰訊持股，所得用於回購自家股份（2026-08-27）",
+   "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/naspers-and-prosus-step-efforts-shrink-net-asset-value-discount",
+   "B"
+  ],
+  "gov_ar": [
+   "東方財富（Tencent 2025 年報）｜董事會：馬化騰為主席兼唯一執行董事；投資委員會主席劉熾平",
+   "https://pdf.dfcfw.com/pdf/H2_AN202604091821090996_1.pdf",
+   "A"
+  ],
+  "gov_ir": [
+   "Tencent｜2026 中期報告：董事名單與各委員會（2026-08）",
+   "https://www.tencent.com/wp-content/uploads/2026/08/C700_IR.pdf",
+   "A"
+  ],
+  "gov_tn": [
+   "TechNode｜騰訊股東會：總裁劉熾平稱沒有大規模裁員計畫；2025 年底員工 115,849 人（2026-05-14）",
+   "https://technode.com/2026/05/14/tencent-says-no-major-layoffs-planned-says-it-is-different-from-silicon-valley-companies",
+   "B"
+  ],
+  "udn": [
+   "聯合新聞網｜騰訊 2025 年 AI 模型與產品投入逾 180 億元，2026 年預計翻倍（2026-03-18）",
+   "https://udn.com/news/story/7333/9389022",
+   "B"
+  ],
+  "px": [
+   "Morningstar｜00700 12/2 收 345.00 港元、市值 3.07 兆港元、股數 90.0 億；52 週區間 333.00–639.00 港元",
+   "https://www.morningstar.com/stocks/xhkg/00700/quote",
+   "B"
+  ],
+  "px_cmc": [
+   "CompaniesMarketCap｜Tencent 市值 $4,031 億（2026-12）",
+   "https://companiesmarketcap.com/tencent/marketcap/",
+   "C"
+  ],
+  "uni_qq": [
+   "騰訊新聞｜宇樹戰配與網路巨頭持股（2026-08-12）",
+   "https://news.qq.com/rain/a/20260812A0CFSS00",
+   "B"
+  ],
+  "uni_em": [
+   "東方財富｜宇樹戰略配售名單（2026-08-06）",
+   "https://finance.eastmoney.com/a/202608063834143196.html",
+   "B"
+  ]
+ },
+ "categories": [
+  {
+   "id": "lab",
+   "name": "AI 模型與應用持股",
+   "color": "#a78bfa",
+   "sumNote": "DeepSeek 金額為媒體報導；月之暗面未揭露"
+  },
+  {
+   "id": "supply",
+   "name": "晶片與硬體持股",
+   "color": "#fb923c",
+   "sumNote": "燧原、曦智金額未揭露；宇樹以 IPO 價計"
+  },
+  {
+   "id": "port",
+   "name": "投資組合與處分",
+   "color": "#facc15",
+   "sumNote": "上市與非上市組合是市值／賬面值，不加總"
+  },
+  {
+   "id": "cloud",
+   "name": "算力投資與租約",
+   "color": "#38bdf8",
+   "sumNote": "預付款不加總；Oracle 租約為未證實的報導"
+  },
+  {
+   "id": "debt",
+   "name": "籌資與負債",
+   "color": "#fb7185",
+   "sumNote": "6 月票據已含在 9 月底應付票據內"
+  },
+  {
+   "id": "ret",
+   "name": "股東回饋",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "cp",
+   "name": "供應、監管與股東（非持股）",
+   "color": "#64748b",
+   "hidden": true,
+   "counterparty": true,
+   "sumNote": "非 Tencent 持股，僅標示供應、管制與股東關係"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "deepseek",
+   "name": "DeepSeek 深度求索",
+   "tk": "未上市",
+   "cat": "lab",
+   "type": "股權（金額為報導）",
+   "amt": 1.5,
+   "short": "約 RMB 100億（媒體報導）",
+   "date": "2026-10-22",
+   "amtText": "2026/6 DeepSeek 完成約 500 億元的首輪外部融資，Bloomberg 稱騰訊與寧德時代是最大的兩家投資人；SCMP 稱騰訊據報投入 100 億元（約 $15 億）。另有單一來源稱這筆錢沒有換到營運公司的股份、投票權或董事席次，未經其他來源證實。10 月的新一輪規模有兩種報導並列：Bloomberg 稱至少 800 億元、Reuters 稱約 1,000 億元，騰訊仍是最大投資人之一，但這一輪的出資額沒有報導。騰訊未公告任何金額。",
+   "status": "首輪已完成；第二輪 10 月下旬接近完成，是否交割未查到",
+   "flow": "DeepSeek 等開放權重模型接入 WorkBuddy 與騰訊雲，騰訊是這些模型公司的大客戶之一；DeepSeek 若在 2027 年上市，持股會有市價",
+   "src": [
+    "ds_jun",
+    "scmp_ai",
+    "ds_aft",
+    "ds_bbg",
+    "ds_cd",
+    "call3q"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "acct",
+     "x": "金額與持股條件都來自媒體，公司未公告",
+     "src": [
+      "scmp_ai",
+      "ds_aft"
+     ]
+    }
+   ],
+   "unconfirmed": true
+  },
+  {
+   "id": "moonshot",
+   "name": "月之暗面 Moonshot AI（Kimi）",
+   "tk": "未上市",
+   "cat": "lab",
+   "type": "股權",
+   "amt": null,
+   "short": "金額未揭露",
+   "date": "2025-12",
+   "amtText": "騰訊是早期投資人之一，2025 年底參與月之暗面 $5 億的 C 輪；騰訊的出資額與持股比例沒有公開數字。",
+   "status": "持有中；月之暗面正準備港股上市",
+   "flow": "Kimi 等模型可接入騰訊產品；無已揭露的回流金額",
+   "src": [
+    "huxiu",
+    "scmp_ai"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "zhipu",
+   "name": "智譜 Zhipu AI",
+   "tk": "2513.HK",
+   "cat": "lab",
+   "type": "股權",
+   "amt": 0.03,
+   "short": "RMB 2億（上市後 1.58%）",
+   "date": "2026-01-08",
+   "amtText": "2024 年 B4 輪投入 2 億元（另有媒體寫 2023/8）；招股書列上市後持股 1.58%。",
+   "status": "持有中；2026/1/8 港股上市",
+   "flow": "持股市價變動進騰訊損益或權益",
+   "src": [
+    "scmp_ai",
+    "kr36ai"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "minimax",
+   "name": "MiniMax 稀宇科技",
+   "tk": "0100.HK",
+   "cat": "lab",
+   "type": "股權",
+   "amt": 0.05,
+   "short": "約 $5,000萬（持股 2.58%）",
+   "date": "2026-01-09",
+   "amtText": "約 2023 年起自 A 輪入股，36Kr 稱約 $5,000 萬；交易所文件列持股 2.58%。",
+   "status": "持有中；2026/1/9 港股上市",
+   "flow": "同上",
+   "src": [
+    "kr36ai",
+    "scmp_ai"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "kling",
+   "name": "可靈 AI（快手子公司）",
+   "tk": "未上市",
+   "cat": "lab",
+   "type": "股權",
+   "amt": 0.2,
+   "short": "RMB 13.63億（約 1.12%）",
+   "date": "2026-07-02",
+   "amtText": "7/2 快手宣布可靈 AI 引入外部融資（上限 204.5 億元），騰訊透過兩家主體合計出資 13.63 億元，取得北京可靈約 1.12%；可靈投後估值約 $180 億。",
+   "status": "持有中",
+   "flow": "影片生成模型；與騰訊的內容與廣告業務有合作空間，無已揭露的回流金額",
+   "src": [
+    "ks_cls",
+    "ks_163"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "enflame",
+   "name": "燧原科技 Enflame",
+   "tk": "未上市",
+   "cat": "supply",
+   "type": "股權＋採購",
+   "amt": null,
+   "short": "持股 20.26%（金額未揭露）",
+   "date": "2026-07",
+   "amtText": "騰訊持有燧原科技 20.26%，是最大的外部股東；同時是它的主要客戶，占燧原 2025 年營收 84%。燧原 2026/7 取得科創板上市的監管批准。騰訊的累計投資額與採購金額都沒有公開。",
+   "status": "持有中；燧原等待科創板上市",
+   "flow": "騰訊出資入股 → 燧原設計 AI 晶片 → 騰訊採購回來用在推理與雲服務；上市後持股有市價",
+   "src": [
+    "scmp_ai",
+    "call3q"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "被投資公司 84% 營收來自騰訊自己",
+     "src": [
+      "scmp_ai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lightelligence",
+   "name": "曦智科技 Lightelligence",
+   "tk": "港股上市",
+   "cat": "supply",
+   "type": "股權",
+   "amt": null,
+   "short": "持股 3.56%（金額未揭露）",
+   "date": "2026-04",
+   "amtText": "2025/9 參與曦智科技約 15 億元的 C 輪；持股 3.56%。曦智 2026/4 在港交所上市。出資額未揭露。",
+   "status": "持有中",
+   "flow": "光電混合算力晶片；無已揭露的回流金額",
+   "src": [
+    "scmp_ai",
+    "huxiu"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "unitree",
+   "name": "宇樹 Unitree",
+   "tk": "688836.SH",
+   "cat": "supply",
+   "type": "股權",
+   "amt": 0.0686,
+   "short": "≈$6,860萬（以 IPO 價計）",
+   "date": "2026-08-19",
+   "amtText": "兩部分合計：直接持股約 $4,850 萬，加上騰訊啟善參與戰略配售約 $2,010 萬，都以宇樹 IPO 價計算，不是取得成本。",
+   "status": "持有中",
+   "flow": "財務投資，無已揭露的回流",
+   "src": [
+    "uni_qq",
+    "uni_em"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "xnote": "宇樹頁把騰訊拆成「直接持股 $4,850 萬」與「騰訊啟善戰略配售 $2,010 萬」兩個節點，本頁合併成一個，合計 $6,860 萬，兩邊一致"
+  },
+  {
+   "id": "listed",
+   "name": "上市投資組合（不含子公司）",
+   "tk": "",
+   "cat": "port",
+   "type": "公允價值",
+   "amt": 75.77,
+   "short": "公允價值 RMB 5,054億（≈$758億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底上市投資公司（不含子公司）權益的公允價值 5,054 億元（6 月底 4,872 億元；2025 年底 6,727 億元）。第三季投資組合淨減持帶來現金流入 84 億元。媒體整理的最大持倉是拼多多（7 月約 $165.63 億），其次有富途、快手、貝殼、嗶哩嗶哩等；馬化騰年初表示已退出京東與美團。這是市值不是成本，不列入加總。",
+   "status": "持續減持平台型持股",
+   "flow": "出售持股換現金，用來支應 AI 投入；持股也帶來股利與應占損益（第三季應占聯營與合營公司盈利 44.82 億元）",
+   "src": [
+    "pr3q",
+    "hk3q",
+    "fin_hk",
+    "pe"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "unlisted",
+   "name": "非上市投資組合（不含子公司）",
+   "tk": "",
+   "cat": "port",
+   "type": "賬面價值",
+   "amt": 59.55,
+   "short": "賬面價值 RMB 3,972億（≈$596億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底非上市投資公司（不含子公司）權益的賬面價值 3,972 億元（6 月底 3,879 億元）。公司不逐項揭露；DeepSeek、月之暗面、燧原、Epic Games 等都在這一類。不列入加總。",
+   "status": "持有中",
+   "flow": "同上",
+   "src": [
+    "pr3q"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "kuaishou",
+   "name": "快手（減持）",
+   "tk": "1024.HK",
+   "cat": "port",
+   "type": "持股處分",
+   "amt": 1.54,
+   "short": "HK$118–122億（≈$15億）",
+   "date": "2026-07-06",
+   "amtText": "7/6 盤後以場外大宗交易出售 2.7295 億股快手 B 類股，持股由約 15.68% 降到 9.37%，不再是主要股東。成交價未公告，市場消息為每股 43.15–44.53 港元，推算套現約 118–122 億港元（以中間值約 120 億港元、7.8 港元兌 1 美元估約 $15.4 億）。",
+   "status": "已出售；仍持有 9.37%",
+   "flow": "現金流入；四天前才出資入股快手旗下的可靈 AI",
+   "src": [
+    "ks_cls",
+    "ks_paper"
+   ],
+   "amtType": "disposal",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "vantage",
+   "name": "Vantage Studios（Ubisoft 子公司）",
+   "tk": "未上市",
+   "cat": "port",
+   "type": "股權",
+   "amt": 1.25,
+   "short": "€11.6億（≈$12.5億，26.32%）",
+   "date": "2025-11-21",
+   "amtText": "2025/11/21 完成對 Ubisoft 新子公司 Vantage Studios 的 €11.6 億現金投資，取得 26.32% 經濟權益；投前企業價值 €38 億。Ubisoft 保有控制權，騰訊須持有五年。",
+   "status": "持有中",
+   "flow": "取得《刺客教條》等三大系列的經濟權益；遊戲是騰訊的現金來源",
+   "src": [
+    "ubi",
+    "ubi_reu",
+    "ubi_gb"
+   ],
+   "amtType": "equity",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "capex",
+   "name": "2026 前三季資本開支",
+   "tk": "",
+   "cat": "cloud",
+   "type": "自建投資",
+   "amt": 24.92,
+   "short": "RMB 1,662億（≈$249億）",
+   "date": "2026-09-30",
+   "amtText": "入帳口徑：Q1 319 億、Q2 528 億、Q3 814.33 億元（年增 527%，市場預估 554 億元），前三季合計約 1,662 億元（2025 全年 792 億元）。現金口徑的付款：Q1 370 億、Q2 593 億、Q3 651 億元。公司沒有給 2026 或 2027 年的金額指引，只說現金資本開支已在高峰，未來兩年在高峰附近波動，之後下降。",
+   "status": "執行中",
+   "flow": "支出對象是晶片、伺服器與資料中心；回流來自雲服務（年增 35%）與 AI 新產品",
+   "src": [
+    "stcn",
+    "bjn",
+    "tbag",
+    "call3q",
+    "pr3q"
+   ],
+   "amtType": "capex",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "exec",
+     "x": "單季資本開支占營收 39%，遠高於市場預估",
+     "src": [
+      "stcn",
+      "tbag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prepay",
+   "name": "算力採購預付款",
+   "tk": "",
+   "cat": "cloud",
+   "type": "長約預付",
+   "amt": 20.6,
+   "short": "Q2＋Q3 約 RMB 1,374億（推算）",
+   "date": "2026-09-30",
+   "amtText": "公司只給「剔除算力採購預付款後的自由現金流」：Q2 為 −138 億 vs ＋376 億元、Q3 為 −691 億 vs ＋169 億元，推得預付款約 514 億與 860 億元，合計約 1,374 億元（推算值）。資產負債表上非流動的「預付款項、按金及其他資產」由 2025 年底 245 億元增到 1,629 億元。對象沒有揭露；管理層說已簽長期合約、之後流出會下降，合約若取消部分預付款可收回。計入經營現金流而不是資本開支，不列入加總。",
+   "status": "已支付",
+   "flow": "換取未來幾年的算力供應",
+   "src": [
+    "pr3q",
+    "cnyes3q",
+    "tbag",
+    "call3q"
+   ],
+   "amtType": "contract",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "conc",
+     "x": "千億元級預付款的對象未揭露",
+     "src": [
+      "call3q"
+     ]
+    },
+    {
+     "k": "geo",
+     "x": "若對象涉及海外資料中心，受美國新規影響",
+     "src": [
+      "bis_kirk"
+     ]
+    }
+   ],
+   "excludeFromSum": true
+  },
+  {
+   "id": "oracle",
+   "name": "Oracle（東南亞算力租約，報導）",
+   "tk": "ORCL",
+   "cat": "cloud",
+   "type": "算力租約",
+   "amt": 7.0,
+   "short": "約 $70億／五年（未證實）",
+   "date": "2026-09-30",
+   "amtText": "Financial Times 9 月底報導：騰訊與 Oracle 簽下五年、約 $70 億的租約，使用東南亞多個資料中心約 10 萬顆 NVIDIA 先進晶片的算力，預付約 30%，是騰訊最大的海外租約。兩家公司都沒有證實。11/16 美國 BIS 新規要求這類服務在 2027/2/17 前取得許可，這筆租約能否履行未定。",
+   "status": "報導階段；受 BIS 新規影響",
+   "flow": "騰訊付租金給 Oracle；法說中總裁表示海外可建非 GPU 的雲容量，高階 GPU 需與夥伴合作",
+   "src": [
+    "or_ft",
+    "bis_kirk",
+    "call3q"
+   ],
+   "amtType": "contract",
+   "direction": "out",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "reg",
+     "x": "海外算力租用須在 2027/2/17 前取得美國許可",
+     "src": [
+      "bis_kirk"
+     ]
+    }
+   ],
+   "unconfirmed": true
+  },
+  {
+   "id": "borrow",
+   "name": "借款",
+   "tk": "",
+   "cat": "debt",
+   "type": "銀行借款",
+   "amt": 56.99,
+   "short": "RMB 3,801億（≈$570億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底流動 887.22 億元、非流動 2,913.79 億元，合計 3,801.01 億元；2025 年底為 2,509.87 億元，6 月底約 2,989 億元，第三季單季增加約 812 億元。",
+   "status": "流通在外",
+   "flow": "銀行出資；一年內到期 887 億元",
+   "src": [
+    "pr3q",
+    "tbag"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "risks": [
+    {
+     "k": "fin",
+     "x": "九個月內借款增加約 1,291 億元",
+     "src": [
+      "pr3q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "name": "應付票據（9 月底）",
+   "tk": "",
+   "cat": "debt",
+   "type": "公司債",
+   "amt": 23.89,
+   "short": "RMB 1,593億（≈$239億）",
+   "date": "2026-09-30",
+   "amtText": "9 月底全數為非流動，1,593.28 億元（2025 年底 1,367.46 億元）。已含 6 月發行的 $24.5 億與人民幣 150 億元票據。",
+   "status": "流通在外",
+   "flow": "債權人出資",
+   "src": [
+    "pr3q",
+    "notes_jun"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "notes_jun",
+   "name": "2026 年 6 月票據",
+   "tk": "",
+   "cat": "debt",
+   "type": "公司債",
+   "amt": 4.66,
+   "short": "$24.5億＋RMB 150億（≈$46.6億）",
+   "date": "2026-06-16",
+   "amtText": "6/10 定價、6/16 發行：2036 年到期 $17.5 億（5.0%）、2046 年到期 $7 億（5.6%），加上人民幣 150 億元（各券種未取得）；Reuters 換算合計 $46.6 億。已包含在 9 月底應付票據內，不重複加總。",
+   "status": "流通在外",
+   "flow": "債權人出資",
+   "src": [
+    "notes_jun",
+    "notes_reu"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04",
+   "excludeFromSum": true
+  },
+  {
+   "id": "notes_oct",
+   "name": "2026 年 10 月票據",
+   "tk": "",
+   "cat": "debt",
+   "type": "公司債",
+   "amt": 5.7,
+   "short": "$18億＋RMB 260億（≈$57億）",
+   "date": "2026-10-21",
+   "amtText": "10/14 定價、10/21 發行：2036 年到期 $13 億（6.10%）、2046 年到期 $5 億（6.75%）、2036 年到期人民幣 200 億元（2.40%）、2056 年到期人民幣 60 億元（3.00%）；淨額約 $17.9 億與人民幣 258.9 億元。發行在 9 月底之後，沒有算進上面的負債。",
+   "status": "流通在外",
+   "flow": "債權人出資；四個月內第二次發債",
+   "src": [
+    "notes_oct",
+    "notes_fr",
+    "notes_reu"
+   ],
+   "amtType": "liability",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "div",
+   "name": "2025 年度股利",
+   "tk": "",
+   "cat": "ret",
+   "type": "現金股利",
+   "amt": 6.24,
+   "short": "RMB 416億（每股 HK$5.30）",
+   "date": "2026-06-01",
+   "amtText": "每股 5.30 港元（前一年 4.50 港元），6/1 發放，總額約 486 億港元；第二季現金流出 416 億元。",
+   "status": "已發放",
+   "flow": "現金流向股東",
+   "src": [
+    "fy25",
+    "lb",
+    "q2as"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "bb",
+   "name": "股票回購",
+   "tk": "",
+   "cat": "ret",
+   "type": "庫藏股",
+   "amt": 0.9,
+   "short": "Q3 HK$70億（2025 全年 HK$800億）",
+   "date": "2026-09-30",
+   "amtText": "第三季回購約 1,587 萬股、約 70 億港元（以 7.8 港元兌 1 美元約 $9 億）。對照：2024 年約 1,120 億港元、2025 年約 800 億港元。公司 3 月表示會縮減 2026 年回購規模以支應 AI 新產品；9 月媒體統計單日回購降到約 1 億港元。上半年回購金額未取得。",
+   "status": "執行中，規模縮減",
+   "flow": "現金流向股東",
+   "src": [
+    "pr3q",
+    "star320",
+    "kr36",
+    "lb"
+   ],
+   "amtType": "return",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA（晶片供應）",
+   "tk": "NVDA",
+   "cat": "cp",
+   "type": "晶片供應",
+   "amt": null,
+   "short": "採購金額未揭露",
+   "date": "2026-12-02",
+   "amtText": "FT 報導騰訊 8 月取得約 1 萬顆 H200。Reuters 12/2 引述兩名消息人士：美國限制遠端使用海外算力後，騰訊考慮把最多一半的 NVIDIA 晶片租用與採購預算轉給國產供應商；另一家媒體稱這筆 2027 年預算原訂約 300 億元。都未經公司證實。",
+   "status": "供應受限，預算轉向國產",
+   "flow": "騰訊是買方",
+   "src": [
+    "nv_scmp",
+    "nv_reu",
+    "nv_aib",
+    "or_ft"
+   ],
+   "amtType": "none",
+   "direction": "out",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "usreg",
+   "name": "美國商務部 BIS／國防部",
+   "tk": "",
+   "cat": "cp",
+   "type": "監管",
+   "amt": null,
+   "short": "—",
+   "date": "2026-11-16",
+   "amtText": "11/16 BIS 新規限制中國總部企業透過海外資料中心使用先進算力，現有服務須在 2027/2/17 前取得許可。騰訊管理層表示最新的收緊會拖慢中國的先進模型訓練，但對以推理為主的雲成長影響不大。騰訊 2025 年已被列入美國國防部 1260H 清單。",
+   "status": "規則已生效",
+   "flow": "不是資金往來；決定騰訊能取得多少先進算力",
+   "src": [
+    "bis_kirk",
+    "call3q",
+    "dod_aa"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04"
+  },
+  {
+   "id": "prosus",
+   "name": "Prosus／Naspers（最大股東）",
+   "tk": "PRX.AS",
+   "cat": "cp",
+   "type": "股東",
+   "amt": null,
+   "short": "持股約 23%",
+   "date": "2026-08-27",
+   "amtText": "2025/7 持股降到 22.996%。Prosus 持續小量出售騰訊股份，所得用來回購自家與 Naspers 的股份；最新持股比例未取得。",
+   "status": "持續減持",
+   "flow": "Prosus 在市場賣出，騰訊同時在市場回購；騰訊的股利也流向 Prosus",
+   "src": [
+    "prosus25",
+    "prosus26"
+   ],
+   "amtType": "none",
+   "direction": "in",
+   "verified": "2026-12-04"
+  }
+ ],
+ "flows": [
+  [
+   "usreg",
+   "nvidia",
+   "出口管制"
+  ],
+  [
+   "usreg",
+   "oracle",
+   "海外算力新規"
+  ],
+  [
+   "nvidia",
+   "enflame",
+   "預算轉向國產晶片"
+  ],
+  [
+   "enflame",
+   "capex",
+   "騰訊採購其晶片"
+  ],
+  [
+   "notes_oct",
+   "capex",
+   "發債支應算力"
+  ],
+  [
+   "kuaishou",
+   "kling",
+   "減持母公司、入股 AI 子公司"
+  ],
+  [
+   "prosus",
+   "bb",
+   "一邊賣出、一邊回購"
+  ]
+ ],
+ "kpis": [
+  {
+   "v": "RMB 2,073億",
+   "l": "第三季營收（年增 8%）",
+   "src": [
+    "pr3q"
+   ]
+  },
+  {
+   "v": "RMB 814億",
+   "l": "第三季資本開支（年增 527%，占營收 39%）",
+   "src": [
+    "stcn",
+    "tbag"
+   ]
+  },
+  {
+   "v": "−RMB 691億",
+   "l": "第三季自由現金流；剔除算力預付為 ＋169 億",
+   "src": [
+    "pr3q",
+    "cnyes3q"
+   ]
+  },
+  {
+   "v": "−RMB 137億",
+   "l": "9 月底淨債務（3 月底還有淨現金 1,469 億）",
+   "src": [
+    "hk3q",
+    "q2as"
+   ]
+  },
+  {
+   "v": "RMB 152億",
+   "l": "AI 新產品對單季經營盈利的拖累（833 億 − 681 億）",
+   "src": [
+    "stcn",
+    "pr3q"
+   ]
+  },
+  {
+   "v": "＋35%",
+   "l": "雲服務營收年增（第二季 21%）",
+   "src": [
+    "call3q"
+   ]
+  },
+  {
+   "v": "RMB 9,026億",
+   "l": "投資組合：上市 5,054 億＋非上市 3,972 億",
+   "src": [
+    "pr3q"
+   ]
+  },
+  {
+   "v": "HK$70億",
+   "l": "第三季回購（2025 全年 800 億港元）",
+   "src": [
+    "pr3q",
+    "lb"
+   ]
+  }
+ ],
+ "center": [
+  {
+   "title": "商業模式",
+   "text": "騰訊的現金來自遊戲與社交（增值服務 983 億元）、廣告（營銷服務 430 億元、年增 19%）以及支付與雲（金融科技及企業服務 637 億元）。這些核心業務剔除 AI 新產品後的經營利潤率有 40%。",
+   "src": [
+    "pr3q",
+    "stcn"
+   ]
+  },
+  {
+   "title": "在 AI 生態的位置",
+   "text": "騰訊既自己做模型（Hy4）與應用（WorkBuddy 日活逾千萬），也入股別人的模型與晶片公司：DeepSeek、月之暗面、智譜、MiniMax、燧原、曦智。它同時是這些公司的大客戶，例如燧原 2025 年營收有 84% 來自騰訊。",
+   "src": [
+    "call3q",
+    "scmp_ai"
+   ]
+  },
+  {
+   "title": "錢怎麼來、怎麼用",
+   "text": "2026 年的變化在資金面：前三季資本開支 1,662 億元，另付出千億元級的算力預付款；錢來自借款（九個月增加約 1,291 億元）、兩次發債、減持持股，以及縮減回購。半年內由淨現金 1,469 億元變成淨債務 137 億元。",
+   "src": [
+    "tbag",
+    "pr3q",
+    "notes_reu",
+    "star320"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "title": "① 借款與發債 → 算力 → 雲與 AI 營收",
+   "sub": "半年內由淨現金轉為淨債務",
+   "nodes": [
+    [
+     "銀行與債券投資人",
+     "debt"
+    ],
+    [
+     "Tencent",
+     "accent"
+    ],
+    [
+     "算力採購與預付",
+     "cloud"
+    ],
+    [
+     "雲服務與 AI 產品",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "借款單季增 RMB 812億\n10 月發債約 $57億"
+    ],
+    [
+     1,
+     2,
+     "資本開支 RMB 814億\n預付約 860億（推算）"
+    ],
+    [
+     2,
+     3,
+     "雲服務 +35%"
+    ],
+    [
+     3,
+     1,
+     "經營現金流\n單季僅 RMB 26億"
+    ],
+    [
+     1,
+     0,
+     "回購縮到 HK$70億",
+     "chord"
+    ]
+   ],
+   "text": "第三季經營現金流只有 26 億元（去年同期 853 億元），主因是算力採購的預付款計在經營現金流裡；再付出 651 億元資本開支後，自由現金流為 −691 億元。缺口由借款與發債補上。管理層說預付款在第二、三季異常偏高，長約已簽，之後流出會下降，現金資本開支在 2026–2027 年維持高峰附近，2028 年會好轉。",
+   "src": [
+    "pr3q",
+    "tbag",
+    "call3q",
+    "notes_oct"
+   ],
+   "dep": "high",
+   "back": 0.39,
+   "backNote": "以第三季經營活動現金淨額 26 億元作為回流（約 $3.9 億）；同季資本開支付款 651 億元",
+   "backSrc": [
+    "pr3q"
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "② 入股晶片公司 → 自己是最大客戶",
+   "sub": "燧原科技 84% 營收來自騰訊",
+   "nodes": [
+    [
+     "Tencent",
+     "accent"
+    ],
+    [
+     "燧原科技",
+     "supply"
+    ],
+    [
+     "國產 AI 晶片",
+     "supply"
+    ],
+    [
+     "騰訊雲與推理",
+     "cloud"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "持股 20.26%"
+    ],
+    [
+     1,
+     2,
+     "設計與出貨"
+    ],
+    [
+     2,
+     3,
+     "騰訊採購\n占燧原營收 84%"
+    ],
+    [
+     3,
+     0,
+     "內部使用與對外雲服務"
+    ],
+    [
+     1,
+     0,
+     "科創板上市後的持股評價",
+     "chord"
+    ]
+   ],
+   "text": "騰訊是燧原科技最大的外部股東，也是它的主要客戶，2025 年占燧原營收 84%。燧原 7 月取得科創板上市批准。這種「股東兼最大客戶」的結構，讓燧原的營收與估值高度取決於騰訊自己的採購決定。管理層表示 Hy4 Flash 這類高效率模型的推理可以跑在國產晶片上，並預期國產供應鏈會逐步改善。",
+   "src": [
+    "scmp_ai",
+    "call3q"
+   ],
+   "dep": "high",
+   "backNote": "騰訊對燧原的投資額與採購額都未揭露，無法計算",
+   "backSrc": [
+    "scmp_ai"
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "③ 減持平台股 → 加碼 AI",
+   "sub": "賣快手、買可靈與 DeepSeek",
+   "nodes": [
+    [
+     "Tencent",
+     "accent"
+    ],
+    [
+     "快手等平台持股",
+     "port"
+    ],
+    [
+     "回收現金",
+     "port"
+    ],
+    [
+     "DeepSeek・可靈\n月之暗面等",
+     "lab"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "長期持股"
+    ],
+    [
+     1,
+     2,
+     "7/6 減持快手\nHK$118–122億"
+    ],
+    [
+     2,
+     3,
+     "DeepSeek 約 RMB 100億（報導）\n可靈 13.63億"
+    ],
+    [
+     3,
+     0,
+     "模型接入 WorkBuddy\n與騰訊雲"
+    ]
+   ],
+   "text": "7/2 騰訊出資 13.63 億元入股快手旗下的可靈 AI，四天後減持快手母公司 2.73 億股，持股由 15.68% 降到 9.37%。年初馬化騰表示已退出京東與美團；上市投資組合的公允價值由 2025 年底的 6,727 億元降到 9 月底的 5,054 億元（包含股價變動與減持）。同期據報對 DeepSeek 投入約 100 億元。",
+   "src": [
+    "ks_cls",
+    "pe",
+    "pr3q",
+    "scmp_ai"
+   ],
+   "dep": "mid",
+   "backNote": "第三季投資組合淨減持帶來現金流入 84 億元",
+   "backSrc": [
+    "hk3q"
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "④ 海外租算力 → 出口管制",
+   "sub": "五年 $70 億租約（報導）面臨許可期限",
+   "nodes": [
+    [
+     "Tencent",
+     "accent"
+    ],
+    [
+     "Oracle 等\n海外資料中心",
+     "cloud"
+    ],
+    [
+     "NVIDIA 先進晶片",
+     "cp"
+    ],
+    [
+     "模型訓練",
+     "accent"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "五年約 $70億租約\n（報導，未證實）"
+    ],
+    [
+     1,
+     2,
+     "部署約 10 萬顆"
+    ],
+    [
+     2,
+     3,
+     "遠端使用算力"
+    ],
+    [
+     3,
+     0,
+     "Hy 模型升級"
+    ],
+    [
+     1,
+     0,
+     "BIS 新規\n2027/2/17 前需許可",
+     "chord"
+    ]
+   ],
+   "text": "先進晶片不能直接賣到中國，騰訊改在海外租算力：FT 報導它與 Oracle 簽了五年約 $70 億、預付約三成的租約。11/16 美國新規把這條路納入許可管理，現有服務要在 2027/2/17 前取得許可。Reuters 12/2 報導騰訊考慮把最多一半的 NVIDIA 預算轉給國產供應商。管理層的說法是：先進模型的訓練會變慢，但以推理為主的雲成長不會受太大影響。",
+   "src": [
+    "or_ft",
+    "bis_kirk",
+    "nv_scmp",
+    "call3q"
+   ],
+   "dep": "high",
+   "backNote": "租約為未證實的報導，預付金額與可否收回都不明",
+   "backSrc": [
+    "or_ft"
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "⑤ 最大股東賣股 ↔ 公司回購",
+   "sub": "回購縮減後，承接力道變小",
+   "nodes": [
+    [
+     "Prosus／Naspers",
+     "cp"
+    ],
+    [
+     "公開市場",
+     "port"
+    ],
+    [
+     "Tencent",
+     "accent"
+    ],
+    [
+     "全體股東",
+     "ret"
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1,
+     "持續出售騰訊股份"
+    ],
+    [
+     1,
+     2,
+     "騰訊回購\n第三季 HK$70億"
+    ],
+    [
+     2,
+     3,
+     "股利 RMB 416億"
+    ],
+    [
+     3,
+     0,
+     "Prosus 約占 23%"
+    ]
+   ],
+   "text": "Prosus 自 2022 年起持續出售騰訊股份來回購自家股票，2025/7 持股降到 22.996%。過去兩年騰訊的大額回購（2024 年 1,120 億、2025 年 800 億港元）吸收了這些賣壓；2026 年為了支應 AI 支出而縮減回購，第三季只有 70 億港元。12/2 股價 345 港元，接近 52 週低點。",
+   "src": [
+    "prosus25",
+    "prosus26",
+    "kr36",
+    "pr3q",
+    "px"
+   ],
+   "dep": "low",
+   "backNote": "不是營運上的資金循環",
+   "backSrc": [
+    "prosus26"
+   ]
+  }
+ ],
+ "loopNote": {
+  "text": "支持者認為騰訊的核心業務仍然賺錢（剔除 AI 新產品後經營利潤率 40%），雲服務加速到年增 35%，WorkBuddy 推出幾個月年化收入已逾 $5 億，而且管理層說資本開支已在高峰。質疑者指出：資本開支遠超預期、半年內由淨現金變成淨債務；千億元級的算力預付款沒有說付給誰；回購大幅縮減而最大股東仍在賣股；海外算力又碰上美國新規。",
+  "src": [
+   "stcn",
+   "call3q",
+   "hk3q",
+   "bis_kirk"
+  ]
+ },
+ "events": [
+  {
+   "d": "2025-11-21",
+   "t": "完成投資 Vantage Studios",
+   "x": "€11.6 億取得 26.32% 經濟權益。",
+   "cat": "port",
+   "src": [
+    "ubi"
+   ]
+  },
+  {
+   "d": "2026-01-08",
+   "t": "智譜港股上市",
+   "x": "騰訊上市後持股 1.58%；MiniMax 隔日上市，持股 2.58%。",
+   "cat": "lab",
+   "src": [
+    "scmp_ai"
+   ]
+  },
+  {
+   "d": "2026-01-26",
+   "t": "馬化騰稱已退出京東與美團",
+   "x": "在員工大會上表示。",
+   "cat": "port",
+   "src": [
+    "pe"
+   ]
+  },
+  {
+   "d": "2026-03-18",
+   "t": "公布 2025 年度業績",
+   "x": "營收 7,518 億元；股利每股 5.30 港元；將縮減 2026 年回購以支應 AI。",
+   "cat": "gov",
+   "src": [
+    "fy25",
+    "star320",
+    "udn"
+   ]
+  },
+  {
+   "d": "2026-06-01",
+   "t": "發放 2025 年度股利",
+   "x": "第二季現金流出 416 億元。",
+   "cat": "ret",
+   "src": [
+    "q2as",
+    "lb"
+   ]
+  },
+  {
+   "d": "2026-06-16",
+   "t": "發行 $24.5 億與人民幣 150 億元票據",
+   "x": "Reuters 換算合計 $46.6 億。",
+   "cat": "debt",
+   "src": [
+    "notes_jun",
+    "notes_reu"
+   ]
+  },
+  {
+   "d": "2026-06-16",
+   "t": "DeepSeek 首輪外部融資完成（報導）",
+   "x": "約 500 億元，騰訊據報投入 100 億元。",
+   "cat": "lab",
+   "src": [
+    "ds_aft",
+    "scmp_ai"
+   ]
+  },
+  {
+   "d": "2026-07-02",
+   "t": "入股可靈 AI",
+   "x": "出資 13.63 億元，約 1.12%。",
+   "cat": "lab",
+   "src": [
+    "ks_cls"
+   ]
+  },
+  {
+   "d": "2026-07-06",
+   "t": "減持快手 2.73 億股",
+   "x": "持股由 15.68% 降到 9.37%，套現約 118–122 億港元。",
+   "cat": "port",
+   "src": [
+    "ks_cls",
+    "ks_paper"
+   ]
+  },
+  {
+   "d": "2026-09-30",
+   "t": "傳與 Oracle 簽 $70 億算力租約",
+   "x": "FT 報導，五年、約 10 萬顆晶片；雙方未證實。",
+   "cat": "cloud",
+   "src": [
+    "or_ft"
+   ]
+  },
+  {
+   "d": "2026-10-06",
+   "t": "DeepSeek 新一輪至少 800 億元（報導）",
+   "x": "騰訊與寧德時代承諾金額居前。",
+   "cat": "lab",
+   "src": [
+    "ds_bbg"
+   ]
+  },
+  {
+   "d": "2026-10-21",
+   "t": "發行 $18 億與人民幣 260 億元票據",
+   "x": "四個月內第二次發債。",
+   "cat": "debt",
+   "src": [
+    "notes_oct",
+    "notes_fr"
+   ]
+  },
+  {
+   "d": "2026-11-16",
+   "t": "美國 BIS 發布海外算力新規",
+   "x": "現有服務須在 2027/2/17 前取得許可。",
+   "cat": "cp",
+   "src": [
+    "bis_kirk"
+   ]
+  },
+  {
+   "d": "2026-11-18",
+   "t": "公布第三季業績",
+   "x": "資本開支 814 億元；自由現金流 −691 億元；轉為淨債務 137 億元。",
+   "cat": "gov",
+   "src": [
+    "pr3q",
+    "hk3q"
+   ]
+  },
+  {
+   "d": "2026-12-02",
+   "t": "傳將把 NVIDIA 預算轉向國產晶片",
+   "x": "Reuters 引述消息人士，最多一半。",
+   "cat": "cp",
+   "src": [
+    "nv_scmp",
+    "nv_reu"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "tag": "已驗算",
+   "html": "最近四季營收＝2026 前三季 6,085.79 億元 ＋ 2025 第四季約 1,944 億元＝約 8,030 億元。前一年同期約 7,294 億元（2025 前三季 7,517.66 − 1,944＝5,574 億元，加 2024 第四季約 1,720 億元，後者由「年增 13%」回推），年增約 10.1%，屬估算。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "淨債務：借款 887.22＋2,913.79＋應付票據 1,593.28＝5,394.29 億元；公司口徑的總現金 5,257 億元；相減為 −137 億元，與公告的淨債務 137 億元一致。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "自由現金流：經營現金 26 億 − 資本開支付款 651 億 − 媒體內容 46 億 − 租賃 20 億＝−691 億元，與公告一致。算力預付款＝169 −（−691）＝860 億元，是由公司給的兩個自由現金流數字相減得出，公司沒有直接公布。"
+  },
+  {
+   "tag": "已驗算",
+   "html": "AI 新產品的拖累＝剔除後經營盈利 833 億 − 報告值 680.73 億＝約 152 億元。資本開支 814.33 億 ÷ 營收 2,073.36 億＝39.3%。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "第三季資本開支有三個口徑：入帳 814 億元、現金付款 651 億元、其中經營性付款 636 億元；媒體標題的年增率因此有 527%、226%、257% 三種。本頁節點用入帳口徑，現金流用付款口徑。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "DeepSeek 第二輪規模：Bloomberg 稱至少 800 億元，Reuters 稱約 1,000 億元。騰訊首輪 100 億元來自媒體；「沒有取得股份與投票權」只有單一來源。"
+  },
+  {
+   "tag": "仍有分歧",
+   "html": "智譜的入股時間：SCMP 寫 2024 年 B4 輪，投資界寫 2023/8；金額都是 2 億元。"
+  },
+  {
+   "tag": "未定案",
+   "html": "Oracle 租約與 NVIDIA 預算轉移都是引述消息人士的報導，公司未證實；已在 Oracle 頁新增對應節點並同樣標為未證實。"
+  },
+  {
+   "tag": "未定案",
+   "html": "公司官網的業績 PDF 無法自動讀取，數字取自 PR Newswire 的新聞稿全文與媒體整理。上半年回購金額、Prosus 最新持股、人民幣票據各券種、借款的逐年到期表都沒有取得。"
+  },
+  {
+   "tag": "未定案",
+   "html": "騰訊在港交所上市，不向美國 SEC 申報 8-K；人事資料依年報與中期報告：馬化騰為主席兼執行長，2026 年未查到董事會或高層異動。下次財報日未公告。"
+  }
+ ],
+ "method": "<b>方法與注意事項：</b>（1）人民幣金額以 1 美元兌 6.67 元換算（全站統一匯率）；港元金額以 7.8 港元兌 1 美元估算並在節點註明。（2）上市與非上市投資組合是公允價值與賬面價值，不是成本，不列入加總。（3）算力預付款是由兩個自由現金流數字推算，計入經營現金流，不列入加總。（4）DeepSeek、Oracle、NVIDIA 相關金額都是媒體報導，標為未證實。（5）9 月底負債不含 10 月發行的票據。（6）本 Dashboard 為資訊整理，非投資建議。",
+ "ic": {
+  "thesis": "騰訊用高獲利的遊戲、廣告與支付業務，加上借款與發債，在 2026 年急速擴大算力投入；雲與 AI 產品開始加速，但半年內由淨現金轉為淨債務，回購縮減，且算力來源受美國新規與國產晶片成熟度牽制。",
+  "src": [
+   "pr3q",
+   "hk3q",
+   "call3q"
+  ],
+  "opps": [
+   {
+    "t": "雲服務年增 35%；MaaS 收入季增逾三倍",
+    "src": [
+     "call3q"
+    ]
+   },
+   {
+    "t": "WorkBuddy 日活逾千萬，近七日年化收入逾 $5 億",
+    "src": [
+     "call3q"
+    ]
+   },
+   {
+    "t": "剔除 AI 新產品後經營利潤率 40%、年增 8%",
+    "src": [
+     "stcn"
+    ]
+   },
+   {
+    "t": "投資組合 9,026 億元，可持續變現",
+    "src": [
+     "pr3q"
+    ]
+   },
+   {
+    "t": "管理層稱現金資本開支已在高峰，2028 年好轉",
+    "src": [
+     "call3q"
+    ]
+   }
+  ],
+  "risks": [
+   {
+    "t": "單季資本開支占營收 39%，自由現金流 −691 億元",
+    "src": [
+     "pr3q",
+     "tbag"
+    ]
+   },
+   {
+    "t": "半年內由淨現金 1,469 億元轉為淨債務 137 億元",
+    "src": [
+     "hk3q",
+     "q2as"
+    ]
+   },
+   {
+    "t": "千億元級算力預付款的對象未揭露",
+    "src": [
+     "call3q"
+    ]
+   },
+   {
+    "t": "海外算力租用須在 2027/2/17 前取得美國許可",
+    "src": [
+     "bis_kirk",
+     "or_ft"
+    ]
+   },
+   {
+    "t": "回購縮減而最大股東持續賣股；股價接近 52 週低點",
+    "src": [
+     "kr36",
+     "prosus26",
+     "px"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "t": "2027/2/17：BIS 新規的許可期限",
+    "src": [
+     "bis_kirk"
+    ]
+   },
+   {
+    "t": "2027 年 3 月的年度業績：資本開支指引與回購規模",
+    "src": [
+     "call3q"
+    ]
+   },
+   {
+    "t": "DeepSeek、月之暗面、燧原的上市進度",
+    "src": [
+     "ds_bbg",
+     "scmp_ai"
+    ]
+   },
+   {
+    "t": "算力預付款是否如管理層所說開始下降",
+    "src": [
+     "call3q"
+    ]
+   },
+   {
+    "t": "NVIDIA 預算轉向國產晶片的實際比例",
+    "src": [
+     "nv_scmp"
+    ]
+   }
+  ]
+ },
+ "macro": {
+  "geo": {
+   "score": 48,
+   "basis": "第三季國際市場遊戲營收 189 億元，占營收 9.1%（以此代替境外收入比重，雲與廣告的海外部分未拆分）× 2＝18；美國海外算力新規直接影響算力來源，管理層承認先進模型訓練會變慢（＋30）。另 2025 年已被列入美國國防部 1260H 清單",
+   "src": [
+    "pr3q",
+    "call3q",
+    "bis_kirk",
+    "dod_aa"
+   ]
+  },
+  "fx": {
+   "score": 9,
+   "basis": "以國際市場遊戲占營收 9.1% 估計境外收入比重；另有美元計價的票據",
+   "src": [
+    "pr3q",
+    "notes_oct"
+   ]
+  },
+  "infl": {
+   "score": 57,
+   "basis": "最近四季資本開支（入帳）196＋319＋528＋814＝1,857 億元 ÷ 最近四季營收約 8,030 億元＝23.1% × 2＝46；有息負債 5,394 億元 ÷ 營收＝67.2%；兩項平均 57",
+   "src": [
+    "tbag",
+    "pr3q"
+   ]
+  },
+  "ceo": {
+   "score": 55,
+   "basis": "創辦人馬化騰擔任執行長（＋25）；兼任董事會主席，且是唯一的執行董事（＋15）；總裁劉熾平為公開的二號人物，主持投資委員會並出席法說（＋0）；1998 年創辦至今，任期超過 15 年（＋15）",
+   "src": [
+    "gov_ar",
+    "gov_ir",
+    "gov_tn",
+    "call3q"
+   ]
+  }
+ },
+ "fin": {
+  "lc": {
+   "cur": "CNY",
+   "rev": 802.98,
+   "revRun": 829.344,
+   "cash": 525.7
+  },
+  "noteTpl": "最近四季合計（2025/10–2026/9）約人民幣 8,030 億元：2026 前三季 6,085.79 億元，加 2025 第四季約 1,944 億元；以 {fx:CNY} 元兌 1 美元換算",
+  "src": [
+   "chnfund",
+   "q4reu",
+   "pr3q",
+   "ar25"
+  ],
+  "period": "2026-09-30",
+  "growth": {
+   "ttm": 10.1,
+   "q": 8,
+   "qLabel": "2026 Q3",
+   "note": "前一年同期四季約 7,294 億元（其中 2024 第四季由年增率回推）",
+   "est": true
+  },
+  "cashSrc": [
+   "pr3q"
+  ],
+  "cashNoteTpl": "9 月底總現金人民幣 5,257 億元（公司口徑：現金及約當現金 2,317 億元、定期存款 2,572 億元，加上其他高流動性理財產品），以 {fx:CNY} 元兌 1 美元換算",
+  "cashDate": "2026-09-30",
+  "revRunLabel": "2026 Q3 × 4",
+  "burnNote": "第三季經營現金流 26 億元、資本開支付款 651 億元、自由現金流 −691 億元（剔除算力預付為 ＋169 億元）；借款單季增加約 812 億元；回購約 70 億港元。淨現金／（債務）：3 月底 ＋1,469 億 → 6 月底 ＋582 億 → 9 月底 −137 億元",
+  "burnSrc": [
+   "pr3q",
+   "hk3q",
+   "tbag",
+   "q2as"
+  ],
+  "rep": {
+   "last": "2026-11-18"
+  },
+  "rev": 120.4,
+  "revRun": 124.3,
+  "cash": 78.8,
+  "note": "最近四季合計（2025/10–2026/9）約人民幣 8,030 億元：2026 前三季 6,085.79 億元，加 2025 第四季約 1,944 億元；以 6.67 元兌 1 美元換算",
+  "cashNote": "9 月底總現金人民幣 5,257 億元（公司口徑：現金及約當現金 2,317 億元、定期存款 2,572 億元，加上其他高流動性理財產品），以 6.67 元兌 1 美元換算"
+ },
+ "mkt": {
+  "cap": 403.1,
+  "date": "2026-12-02",
+  "src": [
+   "px",
+   "px_cmc"
+  ],
+  "pxTk": "0700.HK",
+  "note": "12/2 收盤 345.00 港元、市值約 3.07 兆港元；CompaniesMarketCap 列美元市值 $4,031 億。52 週區間 333.00–639.00 港元"
+ },
+ "debt": {
+  "lc": {
+   "cur": "CNY",
+   "total": 539.429
+  },
+  "asOf": "2026-09-30",
+  "float": null,
+  "after": null,
+  "afterY": null,
+  "src": [
+   "pr3q",
+   "hk3q",
+   "tbag"
+  ],
+  "noteTpl": "9 月底有息負債人民幣 5,394 億元（{fx:CNY} 元兌 1 美元，約 {usd:CNY:539.429}）：借款 3,801 億元（一年內到期 887 億元）、應付票據 1,593 億元。公司口徑的總現金 5,257 億元，淨債務 137 億元。不含 10 月發行的 $18 億與人民幣 260 億元票據。逐年到期表未取得，下方只列出一年內到期的借款與 2026 年新發票據中已查到到期日的部分",
+  "total": 80.9,
+  "note": "9 月底有息負債人民幣 5,394 億元（6.67 元兌 1 美元，約 $809 億）：借款 3,801 億元（一年內到期 887 億元）、應付票據 1,593 億元。公司口徑的總現金 5,257 億元，淨債務 137 億元。不含 10 月發行的 $18 億與人民幣 260 億元票據。逐年到期表未取得，下方只列出一年內到期的借款與 2026 年新發票據中已查到到期日的部分"
+ },
+ "dues": [
+  {
+   "y": 2027,
+   "lc": {
+    "cur": "CNY",
+    "amt": 88.722
+   },
+   "kind": "債務到期",
+   "whatTpl": "一年內到期的借款人民幣 887.22 億元（至 2027/9；約 {usd:CNY:88.722}）",
+   "src": [
+    "pr3q"
+   ],
+   "amt": 13.3,
+   "what": "一年內到期的借款人民幣 887.22 億元（至 2027/9；約 $133 億）"
+  },
+  {
+   "y": 2036,
+   "amt": 1.75,
+   "kind": "債務到期",
+   "what": "5.0% 票據 $17.5 億，2036/6/16 到期",
+   "src": [
+    "notes_jun"
+   ]
+  },
+  {
+   "y": 2036,
+   "amt": 1.3,
+   "kind": "債務到期",
+   "what": "6.10% 票據 $13 億，2036/10/21 到期（9 月底後發行）",
+   "src": [
+    "notes_oct"
+   ]
+  },
+  {
+   "y": 2036,
+   "lc": {
+    "cur": "CNY",
+    "amt": 20.0
+   },
+   "kind": "債務到期",
+   "whatTpl": "2.40% 人民幣票據 200 億元（約 {usd:CNY:20}），2036/10 到期（9 月底後發行）",
+   "src": [
+    "notes_fr"
+   ],
+   "amt": 3.0,
+   "what": "2.40% 人民幣票據 200 億元（約 $30 億），2036/10 到期（9 月底後發行）"
+  },
+  {
+   "y": 2046,
+   "amt": 1.2,
+   "kind": "債務到期",
+   "what": "2046 年到期美元票據：6 月發行 $7 億（5.6%）＋10 月發行 $5 億（6.75%）",
+   "src": [
+    "notes_jun",
+    "notes_oct"
+   ]
+  },
+  {
+   "y": 2056,
+   "lc": {
+    "cur": "CNY",
+    "amt": 6.0
+   },
+   "kind": "債務到期",
+   "whatTpl": "3.00% 人民幣票據 60 億元（約 {usd:CNY:6}），2056/10 到期（9 月底後發行）",
+   "src": [
+    "notes_fr"
+   ],
+   "amt": 0.9,
+   "what": "3.00% 人民幣票據 60 億元（約 $9 億），2056/10 到期（9 月底後發行）"
+  }
+ ]
+}
