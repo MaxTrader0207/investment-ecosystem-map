@@ -376,6 +376,11 @@
    "The Standard｜阿里 2024 年 12 月季營收 2,801.5 億元（2025-02）",
    "https://www.thestandard.com.hk/section-news/section/2/270432/Alibaba-to-invest-380b-yuan-in-Cloud,-AI",
    "B"
+  ],
+  "px_auto_9988_HK": [
+   "Yahoo Finance｜9988.HK 2026-12-04 收盤 83.75",
+   "https://finance.yahoo.com/quote/9988.HK",
+   "B"
   ]
  },
  "categories": [
@@ -2019,14 +2024,19 @@
   "cashNote": "9 月底「現金及其他流動投資」人民幣 4,879.29 億元（公司口徑；其中現金及約當現金 1,921.43 億元、短期投資 1,680.17 億元），以 6.67 元兌 1 美元換算；3 月底為 5,208.24 億元"
  },
  "mkt": {
-  "cap": 222.0,
-  "date": "2026-12-02",
+  "cap": 214.5,
+  "date": "2026-12-04",
   "src": [
    "px",
-   "px_yh"
+   "px_auto_9988_HK"
   ],
   "pxTk": "9988.HK",
-  "note": "12/2 收盤 86.70 港元、市值約 1.73 兆港元；Morningstar 列 ADR 市值 $2,220 億。52 週區間 79.50–174.20 港元"
+  "note": "以 2026-12-02 的市值 $2,220 億 × 股價與匯率變動推算（自動，不反映股數變動）",
+  "capRef": 222.0,
+  "pxRef": 86.69999694824219,
+  "fxRef": 0.12757493555545807,
+  "refDate": "2026-12-02",
+  "refExact": true
  },
  "debt": {
   "lc": {

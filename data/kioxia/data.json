@@ -245,6 +245,11 @@
    "Quartr｜Kioxia 去年同一季（FY2025 Q3）於 2026/2/12 公布，作為下次財報日的推估依據",
    "https://quartr.com/events/kioxia-holdings-corporation-285a-q3-2026_FP6ZSMGA",
    "C"
+  ],
+  "px_auto_285A_T": [
+   "Yahoo Finance｜285A.T 2026-12-04 收盤 9743.0",
+   "https://finance.yahoo.com/quote/285A.T",
+   "B"
   ]
  },
  "categories": [
@@ -1377,13 +1382,19 @@
   "cashNote": "9 月底現金及約當現金 ¥1 兆 3,973 億（3 月底 ¥4,707 億），以 159.6 日圓兌 1 美元換算"
  },
  "mkt": {
-  "cap": 98.0,
-  "date": "2026-12-02",
+  "cap": 98.6,
+  "date": "2026-12-04",
   "src": [
-   "px"
+   "px",
+   "px_auto_285A_T"
   ],
   "pxTk": "285A.T",
-  "note": "12/2 收盤 ¥9,644、市值 ¥15.64 兆，以 159.6 日圓兌 1 美元換算；2026/10 已 1 拆 3"
+  "note": "以 2026-12-02 的市值 $980 億 × 股價與匯率變動推算（自動，不反映股數變動）",
+  "capRef": 98.0,
+  "pxRef": 9644.0,
+  "fxRef": 0.0062223877757787704,
+  "refDate": "2026-12-02",
+  "refExact": true
  },
  "debt": {
   "lc": {

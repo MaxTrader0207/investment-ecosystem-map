@@ -1,0 +1,23 @@
+[
+ {
+  "d": "2026-12-01",
+  "t": "Waymo 多年期策略合作：選用 AMD 嵌入式 x86 處理器",
+  "x": "AMD 與 Waymo 宣布多年期策略合作，Waymo 自駕平台將採用 AMD 嵌入式運算技術（含 x86 處理器），用於感知、規劃與車輛控制。金額未揭露；報導稱 AMD 股價當日上漲約 8%。",
+  "url": "https://newsroom.amd.com/",
+  "counterparty": "Waymo"
+ },
+ {
+  "d": "2026-12-02",
+  "t": "AMD 與 HPE 擴大合作：HPE 成為 Helios 機櫃方案 OEM，並新增 EPYC 伺服器",
+  "x": "HPE 將出貨 AMD Helios 機櫃級系統，並新增 4 款搭載第六代 EPYC 的 ProLiant Gen13 伺服器，另與 Schneider Electric 合作液冷參考設計。財務條款未揭露。",
+  "url": "https://newsroom.amd.com/news/amd-hpe-accelerate-ai-deployment-enterprise-modernization/",
+  "counterparty": "HPE"
+ },
+ {
+  "d": "2026-12-04",
+  "t": "AMD 宣布第六代 EPYC 將在台積電亞利桑那 2nm 產線量產",
+  "x": "AMD 於台積電亞利桑那第五座晶圓廠動土當天發布消息，將第六代 EPYC 排入該廠 2nm 製程，並點名未來產品採用 A14 製程。公告未給出量產時程與金額。",
+  "url": "https://www.amd.com/en.html",
+  "counterparty": "TSMC"
+ }
+]

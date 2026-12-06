@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "d": "2026-12-05",
+  "t": "處分：SkyVault AI 美國法人（買進後已全數出售）",
+  "x": "據 The Information 報導，軟銀 2026 年收購資料中心新創 SkyVault AI 的美國法人，之後因其與 Megaspeed 的關聯而出售。軟銀發言人表示已出清持股，不再參與相關資料中心專案。買方與金額未披露。",
+  "url": "https://www.nikkei.com/article/DGXZQOUC060QA0W6A201C2000000/",
+  "counterparty": "SkyVault AI"
+ },
+ {
+  "d": "2026-12-04",
+  "t": "更新：Arm Holdings——Haas 留任獎酬曝光",
+  "x": "據《金融時報》報導，Arm CEO Rene Haas 的新約延長至 2033 年，附帶數億美元的股票獎勵。Arm 持股逾 85% 的母公司軟銀支持該計畫，儘管 ISS 與 Glass Lewis 建議股東反對。",
+  "url": "https://ec.ltn.com.tw/article/breakingnews/5662294",
+  "counterparty": "Arm Holdings"
+ },
+ {
+  "d": "2026-12-03",
+  "t": "更新：Arm Holdings——做空機構指控軟銀關聯交易灌水 Arm 營收",
+  "x": "Hunterbrook 與 Bear Cave 發布報告，指軟銀控制的實體約占 Arm 營收 14%，並稱軟銀實際 LTV 高於其公布的 15.9%。軟銀股價當日一度由 ¥3,925 跌至 ¥3,058。",
+  "url": "https://uk.investing.com/news/stock-market-news/why-is-softbank-stock-sliding-today-93CH-5017935",
+  "counterparty": "Arm Holdings"
+ }
+]

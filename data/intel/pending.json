@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "d": "2026-12-02",
+  "t": "更新：Terafab 延誤，傳 Tesla 與 Intel 洽談以 14A 代工 AI 晶片作備案",
+  "x": "The Information 報導，Terafab 奧斯汀試產線的 EUV 設備安裝延到 2027 年初。Tesla 因此與 Intel 洽談，萬一 Terafab 趕不上進度，就改由 Intel 14A 製程代工。雙方未證實，也未披露金額或條款。",
+  "url": "https://www.electronicsweekly.com/news/business/terafab-hitch-sends-tesla-to-intel-for-foundry-talks-2026-12/",
+  "counterparty": "Terafab（Tesla・SpaceX・xAI）"
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Intel CFO 表示代工客戶有意以預付款或入股方式提供資金",
+  "x": "Zinsner 在 UBS 科技與 AI 大會（約 12/1 場次，12/3–12/4 媒體報導）表示，部分代工客戶有意預付產能費用或直接入股。他說 Intel 不需要募資，只有客戶股權投資才會考慮增發。客戶名稱與金額均未披露。報導提到流動性約 650 億美元。",
+  "url": "https://dataconomy.com/2026/12/04/intel-says-foundry-customers-want-equity-stakes/",
+  "counterparty": ""
+ }
+]

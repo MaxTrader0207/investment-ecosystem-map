@@ -1,0 +1,23 @@
+[
+ {
+  "d": "2026-11-30",
+  "t": "傳聯發科洽談約新台幣450億元聯貸案",
+  "x": "彭博引述知情人士報導，聯發科正與銀行團洽談約新台幣450億元（約14億美元）的聯貸案，資金用於一般營運用途。細節仍可能變動，聯發科拒絕評論，公司尚未正式公告。",
+  "url": "https://businessmirror.com.ph/2026/12/01/ai-chip-designer-mediatek-seeks-loan/",
+  "counterparty": ""
+ },
+ {
+  "d": "2026-12-02",
+  "t": "更新：Ayar Labs 與聯發科完成台積電 COUPE 平台光學引擎 tape-out",
+  "x": "雙方共同開發的光學引擎組合已在台積電 COUPE 平台完成 tape-out，朝向提供客戶評估用的首批晶片邁進。新聞稿未揭露金額。",
+  "url": "https://www.mediatek.com/press-room",
+  "counterparty": "Ayar Labs"
+ },
+ {
+  "d": "2026-12-03",
+  "t": "聯發科與 Denso 車用晶片合作案傳因豐田遲疑而停滯",
+  "x": "Nikkei Asia 引述知情人士報導，聯發科與 Denso 共同開發的次世代車用晶片專案停滯，原本預定的主要客戶豐田暫不採用該平台。報導未提供金額，聯發科與 Denso 未公開回應。",
+  "url": "https://asia.nikkei.com/business/automobiles/mediatek-denso-car-chip-project-stalls-as-toyota-holds-back",
+  "counterparty": "Denso"
+ }
+]

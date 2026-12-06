@@ -251,7 +251,7 @@
    "https://www.trefis.com/stock/meta/articles/622625/can-metas-business-pay-for-its-spending/2026-11-04"
   ],
   "px_auto_META": [
-   "Yahoo Finance｜META 2026-11-27 收盤 628.96",
+   "Yahoo Finance｜META 2026-12-04 收盤 625.7",
    "https://finance.yahoo.com/quote/META",
    "B"
   ],
@@ -1715,8 +1715,8 @@
   }
  },
  "mkt": {
-  "cap": 1603.7,
-  "date": "2026-11-27",
+  "cap": 1595.4,
+  "date": "2026-12-04",
   "src": [
    "mktcap",
    "px_auto_META"

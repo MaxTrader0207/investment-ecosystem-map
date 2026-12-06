@@ -154,7 +154,7 @@
    "https://9to5mac.com/?p=1077006"
   ],
   "px_auto_AAPL": [
-   "Yahoo Finance｜AAPL 2026-11-27 收盤 358.54",
+   "Yahoo Finance｜AAPL 2026-12-04 收盤 345.87",
    "https://finance.yahoo.com/quote/AAPL",
    "B"
   ],
@@ -1247,8 +1247,8 @@
   }
  },
  "mkt": {
-  "cap": 5212.3,
-  "date": "2026-11-27",
+  "cap": 5028.1,
+  "date": "2026-12-04",
   "src": [
    "mktcap",
    "px_auto_AAPL"

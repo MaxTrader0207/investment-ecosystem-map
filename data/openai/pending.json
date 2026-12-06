@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "d": "2026-12-01",
+  "t": "更新：OpenAI 與 AWS 在 re:Invent 擴大合作",
+  "x": "GPT-6 Cyber 上架 Amazon Bedrock，雙方成立聯合工程團隊，OpenAI 提供最多 $2,500 萬美元的 AWS 額度（每家合格客戶 $5 萬）。既有的 $380 億算力合約未見新增承諾金額。",
+  "url": "https://academy.openai.com/public/clubs/openai-on-aws/blogs/openai-on-amazon-bedrock-whats-new-at-aws-reinvent",
+  "counterparty": "Amazon Web Services"
+ },
+ {
+  "d": "2026-12-02",
+  "t": "OpenAI 與 SpaceX 達成新協議，GPT-6 模型續留 Grok Build（原 Cursor）",
+  "x": "新協議取代 8 月的終止通知，加強模型輸出使用保護，並擴大 Astra 模型的開發者取用；雙方未公布金額。",
+  "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+  "counterparty": "SpaceX"
+ },
+ {
+  "d": "2026-12-01",
+  "t": "更新：據報 OpenAI 洽談在 SB Energy 德州資料中心部署自研 Jalapeño 晶片",
+  "x": "The Information 報導，OpenAI 洽談在向 SB Energy 承租的資料中心安裝約 300MW 自研 Jalapeño 晶片；報導未提到已達成最終協議，Broadcom 是否提供信用支持也未確定。",
+  "url": "https://www.tradingview.com/news/seekingalpha:30152f9d0094b:0-openai-discusses-leasing-sb-energy-data-center-for-jalape-o-ai-chips-report/",
+  "counterparty": "SB Energy 資料中心"
+ },
+ {
+  "d": "2026-12-01",
+  "t": "更新：據報 OpenAI 新一輪募資難以完成，IPO 延至 2027 上半年",
+  "x": "報導稱募資規模已縮減約三分之一至最多 $200 億美元，估值 $1.25 兆美元，投資人需求弱於以往；IPO 預計延至 2027 上半年。",
+  "url": "https://techfundingnews.com/openai-struggles-to-close-20b-round-at-1-25t-valuation-after-anthropic-ipo/",
+  "counterparty": "2026/11 新一輪（首次交割）"
+ }
+]

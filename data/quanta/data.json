@@ -80,6 +80,11 @@
    "Yahoo 股市｜廣達收盤 276.5 元、本益比 11.28（頁面顯示 2026/11/13）",
    "https://tw.stock.yahoo.com/quote/2382.TW",
    "B"
+  ],
+  "px_auto_2382_TW": [
+   "Yahoo Finance｜2382.TW 2026-12-04 收盤 270.0",
+   "https://finance.yahoo.com/quote/2382.TW",
+   "B"
   ]
  },
  "categories": [
@@ -862,13 +867,19 @@
   "cashNote": "現金及短期投資 NT$3,120 億（上季 3,272 億）"
  },
  "mkt": {
-  "cap": 33.6,
-  "date": "2026-11-13",
+  "cap": 32.7,
+  "date": "2026-12-04",
   "src": [
    "px",
-   "fugle"
+   "fugle",
+   "px_auto_2382_TW"
   ],
   "pxTk": "2382.TW",
-  "note": "276.5 元 × 約 40.1 億股（由淨利與 EPS 反推）＝約 NT$1.11 兆，以 33 元兌 1 美元換算（自行計算）"
+  "note": "以 2026-11-13 的市值 $336 億 × 股價與匯率變動推算（自動，不反映股數變動）",
+  "capRef": 33.6,
+  "pxRef": 276.5,
+  "fxRef": 0.03035914897918701,
+  "refDate": "2026-11-13",
+  "refExact": true
  }
 }

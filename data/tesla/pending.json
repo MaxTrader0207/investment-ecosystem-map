@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "d": "2026-12-03",
+  "t": "治理異動（8-K）：Item 5.07 股東會表決，連任 Elon Musk（執行長）、Robyn Denholm（董事長）、JB Straubel（董事）",
+  "x": "2026-12-03 股東會就三項議案表決：三位董事（任期三年）連任、2025 高階主管薪酬諮詢投票、確認 PwC 為 2026 年簽證會計師。媒體報導三案皆通過，其中 Musk 2025 年股票獎勵約 $1,584 億。8-K 在 2026-12-03 之後申報，我只看到表決計票的開頭段落，沒看到各案票數。",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001318605/000162828026077324/tsla-20261203.htm",
+  "counterparty": ""
+ },
+ {
+  "d": "2026-12-03",
+  "t": "更新：SpaceX 合併：董事長 Denholm 表示尚未達成協議；CNBC 報導雙方力拚聖誕節前宣布",
+  "x": "Denholm 在股東會上說談判有進展，但「尚未達成協議，也無法保證會達成」。CNBC 報導兩家公司的特別委員會正在「激烈談判」，目標在聖誕節前定案。CNBC 引述的市值為 SpaceX 約 $1.9 兆、Tesla 約 $1.7 兆。合併須取得 Tesla 過半流通股同意。",
+  "url": "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html",
+  "counterparty": "SpaceX"
+ },
+ {
+  "d": "2026-12-02",
+  "t": "更新：Intel／Terafab：據報 Tesla 與 Intel 洽談備援晶圓代工",
+  "x": "據 The Information 報導（Electronics Weekly 轉述），Terafab 的 EUV 曝光機安裝延到 2027 年初，Tesla 因此與 Intel 討論，若 Terafab 進度落後，改用 Intel 14A 製程代工 Tesla 的 AI 晶片。雙方尚未證實，也未公布金額或協議。",
+  "url": "https://www.electronicsweekly.com/news/business/terafab-hitch-sends-tesla-to-intel-for-foundry-talks-2026-12/",
+  "counterparty": "Intel"
+ },
+ {
+  "d": "2026-12-03",
+  "t": "更新：EMAG：據報 Tesla 同意收購德國工具機廠 EMAG 資產",
+  "x": "GuruFocus 報導，Tesla 同意收購 EMAG 的主要工廠、設備及約 220 名員工，用於 Optimus 機器人零組件的精密加工。收購價格未公布。這是二手報導，我沒有查到 Tesla 的公司公告。",
+  "url": "https://www.gurufocus.com/news/9237037/tesla-tsla-acquires-germanys-emag-to-scale-optimus-robot-production",
+  "counterparty": "EMAG"
+ }
+]

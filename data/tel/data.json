@@ -225,6 +225,11 @@
    "Simply Wall St｜Tokyo Electron 財務體質：總負債性借款為零",
    "https://simplywall.st/stocks/th/semiconductors/set-tel80/tokyo-electron-shares/health",
    "C"
+  ],
+  "px_auto_8035_T": [
+   "Yahoo Finance｜8035.T 2026-12-04 收盤 8536.0",
+   "https://finance.yahoo.com/quote/8035.T",
+   "B"
   ]
  },
  "categories": [
@@ -1329,13 +1334,19 @@
   "cashNote": "9 月底現金及現金同等物 ¥5,786 億，以 159.6 日圓兌 1 美元換算；沒有有息負債"
  },
  "mkt": {
-  "cap": 130.1,
-  "date": "2026-12-03",
+  "cap": 120.6,
+  "date": "2026-12-04",
   "src": [
-   "px"
+   "px",
+   "px_auto_8035_T"
   ],
   "pxTk": "8035.T",
-  "note": "12/3 收盤 ¥9,170、市值 ¥20.76 兆，以 159.6 日圓兌 1 美元換算；2026/10/1 已 1 拆 5"
+  "note": "以 2026-12-03 的市值 $1,301 億 × 股價與匯率變動推算（自動，不反映股數變動）",
+  "capRef": 130.1,
+  "pxRef": 9170.0,
+  "fxRef": 0.006227503065019846,
+  "refDate": "2026-12-03",
+  "refExact": true
  },
  "debt": {
   "total": 0,

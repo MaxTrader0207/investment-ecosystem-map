@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "d": "2026-12-01",
+  "t": "Palantir 與義大利製藥原料廠 FIS 簽五年企業合作",
+  "x": "Palantir 於 12/1 公告與 FIS（F.I.S. Fabbrica Italiana Sintetici，由 Bain Capital 控股）簽五年企業合作，部署 Foundry 與 AIP，用於研發與生產規劃。雙方未揭露金額。",
+  "url": "https://www.biospace.com/press-releases/palantir-and-fis-transform-pharmaceutical-manufacturing-with-ai-powered-intelligence",
+  "counterparty": "F.I.S. Fabbrica Italiana Sintetici"
+ },
+ {
+  "d": "2026-12-01",
+  "t": "更新：Surf Air Mobility 與 QuikCharter 簽 Palantir 驅動的 OperatorOS 合約",
+  "x": "Surf Air 於 12/1 宣布與 QuikCharter 簽下定約，使用以 Palantir 技術驅動的 OperatorOS，為其第六份 OperatorOS 合約。Surf Air 可按 QuikCharter 營收抽成，合約金額與比例均未揭露。",
+  "url": "https://ca.finance.yahoo.com/news/surf-air-mobility-signs-operatoros-113000887.html",
+  "counterparty": "Surf Air Mobility"
+ }
+]

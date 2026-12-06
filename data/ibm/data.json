@@ -225,6 +225,11 @@
    "Earnings Whispers｜IBM 預計 2027-01-20 盤後公布財報（預估）",
    "https://www.earningswhispers.com/stocks/IBM",
    "C"
+  ],
+  "px_auto_IBM": [
+   "Yahoo Finance｜IBM 2026-12-04 收盤 270.61",
+   "https://finance.yahoo.com/quote/IBM",
+   "B"
   ]
  },
  "categories": [
@@ -1370,14 +1375,20 @@
   }
  },
  "mkt": {
-  "cap": 238.8,
-  "date": "2026-12-02",
+  "cap": 255.8,
+  "date": "2026-12-04",
   "src": [
    "px",
-   "shares"
+   "shares",
+   "px_auto_IBM"
   ],
   "pxTk": "IBM",
-  "note": "12/2 收盤 $252.66 × 流通股數 9.4512 億"
+  "note": "以 2026-12-02 的市值 $2,388 億 × 股價變動推算（自動，不反映股數變動）",
+  "capRef": 238.8,
+  "pxRef": 252.66000366210938,
+  "fxRef": 1.0,
+  "refDate": "2026-12-02",
+  "refExact": true
  },
  "debt": {
   "total": 63.8,

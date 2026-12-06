@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "d": "2026-12-02",
+  "t": "Meta 接近與 Crux AI 簽約租用 Google TPU 算力",
+  "x": "彭博報導（未正式簽署，條款仍可能變動）：Meta 接近簽下為期 5 年、約 375MW 的 TPU 租約，對象是 Blackstone 與 Alphabet 支持的 Crux AI，價值預估達數百億美元，約占 Crux 2027 年規劃 500MW 出租容量的 75%。Crux 同時要求銀行把既有 220 億美元貸款上調至 290 億美元。",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-02/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture",
+  "counterparty": "Crux AI（Blackstone／Alphabet）"
+ },
+ {
+  "d": "2026-12-02",
+  "t": "更新：Meta 接近與 Google Cloud 達成另一筆 TPU 算力協議",
+  "x": "彭博報導：Meta 接近與 Google Cloud 簽下另一筆算力容量協議，價值同樣可能達數百億美元；另有報導稱租期約 5 年。條款仍在談判，尚未簽署。",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-02/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture",
+  "counterparty": "Google Cloud"
+ },
+ {
+  "d": "2026-11-30",
+  "t": "更新：CoreWeave 為 Meta 合約啟動 43 億美元 GPU 貸款",
+  "x": "據彭博，CoreWeave 為履行與 Meta 的 take-or-pay 算力合約（喬治亞州 Dalton 資料中心），啟動 43 億美元、6 年期、以 GPU 與合約為擔保的定期貸款，由 Morgan Stanley 與 MUFG 安排，預期獲投資等級評等；11/25 先前報導的規模為 45 億美元。",
+  "url": "https://fourweekmba.com/ai-coreweave-launches-4-3b-meta-gpu-loan-at-sofr-plus-3-25/",
+  "counterparty": "CoreWeave"
+ },
+ {
+  "d": "2026-12-03",
+  "t": "歐盟執委會初步認定 Meta 的詐騙廣告違反數位服務法（DSA）",
+  "x": "歐盟執委會初步裁定 Meta 未充分防範 Facebook 與 Instagram 上的詐騙廣告。這不是最終裁決，目前尚未開罰。最高罰款為全球年營收的 6%，以 2025 年營收 2,009.7 億美元計，上限約 120.6 億美元。",
+  "url": "https://ppc.land/meta-faces-eu-fine-of-up-to-6-over-scam-ads-on-facebook-and-instagram/",
+  "counterparty": ""
+ }
+]

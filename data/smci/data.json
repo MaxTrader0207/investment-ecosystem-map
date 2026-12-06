@@ -230,6 +230,11 @@
    "GuruFocus｜Supermicro 宣布擴充後的 DCBBS 產品線開始量產出貨（2026-12-01）",
    "https://www.gurufocus.com/news/9231910/super-micro-computer-smci-ramps-data-center-building-block-solutions-as-shares-rise",
    "C"
+  ],
+  "px_auto_SMCI": [
+   "Yahoo Finance｜SMCI 2026-12-04 收盤 24.53",
+   "https://finance.yahoo.com/quote/SMCI",
+   "B"
   ]
  },
  "categories": [
@@ -1468,14 +1473,20 @@
   }
  },
  "mkt": {
-  "cap": 17.1,
-  "date": "2026-12-02",
+  "cap": 16.4,
+  "date": "2026-12-04",
   "src": [
    "px",
-   "convx"
+   "convx",
+   "px_auto_SMCI"
   ],
   "pxTk": "SMCI",
-  "note": "股數約 6.592 億 × 12/2 股價約 $26（自行計算）；未含特別股與可轉債轉換後的股數"
+  "note": "以 2026-12-02 的市值 $171 億 × 股價變動推算（自動，不反映股數變動）",
+  "capRef": 17.1,
+  "pxRef": 25.579999923706055,
+  "fxRef": 1.0,
+  "refDate": "2026-12-02",
+  "refExact": true
  },
  "debt": {
   "total": 8.6,

@@ -1,0 +1,16 @@
+[
+ {
+  "d": "2026-12-03",
+  "t": "新 DDTL 定價：約 43 億美元 GPU 擔保延遲提款定期貸款（第 8 檔 DDTL，Meta 合約擔保）",
+  "x": "據 Bloomberg 報導，這筆貸款於 12/3（週四）定價，利率為 SOFR+300bp，殖利率約 7.4%。貸款規模約 43.5 億至 44 億美元，由 Meta 算力合約與 GPU 擔保，資金用於喬治亞州 Dalton 資料中心。訂單超過 100 億美元，配售給 200 多家買家。這是 CoreWeave 官方公告在公司 X 帳號（CFO Nitin Agrawal 發文）的消息，我沒有查到對應的 8-K，金額與條件以媒體報導為準。",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-shows-markets-open-chip-163401708.html",
+  "counterparty": "Meta"
+ },
+ {
+  "d": "2026-12-01",
+  "t": "更新：2026 資本支出／融資計畫 — CFO 稱 2027 積壓訂單所需母公司新增資本不到 50 億美元，不再發行高收益債",
+  "x": "CFO Nitin Agrawal 在投資人活動中表示，在不新增客戶合約的前提下，要支撐既有 2027 積壓訂單，母公司層級還需不到 50 億美元的新資金。公司目前有約 90 億美元在建基礎設施，以及約 50 億美元已融資、可提領的 DDTL。以現有殖利率水準，公司無意在 2027 年前再發行高收益債。這是媒體整理的活動發言，不是正式申報文件。",
+  "url": "https://www.thecerbatgem.com/2026/12/06/coreweave-sees-under-5-billion-in-new-capital-needed-for-2027-backlog-as-ai-prices-rise.html",
+  "counterparty": ""
+ }
+]

@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "d": "2026-12-01",
+  "t": "Ohio DRAM 廠：回應韓國交易所調閱公告，否認連年底動工的決定",
+  "x": "針對媒體報導「年底前在美國 Ohio 動工興建 DRAM 晶圓廠」，公司表示未推動、也未做出此決定，僅稱正評估強化記憶體事業競爭力的各種方案。公告未列投資金額。",
+  "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm",
+  "counterparty": ""
+ },
+ {
+  "d": "2026-12-04",
+  "t": "美國 DRAM 價格壟斷訴訟：法官認定有新證據，SKHY 股價重挫",
+  "x": "據律所新聞稿引述報導，主審法官認為原告已提出新證據，顯示三大記憶體廠可能有勾結，訴訟將繼續進行，SKHY 股價隨之下跌逾 7%。這是律師事務所的調查公告，不是法院文件或公司公告，判決日期與賠償金額未揭露。",
+  "url": "https://www.globenewswire.com/news-release/2026/12/04/3415791/0/en/skhy-investigation-alert-sk-hynix-inc-investors-are-encouraged-to-contact-kessler-topaz-meltzer-check-llp.html",
+  "counterparty": ""
+ }
+]
