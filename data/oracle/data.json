@@ -1213,8 +1213,8 @@
   "revRunLabel": "FY2027 Q1 × 4",
   "rep": {
    "last": "2026-09-10",
-   "next": "2026-12-10",
-   "conf": false
+   "next": "2026-12-14",
+   "conf": true
   }
  },
  "dues": [
