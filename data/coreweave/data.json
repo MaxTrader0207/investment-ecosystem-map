@@ -156,7 +156,7 @@
    "https://www.nasdaq.com/articles/coreweaves-35-39b-capex-plan-can-ai-demand-justify-spend"
   ],
   "px_auto_CRWV": [
-   "Yahoo Finance｜CRWV 2026-12-04 收盤 47.94",
+   "Yahoo Finance｜CRWV 2026-12-11 收盤 40.75",
    "https://finance.yahoo.com/quote/CRWV",
    "B"
   ],
@@ -1171,8 +1171,8 @@
   }
  ],
  "mkt": {
-  "cap": 26.7,
-  "date": "2026-12-04",
+  "cap": 22.7,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_CRWV"

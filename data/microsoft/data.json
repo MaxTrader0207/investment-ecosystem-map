@@ -160,7 +160,7 @@
    "https://fourweekmba.com/ai-microsoft-azure-grows-48-as-free-cash-flow-falls-to-18-6b/"
   ],
   "px_auto_MSFT": [
-   "Yahoo Finance｜MSFT 2026-12-04 收盤 450.0",
+   "Yahoo Finance｜MSFT 2026-12-11 收盤 439.91",
    "https://finance.yahoo.com/quote/MSFT",
    "B"
   ],
@@ -1188,8 +1188,8 @@
   }
  },
  "mkt": {
-  "cap": 3343.5,
-  "date": "2026-12-04",
+  "cap": 3268.5,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_MSFT"

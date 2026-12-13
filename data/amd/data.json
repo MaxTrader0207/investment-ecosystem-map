@@ -255,7 +255,7 @@
    "https://finance.yahoo.com/news/outstanding-ai-stock-under-250-123002147.html"
   ],
   "px_auto_SPCX": [
-   "Yahoo Finance｜SPCX 2026-12-04 收盤 132.01",
+   "Yahoo Finance｜SPCX 2026-12-11 收盤 144.76",
    "https://finance.yahoo.com/quote/SPCX",
    "B"
   ],
@@ -296,22 +296,22 @@
    "https://sec-api.io/insights/amd-q3-2026-earnings-sec-filing-analysis-data-center-revenue-openai-and-meta-warrants-guidance"
   ],
   "px_auto_NTNX": [
-   "Yahoo Finance｜NTNX 2026-12-04 收盤 48.07",
+   "Yahoo Finance｜NTNX 2026-12-11 收盤 44.78",
    "https://finance.yahoo.com/quote/NTNX",
    "B"
   ],
   "px_auto_CBRS": [
-   "Yahoo Finance｜CBRS 2026-12-04 收盤 105.36",
+   "Yahoo Finance｜CBRS 2026-12-11 收盤 105.31",
    "https://finance.yahoo.com/quote/CBRS",
    "B"
   ],
   "px_auto_XNDU": [
-   "Yahoo Finance｜XNDU 2026-12-04 收盤 2.67",
+   "Yahoo Finance｜XNDU 2026-12-11 收盤 2.445",
    "https://finance.yahoo.com/quote/XNDU",
    "B"
   ],
   "px_auto_ABSI": [
-   "Yahoo Finance｜ABSI 2026-12-04 收盤 11.16",
+   "Yahoo Finance｜ABSI 2026-12-11 收盤 10.53",
    "https://finance.yahoo.com/quote/ABSI",
    "B"
   ],
@@ -320,7 +320,7 @@
    "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
   ],
   "px_auto_AMD": [
-   "Yahoo Finance｜AMD 2026-12-04 收盤 451.14",
+   "Yahoo Finance｜AMD 2026-12-11 收盤 420.28",
    "https://finance.yahoo.com/quote/AMD",
    "B"
   ],
@@ -623,7 +623,7 @@
     "sec": "普通股",
     "auto": true
    },
-   "valNote": "3,309,470 股 × 2026-12-04 收盤 132.01 USD ≈ $4.4 億（自動計算）",
+   "valNote": "3,309,470 股 × 2026-12-11 收盤 144.76 USD ≈ $4.8 億（自動計算）",
    "valSrc": [
     "px_auto_SPCX",
     "fool_ant1124",
@@ -632,8 +632,8 @@
    "shares": 3309470,
    "pxTk": "SPCX",
    "costUnknown": true,
-   "val": 0.4369,
-   "valDate": "2026-12-04"
+   "val": 0.4791,
+   "valDate": "2026-12-11"
   },
   {
    "id": "nutanix",
@@ -659,14 +659,14 @@
     "sec": "普通股",
     "auto": true
    },
-   "val": 0.1989,
-   "valDate": "2026-12-04",
+   "val": 0.1852,
+   "valDate": "2026-12-11",
    "valSrc": [
     "px_auto_NTNX",
     "amd_ntnx",
     "amd_13f_q3"
    ],
-   "valNote": "4,136,789 股 × 2026-12-04 收盤 48.07 USD ≈ $2.0 億（自動計算）",
+   "valNote": "4,136,789 股 × 2026-12-11 收盤 44.78 USD ≈ $1.9 億（自動計算）",
    "shares": 4136789,
    "pxTk": "NTNX"
   },
@@ -698,11 +698,11 @@
    "pxTk": "CBRS",
    "costUnknown": true,
    "val": 0.0837,
-   "valDate": "2026-12-04",
+   "valDate": "2026-12-11",
    "valSrc": [
     "px_auto_CBRS"
    ],
-   "valNote": "794,467 股 × 2026-12-04 收盤 105.36 USD ≈ $0.8 億（自動計算）"
+   "valNote": "794,467 股 × 2026-12-11 收盤 105.31 USD ≈ $0.8 億（自動計算）"
   },
   {
    "id": "xanadu",
@@ -731,11 +731,11 @@
    "pxTk": "XNDU",
    "costUnknown": true,
    "val": 0.0005,
-   "valDate": "2026-12-04",
+   "valDate": "2026-12-11",
    "valSrc": [
     "px_auto_XNDU"
    ],
-   "valNote": "200,000 股 × 2026-12-04 收盤 2.67 USD ≈ $0.0 億（自動計算）"
+   "valNote": "200,000 股 × 2026-12-11 收盤 2.44 USD ≈ $0.0 億（自動計算）"
   },
   {
    "id": "sanmina",
@@ -929,14 +929,14 @@
     "sec": "普通股",
     "auto": true
    },
-   "val": 0.0638,
-   "valDate": "2026-12-04",
+   "val": 0.0602,
+   "valDate": "2026-12-11",
    "valSrc": [
     "px_auto_ABSI",
     "absci_pr",
     "amd_13f_q3"
    ],
-   "valNote": "5,714,285 股 × 2026-12-04 收盤 11.16 USD ≈ $0.6 億（自動計算）",
+   "valNote": "5,714,285 股 × 2026-12-11 收盤 10.53 USD ≈ $0.6 億（自動計算）",
    "shares": 5714285,
    "pxTk": "ABSI"
   },
@@ -1920,8 +1920,8 @@
   }
  },
  "mkt": {
-  "cap": 1007.5,
-  "date": "2026-12-04",
+  "cap": 938.6,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_AMD"

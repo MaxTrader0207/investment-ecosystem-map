@@ -1,1 +1,51 @@
-[]
+[
+ {
+  "d": "2026-12-01",
+  "t": "Amazon 宣布發行 $130 億可轉換優先債",
+  "x": "0.75% 可轉債，2030 年到期，轉換溢價約 30%，參考價 $262.48，另有 $20 億增購權。預估淨額約 $129.6 億，將用於資本支出、還債與一般公司用途。8-K 於 2026-12-04 申報。",
+  "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_ex99-2.htm",
+  "counterparty": "2026 年發債"
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Amazon 與 Blue Origin 簽署 120 次 New Glenn 發射合約",
+  "x": "為 Leo 第二代與直連手機衛星發射 5,000 多顆衛星，2029 年起發射，使 New Glenn 合約總數達 144 次。金額未揭露。",
+  "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal",
+  "counterparty": "Blue Origin"
+ },
+ {
+  "d": "2026-12-02",
+  "t": "Amazon Leo 投資近 $20 億擴建華盛頓州衛星生產與研發設施",
+  "x": "包含 70 萬平方英尺衛星生產廠與研發園區，投資金額近 $20 億。",
+  "url": "https://www.aboutamazon.com/amazon-news-today",
+  "counterparty": "資本支出"
+ },
+ {
+  "d": "2026-12-01",
+  "t": "AWS 在 re:Invent 宣布未來兩年再部署 200 萬顆 NVIDIA GPU",
+  "x": "推出以 Vera Rubin 為基礎的 P7 執行個體，並計畫在 2028 年底前再增加 200 萬顆 NVIDIA GPU。金額未揭露。",
+  "url": "https://techresearchonline.com/news/aws-reinvent-announcements/",
+  "counterparty": "NVIDIA"
+ },
+ {
+  "d": "2026-12-11",
+  "t": "Amazon 投資 $30 億在俄亥俄州 Sidney 興建資料中心園區",
+  "x": "新園區投資 $30 億，創造 75 個直接職缺。與 Sidney 市的協議含 $5,000 萬直接付款。",
+  "url": "https://marketscreener.com/news/amazon-invests-3-billion-in-a-data-center-campus-in-sidney-ohio-and-creates-75-direct-jobs-ce7850d8d081f623",
+  "counterparty": "資本支出"
+ },
+ {
+  "d": "2026-12-10",
+  "t": "Amazon 印度主管稱將再追加 $480 億投資",
+  "x": "印度區總經理在 Smbhav 峰會對 ANI 表示，將再投入 $480 億擴大印度業務，另提到 $70 億綠能投資。此為媒體轉述，非公司公告。",
+  "url": "https://kalingatv.com/business/amazon-commits-48b-additional-investment-in-india/",
+  "counterparty": "資本支出"
+ },
+ {
+  "d": "2026-12-02",
+  "t": "更新：AWS 與 Anthropic 延伸合作，Claude 可在客戶自有資料中心經 AWS AI Factories 運行",
+  "x": "re:Invent 期間宣布，客戶可在自有設施以 Trainium 或 NVIDIA 硬體運行 Claude。未揭露新金額。",
+  "url": "https://techresearchonline.com/news/aws-reinvent-announcements/",
+  "counterparty": "Anthropic（AWS 客戶）"
+ }
+]

@@ -171,7 +171,7 @@
    "https://www.foreignpolicyjournal.com/2026/11/13/oracle-nyse-orcl-faces-china-chip-rule-at-the-worst-possible-moment-for-its-balance-sheet/"
   ],
   "px_auto_ORCL": [
-   "Yahoo Finance｜ORCL 2026-12-04 收盤 97.52",
+   "Yahoo Finance｜ORCL 2026-12-11 收盤 97.18",
    "https://finance.yahoo.com/quote/ORCL",
    "B"
   ],
@@ -1266,8 +1266,8 @@
   }
  ],
  "mkt": {
-  "cap": 307.0,
-  "date": "2026-12-04",
+  "cap": 305.9,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_ORCL"

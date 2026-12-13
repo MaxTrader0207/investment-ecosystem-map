@@ -155,7 +155,7 @@
    "https://www.axios.com/2026/11/24/anthropic-stock-ipo-banks"
   ],
   "px_auto_ANT": [
-   "Yahoo Finance｜ANT 2026-12-04 收盤 126.0",
+   "Yahoo Finance｜ANT 2026-12-11 收盤 121.64",
    "https://finance.yahoo.com/quote/ANT",
    "B"
   ],
@@ -216,7 +216,7 @@
    "https://www.insidermonkey.com/blog/taiwan-semiconductor-manufacturing-company-limited-nysetsm-q4-2025-earnings-call-transcript-1675955/"
   ],
   "px_auto_2330_TW": [
-   "Yahoo Finance｜2330.TW 2026-12-04 收盤 2260.0",
+   "Yahoo Finance｜2330.TW 2026-12-11 收盤 2010.0",
    "https://finance.yahoo.com/quote/2330.TW",
    "B"
   ],
@@ -481,15 +481,15 @@
     "sec": "普通股",
     "auto": true
    },
-   "val": 0.759,
-   "valDate": "2026-12-04",
+   "val": 0.7328,
+   "valDate": "2026-12-11",
    "since": "2026-11",
    "valSrc": [
     "px_auto_ANT",
     "axios_ant",
     "ft_anth"
    ],
-   "valNote": "6,024,096 股 × 2026-12-04 收盤 126.00 USD ≈ $7.6 億（自動計算）",
+   "valNote": "6,024,096 股 × 2026-12-11 收盤 121.64 USD ≈ $7.3 億（自動計算）",
    "risks": [
     {
      "k": "acct",
@@ -1422,8 +1422,8 @@
   "cashNoteTpl": "9/30 現金與約當現金 NT$3.62 兆，以 {fx:TWD} 元兌 1 美元換算；不含有價證券"
  },
  "mkt": {
-  "cap": 1984.9,
-  "date": "2026-12-04",
+  "cap": 1765.4,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_2330_TW"

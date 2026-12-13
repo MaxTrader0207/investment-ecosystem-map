@@ -167,7 +167,7 @@
    "https://www.globalbankingandfinance.com/markets/avgo/annual-report/"
   ],
   "px_auto_AVGO": [
-   "Yahoo Finance｜AVGO 2026-12-04 收盤 317.18",
+   "Yahoo Finance｜AVGO 2026-12-11 收盤 350.8",
    "https://finance.yahoo.com/quote/AVGO",
    "B"
   ],
@@ -1019,8 +1019,8 @@
   }
  },
  "mkt": {
-  "cap": 1510.8,
-  "date": "2026-12-04",
+  "cap": 1671.0,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_AVGO"

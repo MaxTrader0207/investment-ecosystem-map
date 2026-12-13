@@ -67,7 +67,7 @@
    "C"
   ],
   "px_auto_2383_TW": [
-   "Yahoo Finance｜2383.TW 2026-12-04 收盤 4470.0",
+   "Yahoo Finance｜2383.TW 2026-12-11 收盤 3590.0",
    "https://finance.yahoo.com/quote/2383.TW",
    "B"
   ]
@@ -777,8 +777,8 @@
   "cashNote": "現金及約當現金 NT$296.79 億"
  },
  "mkt": {
-  "cap": 52.2,
-  "date": "2026-12-04",
+  "cap": 42.0,
+  "date": "2026-12-11",
   "src": [
    "wv",
    "px_auto_2383_TW"

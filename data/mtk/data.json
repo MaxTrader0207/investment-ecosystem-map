@@ -196,12 +196,12 @@
    "https://quartr.com/events/mediatek-2454-q3-2026_F96vz9IM"
   ],
   "px_auto_3661_TW": [
-   "Yahoo Finance｜3661.TW 2026-12-04 收盤 4220.0",
+   "Yahoo Finance｜3661.TW 2026-12-11 收盤 3765.0",
    "https://finance.yahoo.com/quote/3661.TW",
    "B"
   ],
   "px_auto_2454_TW": [
-   "Yahoo Finance｜2454.TW 2026-12-04 收盤 3850.0",
+   "Yahoo Finance｜2454.TW 2026-12-11 收盤 3485.0",
    "https://finance.yahoo.com/quote/2454.TW",
    "B"
   ],
@@ -444,12 +444,12 @@
    },
    "shares": 450000,
    "pxTk": "3661.TW",
-   "val": 0.0575,
-   "valDate": "2026-12-04",
+   "val": 0.0513,
+   "valDate": "2026-12-11",
    "valSrc": [
     "px_auto_3661_TW"
    ],
-   "valNote": "450,000 股 × 2026-12-04 收盤 4,220.00 TWD × 匯率 0.03030 ≈ $0.6 億（自動計算）"
+   "valNote": "450,000 股 × 2026-12-11 收盤 3,765.00 TWD × 匯率 0.03030 ≈ $0.5 億（自動計算）"
   },
   {
    "id": "airoha",
@@ -1299,8 +1299,8 @@
   }
  },
  "mkt": {
-  "cap": 197.8,
-  "date": "2026-12-04",
+  "cap": 179.1,
+  "date": "2026-12-11",
   "src": [
    "mktcap",
    "px_auto_2454_TW"
