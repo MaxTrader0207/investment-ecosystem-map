@@ -115,7 +115,7 @@
    "https://www.webull.com/news/15307406136009728"
   ],
   "px_auto_000660_KS": [
-   "Yahoo Finance｜000660.KS 2026-12-11 收盤 1165000.0",
+   "Yahoo Finance｜000660.KS 2026-12-18 收盤 1225000.0",
    "https://finance.yahoo.com/quote/000660.KS",
    "B"
   ],
@@ -980,8 +980,8 @@
   "cashNoteTpl": "Q3 底現金 ₩114.5 兆，以 {fx:KRW} 韓元兌 1 美元換算"
  },
  "mkt": {
-  "cap": 793.2,
-  "date": "2026-12-11",
+  "cap": 729.8,
+  "date": "2026-12-18",
   "src": [
    "mktcap",
    "px_auto_000660_KS"

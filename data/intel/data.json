@@ -231,12 +231,12 @@
    "https://sec-api.io/insights/intel-intc-q3-2026-earnings-sec-filing-analysis"
   ],
   "px_auto_JOBY": [
-   "Yahoo Finance｜JOBY 2026-12-11 收盤 3.67",
+   "Yahoo Finance｜JOBY 2026-12-18 收盤 3.78",
    "https://finance.yahoo.com/quote/JOBY",
    "B"
   ],
   "px_auto_INTC": [
-   "Yahoo Finance｜INTC 2026-12-11 收盤 54.65",
+   "Yahoo Finance｜INTC 2026-12-18 收盤 58.8",
    "https://finance.yahoo.com/quote/INTC",
    "B"
   ],
@@ -540,12 +540,12 @@
    "shares": 15300000,
    "pxTk": "JOBY",
    "costUnknown": true,
-   "val": 0.0562,
-   "valDate": "2026-12-11",
+   "val": 0.0578,
+   "valDate": "2026-12-18",
    "valSrc": [
     "px_auto_JOBY"
    ],
-   "valNote": "15,300,000 股 × 2026-12-11 收盤 3.67 USD ≈ $0.6 億（自動計算）"
+   "valNote": "15,300,000 股 × 2026-12-18 收盤 3.78 USD ≈ $0.6 億（自動計算）"
   },
   {
    "id": "arm",
@@ -1489,8 +1489,8 @@
   }
  },
  "mkt": {
-  "cap": 333.3,
-  "date": "2026-12-11",
+  "cap": 358.6,
+  "date": "2026-12-18",
   "src": [
    "mktcap",
    "px_auto_INTC"

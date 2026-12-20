@@ -239,7 +239,7 @@
    "https://research.aardvarklabs.co/research/spcx/earnings/2026-s1/spcx-2026-s1-analysis"
   ],
   "px_auto_SPCX": [
-   "Yahoo Finance｜SPCX 2026-12-11 收盤 144.76",
+   "Yahoo Finance｜SPCX 2026-12-18 收盤 154.0",
    "https://finance.yahoo.com/quote/SPCX",
    "B"
   ],
@@ -1563,8 +1563,8 @@
   }
  },
  "mkt": {
-  "cap": 1966.0,
-  "date": "2026-12-11",
+  "cap": 2091.5,
+  "date": "2026-12-18",
   "src": [
    "mktcap",
    "mktcap2",

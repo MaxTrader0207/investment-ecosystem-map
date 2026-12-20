@@ -227,7 +227,7 @@
    "C"
   ],
   "px_auto_IBM": [
-   "Yahoo Finance｜IBM 2026-12-11 收盤 275.3",
+   "Yahoo Finance｜IBM 2026-12-18 收盤 276.58",
    "https://finance.yahoo.com/quote/IBM",
    "B"
   ]
@@ -1375,8 +1375,8 @@
   }
  },
  "mkt": {
-  "cap": 260.2,
-  "date": "2026-12-11",
+  "cap": 261.4,
+  "date": "2026-12-18",
   "src": [
    "px",
    "shares",

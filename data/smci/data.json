@@ -232,7 +232,7 @@
    "C"
   ],
   "px_auto_SMCI": [
-   "Yahoo Finance｜SMCI 2026-12-11 收盤 21.58",
+   "Yahoo Finance｜SMCI 2026-12-18 收盤 26.06",
    "https://finance.yahoo.com/quote/SMCI",
    "B"
   ]
@@ -1473,8 +1473,8 @@
   }
  },
  "mkt": {
-  "cap": 14.4,
-  "date": "2026-12-11",
+  "cap": 17.4,
+  "date": "2026-12-18",
   "src": [
    "px",
    "convx",

@@ -114,7 +114,7 @@
    "https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results"
   ],
   "px_auto_005930_KS": [
-   "Yahoo Finance｜005930.KS 2026-12-11 收盤 175900.0",
+   "Yahoo Finance｜005930.KS 2026-12-18 收盤 178100.0",
    "https://finance.yahoo.com/quote/005930.KS",
    "B"
   ],
@@ -879,8 +879,8 @@
   "cashNoteTpl": "Q3 底現金 ₩214.8 兆，以 {fx:KRW} 韓元兌 1 美元換算"
  },
  "mkt": {
-  "cap": 1127.5,
-  "date": "2026-12-11",
+  "cap": 998.9,
+  "date": "2026-12-18",
   "src": [
    "mktcap",
    "px_auto_005930_KS"
